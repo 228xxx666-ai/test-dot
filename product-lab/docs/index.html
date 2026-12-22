@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Релизный лист · Ревизия справки</title>
+<style>:root{--ink:#172c35;--soft:#51636b;--green:#00694e;--border:#cbd5d3;--paper:#f5f6f1;--white:#fff;--focus:#116444}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;line-height:1.28}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #197453;outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1180px;padding-inline:clamp(16px,3vw,40px);margin:0 auto}header{border-bottom:1px solid var(--border);background:#fafbf8}.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750;display:flex;align-items:center;gap:10px;font-size:1.13rem;letter-spacing:-.03em}.session,.tag,.delta{font-size:.77rem;font-weight:650}.session{display:flex;align-items:center;gap:8px;color:#42574d}.session i{width:7px;height:7px;border-radius:50%;background:#0b8059}.eyebrow{font-size:.69rem;letter-spacing:.13em;font-weight:800;color:#356151;margin:0 0 7px}.hero{padding:42px 0 31px;display:flex;align-items:center;justify-content:space-between;gap:24px}.hero h1{font-size:clamp(2rem,4.2vw,3.8rem);letter-spacing:-.066em;line-height:1.04;margin:0 0 13px}.lead,.muted,.file-actions small,.hero-actions span{color:var(--soft)}.lead{max-width:690px;margin:0;font-size:1.04rem}.hero-actions{flex:0 0 auto;display:grid;justify-items:end;gap:7px}.hero-actions span{font-size:.73rem}.dark,.secondary{padding:10px 15px;border-radius:7px;font-size:.86rem;font-weight:680;min-height:40px}.dark{color:#fff;background:var(--ink);border:1px solid var(--ink)}.dark:hover:not(:disabled){background:#2c4954}.secondary{color:var(--ink);background:#fff;border:1px solid #b7c4c0}.secondary:hover:not(:disabled){background:#edf3ed}.dark span{margin-left:10px}.link,.path{border:0;background:transparent;color:var(--green);font-weight:650;padding:1px 0;text-align:left}.link{text-decoration:underline;text-underline-offset:3px;font-size:.82rem}.card{background:#fff;border:1px solid var(--border);border-radius:13px}.launch{padding:clamp(17px,2.4vw,27px);box-shadow:0 4px 11px #142c3210}.sect,.table-title,.pager,.step2,.dialogtop{display:flex;align-items:center;justify-content:space-between;gap:14px}.sect h2,.table-title h3,.step2 h3,.dialogtop h3{margin:0;letter-spacing:-.035em;line-height:1.18}.sect h2{font-size:1.62rem}.table-title h3,.step2 h3,.dialogtop h3{font-size:1.35rem}.tag{border:1px solid var(--border);border-radius:20px;padding:4px 9px;color:#3b5f51;background:#f3f7f0;white-space:nowrap}.fields{display:grid;grid-template-columns:1.5fr .75fr .75fr 1.15fr;gap:12px;margin:21px 0 17px}label{display:flex;flex-direction:column;position:relative;font-size:.78rem;color:#374a53;font-weight:660;gap:5px}label small{font-size:.65rem;color:#6b7577;font-weight:450;position:absolute;right:1px;top:2px}.fields input,.fields select,.filters input,.filters select,.actions-state select,.actions-state input{color:var(--ink);background:#fdfefc;border:1px solid #bcc9c3;border-radius:6px;min-height:39px;padding:6px 9px;font-size:.88rem;font-weight:450;width:100%;min-width:0}.file-actions,.actions,.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.file-actions small{font-size:.78rem;margin-left:4px}.notice{padding:11px 15px;margin-top:16px;border:1px solid #a6c5b4;background:#e8f4eb;color:#254c39;border-radius:8px;font-size:.9rem}.notice.error{border-color:#e9baa6;background:#fff0e8;color:#883e1b}.reporthead{margin:35px 0 16px}.reporthead h2{overflow-wrap:anywhere}.muted{margin:5px 0 0;font-size:.85rem}.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat{padding:12px 15px;background:#eff3ea;border-top:2px solid #a9bcaf;border-radius:1px 1px 7px 7px}.stat strong{font-variant-numeric:tabular-nums;display:block;font-size:1.65rem;line-height:1.12;letter-spacing:-.045em}.stat span{font-size:.75rem;color:#526357}.table-card{overflow:hidden}.table-title,.filters,.pager{padding:15px 19px}.filters{background:#f7f9f4;border-block:1px solid #dfe5df;align-items:flex-end}.filters label{min-width:133px}.filters .find{flex:1;min-width:140px}.filters .link{margin:0 0 9px 5px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.83rem}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #dfe6e2}th{font-size:.72rem;color:#53645c;letter-spacing:.025em;background:#fafbf8}td{overflow-wrap:anywhere}.main-table{table-layout:fixed}.main-table th:first-child{width:25%}.main-table th:last-child{width:21%}.path{font-size:.85rem;word-break:break-word;text-decoration:underline;text-underline-offset:2px}.sub{color:#58685f;font-size:.73rem;margin-top:4px}.chip,.delta{display:inline-block;font-size:.68rem;font-weight:730;line-height:1.35;padding:3px 7px;border-radius:4px}.chip.p0{background:#f6e1ca;color:#694213}.chip.p1{background:#e5edf7;color:#33536f}.chip.p2{background:#e8ede7;color:#465c43}.fragment{margin:5px 0 4px;line-height:1.5;color:#182f39}.fragment mark{padding:0 2px;background:#f8e696;color:#302b12;border-radius:2px}.delta{color:#52675a;background:#f1f4ef;margin-top:6px}.actions-state select,.actions-state input{min-height:33px;font-size:.78rem}.actions-state input{margin-top:5px}.pager{padding-block:10px;font-size:.76rem;color:#506157}.pager>div{display:flex;gap:6px}.small{padding:6px 11px;min-height:31px;font-size:.76rem}.step2{padding:19px;margin-top:16px}.step2>div:first-child{max-width:600px}.step2 .actions{justify-content:flex-end}.details{padding:14px 19px;margin-top:10px}.details summary{font-size:.9rem;font-weight:650;cursor:pointer}.details .muted{margin-bottom:10px}.mini{margin-top:10px;overflow-x:auto;max-height:300px;overflow-y:auto}.mini table{font-size:.76rem}.mini th,.mini td{padding:7px}.foot-info{font-size:.82rem;display:grid;grid-template-columns:auto 1fr;gap:18px;padding:30px 0;color:#526459}.foot-info strong{color:var(--ink)}footer{border-top:1px solid var(--border);font-size:.75rem;color:#56685f}footer .wrap{padding-block:14px;display:flex;justify-content:space-between}dialog{border:1px solid #aec1b6;border-radius:14px;padding:22px;width:min(760px,94vw);max-height:85vh;color:var(--ink)}dialog::backdrop{background:#162e3ab0}.dialogtop h3{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;background:#f1f4ee;padding:13px;border-radius:6px;max-height:54vh;overflow:auto;font:13px/1.6 ui-monospace,Consolas,monospace}.srcline{display:block}.srcline.active{background:#faeaa8;font-weight:680}.mobile{display:none}.empty{text-align:center;padding:35px 12px;color:#5a6c62}
+@media(max-width:820px){.hero{align-items:flex-start}.fields{grid-template-columns:1fr 1fr}.step2{display:block}.step2 .actions{justify-content:start;margin-top:12px}.table-title{align-items:flex-start}.main-table th:first-child{width:24%}.main-table th:last-child{width:22%}}
+@media(max-width:600px){.top{min-height:54px}.brand{font-size:.95rem}.session{font-size:.65rem}.hero{display:block;padding:28px 0 20px}.hero-actions{margin-top:14px;display:flex;align-items:center;gap:10px;justify-content:flex-start}.mobile{display:block}.fields{gap:9px}.fields label:first-child,.fields label:last-child{grid-column:span 2}.file-actions small{margin-left:0}.sect h2{font-size:1.34rem}.reporthead{align-items:flex-start;flex-wrap:wrap}.counts{grid-template-columns:repeat(2,1fr);gap:7px}.main-table,.main-table tbody,.main-table tr,.main-table td{display:block}.main-table thead{display:none}.main-table tr{border-bottom:1px solid #bccac2;padding:12px 14px}.main-table td{padding:3px 0;border:0}.main-table td:first-child .sub{display:inline;margin-left:5px}.actions-state{display:flex!important;gap:6px}.actions-state input{margin:0}.filters{gap:7px}.filters label{min-width:115px;flex:1}.filters .find{min-width:150px}.foot-info{display:block}.foot-info strong{display:block;margin-bottom:4px}.step2,.details{padding:15px}.table-title,.filters,.pager{padding-inline:13px}.dialogtop{align-items:flex-start}.tag{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#msg{scroll-margin-top:14px}
+</style>
+</head><body>
+<header><div class="top wrap"><div class="brand"><svg aria-hidden="true" viewBox="0 0 34 34" height="31" width="31"><rect width="34" height="34" rx="8" fill="#192c36"/><path d="M9 10h12m-12 6h9m-9 6h5" stroke="#f1f3eb" stroke-width="2.3" stroke-linecap="round"/><path d="m19 21 3 3 5-7" fill="none" stroke="#85d7b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Релизный лист</div><div class="session"><i></i> Без сети и регистрации</div></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">ПРОВЕРКА ДОКУМЕНТАЦИИ &nbsp;/&nbsp; 01</p><h1>Старый номер, <br class="mobile">новый выпуск.</h1><p class="lead">Найдите упоминания прошлой версии в справке. Отделите места для правки от дат, примеров и истории выпуска.</p></div><div class="hero-actions"><button id="demo" class="dark">Открыть демо <span aria-hidden="true">→</span></button><span>6 учебных файлов · без загрузки</span></div></section>
+<noscript><p class="notice error">Для чтения локальных файлов включите JavaScript в браузере.</p></noscript>
+<section class="card launch" aria-labelledby="launch-title">
+<div class="sect"><div><p class="eyebrow">НАСТРОЙКА</p><h2 id="launch-title">Проверить свою справку</h2></div><span class="tag">Только чтение</span></div>
+<div class="fields">
+<label>Название продукта <small>необязательно</small><input type="text" id="product" maxlength="100" placeholder="Например, СеверПроект" autocomplete="off"></label>
+<label>Старый номер<input type="text" id="old" maxlength="40" placeholder="2021" autocomplete="off"></label>
+<label>Новый номер<input type="text" id="next" maxlength="40" placeholder="11" autocomplete="off"></label>
+<label>Кодировка<select id="enc"><option value="utf8">UTF-8 / UTF-16 с BOM</option><option value="1251">Windows-1251</option></select></label>
+</div>
+<div class="file-actions"><button id="folderButton" class="dark">Выбрать папку</button><button id="filesButton" class="secondary">Отдельные файлы</button><small>HTML, Markdown и TXT. Файлы остаются в этой вкладке.</small></div>
+<input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" accept=".htm,.html,.md,.markdown,.txt" multiple hidden>
+</section>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<section id="workspace" hidden aria-labelledby="report-title">
+<div class="sect reporthead"><div><p class="eyebrow">ВЕДОМОСТЬ ПРОВЕРКИ</p><h2 id="report-title"></h2><p id="subtitle" class="muted"></p></div><div id="stateLabel" class="tag"></div></div>
+<div id="counts" class="counts" aria-label="Итоги проверки"></div>
+<div class="card table-card">
+<div class="table-title"><div><h3>Очередь редактора</h3><p class="muted">Подсказка не заменяет решение. Нажмите на путь, чтобы увидеть исходные строки.</p></div><button id="csv" class="secondary">Скачать CSV</button></div>
+<div class="filters"><label>Приоритет<select id="priority"><option value="">Все приоритеты</option><option>Сначала</option><option>Сверить</option><option>Справочно</option></select></label><label>Решение<select id="status"><option value="">Все решения</option><option>Не решено</option><option>На правку</option><option>Оставить</option><option>Уточнить</option></select></label><label class="find">Файл или текст<input type="search" id="query" placeholder="Например, установка" autocomplete="off"></label><button id="reset" class="link">Сбросить</button></div>
+<div class="scroll"><table class="main-table"><thead><tr><th>Файл / место</th><th>Фрагмент и основание</th><th>Решение редактора</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="pager"><span id="shown"></span><div><button id="prev" class="secondary small" aria-label="Предыдущая страница">←</button><button id="more" class="secondary small" aria-label="Следующая страница">→</button></div></div>
+</div>
+<div class="card step2"><div><p class="eyebrow">ПОВТОРНАЯ ПРОВЕРКА</p><h3>Лист решений</h3><p class="muted">Сохраните JSON перед закрытием. После правок откройте новую выгрузку и загрузите лист: совпавшие решения перенесутся. В JSON есть фрагменты справки и комментарии.</p></div><div class="actions"><button id="save" class="dark">Сохранить лист JSON</button><button id="load" class="secondary">Сравнить с JSON</button><button id="demoAfter" class="link" hidden>Демо после правки →</button><input id="baseFile" accept=".json,application/json" type="file" hidden></div></div>
+<details id="prevBox" class="card details" hidden><summary id="prevTitle"></summary><p class="muted">Старая строка не найдена или совпадение неоднозначно. Это не доказывает внесение нужной правки. Прежние записи включены в CSV.</p><div id="previous"></div></details>
+<details class="card details"><summary id="coverageTitle">Состав выгрузки</summary><p class="muted">Даже при нуле совпадений пропущенные файлы не считаются проверенными. Файл со статусом «Прочитан» проверен только в поддерживаемых частях текста.</p><button id="covCsv" class="secondary small">Скачать состав CSV</button><div id="coverage"></div></details>
+</section>
+<section class="foot-info"><strong>Что именно ищет лист?</strong><span>Один номер за раз в статических текстах. Не проверяет живой сайт, документы Word, PDF и скриншоты. «Новый номер» задаёт цель для редактора; инструмент не подтверждает замену и не правит файлы.</span></section>
+</main><footer><div class="wrap">Релизный лист <span>Локальная рабочая версия · 1.0</span></div></footer>
+<dialog id="source"><div class="dialogtop"><div><p class="eyebrow">ИСХОДНЫЙ ФРАГМЕНТ</p><h3 id="srcTitle"></h3></div><button id="close" class="secondary small">Закрыть</button></div><p id="srcMeta" class="muted"></p><pre id="snippet"></pre></dialog>
+<script>/* Release Sheet. Pure scanner; usable in a classic browser script or Node. */
+(function(root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.ReleaseSheet = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+  'use strict';
+  const LIMIT = Object.freeze({selected:3000, docs:600, file:2*1024*1024, total:32*1024*1024, rows:6000, json:16*1024*1024});
+  const STATES = Object.freeze(['Не решено','На правку','Оставить','Уточнить']);
+  const PRIOR = Object.freeze(['Сначала','Сверить','Справочно']);
+  const EXT = /\.(html?|md|markdown|txt)$/i;
+  const snapType = 'release-sheet/v1';
+  const flat = x => String(x).replace(/\s+/gu,' ').trim();
+  const lower = x => x.toLowerCase();
+  const rxEsc = s => s.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&');
+  function settings(s) {
+    const p = flat(s.product || ''), old = String(s.old || '').trim(), next = String(s.next || '').trim();
+    if (p.length > 100) throw Error('Название продукта длиннее 100 знаков.');
+    const pattern = /^v?[0-9][a-z0-9._+-]{0,39}$/i;
+    if (!pattern.test(old) || !pattern.test(next)) throw Error('Укажите старый и новый номера, например 2021 и 11 или 0.1.0-dev и 1.0.0. До 40 знаков, без пробелов.');
+    if (lower(old) === lower(next)) throw Error('Старый и новый номера совпадают. Укажите переход между разными версиями.');
+    return {product:p, old, next};
+  }
+  const sameRules = (a,b) => a && b && lower(a.product)===lower(b.product) && lower(a.old)===lower(b.old) && lower(a.next)===lower(b.next);
+  function decode(data, mode) {
+    const b = data instanceof Uint8Array ? data : new Uint8Array(data);
+    let enc = mode === '1251' ? 'windows-1251' : 'utf-8';
+    if (b[0]===0xff && b[1]===0xfe) enc='utf-16le';
+    else if (b[0]===0xfe && b[1]===0xff) enc='utf-16be';
+    else if (b[0]===0xef && b[1]===0xbb && b[2]===0xbf) enc='utf-8';
+    let value;
+    try { value = new TextDecoder(enc,{fatal:true}).decode(b); }
+    catch(_) { throw Error('Не прочитана кодировка. Для старой русской справки попробуйте Windows-1251.'); }
+    if (/[\u0000-\u0008\u000e-\u001a]/u.test(value)) throw Error('Двоичные данные или неподдерживаемая кодировка.');
+    return {text:value.replace(/\r\n?/g,'\n').replace(/^\uFEFF/,''), encoding:enc};
+  }
+  const isAlphaNum = ch => !!ch && /[\p{L}\p{N}]/u.test(ch);
+  function eachHit(text, old, visit) {
+    // RegExp scans the original string, so offsets are correct even if Unicode lowercasing changes length.
+    const re = new RegExp(rxEsc(old),'gi');
+    for (let m; (m=re.exec(text)); ) {
+      const i=m.index, j=i+m[0].length, pre=text[i-1] || '', post=text[j] || '';
+      const vprefix = /^[0-9]/.test(old) && /^v$/i.test(pre) && !isAlphaNum(text[i-2]);
+      if ((isAlphaNum(pre) && !vprefix) || isAlphaNum(post)) continue;
+      // Preserve common calendar years while rejecting version fragments such as 1.2.2021.
+      const year=/^(?:19|20)\d{2}$/.test(m[0]), left=text.slice(Math.max(0,i-26),i), right=text.slice(j,j+12);
+      const fullDateLeft=year&&/(?:^|[^\p{L}\d.])(?:0[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])\.$/u.test(left);
+      const fullDateRight=year&&/^\.(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12]\d|3[01])(?![\d.])/u.test(right);
+      if ((pre==='.' && /[0-9]/.test(text[i-2]||'') && !fullDateLeft) || (post==='.' && /[0-9]/.test(text[j+1]||'') && !fullDateRight)) continue;
+      if (/^[-+](?:alpha|beta|rc|pre|snapshot|dev|build)(?:[.\-\d]|\b)/i.test(text.slice(j,j+18))) continue;
+      visit(i,m[0]);
+    }
+  }
+  function lineIndex(text) {
+    const a=[0];
+    for(let i=text.indexOf('\n');i>=0;i=text.indexOf('\n',i+1)) a.push(i+1);
+    return a;
+  }
+  function position(lines,offset) {
+    let lo=0, hi=lines.length;
+    while(lo+1<hi) {const mid=(lo+hi)>>1;if(lines[mid]<=offset)lo=mid;else hi=mid;}
+    return {line:lo+1,col:offset-lines[lo]+1};
+  }
+  const histPat=/(?:^|[/\s._–—:-])(?:archive[s]?|архив[а-яё]*|histor(?:y|ical)|история(?:\s+(?:версий|изменений|выпусков))?|changelog[s]?|release[ _-]?notes|журнал\s+(?:изменений|версий))(?=$|[/\s._–—:-])/iu;
+  const examplePat=/(?:^|[/\s._–—:-])(?:examples?|samples?|примеры?|образец)(?=$|[/\s._–—:-])/iu;
+  const compPat=/(?:совместим|обратн.{0,8}совмест|миграци|совместимость|compatibil|backward|supported versions|upgrade from)/iu;
+  function classify(path, sec, text, i, match, kind, product) {
+    const a=text.slice(Math.max(0,i-76),i), b=text.slice(i+match.length,i+match.length+58);
+    const before=a.replace(/[*_\x60\[\]]/g,''), after=b.replace(/[*_\x60\[\]]/g,'');
+    if (histPat.test(path) || sec.some(s=>histPat.test(s)))
+      return ['Справочно','История','Путь или заголовок похож на архив / журнал изменений. Проверьте назначение записи.'];
+    if (/^(?:19|20)\d{2}$/.test(match) && (
+      /^\s*(?:год[а-яё]*\b|г\.(?:\s|$)|[-/.]\d{1,2}[-/.]\d{1,2}(?!\d))/iu.test(after) ||
+      /^\s*год(?:а|у|ом|е|ы|ах)?(?:$|[^\p{L}])/iu.test(after) ||
+      /(?:^|[\s.,(])(?:в|с|от|за|до|по)\s*$/iu.test(before) && /^\s*г(?:\.|\s|$)/iu.test(after) ||
+      /(?:\d{1,2}[./-]\d{1,2}[./-]|[©]\s*(?:\d{4}\s*[–—-]\s*)?|copyright\s*(?:\d{4}\s*[–—-]\s*)?)$/iu.test(before)))
+      return ['Справочно','Дата','Рядом признаки календарной даты или копирайта; номер релиза не установлен.'];
+    if (compPat.test(sec.join(' / ')) || compPat.test(before.slice(-48)) || /(?:начиная\s+с|(?:обновлени[ея]|переход[ае]?|поддержк[аи]|импорт)\s+(?:с|из)?|(?:стар(?:ая|ой)|предыдущ(?:ая|ей))\s+верси[ия]|не\s+(?:ниже|старше)|(?:from|since)\s+(?:version\s*)?)\s*(?:[\p{L}\p{N}_.-]+\s*){0,3}$/iu.test(before))
+      return ['Сверить','Совместимость','Это может быть граница поддержки или исходная версия при переходе. Не заменяйте автоматически.'];
+    if (kind==='Адрес')
+      return ['Сверить','Адрес','Номер есть в адресе. Назначение ссылки и доступность файла не проверялись.'];
+    if (kind==='Код' || sec.some(s=>examplePat.test(s)) || examplePat.test(path))
+      return ['Сверить','Код / пример','Номер в коде или примере может быть как зафиксированным значением, так и устаревшей командой.'];
+    const adj = product && new RegExp(rxEsc(product)+'(?:\\s*[,:(·—–-]?\\s*(?:верс(?:ия|ии|ию)|релиз(?:а)?|version|v\\.)?\\s*[:№]?\\s*v?)$','iu').test(before);
+    const headingProduct=product && sec.some(s=>lower(s).includes(lower(product)));
+    const cur=/(?:текущ[а-яё]*|актуальн[а-яё]*|current|latest)\s+(?:верс[а-яё]*|version|релиз[а-яё]*)\s*[:=]?\s*v?$/iu.test(before);
+    if (adj || (headingProduct && cur))
+      return ['Сначала','Версия продукта',adj?'Номер стоит сразу после названия продукта. Проверьте, о текущем ли выпуске речь.':'Заголовок называет продукт, а текст называет текущую версию.'];
+    return ['Сверить',kind==='Подпись'?'Подпись':'Без признака','Номер найден, но по соседнему тексту нельзя установить, что нужно менять.'];
+  }
+  const knownEntities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',copy:'©',ndash:'–',mdash:'—',thinsp:' ',ensp:' ',emsp:' ',laquo:'«',raquo:'»',period:'.'};
+  function fragments(raw,off,add) {
+    const re=/&(#(?:\d{1,8}|[xX][\dA-Fa-f]{1,6})|[A-Za-z][A-Za-z0-9]{1,15});/g;
+    let last=0;
+    for(let m;(m=re.exec(raw));) {
+      if(m.index>last)add(raw.slice(last,m.index),off+last,false);
+      let val=knownEntities[m[1]];
+      if(m[1][0]==='#') {const n = /^#x/i.test(m[1])?parseInt(m[1].slice(2),16):Number(m[1].slice(1));if(n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff))val=String.fromCodePoint(n);}
+      if(typeof val==='string')add(val,off+m.index,true);else add(m[0],off+m.index,false);
+      last=re.lastIndex;
+    }
+    if(last<raw.length)add(raw.slice(last),off+last,false);
+  }
+  function attrs(tok) {
+    const bag=Object.create(null), re=/\s+([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g;
+    for(let m;(m=re.exec(tok));) {
+      const key=m[1].toLowerCase(); if(key in bag) continue;
+      let val=m[2]??m[3]??m[4]??'';
+      const k=m[0].indexOf('='), sub=k<0?m[0].length:k+1+(m[0].slice(k+1).match(/^\s*/)[0].length)+(m[2]!==undefined||m[3]!==undefined?1:0);
+      bag[key]={val,pos:m.index+sub};
+    }
+    return bag;
+  }
+  const block=/^(?:address|article|aside|blockquote|br|caption|dd|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|section|table|tbody|td|th|thead|title|tr|ul|pre|code|samp)$/;
+  const voidTag=/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/;
+  const rawTag=/^(?:script|style|template|noscript|textarea|svg|math)$/;
+  function htmlUnits(text,emit) {
+    const stack=[], suppressed=[], sections=[], pieces=[]; let txt='', head=null, p=0;
+    function put(raw,off) {if(suppressed.length)return;fragments(raw,off,(s,at,fixed)=>{pieces.push({start:txt.length,at,fixed});txt+=s;});}
+    function sendUnit(t,ps,kind,scope) {
+      if(!t.trim())return;
+      emit(t,i=>{let lo=0,hi=ps.length;while(lo+1<hi){const m=(lo+hi)>>1;if(ps[m].start<=i)lo=m;else hi=m;}const q=ps[lo];return q.at+(q.fixed?0:i-q.start);},kind,scope);
+    }
+    function flush(closeHeading) {
+      const scope=sections.filter(Boolean), kind=head?'Заголовок':stack.some(x=>x==='pre'||x==='code'||x==='samp')?'Код':'Текст';
+      if(head && closeHeading) {const h=flat(txt);sections.length=head-1;sections[head-1]=h;sendUnit(txt,pieces,kind,sections.filter(Boolean));head=null;}
+      else if(!head) sendUnit(txt,pieces,kind,scope);
+      else return;
+      txt='';pieces.length=0;
+    }
+    function emitAttr(att,off,kind) {
+      let val='';const ps=[];fragments(att.val,off+att.pos,(s,at,fixed)=>{ps.push({start:val.length,at,fixed});val+=s;});sendUnit(val,ps,kind,sections.filter(Boolean));
+    }
+    while(p<text.length) {
+      const lt=text.indexOf('<',p);
+      if(lt<0){put(text.slice(p),p);break;}
+      if(lt>p)put(text.slice(p,lt),p);
+      if(text.startsWith('<!--',lt)){const e=text.indexOf('-->',lt+4);p=e<0?text.length:e+3;continue;}
+      const start=text.slice(lt,lt+96).match(/^<(\/?)([A-Za-z][\w:-]*)\b/);
+      if(!start) {
+        if(text.startsWith('<!',lt)||text.startsWith('<?',lt)){const end=text.indexOf('>',lt+2);p=end<0?text.length:end+1;continue;}
+        put('<',lt);p=lt+1;continue;
+      }
+      let end=lt+start[0].length,q='';
+      for(;end<text.length;end++){const c=text[end]; if(q){if(c===q)q='';}else if(c==='"'||c==="'")q=c;else if(c==='>')break;}
+      if(end===text.length){put(text.slice(lt),lt);break;}
+      const tok=text.slice(lt,end+1), n=start[2].toLowerCase(), close=!!start[1], isVoid=voidTag.test(n)||/\/\s*>$/.test(tok);
+      p=end+1;
+      if(close){
+        if(suppressed.length){const at=suppressed.lastIndexOf(n);if(at>=0)suppressed.length=at;continue;}
+        if(block.test(n))flush(/^h[1-6]$/.test(n)&&!!head);
+        const si=stack.lastIndexOf(n);if(si>=0)stack.length=si;continue;
+      }
+      const atts=attrs(tok);
+      if(/^(?:script|style|textarea|noscript)$/.test(n)){
+        if(!isVoid){const endTag=new RegExp('</'+n+'\\s*>','gi');endTag.lastIndex=p;const m=endTag.exec(text);p=m?endTag.lastIndex:text.length;}
+        continue;
+      }
+      if(suppressed.length||rawTag.test(n)||'hidden' in atts||String(atts['aria-hidden']?.val).toLowerCase()==='true'){
+        if(!isVoid)suppressed.push(n);continue;
+      }
+      if(block.test(n))flush(/^h[1-6]$/.test(n)&&!!head);
+      if(/^h[1-6]$/.test(n))head=Number(n.slice(1));
+      if(n==='a' && atts.href)emitAttr(atts.href,lt,'Адрес');
+      if((n==='a'||n==='img') && atts.title)emitAttr(atts.title,lt,'Подпись');
+      if(n==='img' && atts.alt)emitAttr(atts.alt,lt,'Подпись');
+      if(!isVoid)stack.push(n);
+    }
+    flush(!!head);
+  }
+  function markdownUnits(text,emit,isMd) {
+    const lines=text.split('\n'), sections=[];let off=0, fence=null, comment=false;
+    const fm=isMd && lines[0]?.trim()==='---' ? lines.slice(1,151).findIndex(s=>/^(?:---|\.\.\.)\s*$/.test(s)) : -1;
+    for(let ln=0;ln<lines.length;ln++){
+      const line=lines[ln], pos=off;off+=line.length+1;
+      if(fm>=0&&ln<=fm+1)continue;
+      if(!isMd){emit(line,i=>pos+i,'Текст',[]);continue;}
+      const f=line.match(/^ {0,3}(\x60{3,}|~{3,})(.*)$/);
+      if(f&&!comment){
+        if(!fence){fence=f[1];continue;}
+        if(f[1][0]===fence[0]&&f[1].length>=fence.length&&!f[2].trim()){fence=null;continue;}
+      }
+      if(fence || (!comment&&/^(?: {4}|\t)/.test(line))){emit(line,i=>pos+i,'Код',sections.filter(Boolean));continue;}
+      // Replace comments by spaces of the same length so offsets remain source positions.
+      let visible=line, start=0;
+      if(comment){const e=line.indexOf('-->');if(e<0)continue;visible=' '.repeat(e+3)+line.slice(e+3);start=e+3;comment=false;}
+      for(let b;(b=visible.indexOf('<!--',start))>=0;){const e=visible.indexOf('-->',b+4);
+        if(e<0){visible=visible.slice(0,b)+' '.repeat(visible.length-b);comment=true;break;}
+        visible=visible.slice(0,b)+' '.repeat(e+3-b)+visible.slice(e+3);start=e+3;}
+      const h=visible.match(/^ {0,3}(#{1,6})(?:\s+|$)(.*)$/);
+      if(h){sections.length=h[1].length-1;sections[h[1].length-1]=flat(h[2].replace(/\s+#+$/,''));}
+      const spans=[];
+      const code=/(\x60+)([^\x60]*?)\1/g, link=/\]\(\s*<?([^\s)>]+)>?/g, ref=/^\s*\[[^\]]+\]:\s*<?([^\s>]+)>?/g;
+      for(let m;(m=code.exec(visible));)spans.push([m.index,m.index+m[0].length,'Код']);
+      for(const r of [link,ref]) for(let m;(m=r.exec(visible));){const begin=m.index+m[0].lastIndexOf(m[1]);spans.push([begin,begin+m[1].length,'Адрес']);}
+      emit(visible,i=>pos+i,i=>spans.find(s=>s[0]<=i&&i<s[1])?.[2]||(h?'Заголовок':'Текст'),sections.filter(Boolean));
+    }
+  }
+  function scanFile(path, text, rules, available=LIMIT.rows) {
+    const lines=lineIndex(text), rows=[], isHtml=/\.html?$/i.test(path);
+    function unit(unitText,at,kind,sec) {
+      eachHit(unitText,rules.old,(i,m)=>{
+        if(rows.length>=available)throw Error('Больше '+LIMIT.rows+' совпадений. Выберите меньшую папку или более точный номер; неполный отчёт не создан.');
+        const actual=typeof kind==='function'?kind(i):kind,loc=position(lines,at(i));
+        const [priority,type,why]=classify(path,sec,unitText,i,m,actual,rules.product);
+        // Full normalized context, not a hash and not a line number. Long/duplicate contexts are not reused.
+        const locLeft=unitText.slice(Math.max(0,i-640),i), locRight=unitText.slice(i+m.length,i+m.length+640);
+        const left=flat(locLeft),right=flat(locRight), secFull=sec.join(' › '), section=secFull.slice(0,240);
+        const reusable=unitText.length<=640 && secFull.length<=240 && path.length<=512;
+        const rawKey=JSON.stringify([path,section,actual,left.slice(-320),m,right.slice(0,320),i>320||unitText.length-i-m.length>320?':wide':'']);
+        const key=rawKey.length>2000?rawKey.slice(0,2000)+':long':rawKey;
+        const exact=reusable && rawKey.length<=2000 && i<=320 && unitText.length-i-m.length<=320;
+        const before=(left.length>65?'…':'')+left.slice(-65)+(locLeft.length && /\s/u.test(locLeft.slice(-1))?' ':'');
+        const after=(locRight.length && /\s/u.test(locRight[0])?' ':'')+right.slice(0,82)+(right.length>82?'…':'');
+        rows.push({path, ...loc, section, sourceKind:actual, priority, type, why, before, match:m, after, key, reusable:exact, decision:STATES[0], note:'', delta:'Без сравнения'});
+      });
+    }
+    if(isHtml)htmlUnits(text,unit);else markdownUnits(text,unit,/\.(md|markdown)$/i.test(path));
+    return {rows,lines};
+  }
+  const excerpt=r=>r.before+r.match+r.after;
+  function snapshot(report) {
+    return {format:snapType, rules:report.rules, created:new Date().toISOString(), rows:report.rows.map(r=>({
+      key:r.key,path:r.path,line:r.line,col:r.col,section:r.section,sourceKind:r.sourceKind,priority:r.priority,type:r.type,
+      excerpt:excerpt(r),decision:r.decision,note:r.note,reusable:r.reusable
+    }))};
+  }
+  function parseSnapshot(value) {
+    const o=typeof value==='string'?JSON.parse(value.replace(/^\uFEFF/,'')):value;
+    if(!o||o.format!==snapType||!o.rules||!Array.isArray(o.rows)||o.rows.length>LIMIT.rows)throw Error('Это не лист решений «Релизного листа» v1.');
+    const rules=settings(o.rules);
+    const str=(s,max)=>typeof s==='string'&&s.length<=max;
+    for(const r of o.rows) {
+      if(!r||!str(r.key,2100)||!str(r.path,850)||!Number.isInteger(r.line)||r.line<1||!Number.isInteger(r.col)||r.col<1||
+       !str(r.section,240)||!str(r.sourceKind,35)||!PRIOR.includes(r.priority)||!str(r.type,45)||!str(r.excerpt,220)||
+       !STATES.includes(r.decision)||!str(r.note,220)||typeof r.reusable!=='boolean')throw Error('Лист решений повреждён или имеет неподдерживаемый формат.');
+    }
+    return {rules,rows:o.rows};
+  }
+  function compare(report,baseline,keepLocal=false) {
+    if(!sameRules(baseline.rules,report.rules)) throw Error('Другой переход: название продукта и оба номера в JSON должны совпадать с проверкой.');
+    const old=new Map(), current=new Map();
+    for(const r of baseline.rows){const group=old.get(r.key)||[];group.push(r);old.set(r.key,group);}
+    for(const r of report.rows)current.set(r.key,(current.get(r.key)||0)+1);
+    const covered=new Set(report.inventory.filter(x=>x.status==='Прочитан').map(x=>x.path)), taken=new Set();
+    for(const r of report.rows) {
+      const list=old.get(r.key)||[], preserved=keepLocal && (r.decision!==STATES[0] || !!r.note);
+      const safe=list.length===1 && current.get(r.key)===1 && r.reusable && list[0].reusable;
+      if(!preserved){r.decision=STATES[0];r.note='';}
+      if(safe){taken.add(list[0]);if(!preserved){r.decision=list[0].decision;r.note=list[0].note;}r.delta=preserved?'Местное решение':'Повторное';}
+      else r.delta=list.length?'Сверить повтор':'Новое';
+    }
+    report.previous=[];
+    for(const r of baseline.rows){if(taken.has(r))continue;
+      const delta=current.has(r.key)?'Неоднозначный повтор':covered.has(r.path)?'В файле не найдено':'Файл не проверен';
+      report.previous.push({...r,delta});}
+    report.compared=true;
+    return report;
+  }
+  function safeCsvCell(v){
+    let s=String(v??'');
+    if(/^[\t\r\n]|^[\s\uFEFF]*[=+\-@]/u.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  }
+  const makeCsv = arr => '\uFEFF'+arr.map(line=>line.map(safeCsvCell).join(';')).join('\r\n')+'\r\n';
+  function reportCsv(report) {
+    const a=[['Продукт','Старый номер','Новый номер','Источник записи','Файл','Строка','Столбец','Раздел','Тип','Приоритет','Причина','Контекст','Сравнение','Решение','Комментарий']];
+    const start=[report.rules.product,report.rules.old,report.rules.next];
+    for(const r of report.rows) a.push([...start,'Текущая выгрузка',r.path,r.line,r.col,r.section,r.type,r.priority,r.why,excerpt(r),r.delta,r.decision,r.note]);
+    for(const r of report.previous) a.push([...start,'Прошлый лист',r.path,r.line,r.col,r.section,r.type,r.priority,'Не подтверждает исправление',r.excerpt,r.delta,r.decision,r.note]);
+    return makeCsv(a);
+  }
+  function inventoryCsv(report) {
+    return makeCsv([['Файл','Статус','Совпадений','Кодировка','Причина'],...report.inventory.map(f=>[f.path,f.status,f.count??'',f.encoding||'',f.reason||''])]);
+  }
+  return {LIMIT,STATES,PRIOR,EXT,settings,decode,sameRules,scanFile,snapshot,parseSnapshot,compare,excerpt,reportCsv,inventoryCsv,safeCsvCell};
+});
+</script><script>const RELEASE_DEMO = {"help":{"archive/releases.md":"# История версий\n## СеверПроект 2021\nПервый настольный выпуск. Справка для него хранится отдельно.\n","commands.md":"# Команды администратора\n## Пример\nНиже приведена команда для чтения старого проекта:\n~~~text\nnorth inspect --format 2021\n~~~\n","compat.md":"# Обмен данными\n## Совместимость\nДля перехода с СеверПроект 2021 сохраните копию старого проекта.\n## Параметры импорта\nПредел записей в журнале: 120210 штук.\nТекущий формат файла: 11.\n","current.html":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\u003chead>\u003cmeta charset=\"utf-8\">\u003ctitle>Карта\u003c/title>\n\u003cstyle>/* Оформление версии 2021 */\u003c/style>\u003c/head>\n\u003cbody>\u003ch1>Печать карт\u003c/h1>\u003cp>Раздел актуален для СеверПроект 11.\u003c/p>\u003c/body>\u003c/html>\n","license.txt":"© 2021 Лаборатория Севера.\nНомер регистрации пакета: 2021001526.\n","start.html":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\u003chead>\n\u003cmeta charset=\"utf-8\">\u003ctitle>СеверПроект 11. Справка\u003c/title>\n\u003c/head>\u003cbody>\n\u003ch1>Установка СеверПроект \u003cem>2021\u003c/em>\u003c/h1>\n\u003cp>Скачайте СеверПроект \u003cstrong>20\u003c/strong>21 для Windows.\u003c/p>\n\u003cp>Журнал ведётся с 2021 года.\u003c/p>\n\u003cp>\u003ca href=\"downloads/north-2021.exe\">Установщик для Windows\u003c/a>\u003c/p>\n\u003c!-- Макет: 2021. Комментарий не является текстом справки. -->\n\u003c/body>\u003c/html>\n"},"after":{"archive/releases.md":"# История версий\n## СеверПроект 2021\nПервый настольный выпуск. Справка для него хранится отдельно.\n","commands.md":"# Команды администратора\n## Пример\nНиже приведена команда для чтения старого проекта:\n~~~text\nnorth inspect --format 2021\n~~~\n","compat.md":"# Обмен данными\n## Совместимость\nДля перехода с СеверПроект 2021 сохраните копию старого проекта.\n## Параметры импорта\nПредел записей в журнале: 120210 штук.\nТекущий формат файла: 11.\n","current.html":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\u003chead>\u003cmeta charset=\"utf-8\">\u003ctitle>Карта\u003c/title>\n\u003cstyle>/* Оформление версии 2021 */\u003c/style>\u003c/head>\n\u003cbody>\u003ch1>Печать карт\u003c/h1>\u003cp>Раздел актуален для СеверПроект 11.\u003c/p>\u003cp>Откройте СеверПроект 2021 на рабочем месте.\u003c/p>\u003c/body>\u003c/html>\n","license.txt":"Реквизиты учебного проекта\n© 2021 Лаборатория Севера.\nНомер регистрации пакета: 2021001526.\n","start.html":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\u003chead>\n\u003cmeta charset=\"utf-8\">\u003ctitle>СеверПроект 11. Справка\u003c/title>\n\u003c/head>\u003cbody>\n\u003ch1>Установка СеверПроект \u003cem>2021\u003c/em>\u003c/h1>\n\u003cp>Скачайте СеверПроект \u003cstrong>11\u003c/strong> для Windows.\u003c/p>\n\u003cp>Журнал ведётся с 2021 года.\u003c/p>\n\u003cp>\u003ca href=\"downloads/north-2021.exe\">Установщик для Windows\u003c/a>\u003c/p>\n\u003c!-- Макет: 2021. Комментарий не является текстом справки. -->\n\u003c/body>\u003c/html>\n"}};</script><script>(function(){
+'use strict';
+const A=ReleaseSheet, $=id=>document.getElementById(id);
+let report=null,page=0,busy=false,dirty=false;
+const PAGE=32;
+const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x;};
+const rules=()=>A.settings({product:$('product').value,old:$('old').value,next:$('next').value});
+function message(text,error=false){const n=$('msg');n.className='notice'+(error?' error':'');n.textContent=text;n.hidden=false;}
+function fail(err){message((err&&err.message||'Не удалось выполнить операцию.')+(report?' Показанный ниже отчёт не заменён.':''),true);}
+function lock(on){busy=on;for(const id of ['demo','demoAfter','folderButton','filesButton','save','load','product','old','next','enc','csv','covCsv'])$(id).disabled=on; $('workspace').inert=on;}
+function stateLabel(){$('stateLabel').textContent=dirty?'Есть несохранённые решения':(report?.compared?'Сравнение с листом':'Без сравнения');}
+function clearFilters(){for(const id of ['priority','status','query'])$(id).value='';page=0;}
+function canStart(newId,newRules){
+  return !dirty||!report||(newId===report.sourceId&&A.sameRules(newRules,report.rules))||confirm('В текущем листе есть несохранённые решения. Открыть другую справку без сохранения JSON?');
+}
+function countBox() {
+  const box=$('counts');box.replaceChildren();
+  const read=report.inventory.filter(i=>i.status==='Прочитан').length;
+  const cases=[['Проверено файлов',read+' / '+report.inventory.length],['Всего упоминаний',report.rows.length],
+    ['Проверить сначала',report.rows.filter(r=>r.priority==='Сначала').length],['Решений принято',report.rows.filter(r=>r.decision!=='Не решено').length]];
+  for(const [name,value] of cases){const c=el('div',undefined,'stat');c.append(el('strong',value),el('span',name));box.append(c);}
+  stateLabel();
+}
+function textMatch(r,q){return [r.path,r.section,r.type,A.excerpt(r),r.note].some(x=>x.toLocaleLowerCase('ru').includes(q));}
+function drawRows() {
+  const p=$('priority').value,s=$('status').value,q=$('query').value.trim().toLocaleLowerCase('ru');
+  const pool=report.rows.filter(r=>(!p||p===r.priority)&&(!s||s===r.decision)&&(!q||textMatch(r,q)));
+  page=Math.min(page,Math.max(0,Math.ceil(pool.length/PAGE)-1));const tb=$('results');tb.replaceChildren();
+  for(const r of pool.slice(page*PAGE,(page+1)*PAGE)){
+    const tr=el('tr');tr.dataset.file=r.path;
+    const c1=el('td'),path=el('button',r.path+':'+r.line,'path');path.type='button';path.title='Исходный фрагмент, строка '+r.line;path.onclick=()=>openSource(r);c1.append(path);
+    if(r.section)c1.append(el('div',r.section,'sub'));
+    if(report.compared)c1.append(el('div',r.delta,'delta'));
+    const c2=el('td'),badge=el('span',r.priority+' · '+r.type,'chip p'+A.PRIOR.indexOf(r.priority));
+    const fr=el('div',undefined,'fragment');fr.append(document.createTextNode(r.before),el('mark',r.match),document.createTextNode(r.after));c2.append(badge,fr,el('div',r.why,'sub'));
+    const c3=el('td',undefined,'actions-state');const sel=el('select');sel.setAttribute('aria-label','Решение: '+r.path+', строка '+r.line);for(const v of A.STATES)sel.add(new Option(v,v));
+    sel.value=r.decision;sel.onchange=()=>{r.decision=sel.value;dirty=true;countBox();if($('status').value)drawRows();};
+    const note=el('input');note.type='text';note.maxLength=220;note.value=r.note;note.placeholder='Комментарий';note.setAttribute('aria-label','Комментарий: '+r.path+', строка '+r.line);
+    note.oninput=()=>{r.note=note.value;dirty=true;stateLabel();};c3.append(sel,note);tr.append(c1,c2,c3);tb.append(tr);
+  }
+  if(!pool.length){const tr=el('tr'),td=el('td',report.rows.length?'По этим фильтрам ничего не найдено.':'Старый номер не найден в проверенных частях прочитанных файлов. Сверьте состав выгрузки.','empty');td.colSpan=3;tr.append(td);tb.append(tr);}
+  $('shown').textContent=pool.length?'Показаны '+(page*PAGE+1)+'–'+Math.min((page+1)*PAGE,pool.length)+' из '+pool.length+(pool.length!==report.rows.length?' · всего '+report.rows.length:''):'Показано 0 · всего '+report.rows.length;
+  $('prev').disabled=page===0;$('more').disabled=(page+1)*PAGE>=pool.length;
+}
+function miniTable(headers, rows, limit=120){
+  const area=el('div',undefined,'mini'),t=el('table'),h=el('thead'),hr=el('tr');for(const s of headers)hr.append(el('th',s));h.append(hr);t.append(h);const b=el('tbody');
+  for(const data of rows.slice(0,limit)){const tr=el('tr');for(const s of data)tr.append(el('td',s));b.append(tr);}t.append(b);area.append(t);
+  if(rows.length>limit)area.append(el('p','Здесь первые '+limit+' записей из '+rows.length+'. Полная таблица есть в CSV.','muted'));
+  return area;
+}
+function drawAll(){
+  $('workspace').hidden=false;$('report-title').textContent=(report.rules.product||'Без названия')+' · '+report.rules.old+' → '+report.rules.next;
+  $('subtitle').textContent=report.sourceName+' · '+(report.compared?'Сравнение по относительному пути, разделу и контексту.':'Первичный разбор. Все упоминания открыты для проверки.');
+  const skip=report.inventory.filter(x=>x.status!=='Прочитан').length;$('coverageTitle').textContent='Состав выгрузки · '+report.inventory.length+' файлов · пропущено '+skip;
+  $('coverage').replaceChildren(miniTable(['Файл','Статус','Совпадения','Примечание'],report.inventory.map(x=>[x.path,x.status,x.count??'—',x.reason||x.encoding||''])));
+  $('prevBox').hidden=!report.previous.length;$('prevTitle').textContent='Записи прошлого листа без однозначной пары · '+report.previous.length;
+  $('previous').replaceChildren();if(report.previous.length)$('previous').append(miniTable(['Прежнее место','Сравнение','Контекст','Решение','Комментарий'],report.previous.map(r=>[r.path+':'+r.line,r.delta,r.excerpt,r.decision,r.note])));
+  $('demoAfter').hidden=report.sourceId!=='demo'||report.after;
+  countBox();drawRows();
+}
+function openSource(r){
+  const s=report.sources.get(r.path);if(!s)return;
+  $('srcTitle').textContent=r.path;$('srcMeta').textContent='Строка '+r.line+', столбец '+r.col+'. Это исходный текст, не исполняемая страница.';
+  const pre=$('snippet');pre.replaceChildren();
+  for(let n=Math.max(1,r.line-2);n<=Math.min(s.lines.length,r.line+2);n++){
+    const start=s.lines[n-1],end=n<s.lines.length?s.lines[n]-1:s.text.length, length=end-start;
+    const center=n===r.line?r.col-1:0;const from=Math.max(0,Math.min(center-95,length-250)),to=Math.min(length,from+250);
+    const line=el('span',String(n).padStart(3,' ')+' │ '+(from?'…':'')+s.text.slice(start+from,start+to)+(to<length?'…':''),'srcline'+(n===r.line?' active':''));
+    pre.append(line);
+  }
+  $('source').showModal();$('close').focus();
+}
+function dl(name,type,value){
+  const url=URL.createObjectURL(new Blob([value],{type})),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function suitable(f){return A.EXT.test(f.path)&&!f.path.split('/').some(s=>['.git','.hg','.svn','node_modules'].includes(s));}
+function fileData(fileList,folder){
+  const a=Array.from(fileList||[]);if(!a.length)return null;
+  if(a.length>A.LIMIT.selected)throw Error('Больше '+A.LIMIT.selected+' выбранных файлов. Выберите меньшую папку; неполный отчёт не создан.');
+  const first=a[0].webkitRelativePath||'',root=folder&&first?first.split('/')[0]:'';
+  const entries=a.map(f=>{let path=(folder&&f.webkitRelativePath?f.webkitRelativePath.split('/').slice(1).join('/'):f.name);
+    return {path,size:f.size,blob:f};});
+  const id=root?'folder:'+root:'files:'+entries.map(x=>x.path).sort().join('|');return {entries,sourceId:id,sourceName:root?'Папка «'+root+'»':'Отдельные файлы (без дерева папок)'};
+}
+const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+async function run(input,cfg,enc,after=false,confirmed=false) {
+  if(!confirmed&&!canStart(input.sourceId,cfg))return;
+  const usePrev=report&&report.sourceId===input.sourceId&&A.sameRules(report.rules,cfg);
+  const old=usePrev?A.snapshot(report):null;
+  const prevDirty=usePrev && dirty;
+  lock(true);
+  try{
+    const fs=input.entries.slice().sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0),elig=fs.filter(suitable);
+    if(elig.length>A.LIMIT.docs)throw Error('Больше '+A.LIMIT.docs+' документов. Выберите меньшую папку; неполный отчёт не создан.');
+    const total=elig.filter(f=>f.size<=A.LIMIT.file).reduce((sum,f)=>sum+f.size,0);
+    if(total>A.LIMIT.total)throw Error('Общий размер поддерживаемых файлов превышает 32 МиБ. Разделите выгрузку; неполный отчёт не создан.');
+    const duplicate=new Set(),paths=new Set();for(const f of fs){if(paths.has(f.path))duplicate.add(f.path);paths.add(f.path);}
+    if(duplicate.size)throw Error('Одинаковые имена без уникального пути: '+[...duplicate].slice(0,2).join(', ')+'. Выберите общую папку целиком.');
+    const out={rules:cfg,sourceId:input.sourceId,sourceName:input.sourceName,after,rows:[],inventory:[],sources:new Map(),previous:[],compared:false};
+    for(let i=0;i<fs.length;i++){
+      const f=fs[i], iv={path:f.path,status:'Пропущен'};
+      if(i%20===0){message('Проверка файлов: '+i+' / '+fs.length+'…');await pause();}
+      if(!suitable(f))iv.reason='Другой формат или служебная папка';
+      else if(f.path.length>800)iv.reason='Путь длиннее 800 знаков';
+      else if(f.size>A.LIMIT.file)iv.reason='Файл больше 2 МиБ';
+      else{
+        let decoded;
+        if(typeof f.text==='string')decoded={text:f.text.replace(/\r\n?/g,'\n'),encoding:'utf-8'};
+        else try{decoded=A.decode(await f.blob.arrayBuffer(),enc);}catch(e){iv.reason=e.message||'Не удалось прочитать файл';}
+        if(decoded){
+          const got=A.scanFile(f.path,decoded.text,cfg,A.LIMIT.rows-out.rows.length);
+          iv.status='Прочитан';iv.count=got.rows.length;iv.encoding=decoded.encoding;out.rows.push(...got.rows);
+          out.sources.set(f.path,{text:decoded.text,lines:got.lines});
+        }
+      }
+      out.inventory.push(iv);
+    }
+    out.rows.sort((a,b)=>A.PRIOR.indexOf(a.priority)-A.PRIOR.indexOf(b.priority)||a.path.localeCompare(b.path,'ru')||a.line-b.line||a.col-b.col);
+    if(old)A.compare(out,old);
+    report=out;dirty=!!prevDirty;clearFilters();drawAll();
+    const read=out.inventory.filter(x=>x.status==='Прочитан').length,skip=fs.length-read,arch=out.previous.length;
+    message(!read?'Ни одного документа не прочитано. Проверьте раздел «Состав выгрузки» и кодировку.':
+      'Проверено файлов: '+read+' из '+fs.length+'. Найдено упоминаний: '+out.rows.length+'.'+(skip?' Пропущено: '+skip+'; причины указаны в составе выгрузки.':'')+
+      (old?' Предыдущий лист сопоставлен.'+(arch?' Строк без однозначной пары: '+arch+'.':''):'') ,!!skip||!read);
+    $('msg').scrollIntoView({block:'start',behavior:'instant'});
+  }catch(e){fail(e);}finally{lock(false);}
+}
+function startDemo(after=false){
+  if(busy)return;
+  const cfg=A.settings({product:'СеверПроект',old:'2021',next:'11'}),src=after?RELEASE_DEMO.after:RELEASE_DEMO.help;
+  // Do not change settings until the user has accepted a possible switch.
+  if(!canStart('demo',cfg))return;
+  $('product').value=cfg.product;$('old').value=cfg.old;$('next').value=cfg.next;$('enc').value='utf8';
+  const entries=Object.entries(src).map(([path,text])=>({path,text,size:new TextEncoder().encode(text).length}));
+  run({sourceId:'demo',sourceName:after?'Учебная справка · после правки':'Учебная справка · до правки',entries},cfg,'utf8',after,true);
+}
+function choose(input){if(busy)return;try{rules();$(input).value='';$(input).click();}catch(e){fail(e);}}
+for(const [button,field] of [['folderButton','folder'],['filesButton','files']]){
+  $(button).onclick=()=>choose(field);$(field).onchange=()=>{
+    try{const input=fileData($(field).files,field==='folder');if(input)run(input,rules(),$('enc').value);}catch(e){fail(e);}
+  };
+}
+$('demo').onclick=()=>startDemo(false);$('demoAfter').onclick=()=>startDemo(true);
+$('close').onclick=()=>$('source').close();$('source').onclick=e=>{if(e.target===$('source')){const b=$('source').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('source').close();}};
+for(const i of ['priority','status','query'])$(i).addEventListener(i==='query'?'input':'change',()=>{page=0;drawRows();});
+$('reset').onclick=()=>{clearFilters();drawRows();};$('prev').onclick=()=>{page--;drawRows();};$('more').onclick=()=>{page++;drawRows();};
+$('csv').onclick=()=>{if(report)dl('release-review.csv','text/csv;charset=utf-8',A.reportCsv(report));};$('covCsv').onclick=()=>{if(report)dl('release-coverage.csv','text/csv;charset=utf-8',A.inventoryCsv(report));};
+$('save').onclick=()=>{if(!report)return;const value=JSON.stringify(A.snapshot(report));if(new Blob([value]).size>A.LIMIT.json){fail(Error('Этот лист больше 16 МиБ. Сохраните CSV и проверяйте более мелкие папки для переноса решений.'));return;}dl('release-decisions.json','application/json',value);dirty=false;stateLabel();message('Создан JSON текущих совпадений и решений. Старые строки без пары, если нужны, сохраните отдельно в CSV.');};
+$('load').onclick=()=>{if(!report||busy)return;$('baseFile').value='';$('baseFile').click();};
+$('baseFile').onchange=async()=>{
+  const f=$('baseFile').files[0];if(!f||!report||busy)return;
+  lock(true);try{
+    if(f.size>A.LIMIT.json)throw Error('JSON больше 16 МиБ. Выберите лист решений от этого приложения.');
+    let parsed;try{parsed=A.parseSnapshot(await f.text());}catch(e){throw Error(e instanceof SyntaxError?'Не удалось прочитать JSON. Нужен файл из кнопки «Сохранить лист JSON».':e.message);}
+    A.compare(report,parsed,true);drawAll();message('Лист решений сопоставлен. Повторных совпадений: '+report.rows.filter(x=>x.delta==='Повторное'||x.delta==='Местное решение').length+'. Местные пометки не перезаписывались.');
+  }catch(e){fail(e);}finally{lock(false);}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+})();
+</script>
+</body></html>

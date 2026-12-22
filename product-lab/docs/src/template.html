@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Релизный лист · Ревизия справки</title>
+<style>/* INSERT_CSS */</style>
+</head><body>
+<header><div class="top wrap"><div class="brand"><svg aria-hidden="true" viewBox="0 0 34 34" height="31" width="31"><rect width="34" height="34" rx="8" fill="#192c36"/><path d="M9 10h12m-12 6h9m-9 6h5" stroke="#f1f3eb" stroke-width="2.3" stroke-linecap="round"/><path d="m19 21 3 3 5-7" fill="none" stroke="#85d7b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Релизный лист</div><div class="session"><i></i> Без сети и регистрации</div></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">ПРОВЕРКА ДОКУМЕНТАЦИИ &nbsp;/&nbsp; 01</p><h1>Старый номер, <br class="mobile">новый выпуск.</h1><p class="lead">Найдите упоминания прошлой версии в справке. Отделите места для правки от дат, примеров и истории выпуска.</p></div><div class="hero-actions"><button id="demo" class="dark">Открыть демо <span aria-hidden="true">→</span></button><span>6 учебных файлов · без загрузки</span></div></section>
+<noscript><p class="notice error">Для чтения локальных файлов включите JavaScript в браузере.</p></noscript>
+<section class="card launch" aria-labelledby="launch-title">
+<div class="sect"><div><p class="eyebrow">НАСТРОЙКА</p><h2 id="launch-title">Проверить свою справку</h2></div><span class="tag">Только чтение</span></div>
+<div class="fields">
+<label>Название продукта <small>необязательно</small><input type="text" id="product" maxlength="100" placeholder="Например, СеверПроект" autocomplete="off"></label>
+<label>Старый номер<input type="text" id="old" maxlength="40" placeholder="2021" autocomplete="off"></label>
+<label>Новый номер<input type="text" id="next" maxlength="40" placeholder="11" autocomplete="off"></label>
+<label>Кодировка<select id="enc"><option value="utf8">UTF-8 / UTF-16 с BOM</option><option value="1251">Windows-1251</option></select></label>
+</div>
+<div class="file-actions"><button id="folderButton" class="dark">Выбрать папку</button><button id="filesButton" class="secondary">Отдельные файлы</button><small>HTML, Markdown и TXT. Файлы остаются в этой вкладке.</small></div>
+<input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" accept=".htm,.html,.md,.markdown,.txt" multiple hidden>
+</section>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<section id="workspace" hidden aria-labelledby="report-title">
+<div class="sect reporthead"><div><p class="eyebrow">ВЕДОМОСТЬ ПРОВЕРКИ</p><h2 id="report-title"></h2><p id="subtitle" class="muted"></p></div><div id="stateLabel" class="tag"></div></div>
+<div id="counts" class="counts" aria-label="Итоги проверки"></div>
+<div class="card table-card">
+<div class="table-title"><div><h3>Очередь редактора</h3><p class="muted">Подсказка не заменяет решение. Нажмите на путь, чтобы увидеть исходные строки.</p></div><button id="csv" class="secondary">Скачать CSV</button></div>
+<div class="filters"><label>Приоритет<select id="priority"><option value="">Все приоритеты</option><option>Сначала</option><option>Сверить</option><option>Справочно</option></select></label><label>Решение<select id="status"><option value="">Все решения</option><option>Не решено</option><option>На правку</option><option>Оставить</option><option>Уточнить</option></select></label><label class="find">Файл или текст<input type="search" id="query" placeholder="Например, установка" autocomplete="off"></label><button id="reset" class="link">Сбросить</button></div>
+<div class="scroll"><table class="main-table"><thead><tr><th>Файл / место</th><th>Фрагмент и основание</th><th>Решение редактора</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="pager"><span id="shown"></span><div><button id="prev" class="secondary small" aria-label="Предыдущая страница">←</button><button id="more" class="secondary small" aria-label="Следующая страница">→</button></div></div>
+</div>
+<div class="card step2"><div><p class="eyebrow">ПОВТОРНАЯ ПРОВЕРКА</p><h3>Лист решений</h3><p class="muted">Сохраните JSON перед закрытием. После правок откройте новую выгрузку и загрузите лист: совпавшие решения перенесутся. В JSON есть фрагменты справки и комментарии.</p></div><div class="actions"><button id="save" class="dark">Сохранить лист JSON</button><button id="load" class="secondary">Сравнить с JSON</button><button id="demoAfter" class="link" hidden>Демо после правки →</button><input id="baseFile" accept=".json,application/json" type="file" hidden></div></div>
+<details id="prevBox" class="card details" hidden><summary id="prevTitle"></summary><p class="muted">Старая строка не найдена или совпадение неоднозначно. Это не доказывает внесение нужной правки. Прежние записи включены в CSV.</p><div id="previous"></div></details>
+<details class="card details"><summary id="coverageTitle">Состав выгрузки</summary><p class="muted">Даже при нуле совпадений пропущенные файлы не считаются проверенными. Файл со статусом «Прочитан» проверен только в поддерживаемых частях текста.</p><button id="covCsv" class="secondary small">Скачать состав CSV</button><div id="coverage"></div></details>
+</section>
+<section class="foot-info"><strong>Что именно ищет лист?</strong><span>Один номер за раз в статических текстах. Не проверяет живой сайт, документы Word, PDF и скриншоты. «Новый номер» задаёт цель для редактора; инструмент не подтверждает замену и не правит файлы.</span></section>
+</main><footer><div class="wrap">Релизный лист <span>Локальная рабочая версия · 1.0</span></div></footer>
+<dialog id="source"><div class="dialogtop"><div><p class="eyebrow">ИСХОДНЫЙ ФРАГМЕНТ</p><h3 id="srcTitle"></h3></div><button id="close" class="secondary small">Закрыть</button></div><p id="srcMeta" class="muted"></p><pre id="snippet"></pre></dialog>
+<script>/* INSERT_CORE */</script><script>/* INSERT_DEMO */</script><script>/* INSERT_UI */</script>
+</body></html>

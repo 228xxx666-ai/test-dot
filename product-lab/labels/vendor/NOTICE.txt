@@ -1,0 +1,34 @@
+Тираж.Сверка 0.1.0 — third-party notices
+========================================
+This application renders PDF pages and reads barcode pixels using the following
+upstream, unmodified release files, packed inside index.html. Each upstream
+license applies only to its own components. Project logic and design are separate.
+
+Mozilla PDF.js (pdfjs-dist 5.6.205), Copyright Mozilla Foundation and contributors.
+https://mozilla.github.io/pdf.js/ • source: https://github.com/mozilla/pdf.js
+Release: https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.6.205.tgz
+Apache License 2.0. Included: generic PDF.js/worker, CMaps, standard fonts, and
+PDF image decoders. Additional notices and grants (Adobe CMaps, Foxit/Liberation
+fonts, PDF.js/wasm, JPEG 2000, JBIG2, QCMS) are reproduced under licenses/.
+No ICC color simulation or output certification is claimed by this app.
+
+ZXing-WASM 3.1.9 (reader build only), Copyright (c) 2023 Ze-Zheng Wu.
+https://github.com/Sec-ant/zxing-wasm/tree/v3.1.9 (MIT for wrapper-specific code)
+Release: https://registry.npmjs.org/zxing-wasm/-/zxing-wasm-3.1.9.tgz
+Compiled ZXing-C++ and reader bindings: Apache 2.0. Upstream ZXing-C++ commit:
+https://github.com/zxing-cpp/zxing-cpp/tree/16f1d281f280700abb73ea14b16f6af197a98a09
+Binding license: https://github.com/Sec-ant/zxing-wasm/blob/v3.1.9/src/cpp/LICENSE
+Only recognition is shipped; the zint barcode writer is not distributed.
+WASM and loader bytes are unmodified. At runtime the app appends a Web Worker
+message adapter after the IIFE loader, passing the binary through the documented
+wasmBinary API. The reader build's stb_image, libzueci/UTF-8 reader, Emscripten
+and musl notices are also in licenses/. Upstream build configuration:
+https://github.com/Sec-ant/zxing-wasm/blob/v3.1.9/src/cpp/CMakeLists.txt
+https://github.com/nothings/stb/blob/9f755b6/LICENSE
+https://github.com/emscripten-core/emscripten/blob/main/LICENSE
+https://github.com/emscripten-core/emscripten/blob/main/system/lib/libc/musl/COPYRIGHT
+
+Distributable vendor files can be reproduced with scripts/vendor.py (pinned
+tarball integrity values; no upstream post-install scripts are run). CSS, app
+code, synthetic demo and tests are original to this package. The offline demo
+artwork is fictional and the demonstration symbols are not for actual trade use.

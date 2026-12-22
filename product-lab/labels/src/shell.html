@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; font-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="color-scheme" content="light"><title>Тираж.Сверка | Этикетки и EAN‑13</title>
+<style>/*__CSS__*/</style></head>
+<body><a class="skip" href="#work">К сверке</a>
+<header><div class="wrap head"><div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="8" fill="#222e26"/><g stroke="#cfee97" stroke-width="2.4"><path d="M8 16V9h7m12 0h7v7M8 27v7h7m12 0h7v-7"/><path d="M13 15v12m4-13v14m4-13v12m5-13v14m3-13v12"/></g></svg><span>Тираж<span class="branddot">.</span>Сверка</span></div><div class="local"><i></i> Без передачи файлов</div></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow"><span class="tinybar"></span> ДОПЕЧАТНАЯ ПРОВЕРКА &nbsp; / &nbsp; 01</p><h1>Тот ли код<br>на этикетке<span>?</span></h1>
+<p class="intro">Два правильных номера могут стоять не на тех этикетках. Сверьте полосы в финальном макете <strong>с кодом этого артикула</strong> в утверждённой ведомости.</p>
+<button type="button" class="demo" id="demoBtn">Разобрать пример <span aria-hidden="true">→</span></button></div>
+<div class="sample" aria-hidden="true"><div class="sampletop"><span>КОНТРОЛЬНАЯ ПРОБА</span><span>02 / 03</span></div>
+<div class="proof"><div class="ptag">СВЕЧА • 120 Г</div><div class="pname">КЕДР</div><svg class="pband" viewBox="0 0 113 20" aria-hidden="true"><path fill="currentColor" d="M9 0h1v20h-1zM11 0h1v20h-1zM13 0h2v20h-2zM18 0h1v20h-1zM21 0h2v20h-2zM24 0h2v20h-2zM27 0h1v20h-1zM30 0h3v20h-3zM36 0h2v20h-2zM39 0h1v20h-1zM41 0h1v20h-1zM44 0h3v20h-3zM50 0h2v20h-2zM53 0h1v20h-1zM55 0h1v20h-1zM57 0h1v20h-1zM59 0h3v20h-3zM64 0h1v20h-1zM66 0h3v20h-3zM71 0h1v20h-1zM73 0h3v20h-3zM78 0h1v20h-1zM80 0h3v20h-3zM85 0h1v20h-1zM87 0h2v20h-2zM91 0h2v20h-2zM94 0h2v20h-2zM98 0h2v20h-2zM101 0h1v20h-1zM103 0h1v20h-1z"/></svg><div class="pdigit">9 520000 000011</div></div>
+<div class="expect"><span>В ведомости</span><b>…0028</b></div><div class="expect"><span>Прочитано</span><b class="badcode">…0011 ≠</b></div></div></section>
+<section class="work" id="work"><div class="worktitle"><div><p class="eyebrow">01 &nbsp; / &nbsp; ИСХОДНЫЕ ДАННЫЕ</p><h2>Пакет на сверку</h2></div><span class="hintpill">1 этикетка = 1 страница</span></div>
+<div id="demoNotice" class="demoNotice" hidden>Демонстрационные файлы: Мята и Кедр обменялись кодами, Лён оставлен контрольным. Это вымышленные макеты, не для печати.</div>
+<div class="inputgrid"><div class="step"><div class="steptop"><span class="idx">1</span><h3>Эталонная ведомость</h3></div><p>Утверждённая привязка из учётной системы или заказа. Не копируйте номера из проверяемых макетов.</p>
+<label class="filebox" for="manifestInput"><span class="ficon">▤</span><span><b>Выбрать ведомость</b><small>CSV или TSV · UTF‑8</small></span><input id="manifestInput" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label>
+<div class="picked" id="manifestName">Ведомость не выбрана</div>
+<details id="pasteBox"><summary>Вставить таблицу из Excel</summary><label for="manifestText" class="assist">Строки вместе с заголовками, разделитель — точка с запятой, запятая или табуляция.</label><textarea id="manifestText" rows="5" spellcheck="false" placeholder="файл;страница;артикул;ean13"></textarea></details>
+<button type="button" class="textbtn" id="templateBtn">Скачать шаблон CSV ↓</button></div>
+<div class="step"><div class="steptop"><span class="idx">2</span><h3>Финальные макеты</h3></div><p>Выберите все файлы заказа одновременно. Для PDF укажите страницу каждого варианта, начиная с 1.</p>
+<label class="filebox" for="proofInput"><span class="ficon">▧</span><span><b>Выбрать макеты</b><small>PDF, PNG или JPEG · несколько файлов</small></span><input id="proofInput" type="file" multiple accept=".pdf,.png,.jpeg,.jpg,application/pdf,image/png,image/jpeg"></label>
+<div class="picked" id="proofNames">Макеты не выбраны</div>
+<p class="smalltip">Имя в ведомости должно совпадать с именем файла, включая расширение. Регистр букв не важен.</p></div></div>
+<details class="guide"><summary>Формат ведомости и границы проверки</summary>
+<p>Обязательны <b>файл, артикул, ean13</b>. <b>Страница</b> по умолчанию 1; <b>вариант</b> необязателен. Дополнительные столбцы игнорируются. EAN: строго 13 цифр, включая ведущий 0; в Excel храните столбец как текст. Вставляйте вместе с заголовками. Один артикул ↔ один EAN в этой ведомости: общие коды у разных внутренних артикулов этот сценарий не поддерживает. Образец:</p>
+<pre>файл;страница;артикул;ean13;вариант
+lineika.pdf;1;SV-MINT;9520000000011;Мята</pre>
+<p>Для ровного цифрового экспорта с одним товарным EAN‑13 на страницу, до 200 строк и страниц в пакете. Не для спусков из нескольких этикеток, косых фотографий, проверки количества экземпляров и распечаток. PDF до 25 МиБ каждый, ≤100 файлов / ≤150 МиБ всего. PNG/JPEG ≤40 Мп. Длинная сторона растра анализа до 2800 px.</p>
+<p>Проверяются прочитанные полосы, не цифры рядом, название или геометрия, не все возможные символы. QR, Data Matrix, Code 128 и «Честный знак» вне задачи. Остальные PDF-параметры, подлинность/регистрация GTIN и физическое качество оттиска не оцениваются.</p></details>
+<div class="runrow"><button id="runBtn" class="primary" type="button">Запустить сверку <span aria-hidden="true">→</span></button><button type="button" class="clear" id="clearBtn">Очистить</button><span id="runCaption">Файлы остаются в этой вкладке.</span></div>
+<div id="message" aria-live="polite" role="status" hidden></div></section>
+<section id="report" hidden><div class="worktitle"><div><p class="eyebrow">02 &nbsp; / &nbsp; РЕЗУЛЬТАТ</p><h2>Протокол сверки</h2></div><div class="exportgrp"><button type="button" id="exportBtn" class="outline">Скачать CSV ↓</button><button type="button" id="printBtn" class="outline">Печать</button></div></div>
+<p class="reportmeta" id="reportMeta"></p><div class="stats"><div><small>Совпал код</small><strong id="nOk">0</strong></div><div><small>Чужой код</small><strong id="nWrong">0</strong></div><div><small>На ручной разбор</small><strong id="nReview">0</strong></div></div>
+<p id="verdict" class="verdict"></p><div class="filters"><label><input id="issuesOnly" type="checkbox"> Только замечания</label><span>CSV всегда включает все строки</span></div>
+<div class="twrap"><table><thead><tr><th>Артикул / вариант</th><th>Макет</th><th>Ожидался / прочитан</th><th>Итог</th><th><span class="sr">Действие</span></th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="tailnote">Проверка рассчитана на один EAN‑13 на ровной странице, поворот кратен 90°. «Совпал код» относится только к обнаруженным полосам: второй, плохо видимый код можно пропустить. QR и Data Matrix не проверялись. Это не допуск в печать: сверьте название варианта и контрольный оттиск на реальной упаковке.</p></section>
+</main><footer><div class="wrap foot"><span>Тираж.Сверка <span class="sep">/</span> автономная сборка 0.1.0</span><details><summary>Компоненты и лицензии</summary><p>Mozilla PDF.js 5.6.205 · zxing-wasm 3.1.9 / ZXing-C++. Лицензии действуют для своих компонентов.</p><pre id="licenses"></pre></details></div></footer>
+<dialog id="detail"><div class="dialogtop"><span class="eyebrow">РАЗБОР СТРОКИ</span><button type="button" class="outline" id="closeDialog" aria-label="Закрыть">Закрыть ✕</button></div><h2 id="dTitle"></h2><p id="dFile" class="reportmeta"></p><img id="dImage" alt="Уменьшенная копия страницы; рамкой отмечены распознанные символы"><p id="dNote" class="assist"></p><dl id="dData"></dl></dialog>
+<script id="package-data" type="application/json">/*__ASSETS__*/</script>
+<script id="demo-data" type="application/json">/*__DEMO__*/</script>
+<script id="license-data" type="application/json">/*__LICENSE__*/</script>
+<script>/*__CORE__*/</script><script>/*__APP__*/</script>
+</body></html>
