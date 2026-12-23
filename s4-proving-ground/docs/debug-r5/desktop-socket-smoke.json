@@ -1,0 +1,54 @@
+{
+  "mode": "desktop",
+  "viewport": [
+    900,
+    620
+  ],
+  "passed": true,
+  "checks": [
+    "real Frame control opens; physical view active, stock start",
+    "hood socket displays four distinct live receiver nodes; |ΔXYZ| agrees with live travel within 1e-10 m; zero browser errors",
+    "audit distinguishes all 320 finite-strength tyre strands from the single-sided stops",
+    "ordinary vehicle restored; no JavaScript/WebGL/page errors"
+  ],
+  "errors": [],
+  "buildSha256": {
+    "index.html": "e86814db1071c41bf37a054d632f164a0f016a2c0e174b29d1384bdeb07c9d2e",
+    "assets/s4-BL6IF2TE.css": "2b01628e1321f076041569a24f97a533fc250e82931992410b0a718ca990cef8",
+    "assets/s4-JJGDX5AX.js": "565f6658cfeeed6e3c7cb974bce1cf9054f5433598a917d6eb057071c1ece63e"
+  },
+  "socket": {
+    "id": 12,
+    "part": "hood",
+    "role": "hinge",
+    "node": 168,
+    "base": [
+      100,
+      18,
+      16,
+      52
+    ],
+    "forceN": 76.99957544908435,
+    "dx": 0.00022156381592774999,
+    "dy": -9.059071403405561e-05,
+    "dz": -0.0003148930321188459,
+    "travelM": 0.00039554370640254967,
+    "workJ": 0,
+    "loss": null,
+    "failedAt": -1,
+    "active": true
+  },
+  "step": 3416,
+  "actualText": "Опора #12 · hood\nhinge · узел 168 · ячейка 100/18/16/52\nF 0.077 кН · ход 0.4 мм\nΔXYZ: 0.2 / -0.1 / -0.3 мм\nРабота отрыва 0.00 Дж · удерживает",
+  "solidBodyHidden": true,
+  "screenshot": "desktop-socket-smoke.jpg",
+  "audit": {
+    "pinned": 0,
+    "conditionalSeats": 32,
+    "unlimitedOther": 0,
+    "finiteBelts": 320,
+    "belts": 320,
+    "brokenBelts": 0
+  },
+  "elapsedSeconds": 39.0
+}

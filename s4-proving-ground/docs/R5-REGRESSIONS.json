@@ -1,0 +1,799 @@
+{
+  "format": "S4/R5-regressions-v1",
+  "revision": "R5.1: frozen RC2 physical solver; one non-physical diagnostic import correction",
+  "method": "Node standard test runner; 34 completed files plus the last five independently completed suites. Every passing case, including subtests, is counted once; zero failures, skipped or cancelled. Separate actual Chromium smoke results are linked from R5-DEBUG.md. Counts do not certify crash-model accuracy.",
+  "files": [
+    "audio.test.mjs",
+    "cockpit.test.mjs",
+    "drive-surfaces.test.mjs",
+    "drive.test.mjs",
+    "environment.test.mjs",
+    "garage-drive.test.mjs",
+    "garage-skin.test.mjs",
+    "glass-regression.test.mjs",
+    "glass-rig.test.mjs",
+    "glass-view.test.mjs",
+    "glass.test.mjs",
+    "instruments.test.mjs",
+    "lamp-view.test.mjs",
+    "lighting.test.mjs",
+    "metal-map.test.mjs",
+    "mount-r4.test.mjs",
+    "nose-gauge.test.mjs",
+    "paint-seams.test.mjs",
+    "panel-skin.test.mjs",
+    "part-contact.test.mjs",
+    "pedals.test.mjs",
+    "presentation.test.mjs",
+    "r5-belt.test.mjs",
+    "r5-debug-data.test.mjs",
+    "r5-exhaust-frame.test.mjs",
+    "r5-gear.test.mjs",
+    "r5-glass-footprint.test.mjs",
+    "r5-lab.test.mjs",
+    "r5-material-paths.test.mjs",
+    "r5-numerics.test.mjs",
+    "r5-side-return.test.mjs",
+    "r5-split-order.test.mjs",
+    "r5-structure.test.mjs",
+    "r5-world-grid.test.mjs",
+    "road-regression.test.mjs",
+    "shell-regression.test.mjs",
+    "skin.test.mjs",
+    "structure.test.mjs",
+    "world.test.mjs"
+  ],
+  "passed": 187,
+  "failed": 0,
+  "skipped": 0,
+  "statuses": [
+    {
+      "result": "pass",
+      "test": "audio has no context, samples or output before a player gesture"
+    },
+    {
+      "result": "pass",
+      "test": "a four-stroke inline four emits two combustion events per crank revolution with distinct load stems"
+    },
+    {
+      "result": "pass",
+      "test": "plastic knock, steel impact, tyre thud and brittle light have bounded, distinct PCM fingerprints"
+    },
+    {
+      "result": "pass",
+      "test": "The hands would see the actual steering mesh rotate with the physical rack, not instant key intent"
+    },
+    {
+      "result": "pass",
+      "test": "Tachometer and speed pointer rotate around their respective real dashboard spindles"
+    },
+    {
+      "result": "pass",
+      "test": "Seat frame rotates and translates with the actual cabin, even when viewing the wireframe"
+    },
+    {
+      "result": "pass",
+      "test": "Both shoulders of the road are visible from the left-hand seat above the rim; six panes have no second intact film"
+    },
+    {
+      "result": "pass",
+      "test": "four physical ground laws: equal entry speed, genuine brake command, no duplicated grip multiplier"
+    },
+    {
+      "result": "pass",
+      "test": "inflated flexible belt rolls past the old speed barrier without corrugating a flat road"
+    },
+    {
+      "result": "pass",
+      "test": "small dry slalom retains the rear axle, while a locked rear axle really can slide"
+    },
+    {
+      "result": "pass",
+      "test": "1350 kg, four real unsprung hubs, 128 independently integrated tread masses; equilibrium supports weight"
+    },
+    {
+      "result": "pass",
+      "test": "open throttle in air spins wheels without commanding any forward vehicle momentum"
+    },
+    {
+      "result": "pass",
+      "test": "automatic front drive accelerates and upshifts; braking transfers vertical load forwards and stops"
+    },
+    {
+      "result": "pass",
+      "test": "Ackermann steering causes right turn by contact forces and load transfer, not by yaw command"
+    },
+    {
+      "result": "pass",
+      "test": "reverse interlock while moving; standstill selects R, torque then drives backwards"
+    },
+    {
+      "result": "pass",
+      "test": "surface grip changes braking distance from the same 36 km/h measured initial condition"
+    },
+    {
+      "result": "pass",
+      "test": "asymmetric road bump compresses the struck wheel independently; ordinary driving keeps the assembly intact"
+    },
+    {
+      "result": "pass",
+      "test": "puncture changes shared pressure / loaded shape; reset restores inflation and control state"
+    },
+    {
+      "result": "pass",
+      "test": "a finite asymmetric impact tears an upright; detached hub continues as a colliding assembly"
+    },
+    {
+      "result": "pass",
+      "test": "losing the actual engine mounts cuts wheel torque; no synthetic acceleration remains"
+    },
+    {
+      "result": "pass",
+      "test": "sky, sunlight, shadows and fog follow local controls rather than a graphic label"
+    },
+    {
+      "result": "pass",
+      "test": "running clock crosses midnight, manual changes clamp and reset restores defaults"
+    },
+    {
+      "result": "pass",
+      "test": "gravity scales actual free fall of all vehicle masses before contact"
+    },
+    {
+      "result": "pass",
+      "test": "garage validates only known values; reset keeps the selected car, not the previous crash"
+    },
+    {
+      "result": "pass",
+      "test": "full physical launches deliver torque ONLY to the selected axles, torque sums and the sedan accelerates"
+    },
+    {
+      "result": "pass",
+      "test": "torn front shaft cuts FWD, not RWD; AWD isolates the broken axle and delivers to the surviving pair"
+    },
+    {
+      "result": "pass",
+      "test": "three engines differ at the tyres: full-throttle AWD launches on the same road"
+    },
+    {
+      "result": "pass",
+      "test": "actual tyre compounds change braking; each tyre still samples its own material"
+    },
+    {
+      "result": "pass",
+      "test": "drift rear pair breaks away measurably further in the same RWD powered corner, without a yaw controller"
+    },
+    {
+      "result": "pass",
+      "test": "acceleration does not close an already held steering rack; release centres, new input gets speed assist"
+    },
+    {
+      "result": "pass",
+      "test": "The six garage finishes repaint every physical panel, including a separated bumper, without tinting lamps, windows, cabin or tyres"
+    },
+    {
+      "result": "pass",
+      "test": "Both upholstered A-posts stay laminated to their respective folded steel surfaces and the scuttle follows the cowl, not the dashboard"
+    },
+    {
+      "result": "pass",
+      "test": "Слабый локальный контакт оставил отдельные трещины без удаления стекла"
+    },
+    {
+      "result": "pass",
+      "test": "На всех шести сильных испытаниях изменилось нужное стекло, не соседние пять"
+    },
+    {
+      "result": "pass",
+      "test": "Место первой трещины следует месту локального контакта"
+    },
+    {
+      "result": "pass",
+      "test": "Ламинированное лобовое покрывается трещинами, но не открывает проём"
+    },
+    {
+      "result": "pass",
+      "test": "Закалённые стёкла гранулируются по своему событию; у всех пяти возникает физически отмеченный открытый проём"
+    },
+    {
+      "result": "pass",
+      "test": "Уцелевшие пять оптических поверхностей отображаются; ремонт восстанавливает все шесть"
+    },
+    {
+      "result": "pass",
+      "test": "В игровом SVG повреждается та же зона окна и появляется адресное уведомление; соседние пять обозначены целыми"
+    },
+    {
+      "result": "pass",
+      "test": "Контрольный локальный удар ниже стекольной линии задевает кузов, но ни одно стекло не трескается"
+    },
+    {
+      "result": "pass",
+      "test": "Нет срабатываний численного ограничителя или случайной поломки других частей в локальных оконных опытах"
+    },
+    {
+      "result": "pass",
+      "test": "Штатный полигон и полный газ без задания скорости дают трещину в лобовом и отдельно открывают правый передний проём"
+    },
+    {
+      "result": "pass",
+      "test": "six locally loaded game windows, actual mesh and SVG, with isolated body control"
+    },
+    {
+      "result": "pass",
+      "test": "playable windshield rig: powered 70% pedal, whole-car exit, only its own pane damaged"
+    },
+    {
+      "result": "pass",
+      "test": "playable right-front side light rig: powered 70% pedal, whole-car exit, only its own pane damaged"
+    },
+    {
+      "result": "pass",
+      "test": "playable windshield rig: powered 100% pedal, whole-car exit, only its own pane damaged"
+    },
+    {
+      "result": "pass",
+      "test": "playable right-front side light rig: powered 100% pedal, whole-car exit, only its own pane damaged"
+    },
+    {
+      "result": "pass",
+      "test": " over-centre heads stay cocked without collision, release on a physical impulse without any glass state, and re-arm"
+    },
+    {
+      "result": "pass",
+      "test": "laminate star is local, aperture clipped, deterministic and preserved when it crazes"
+    },
+    {
+      "result": "pass",
+      "test": "only contacted pane marks; coloured surface and cracks deform in world metres with their own host"
+    },
+    {
+      "result": "pass",
+      "test": "tempered acts independently: local crack then shatter, empty aperture, ballistic fragments, reset"
+    },
+    {
+      "result": "pass",
+      "test": "ejected laminate leaves original aperture but remains a fractured physical sheet, not a granular shower"
+    },
+    {
+      "result": "pass",
+      "test": "quiet road, 40 km/h brake, and 15 cm asymmetric test lane do not break any window"
+    },
+    {
+      "result": "pass",
+      "test": "small elastic bend, local fracture and retained laminate are distinguished by a force on the actual centre pane mass"
+    },
+    {
+      "result": "pass",
+      "test": "each of six isolated true point contacts affects only its own window, at the incoming UV"
+    },
+    {
+      "result": "pass",
+      "test": "small contact chips a side pane but leaves the opening closed and its door intact"
+    },
+    {
+      "result": "pass",
+      "test": "moving pendulum uses relative normal velocity and the shared effective mass for a real node"
+    },
+    {
+      "result": "pass",
+      "test": "a contact face moving with the window does not inject a fake impact; a stopped head takes the opposite impulse"
+    },
+    {
+      "result": "pass",
+      "test": "The two independently mountable speed displays read real magnitude, gear and RPM and cleanly unmount"
+    },
+    {
+      "result": "pass",
+      "test": "Every actual section has its own damage status, including all six panes, four head/tail lamps and four tyres"
+    },
+    {
+      "result": "pass",
+      "test": "Parking lamps do not light the road; each real projector has a different dipped/main distribution, range and pitch"
+    },
+    {
+      "result": "pass",
+      "test": "A released left headlight goes cold and follows its debris without a light ghost at the old nose"
+    },
+    {
+      "result": "pass",
+      "test": "Two-sided brake, high central stop, reverse and flashers feed the actual material apertures independently"
+    },
+    {
+      "result": "pass",
+      "test": "independent lamp circuits: off, parking and plate, dipped, high, off; stops and hazards do not need headlights"
+    },
+    {
+      "result": "pass",
+      "test": "single physical flasher, hazards preserve stalk position, change of side starts on; phase independent of frame rate"
+    },
+    {
+      "result": "pass",
+      "test": "self-cancelling stalk follows physical steering rack through a turn, not input or timer; hazards never auto-cancel"
+    },
+    {
+      "result": "pass",
+      "test": "real local housing links disable only the affected socket; an unrelated dent or one broken lens rail does not; repair is not a global kill"
+    },
+    {
+      "result": "pass",
+      "test": "complete two-pedal drive: forward S lights brake red before white R; backwards S lights only reverse; W brakes before shifting forward"
+    },
+    {
+      "result": "pass",
+      "test": "real moderate barrier impact paints the corresponding crease and attached bumper, not untouched rear doors"
+    },
+    {
+      "result": "pass",
+      "test": "a powered crash followed by local peel distinguishes the physically detached bumper and attached dented hood"
+    },
+    {
+      "result": "pass",
+      "test": "independent markers stay within their parent panel at rest and on the ripple lane"
+    },
+    {
+      "result": "pass",
+      "test": "low-speed rear tap seats the panels without breaking their fasteners"
+    },
+    {
+      "result": "pass",
+      "test": "a square 42 km/h rear blow leaves a permanently shortened rail AND boot lid, not rubber or loose props"
+    },
+    {
+      "result": "pass",
+      "test": "closed rear shell and door-mounted mirrors: measured idle, corrugations and rear impact"
+    },
+    {
+      "result": "pass",
+      "test": "a snagged mirror breaks away locally as one housing; the far mirror and both doors survive"
+    },
+    {
+      "result": "pass",
+      "test": "a mirror remains attached to its own separated door, not a world-space target"
+    },
+    {
+      "result": "pass",
+      "test": "front-section ruler is invariant under translation/rotation, and ignores a detached cosmetic bumper"
+    },
+    {
+      "result": "pass",
+      "test": "front-section ruler measures centimetres between actual cross-members rather than summing altered beam lengths"
+    },
+    {
+      "result": "pass",
+      "test": "Paint-to-paint panel seams remain seated during normal braking-free steering on level asphalt"
+    },
+    {
+      "result": "pass",
+      "test": "Large suspension-lane ripples change visible gaps without the old 8–9 cm peak separations"
+    },
+    {
+      "result": "pass",
+      "test": "In a real 30 km/h wall test the rendered bumper retains a local crease while ATTACHED after the force is removed"
+    },
+    {
+      "result": "pass",
+      "test": "At 55 km/h the paint deforms under the wall; after retraction a physical peel can release the scarred cover"
+    },
+    {
+      "result": "pass",
+      "test": "contact shares an opposing impulse across the three actual panel masses; no hidden chassis reaction"
+    },
+    {
+      "result": "pass",
+      "test": "a loose physical hood lands on its own car’s roof, while the control falls through; reset clears the contact history"
+    },
+    {
+      "result": "pass",
+      "test": "one free body panel actually hits another in mid-air and transfers momentum to it"
+    },
+    {
+      "result": "pass",
+      "test": "game-start sedan drives into its own barrier and exchanges impulses both before and after tear-off"
+    },
+    {
+      "result": "pass",
+      "test": "closed side glass stops a loose part, while the same open aperture does not act like an invisible wall"
+    },
+    {
+      "result": "pass",
+      "test": "analogue gas/steer/handbrake are preserved; single opposed pedal is a service brake at speed"
+    },
+    {
+      "result": "pass",
+      "test": "hold through a stop, never require a second tap; do not shift on a brief brake tap or during a skid"
+    },
+    {
+      "result": "pass",
+      "test": "conflicting pedals override torque without direction changes in either gear; suspension bounce cannot change gear"
+    },
+    {
+      "result": "pass",
+      "test": "full physical cycle: accelerate in D, hold second pedal through braking and R, hold gas back through D"
+    },
+    {
+      "result": "pass",
+      "test": "parking at partial pedal: one shift each direction; holding both, then releasing, leaves the car at rest"
+    },
+    {
+      "result": "pass",
+      "test": "continuous 60Hz renders the correct travelled distance with bounded latency"
+    },
+    {
+      "result": "pass",
+      "test": "continuous 90Hz renders the correct travelled distance with bounded latency"
+    },
+    {
+      "result": "pass",
+      "test": "continuous 144Hz renders the correct travelled distance with bounded latency"
+    },
+    {
+      "result": "pass",
+      "test": "continuous mixed renders the correct travelled distance with bounded latency"
+    },
+    {
+      "result": "pass",
+      "test": "reset/spawn cannot draw a previous frame across the map; observer never mutates physics"
+    },
+    {
+      "result": "pass",
+      "test": "road speed, steering and the actual suspension lane flex the textile belt but never shorten its rest length, tear a strand or puncture an inflated tyre"
+    },
+    {
+      "result": "pass",
+      "test": "110 km/h reproducible local crash: finite textile links prevent bracer divergence, broken strands are not automatically pneumatic punctures, and repair restores the material"
+    },
+    {
+      "result": "pass",
+      "test": "measurement frames do not mistake rigid world motion for a bent mount, roof or wheelbase"
+    },
+    {
+      "result": "pass",
+      "test": "individual broke-beam and mesh activity display agree with actual solver fields"
+    },
+    {
+      "result": "pass",
+      "test": "enabling the diagnostic observers does not change one integrated mass or fracture during an impact"
+    },
+    {
+      "result": "pass",
+      "test": "tyre probe follows real permanent cord set and rupture, without confusing a broken ply with a puncture"
+    },
+    {
+      "result": "pass",
+      "test": "local material frame: an inverted loose housing follows its own nodes, not a held car pose"
+    },
+    {
+      "result": "pass",
+      "test": "one inverted skinny marker triangle cannot flip a well-supported five-knot housing"
+    },
+    {
+      "result": "pass",
+      "test": "orientation from a surviving line preserves only unobservable roll"
+    },
+    {
+      "result": "pass",
+      "test": "real exhaust mass budget and separate local supports; a single torn hanger is not complete detachment"
+    },
+    {
+      "result": "pass",
+      "test": "fully torn exhaust inherits point momentum/rotation; finite world contact drags loose hardware"
+    },
+    {
+      "result": "pass",
+      "test": "underfloor pipe is part of the production sedan, individually material-bounded, not fixed to world"
+    },
+    {
+      "result": "pass",
+      "test": "mass audit: live connected graph, full symmetric tensor, rotated bind pose, 29 kg wheel loss and repair"
+    },
+    {
+      "result": "pass",
+      "test": "combined patch force stays on one load-sensitive friction ellipse, and slip ratio reverses sign between driving and braking"
+    },
+    {
+      "result": "pass",
+      "test": "single hub pulse: one guide is lost before the remaining physical pins; a released wheel keeps pose/velocity and cannot transmit axle torque"
+    },
+    {
+      "result": "pass",
+      "test": "radiator pinch is local, coolant mass depletes with time, heat derates an otherwise intact block"
+    },
+    {
+      "result": "pass",
+      "test": "a stretched brake hose kills only its own service caliper; an arch lip rub produces equal/opposite real forces and heat"
+    },
+    {
+      "result": "pass",
+      "test": "neutral production rack follows its deforming crossmember: less than 6 cm lateral departure from settled heading over 30 m without steering"
+    },
+    {
+      "result": "pass",
+      "test": "a narrow sphere which fits between all nine fixed probes meets the actual glass surface"
+    },
+    {
+      "result": "pass",
+      "test": "pane footprint respects boundaries and a twisted material surface, not an infinite flat collision plane"
+    },
+    {
+      "result": "pass",
+      "test": "finite glass contact cannot fracture merely from high closing speed with negligible exchanged impulse"
+    },
+    {
+      "result": "pass",
+      "test": "material gauges rotate/move with the frame; a separated axle is not a shortened wheelbase"
+    },
+    {
+      "result": "pass",
+      "test": "a real low wall strike excites the front but retains the opposite lamp/bumper; 75 loads and shortens real frame spans"
+    },
+    {
+      "result": "pass",
+      "test": "extreme strike is not just trim count: large residual cell geometry change, physical load-path ruptures and accounted debris"
+    },
+    {
+      "result": "pass",
+      "test": "actual local pry: mounts partly yield, physically let go and the unforced fragment retains both linear and angular momentum"
+    },
+    {
+      "result": "pass",
+      "test": "bending strip cannot transmit forces through its torn parent; remote surviving strip remains active"
+    },
+    {
+      "result": "pass",
+      "test": "a bracket loses the interpolation cell, not every other joint, when a receiver island tears away"
+    },
+    {
+      "result": "pass",
+      "test": "inertial decomposition reports exact translation and all three axes of rigid motion"
+    },
+    {
+      "result": "pass",
+      "test": "isolated 2 kg / 20 m/s wall impulse is 40 Ns, 400 J; pressure against a resting wall does not repeatedly dissipate trial kinetic energy"
+    },
+    {
+      "result": "pass",
+      "test": "a finite-mass moving fixture separates actual boundary work and pairwise impact heat"
+    },
+    {
+      "result": "pass",
+      "test": "plasticity releases actual recoverable spring potential at the fixed return-map configuration"
+    },
+    {
+      "result": "pass",
+      "test": "CCD resolves entry side of a thin object at 200 km/h without an expanded-box corner false positive"
+    },
+    {
+      "result": "pass",
+      "test": "fixed-tick vehicle API charges exact physical time at 20/30/60/144 FPS; enabling audit is observational"
+    },
+    {
+      "result": "pass",
+      "test": "a solver position repair reports measured local potential change, not plastic energy or a compensating force"
+    },
+    {
+      "result": "pass",
+      "test": "rim obstacle support follows its current axis; the circular rolling radius is not an invisible sphere across the sidewall"
+    },
+    {
+      "result": "pass",
+      "test": "split repair budget is set by physical thickness and measured crossing, not velocity; the impulse remains unchanged"
+    },
+    {
+      "result": "pass",
+      "test": "an irregular free fascia side return is objective and independent of the opposite panel"
+    },
+    {
+      "result": "pass",
+      "test": "finite barrier: a rolling 110 km/h incident cannot use stale pre-contact tread forces or require the 240 m/s emergency stop"
+    },
+    {
+      "result": "pass",
+      "test": "structural paths are finite: no opposite-side pillar diagonal through the passenger compartment, and no null-mass skeleton"
+    },
+    {
+      "result": "pass",
+      "test": "the bumper foam uses signed thickness and only stores compression energy, with no second set of masses"
+    },
+    {
+      "result": "pass",
+      "test": "a slowly loaded physical fixture sheds either bumper or optical unit in stages; the opposite unit and doors retain their feet"
+    },
+    {
+      "result": "pass",
+      "test": "94k bidirectional obstacle contacts and sweeps, including tile seams, diagonal corners, oversize probes and moving fixtures, equal the full scan"
+    },
+    {
+      "result": "pass",
+      "test": "Скорости прямых заездов удержаны мотором, без разрушения автомобиля"
+    },
+    {
+      "result": "pass",
+      "test": "Быстрые колебания скорости и высоты кузова малы, а RMS суммарной реакции шин <2% веса во всех трёх режимах"
+    },
+    {
+      "result": "pass",
+      "test": "Действительный интерполятор проходит 60/90/144 Гц и нерегулярную сетку без дубликатов, с ошибкой движения <1 мм RMS"
+    },
+    {
+      "result": "pass",
+      "test": "На 90 и 144 Гц исправление уменьшает ошибку равномерности минимум в десять раз"
+    },
+    {
+      "result": "pass",
+      "test": "Сухой асфальт в умеренных дугах: средний задний угол скольжения <3° при 40 и <4° при 55 км/ч"
+    },
+    {
+      "result": "pass",
+      "test": "Результат не вызван поворотом только вправо: при зеркальном рулении радиус сопоставим и знак рыскания меняется"
+    },
+    {
+      "result": "pass",
+      "test": "Все четыре материала испытаны на одном входе, взяты именно из реального решателя контакта"
+    },
+    {
+      "result": "pass",
+      "test": "Тормозной путь растёт от сухого к мокрому, гравию и траве, а не только меняется подпись"
+    },
+    {
+      "result": "pass",
+      "test": "При тех же углах поворота сцепление травы и сухого асфальта даёт измеримо разный задний угол скольжения"
+    },
+    {
+      "result": "pass",
+      "test": "Разное сцепление под левыми и правыми колёсами даёт противоположное рыскание при перестановке сторон"
+    },
+    {
+      "result": "pass",
+      "test": "Четыре стартовые полосы настоящего полигона совпадают с физическим покрытием колёс и телеметрией"
+    },
+    {
+      "result": "pass",
+      "test": "Обычные повороты и разгоны не разбивают окна"
+    },
+    {
+      "result": "pass",
+      "test": "measured tyre forces, four surfaces and timing of visible samples"
+    },
+    {
+      "result": "pass",
+      "test": "Кромки исправных дверей в покое: 95-й процентиль отклонения от проектной посадки ≤8 мм"
+    },
+    {
+      "result": "pass",
+      "test": "Лицевые точки исправных бамперов в покое: 95-й процентиль отклонения от проектной посадки ≤12 мм"
+    },
+    {
+      "result": "pass",
+      "test": "Двери на повороте и реальной гребёнке: 95-й процентиль движения от нагруженной посадки ≤12 мм"
+    },
+    {
+      "result": "pass",
+      "test": "Бамперы на повороте и гребёнке: 95-й процентиль движения ≤18 мм"
+    },
+    {
+      "result": "pass",
+      "test": "На обычной дороге и гребёнке крепления не отделяются"
+    },
+    {
+      "result": "pass",
+      "test": "Умеренный удар: бампер и капот остаются на автомобиле"
+    },
+    {
+      "result": "pass",
+      "test": "Умеренный удар: после разгрузки передок короче не менее чем на 7 см, капот имеет ≥1 см собственной остаточной формы"
+    },
+    {
+      "result": "pass",
+      "test": "У сильного прямого удара остаточный ход передка больше умеренного; хвост наблюдения устойчив (<2 см размаха)"
+    },
+    {
+      "result": "pass",
+      "test": "Измеримый шрам есть до и после реального локального отрыва, в том числе под последующей нагрузкой съёмника"
+    },
+    {
+      "result": "pass",
+      "test": "Бампер хотя бы в одном ударе сохраняет ≥1 см изменения собственных размеров и ≥25% от пика при нагрузке"
+    },
+    {
+      "result": "pass",
+      "test": "Перед первым отделением крупной передней панели в двух сильных сериях уже смята силовая секция"
+    },
+    {
+      "result": "pass",
+      "test": "Во всех прогонах числа конечны, аварийного ограничения скорости узлов нет"
+    },
+    {
+      "result": "pass",
+      "test": "panels stay seated in normal use and preserve their own changed shape in a crash"
+    },
+    {
+      "result": "pass",
+      "test": "A disconnected hood follows its own physics cage, leaving other visible geometry fixed"
+    },
+    {
+      "result": "pass",
+      "test": "Locally buckling one hood mass produces graded, nonrigid skin deformation"
+    },
+    {
+      "result": "pass",
+      "test": "Physical pneumatic tread displacement affects only that tyre skin"
+    },
+    {
+      "result": "pass",
+      "test": "Parking brake / reverse propulsion are not the red service brake; actual reverse gear lights its own pair"
+    },
+    {
+      "result": "pass",
+      "test": "No visible bridge across a completely severed region of the bumper skin"
+    },
+    {
+      "result": "pass",
+      "test": "sprung mass, right-handed reference, four physical suspension hardpoints"
+    },
+    {
+      "result": "pass",
+      "test": "all 21 detachable components have unique real point masses and finite mount strength"
+    },
+    {
+      "result": "pass",
+      "test": "small elastic displacement returns toward rest without invented damage"
+    },
+    {
+      "result": "pass",
+      "test": "internal springs/dashpots preserve linear momentum and dissipate free vibration"
+    },
+    {
+      "result": "pass",
+      "test": "23 cm sprung-frame drop on four passive wheel-hardpoint test supports: no torn clips"
+    },
+    {
+      "result": "pass",
+      "test": "a 50 km/h wall plastically crushes the supported nose; an independent pull unloads every remaining clip"
+    },
+    {
+      "result": "pass",
+      "test": "fixed simulation is independent of 30 vs 120 Hz rendering; repair restores actual rest shape"
+    },
+    {
+      "result": "pass",
+      "test": "closed bonnet, boot lid and engine stay aligned in a complete vehicle at rest"
+    },
+    {
+      "result": "pass",
+      "test": "signed folding strain and carrier coordinates are objective for a translated/rotated undamaged body"
+    },
+    {
+      "result": "pass",
+      "test": "a folded front cover retains its own unloaded shape; its scar cannot come from chassis pose or a counter"
+    },
+    {
+      "result": "pass",
+      "test": "a 40 km/h emergency brake loads but never opens the intact door latches or bumper mounts"
+    },
+    {
+      "result": "pass",
+      "test": "flat launch pads with clear wheel and body positions"
+    },
+    {
+      "result": "pass",
+      "test": "impact stand front face and oncoming normal"
+    },
+    {
+      "result": "pass",
+      "test": "lane surface valid: ripple / ramp / normals"
+    },
+    {
+      "result": "pass",
+      "test": "short, medium and long launches change only physical distance to the same fixed barrier"
+    },
+    {
+      "result": "pass",
+      "test": "starter selects a real nearby surface, not a global friction override"
+    },
+    {
+      "result": "pass",
+      "test": "glazing rigs receive no kick from geometric queries, recoil under equal opposite real impulse"
+    }
+  ]
+}

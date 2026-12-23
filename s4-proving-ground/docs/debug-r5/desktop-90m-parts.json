@@ -1,0 +1,349 @@
+{
+  "mode": "desktop",
+  "startMarkM": 90,
+  "buildSha256": {
+    "index.html": "e86814db1071c41bf37a054d632f164a0f016a2c0e174b29d1384bdeb07c9d2e",
+    "assets/s4-BL6IF2TE.css": "2b01628e1321f076041569a24f97a533fc250e82931992410b0a718ca990cef8",
+    "assets/s4-JJGDX5AX.js": "565f6658cfeeed6e3c7cb974bce1cf9054f5433598a917d6eb057071c1ece63e"
+  },
+  "checks": [
+    "90 m mark starts from rest; no pre-detached parts",
+    "in-game mass panel reports a nonzero mass physically disconnected from the floor",
+    "independent connectivity of every exported node reproduces the mass panel",
+    "named loose and retained parts distinguished by complete mass connectivity",
+    "real UI filter isolates all 8 masses of engine",
+    "real UI filter isolates all 11 masses of doorRR",
+    "reset restores all mass; no JS or WebGL errors"
+  ],
+  "errors": [],
+  "observedApproachKmh": 54.402550449678635,
+  "reportedParts": [
+    "mirrorR",
+    "engine",
+    "glassRear"
+  ],
+  "stillMountedPartCount": 28,
+  "step": 10048,
+  "totalNodes": 462,
+  "connectedNodes": 442,
+  "freeMassKg": 195.5,
+  "connectedMassKg": 1154.5,
+  "fullyDisconnected": [
+    {
+      "name": "engine",
+      "nodeCount": 8,
+      "massKg": 185.0,
+      "centerWorldM": [
+        -0.58049,
+        0.35105,
+        -0.89771
+      ]
+    },
+    {
+      "name": "glassRear",
+      "nodeCount": 6,
+      "massKg": 9.0,
+      "centerWorldM": [
+        -0.30488,
+        0.03,
+        -1.89051
+      ]
+    },
+    {
+      "name": "mirrorR",
+      "nodeCount": 6,
+      "massKg": 1.5,
+      "centerWorldM": [
+        -0.13586,
+        0.70127,
+        -1.38868
+      ]
+    }
+  ],
+  "fullyRetained": [
+    {
+      "name": "chassis",
+      "nodeCount": 108,
+      "massKg": 777.0,
+      "centerWorldM": [
+        -0.20335,
+        0.49704,
+        -0.18577
+      ]
+    },
+    {
+      "name": "doorFL",
+      "nodeCount": 11,
+      "massKg": 34.0,
+      "centerWorldM": [
+        -1.07966,
+        0.60467,
+        -0.40922
+      ]
+    },
+    {
+      "name": "doorFR",
+      "nodeCount": 11,
+      "massKg": 34.0,
+      "centerWorldM": [
+        0.34887,
+        0.72546,
+        -0.79307
+      ]
+    },
+    {
+      "name": "doorRL",
+      "nodeCount": 11,
+      "massKg": 29.0,
+      "centerWorldM": [
+        -0.84928,
+        0.67507,
+        0.43315
+      ]
+    },
+    {
+      "name": "doorRR",
+      "nodeCount": 11,
+      "massKg": 29.0,
+      "centerWorldM": [
+        0.60182,
+        0.77485,
+        0.01053
+      ]
+    },
+    {
+      "name": "exhaust",
+      "nodeCount": 24,
+      "massKg": 13.0,
+      "centerWorldM": [
+        0.31086,
+        0.17155,
+        0.51539
+      ]
+    },
+    {
+      "name": "fenderFL",
+      "nodeCount": 7,
+      "massKg": 7,
+      "centerWorldM": [
+        -1.28531,
+        0.42834,
+        -1.07461
+      ]
+    },
+    {
+      "name": "fenderFR",
+      "nodeCount": 7,
+      "massKg": 7,
+      "centerWorldM": [
+        0.25465,
+        0.46486,
+        -1.5188
+      ]
+    },
+    {
+      "name": "fenderRL",
+      "nodeCount": 7,
+      "massKg": 13.0,
+      "centerWorldM": [
+        -0.69156,
+        0.59628,
+        1.09845
+      ]
+    },
+    {
+      "name": "fenderRR",
+      "nodeCount": 7,
+      "massKg": 13.0,
+      "centerWorldM": [
+        0.84637,
+        0.67722,
+        0.64637
+      ]
+    },
+    {
+      "name": "frontBumper",
+      "nodeCount": 20,
+      "massKg": 15.0,
+      "centerWorldM": [
+        -0.48845,
+        0.34703,
+        -1.36132
+      ]
+    },
+    {
+      "name": "glassFront",
+      "nodeCount": 6,
+      "massKg": 12,
+      "centerWorldM": [
+        -0.49024,
+        0.96581,
+        -0.98794
+      ]
+    },
+    {
+      "name": "hood",
+      "nodeCount": 25,
+      "massKg": 18.0,
+      "centerWorldM": [
+        -0.48867,
+        0.75103,
+        -1.22777
+      ]
+    },
+    {
+      "name": "lampFL",
+      "nodeCount": 5,
+      "massKg": 2.5,
+      "centerWorldM": [
+        -1.12,
+        0.55653,
+        -1.10778
+      ]
+    },
+    {
+      "name": "lampFR",
+      "nodeCount": 5,
+      "massKg": 2.5,
+      "centerWorldM": [
+        0.17124,
+        0.60369,
+        -1.63712
+      ]
+    },
+    {
+      "name": "lampRL",
+      "nodeCount": 5,
+      "massKg": 2.0,
+      "centerWorldM": [
+        -0.40036,
+        0.72746,
+        1.72207
+      ]
+    },
+    {
+      "name": "lampRR",
+      "nodeCount": 5,
+      "massKg": 2.0,
+      "centerWorldM": [
+        0.9321,
+        0.76881,
+        1.33648
+      ]
+    },
+    {
+      "name": "mirrorL",
+      "nodeCount": 6,
+      "massKg": 1.5,
+      "centerWorldM": [
+        -1.27785,
+        0.71973,
+        -0.7989
+      ]
+    },
+    {
+      "name": "rearBumper",
+      "nodeCount": 20,
+      "massKg": 13.0,
+      "centerWorldM": [
+        0.30292,
+        0.49621,
+        1.60789
+      ]
+    },
+    {
+      "name": "trunk",
+      "nodeCount": 9,
+      "massKg": 14.0,
+      "centerWorldM": [
+        0.15924,
+        0.876,
+        1.19697
+      ]
+    },
+    {
+      "name": "tyre_FL",
+      "nodeCount": 32,
+      "massKg": 6.0,
+      "centerWorldM": [
+        -0.58455,
+        0.1579,
+        -1.19146
+      ]
+    },
+    {
+      "name": "tyre_FR",
+      "nodeCount": 32,
+      "massKg": 6.0,
+      "centerWorldM": [
+        0.27836,
+        0.26609,
+        -1.28461
+      ]
+    },
+    {
+      "name": "tyre_RL",
+      "nodeCount": 32,
+      "massKg": 6.0,
+      "centerWorldM": [
+        -0.62295,
+        0.28859,
+        1.10504
+      ]
+    },
+    {
+      "name": "tyre_RR",
+      "nodeCount": 32,
+      "massKg": 6.0,
+      "centerWorldM": [
+        0.82573,
+        0.29851,
+        0.67736
+      ]
+    },
+    {
+      "name": "wheel_FL",
+      "nodeCount": 1,
+      "massKg": 23,
+      "centerWorldM": [
+        -0.58194,
+        0.15813,
+        -1.1929
+      ]
+    },
+    {
+      "name": "wheel_FR",
+      "nodeCount": 1,
+      "massKg": 23,
+      "centerWorldM": [
+        0.27808,
+        0.26351,
+        -1.2861
+      ]
+    },
+    {
+      "name": "wheel_RL",
+      "nodeCount": 1,
+      "massKg": 23,
+      "centerWorldM": [
+        -0.62257,
+        0.28557,
+        1.10491
+      ]
+    },
+    {
+      "name": "wheel_RR",
+      "nodeCount": 1,
+      "massKg": 23,
+      "centerWorldM": [
+        0.82556,
+        0.29718,
+        0.6774
+      ]
+    }
+  ],
+  "partlyConnected": [],
+  "axialBreaks": 51,
+  "inspectedLost": "engine",
+  "inspectedKept": "doorRR"
+}
