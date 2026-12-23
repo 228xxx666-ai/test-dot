@@ -1,0 +1,19 @@
+{
+  "name": "palisade-s4-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "S4 Полигон — самостоятельный узлово-балочный симулятор седана",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "bench": "node tests/bench.mjs",
+    "dev": "npm run build && node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.174.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}
