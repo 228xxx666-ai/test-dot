@@ -29,12 +29,13 @@ def run(pw,mode):
  def start():wait('s.ready && s.frames>1');hit('#start');wait('s.started && !s.paused')
  p.goto(url+'/?inspect=1',wait_until='load',timeout=90000);start();probe='#widget-digital'
  assert p.locator('html').get_attribute('lang')=='en'
- for kind in ['dial','digital','damage','test']:box('#widget-'+kind)
+ assert p.locator('#widget-test,[data-widget-config=test]').count()==0
+ for kind in ['dial','digital','damage']:box('#widget-'+kind)
  assert p.locator('#instrument-damage [data-part=hood]').count()==1
  assert p.locator('#instrument-dial [data-readout=speed]').count()>0 and p.locator('#instrument-digital [data-readout=speed]').count()>0
  mark('instruments');old=box(probe)
- hit('#widgets-btn');wait('s.paused');box('.catalog');assert p.locator('#widget-list [data-widget-toggle]').count()==5
- for k in ['digital','status','test','damage','dial']:
+ hit('#widgets-btn');wait('s.paused');box('.catalog');assert p.locator('#widget-list [data-widget-toggle]').count()==4
+ for k in ['digital','status','damage','dial']:
   t=f'[data-widget-toggle="{k}"]';hit(t);assert p.locator('#widget-'+k).is_hidden()
   if k!='status':hit(t);assert p.locator('#widget-'+k).is_visible()
  hit('[data-widget-pick=digital]');hit('#widget-plus');larger=int(p.locator('#widget-size-value').inner_text().split()[0])
@@ -59,7 +60,7 @@ def run(pw,mode):
  assert p.locator('#pause-sheet').is_visible();hit('#resume-btn');wait('!s.paused')
  assert p.locator('#widget-status').is_visible();reset=box(probe);assert abs(reset['width']-old['width'])<1.5
  assert not err,err
- print('PASS',mode,'5 independent apps, catalog, drag, resize, saved reload, reset; status removed; session pause restored',json.dumps({'old':old,'saved':s,'restored':rest}),flush=True);b.close()
+ print('PASS',mode,'4 independent apps, catalog, drag, resize, saved reload, reset; status removed; session pause restored',json.dumps({'old':old,'saved':s,'restored':rest}),flush=True);b.close()
 with sync_playwright() as pw:
  for mode in sys.argv[1:] or ['desktop','portrait','landscape']:run(pw,mode)
 if server:server.shutdown()

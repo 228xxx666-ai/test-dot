@@ -7,18 +7,22 @@ const defs={
  dial:{name:'Analog cluster',desc:'Speed and engine RPM',w:168,min:68,max:270,scale:[1,.61,.55],place:[[1,1],[1,.68],[.80,1]],ico:'dial'},
  digital:{name:'Digital speed',desc:'Compact speed readout',w:130,min:64,max:255,scale:[1,.69,.75],place:[[.19,1],[0,.77],[.17,1]],ico:'digital'},
  damage:{name:'Vehicle damage',desc:'Body, wheels and glass',w:111,min:60,max:205,scale:[1,.65,.64],place:[[0,.96],[0,.25],[0,.45]],ico:'damage'},
- test:{name:'Test data',desc:'Surface and deformation',w:170,min:100,max:265,scale:[1,.76,.75],place:[[0,0],[0,0],[0,0]],ico:'test'},
  status:{name:'Status feed',desc:'Vehicle and session events',w:205,min:115,max:335,scale:[1,.72,.74],place:[[.50,0],[0,.108],[.48,0]],ico:'status'}
 };
 const key='s4.widgets.layout.v1',clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),by=x=>document.getElementById(x);
 const fmt=(n,d=0)=>Number(n.toFixed(d));
-function safeLoad(){try{const d=JSON.parse(localStorage.getItem(key));if(d&&typeof d==='object'&&d.version===1)return d;}catch{}return {version:1};}
+function safeLoad(){try{const d=JSON.parse(localStorage.getItem(key));if(d&&typeof d==='object'&&d.version===1){
+  // R4 retired the entire 'Test data' widget. Keep users' surviving sizes,
+  // enabled flags and positions, even for orientations not opened this run.
+  let dirty=false;for(const p of Object.values(d.profiles||{}))if(p&&typeof p==='object'&&Object.prototype.hasOwnProperty.call(p,'test')){delete p.test;dirty=true;}
+  if(dirty)try{localStorage.setItem(key,JSON.stringify(d));}catch{}
+  return d;
+ }}catch{}return {version:1};}
 function icon(n){
  const body={
   dial:'<path d="M3 16a9 9 0 1 1 18 0"/><path d="m12 13 5-6M5 11h2m10 0h2m-7-7v2"/><circle cx="12" cy="13" r="1.5"/>',
   digital:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h3v6m4-6h4v6h-4z"/>',
   damage:'<path d="m8 2-2 3v12l2 5h8l2-5V5l-2-3z"/><path d="m8 8 1.5-2h5L16 8m-8 8 1.5 2h5l1.5-2"/>',
-  test:'<path d="M3 5h18M3 12c3 0 4 8 7 0s4-5 5-1 3 3 6-1M3 20h18"/>',
   status:'<path d="M3 5h18v12H9l-5 4v-4H3zM7 9h10m-10 4h6"/>'
  }[n];
  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>';

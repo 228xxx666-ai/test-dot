@@ -67,11 +67,12 @@ def run(pw,mode):
  assert abs(middle-medium['z'])<.7 and max(short['kmh'],long['kmh'],medium['kmh'])<1.6
  print('RUNUPS',mode,*(round(x['z'],1) for x in (short,medium,long)),flush=True)
  tap('#start');wait('s.started && !s.paused')
- for k in ['#steer','#throttle','#brake','#handbrake','#drive-range','#slow-btn','#wire-btn','#camera-btn','#pause-btn','.status-slab','.instruments']:rect(k)
+ for k in ['#steer','#throttle','#brake','#handbrake','#drive-range','#slow-btn','#wire-btn','#camera-btn','#pause-btn','#inspect-btn','.instruments']:rect(k)
  # The range readout is not an actuator. The same two physical pedals do both directions.
  assert p.locator('#reverse-btn').count()==0 and p.locator('#drive-range').evaluate("e => e.tagName !== 'BUTTON'")
 
- assert p.locator('#surface-label').inner_text()==st()['surfaceLabel']
+ assert p.locator('#surface-readout,#widget-test').count()==0 and st()['surfaceLabel']
+ tap('#inspect-btn');wait("s.camera==='inspect'");tap('#inspect-btn');wait("s.camera==='chase'")
  # Click actual touch controls; don't mutate game state from automation.
  tap('#lights-btn');screen=rect('#lights-pop');pedal=rect('#throttle')
  assert screen['y']+screen['height']<pedal['y']+1,(screen,pedal)

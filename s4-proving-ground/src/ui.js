@@ -4,6 +4,7 @@ import './widgets.css';
 import {createEnvironmentControls} from './environment-controls.js';
 import {createLightControls} from './light-controls.js';
 import {createWidgets} from './widgets.js';
+import {createGarageControls} from './garage-ui.js';
 import {createInstrument} from './instruments.js';
 
 const tracks=[
@@ -20,10 +21,9 @@ const attr=(el,k,v)=>{const s=String(v);if(el.getAttribute(k)!==s)el.setAttribut
 
 export function createUI(actions={}) {
   const root=document.documentElement,canvas=id('game');
-  const e=Object.fromEntries(['welcome','start','start-label','spec-mass','spec-nodes','scenario-brief','intro-series',
-    'scenario-code','scenario-name','damage-fill','damage-value','lost-value','view-label',
-    'pause-sheet','error-sheet','error-text','resume-btn','mute-btn','sound-icon','sound-label','camera-btn','surface-readout','surface-label','slow-btn','slow-label','wire-btn','wire-note',
-    'pause-btn','reset-btn','steer','wheel-art','brake','throttle','handbrake','drive-range','direction-label','range-label','brake-label','brake-hint','gas-label','gas-hint','crush-row','nose-crush','wire-reference','bent-count','break-count',
+  const e=Object.fromEntries(['welcome','start','start-label','spec-mass','spec-nodes','scenario-brief','intro-series','view-label',
+    'pause-sheet','error-sheet','error-text','resume-btn','mute-btn','sound-icon','sound-label','camera-btn','slow-btn','slow-label','wire-btn',
+    'pause-btn','reset-btn','inspect-btn','steer','wheel-art','brake','throttle','handbrake','drive-range','direction-label','range-label','brake-label','brake-hint','gas-label','gas-hint',
     'fact-beams','fact-nodes','fact-mass','reload'].map(k=>[k,id(k)]));
   const options=[...document.querySelectorAll('button[data-sc]')],runOptions=[...document.querySelectorAll('button[data-run]')],runRows=[...document.querySelectorAll('[data-runup-row]')];
   const padOpts=[...document.querySelectorAll('button[data-pad]')],padRows=[...document.querySelectorAll('[data-pad-row]')];
@@ -41,7 +41,11 @@ export function createUI(actions={}) {
   let editor='off',pausedForLayout=false,widgets=null;
   const instruments=Object.fromEntries(['dial','digital','damage'].map(k=>[k,createInstrument(k,id('instrument-'+k))]));
   const environment=createEnvironmentControls(actions);
-  const run=()=>s.started&&!s.paused&&!failed&&editor==='off'&&!environment.open;
+  const garage=createGarageControls({
+    canOpen:()=>!failed&&s.ready&&(!s.started||s.paused)&&editor==='off'&&!environment.open,
+    onSpawn:cfg=>{clear();call(s.started?'respawn':'start',cfg);canvas.focus({preventScroll:true});}
+  });
+  const run=()=>s.started&&!s.paused&&!failed&&editor==='off'&&!environment.open&&!garage.open;
   const lighting=createLightControls(call,run);
   function capture(el,evt){try{el.setPointerCapture(evt.pointerId);}catch{}}
   function release(el,p){try{if(p!=null&&el.hasPointerCapture(p))el.releasePointerCapture(p);}catch{}}
@@ -65,11 +69,11 @@ export function createUI(actions={}) {
   }
   window.addEventListener('blur',clear);window.addEventListener('orientationchange',clear);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
-  const start=()=>{if(!failed&&!s.started&&s.ready){canvas.focus({preventScroll:true});call('start');}};
+  const start=()=>{if(!failed&&!s.started&&s.ready&&!garage.open){canvas.focus({preventScroll:true});call('start',garage.value);}};
   e.start.addEventListener('click',start);
   e['pause-btn'].addEventListener('click',()=>{if(run())call('pause');});
   e['resume-btn'].addEventListener('click',()=>{if(s.paused&&!failed){call('pause');canvas.focus({preventScroll:true});}});
-  for(const [which,op] of [['reset-btn','reset'],['camera-btn','camera'],['slow-btn','slow'],['wire-btn','wire'],['crush-row','inspect']])
+  for(const [which,op] of [['reset-btn','reset'],['camera-btn','camera'],['slow-btn','slow'],['wire-btn','wire'],['inspect-btn','inspect']])
     e[which].addEventListener('click',()=>{if(run())call(op);});
   e['mute-btn'].addEventListener('click',()=>call('mute'));
   e.reload.addEventListener('click',()=>location.reload());
@@ -98,6 +102,7 @@ export function createUI(actions={}) {
   window.addEventListener('keydown',a=>{
     if(a.metaKey||a.ctrlKey||a.altKey||a.isComposing||failed)return;
     const c=code(a);
+    if(garage.open)return; // The native dialog owns Escape, radios and focus.
     if(environment.open){if(c==='Escape'){a.preventDefault();environment.close();}return;}
     if(editor!=='off'){if(c==='Escape'){a.preventDefault();widgets?.close();}return;}
     if(c==='Escape'&&lighting.open){a.preventDefault();lighting.close();return;}
@@ -174,7 +179,7 @@ export function createUI(actions={}) {
     lookX=lookY=zoom=0;return out;
   }
 
-  let oldScenario=-1,oldRunup=-1,oldGlass=-1,oldPad=-1,oldDamage=-1,oldRpmPct=-1;
+  let oldScenario=-1,oldRunup=-1,oldGlass=-1,oldPad=-1;
   function update(partial={}){
     Object.assign(s,partial);
     const next=failed?'error':!s.started?'welcome':s.paused&&editor==='off'?'paused':'play';
@@ -182,12 +187,12 @@ export function createUI(actions={}) {
       const last=view;view=next;root.dataset.view=next;clear();widgets?.request();e['pause-sheet'].hidden=next!=='paused';
       if(next==='paused')e['resume-btn'].focus({preventScroll:true});else if(next==='play'&&last==='paused')canvas.focus({preventScroll:true});
     }
-    e.start.disabled=!s.ready || failed;text(e['start-label'],s.ready?'Drive':'Loading…');
+    e.start.disabled=!s.ready || failed;text(e['start-label'],s.ready?'Spawn sedan':'Loading…');garage.setReady(s.ready&&!failed);
     if(failed)return;
     const sc=clamp(Math.floor(finite(s.scenario)),0,tracks.length-1);
     if(sc!==oldScenario){
-      const num=String(sc+1).padStart(2,'0')+' / 04';text(e['intro-series'],num);text(e['scenario-code'],num);
-      text(e['scenario-name'],tracks[sc].name);text(e['scenario-brief'],tracks[sc].brief);
+      const num=String(sc+1).padStart(2,'0')+' / 04';text(e['intro-series'],num);
+      text(e['scenario-brief'],tracks[sc].brief);
       options.forEach(btn=>attr(btn,'aria-pressed',Number(btn.dataset.sc)===sc));runRows.forEach(row=>{row.hidden=sc!==0;});padRows.forEach(row=>{row.hidden=sc!==2;});glassRows.forEach(row=>{row.hidden=sc!==3;});oldScenario=sc;
     }
     const glassTest=clamp(Math.round(finite(s.glassTest)),0,1);
@@ -196,13 +201,6 @@ export function createUI(actions={}) {
     if(runup!==oldRunup){runOptions.forEach(btn=>attr(btn,'aria-pressed',Number(btn.dataset.run)===runup));oldRunup=runup;}
     const pad=clamp(Math.round(finite(s.padIndex)),0,3);
     if(pad!==oldPad){padOpts.forEach(btn=>attr(btn,'aria-pressed',Number(btn.dataset.pad)===pad));oldPad=pad;}
-    text(e['surface-label'],s.surfaceLabel||'Dry asphalt');attr(e['surface-readout'],'data-surface',s.surfaceId||'asphalt');
-    const a=clamp(finite(s.damage),0,100), pct=Math.round(a*10)/10;
-    if(oldDamage!==pct){
-      text(e['damage-value'],(pct>0&&pct<1?String(pct):Math.round(pct))+'%');
-      e['damage-fill'].style.width=pct+'%';oldDamage=pct;
-    }
-    text(e['lost-value'],Math.max(0,Math.floor(finite(s.detached))));
     const reverse=!!s.reverse;
     text(e['direction-label'],reverse?'R':'D');text(e['range-label'],reverse?'Reverse':'Drive');
     attr(e['drive-range'],'data-range',reverse?'R':'D');
@@ -210,14 +208,10 @@ export function createUI(actions={}) {
     text(e['gas-label'],reverse?'Forward':'Gas');text(e['gas-hint'],reverse?'brake first':'forward');
     attr(e.brake,'aria-label',reverse?'Reverse throttle':'Brake; hold to reverse');
     attr(e.throttle,'aria-label',reverse?'Brake; hold to move forward':'Forward throttle');
-    const cm=Math.max(0,Math.round(finite(s.frontCrushCm)));
-    e['crush-row'].hidden=cm<2;e['wire-reference'].hidden=cm<2;text(e['nose-crush'],cm+' cm');
-    text(e['bent-count'],Math.max(0,Math.round(finite(s.plastified))));
-    text(e['break-count'],Math.max(0,Math.round(finite(s.broken))));
     const viewNames={chase:'Chase',cockpit:'Cockpit',hood:'Hood',inspect:'Inspection'},nextView=s.camera==='chase'?'cockpit':s.camera==='cockpit'?'hood':'chase';
     text(e['view-label'],viewNames[s.camera]||'Chase');attr(e['camera-btn'],'title','Camera: '+(viewNames[s.camera]||'Chase')+' · Next: '+nextView+' (C)');
     text(e['slow-label'],s.slow?'×0.25':'Slow');attr(e['camera-btn'],'aria-label','Switch camera to '+nextView);
-    attr(e['camera-btn'],'data-view',s.camera);attr(e['slow-btn'],'aria-pressed',!!s.slow);attr(e['wire-btn'],'aria-pressed',!!s.wire);e['wire-note'].hidden=!s.wire;
+    attr(e['camera-btn'],'data-view',s.camera);attr(e['slow-btn'],'aria-pressed',!!s.slow);attr(e['wire-btn'],'aria-pressed',!!s.wire);attr(e['inspect-btn'],'aria-pressed',s.camera==='inspect');
     attr(e['sound-icon'],'href',s.muted?'#i-muted':'#i-sound');text(e['sound-label'],s.muted?'Unmute':'Mute');
     if(s.mass!=null&&Number.isFinite(Number(s.mass))){const m=Math.round(s.mass)+' kg';text(e['spec-mass'],m);text(e['fact-mass'],m);}
     if(s.nodes!=null&&Number.isFinite(Number(s.nodes))){const n=Math.round(s.nodes)+' nodes';text(e['spec-nodes'],n);text(e['fact-nodes'],n);}
@@ -227,7 +221,7 @@ export function createUI(actions={}) {
   }
   function toast(msg){widgets?.post(msg);}
   function showError(msg){
-    failed=true;clear();view='error';root.dataset.view='error';e['error-sheet'].hidden=false;e['pause-sheet'].hidden=true;
+    failed=true;garage.close(false);clear();view='error';root.dataset.view='error';e['error-sheet'].hidden=false;e['pause-sheet'].hidden=true;
     text(e['error-text'],msg||'WebGL 2 is required. Enable hardware acceleration or try another browser.');
     e.reload.focus({preventScroll:true});
   }

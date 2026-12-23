@@ -1,4 +1,5 @@
 import {SURFACES,surfaceOf} from './surfaces.js';
+import {normalizeGarage,DRIVELINES,ENGINES,TYRES} from './garage-spec.js';
 /*
  * Palisade S4 running gear — independent, original SI-unit simulation.
  * Public engineering background: BeamNG's pressure-wheel and JBeam docs
@@ -36,14 +37,23 @@ const UC=Array.from({length:2*QL+1},(_,j)=>Math.cos((j-QL)*QS));
 const US=Array.from({length:2*QL+1},(_,j)=>Math.sin((j-QL)*QS));
 const CS=Array.from({length:N},(_,i)=>Math.cos(TAU*i/N)),SN=Array.from({length:N},(_,i)=>Math.sin(TAU*i/N));
 const RATIOS=[-3.36,0,3.54,2.06,1.41,1.03,.82],FINAL=4.10;
-const torqueCurve=[[0,0],[650,82],[900,104],[1800,138],[3200,157],[4250,160],[5000,153],[5800,134],[6500,89],[6800,0]];
-function torqueAt(rpm){for(let i=1;i<torqueCurve.length;i++){const [x,y]=torqueCurve[i];if(rpm<=x){const [x0,y0]=torqueCurve[i-1];return y0+(y-y0)*clamp((rpm-x0)/(x-x0),0,1);}}return 0;}
+function torqueAt(torqueCurve,rpm){for(let i=1;i<torqueCurve.length;i++){const [x,y]=torqueCurve[i];if(rpm<=x){const [x0,y0]=torqueCurve[i-1];return y0+(y-y0)*clamp((rpm-x0)/(x-x0),0,1);}}return 0;}
 function unitSpeed(n,a){return n.vx*a.x+n.vy*a.y+n.vz*a.z;}
 function lengthBetween(a,b){return Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);}
 function fallbackPose(){return {right:v(1,0,0),up:v(0,1,0),forward:v(0,0,-1),velocity:v()};}
 export const wheelSpec=Object.freeze({segmentsPerSide:N,treadPointCount:2*N,outerRadius:R,beadRadius:BEAD,treadNodeRadius:NR,width:.202,
   massPerWheel:HUB_MASS+N*2*TREAD_MASS,initialPressureKPa:AIRPA/1000,layout:'FWD',wheelbase:2.63,track:1.50});
-export function createRunningGear(sim) {
+// Rack travel for a NEW input. A stationary wheel never recentres because speed
+// changes. Small inputs stay precise; intentional near-lock increments retain
+// extra throw at road speed. This is purely a driver-to-rack mapping.
+export function steeringTravel(magnitude,speed){
+  const q=clamp(magnitude,0,1),v=Math.abs(speed);
+  const old=Math.min(.52,Math.atan2(2.63*11.85,v*v+.01)+.023);
+  const small=Math.min(.52,old+.012*(1-Math.exp(-v/15)));
+  const extra=Math.min(.52-small,.14*(1-Math.exp(-v*v/156))/(1+(v/35)**2));
+  return small*q*(.88+.12*q*q)+extra*q*q*q;
+}
+export function createRunningGear(sim,config={}) {
   const nodes=sim.nodes;
   function point(spec){
     const idx=sim.addNode({...spec,radius:0,contact:false,collision:false});
@@ -77,6 +87,13 @@ export function createRunningGear(sim) {
   });
   const gear={wheels,rpm:870,gear:1,engineOmega:870*TAU/60,engineTorque:0,driveTorque:0,
     speedKmh:0,forwardSpeed:0,steerRack:0,shiftTime:0,odometer:0,elapsed:0,engineConnected:true};
+  let driveline,engine,lastSteer=0,steerTarget=0,boostFill=0,frontShare=1;
+  gear.setConfig=(next={})=>{
+    gear.config=normalizeGarage(next);driveline=DRIVELINES[gear.config.drive];engine=ENGINES[gear.config.engine];
+    const pair=TYRES[gear.config.tyres];for(const w of wheels)w.compound=w.front?pair.front:pair.rear;
+    return gear.config;
+  };
+  gear.setConfig(config);
   sim.runningGear=gear;
   function detachWheel(key){const w=typeof key==='string'?wheels.find(a=>a.key===key):wheels[key];if(!w||w.detached)return false;
     w.detached=true;w.axleDamage=1;w.axleTorque=0;w.springLoad=0;return true;}
@@ -159,7 +176,7 @@ export function createRunningGear(sim) {
     w.volumeRatio=ratio;
     if(w.punctured)w.air=Math.max(0,w.air-dt*1.72);
     // Once open and vented, the inner gas follows atmospheric pressure.
-    w.pressureKPa=w.air*Math.max(0,((ATM+AIRPA)/Math.pow(ratio,1.25)-ATM)/1000);
+    w.pressureKPa=w.air*Math.max(0,((ATM+w.compound.pressure)/Math.pow(ratio,1.25)-ATM)/1000);
   }
   function belts(w) {
     // A pressure-loaded closed belt is already in tension when perfectly
@@ -191,7 +208,8 @@ export function createRunningGear(sim) {
     const sf=surfaceOf(world,n.x,n.z),grip=world.surface?sf.muStatic/SURFACES.dry.muStatic:clamp(world.grip?.(n.x,n.z)??1,.12,1.6);
     // Slip and load sensitivity, combined Coulomb limit: braking uses up
     // lateral force reserve. Bristles retain static friction at zero speed.
-    const mu=grip*(w.punctured?.64:1)*(1.08-.25*slip/(slip+1.12))*clamp(1-.034*(FN/960-1),.83,1.06);
+    const compound=w.compound,smix=slip/(slip+1.12);
+    const mu=grip*(compound.peak+(compound.slide-compound.peak)*smix)*(w.punctured?.64:1)*(1.08-.25*slip/(slip+1.12))*clamp(1-.034*(FN/960-1),.83,1.06);
     const cap=FN*mu,ft=Math.sqrt(fx*fx+fy*fy+fz*fz);
     if(ft>cap){const f=cap/ft;fx*=f;fy*=f;fz*=f;
       bx=-(fx+d*tx)/k;by=-(fy+d*ty)/k;bz=-(fz+d*tz)/k;
@@ -262,18 +280,18 @@ export function createRunningGear(sim) {
     const sl=(vx*lx+vy*ly+vz*lz),st=(vx*sx+vy*sy+vz*sz);
     const patchSlip=Math.sqrt(sl*sl+st*st),vroll=Math.abs(h.vx*lx+h.vy*ly+h.vz*lz);
     const hubLat=h.vx*sx+h.vy*sy+h.vz*sz;
-    w.slipAngle=Math.atan2(hubLat,Math.max(.5,vroll));w.rolling=roll*il;
+    w.slipAngle=Math.atan2(hubLat,Math.max(.5,vroll));w.rolling=roll*il*w.compound.rolling;
     // Relaxing transport brush: loaded rubber stores a finite shear displacement;
     // new rubber enters the footprint as it rolls. This preserves static grip
     // at rest and does not erase the contact history at each vertex crossing.
-    const soft=shear*il*(w.punctured?.55:1),loadRate=clamp(Math.sqrt(load/3300),.18,1.45);
+    const soft=shear*il*w.compound.shear*(w.punctured?.55:1),loadRate=clamp(Math.sqrt(load/3300),.18,1.45);
     const klong=188000*soft*loadRate,klat=174000*soft*loadRate;
     const adv=Math.max(vroll,Math.abs(omega)*.245),relL=adv/.46,relT=adv/.44;
     w.shearLong=(w.shearLong+sl*dt)/(1+relL*dt);
     w.shearLat=(w.shearLat+st*dt)/(1+relT*dt);
     const damLong=245*soft,damLat=310*soft;
     let fl=-klong*w.shearLong-damLong*sl,fs=-klat*w.shearLat-damLat*st;
-    const mus=peakMu*il,mud=slideMu*il,vs=Math.max(.08,transition*il);
+    const mus=peakMu*il*w.compound.peak,mud=slideMu*il*w.compound.slide,vs=Math.max(.08,transition*il);
     const stribeck=1/(1+Math.pow(patchSlip/vs,exp*il));
     const grip=(mud+(mus-mud)*stribeck)*(w.punctured?.62:1)*clamp(1.0-.050*(load/3300-1),.82,1.055);
     const cap=Math.max(.01,load*grip),demand=Math.sqrt(fl*fl+fs*fs),ratio=demand/cap;
@@ -294,7 +312,7 @@ export function createRunningGear(sim) {
     w.load=0;w.contactCount=0;w.slip=0;
     gas(w,dt);belts(w);
     const C=Math.cos(w.angle),S=Math.sin(w.angle),P=w.pressureKPa*1000;
-    const gasBias=(P-AIRPA*w.air)*APATCH*.55;
+    const gasBias=(P-w.compound.pressure*w.air)*APATCH*.55;
     // Two tensioned neighbour links contribute -2*tension*sin(pi/N).
     const globalP=P*WIDTH*T*S_HALF_ARC+gasBias;
     const gasK=P*APATCH/(T-BEAD)*.87;
@@ -364,27 +382,38 @@ export function createRunningGear(sim) {
     if(gear.gear<0&&!rev&&Math.abs(vf)<1.25){gear.gear=1;gear.shiftTime=.14;}
     if(gear.gear>0&&rev&&Math.abs(vf)<1.25){gear.gear=-1;gear.shiftTime=.14;}
     const gasOK=rev===(gear.gear<0),acc=gasOK?throttle:0;
-    const wheelSpeed=(wheels[0].omega+wheels[1].omega)*.5;
+    // A disconnected shaft opens its axle differential; the AWD splitter can
+    // isolate that axle. The *same* fractions reflect speed and deliver torque:
+    // shaft power equals the sum of wheel input powers (apart from efficiency).
+    const f0=driveline.front,r0=1-f0;
+    const fa=wheels[0].detached||wheels[1].detached?0:f0,ra=wheels[2].detached||wheels[3].detached?0:r0;
+    const total=fa+ra;frontShare=total?fa/total:0;
+    const rearShare=total?ra/total:0;
+    const wheelSpeed=.5*(frontShare*(wheels[0].omega+wheels[1].omega)+rearShare*(wheels[2].omega+wheels[3].omega));
     let ratio=RATIOS[gear.gear+1]*FINAL,omega=gear.engineOmega,rpm=omega*60/TAU;
     if(gear.gear>0&&gear.shiftTime<=0){
       const inRpm=Math.abs(wheelSpeed*ratio)*60/TAU;
-      if(gear.gear<5&&inRpm>3550+acc*1950){gear.gear++;gear.shiftTime=.22;}
-      else if(gear.gear>1&&inRpm<1420+acc*205){gear.gear--;gear.shiftTime=.19;}
+      if(gear.gear<5&&inRpm>engine.shiftLow+acc*(engine.shiftHigh-engine.shiftLow)){gear.gear++;gear.shiftTime=.22;}
+      else if(gear.gear>1&&inRpm<engine.down+acc*205){gear.gear--;gear.shiftTime=.19;}
     }
     ratio=RATIOS[gear.gear+1]*FINAL;const inputOmega=wheelSpeed*ratio;
     gear.engineConnected=!sim.parts?.engine?.detached;
-    const frictionTorque=8.6+.014*omega+.000022*omega*omega;
-    const idle=Math.min(62,Math.max(0,(920-rpm)*.144));
-    const eng=gear.engineConnected?torqueAt(rpm)*acc+(1-acc)*idle:0;
+    const frictionTorque=(8.6+.014*omega+.000022*omega*omega)*engine.drag;
+    const idle=Math.min(72,Math.max(0,(engine.idle-rpm)*.144));
+    // Turbo table is the full-boost curve; manifold filling depends on rpm/load
+    // and relaxes on lift-off, not an instant force multiplier at the tyres.
+    const wantBoost=engine.boost?acc*clamp((rpm-1050)/1150,0,1):0;
+    boostFill+=(wantBoost-boostFill)*Math.min(1,dt/(wantBoost>boostFill?.32:.12));
+    const eng=gear.engineConnected?torqueAt(engine.curve,rpm)*(1-engine.boost*(1-boostFill))*acc+(1-acc)*idle:0;
     // Finite launch clutch instead of instant gear-speed locking. Differential
     // uses mean axle speed and sends equal torque to the two connected shafts.
-    const engaged=gasOK&&gear.engineConnected&&!wheels[0].detached&&!wheels[1].detached;
-    const launch=clamp((rpm-580)/1300,.12,1);
+    const engaged=gasOK&&gear.engineConnected&&total>0;
+    const launch=clamp((rpm-580)/engine.launchBand,.12,1);
     const roll=clamp((Math.abs(inputOmega)-53)/70,0,1);
-    const capacity=engaged&&gear.shiftTime<=0?188*Math.max(roll,acc*launch)*(1-.75*brake*(1-roll)):0;
+    const capacity=engaged&&gear.shiftTime<=0?engine.clutch*Math.max(roll,acc*launch)*(1-.75*brake*(1-roll)):0;
     const clutch=clamp((omega-inputOmega)*4.65,-capacity,capacity);
-    gear.engineOmega=clamp(omega+(eng-frictionTorque-clutch)*dt/.21,gear.engineConnected?51:0,736);
-    gear.rpm=gear.engineOmega*60/TAU;gear.engineTorque=eng;gear.driveTorque=clutch*ratio*.925;
+    gear.engineOmega=clamp(omega+(eng-frictionTorque-clutch)*dt/engine.inertia,gear.engineConnected?51:0,(engine.limiter+230)*TAU/60);
+    gear.rpm=gear.engineOmega*60/TAU;gear.engineTorque=eng;gear.driveTorque=clutch*ratio*driveline.eff;
     gear.shiftTime=Math.max(0,gear.shiftTime-dt);
     gear.odometer+=Math.abs(vf)*dt;gear.elapsed+=dt;
   }
@@ -393,17 +422,20 @@ export function createRunningGear(sim) {
     if(!(dt>0)||dt>.008)return;
     const p=sim.pose?.()||fallbackPose(),br=clamp(+input.brake||0,0,1),hand=clamp(+input.handbrake||0,0,1);
     const speed=Math.abs(gear.forwardSpeed),driver=clamp(+input.steer||0,-1,1);
-    // Virtual driver, not a yaw controller: fine movements at road speed,
-    // full mechanical travel when parking. Deliberate full-scale cornering
-    // can still exceed available tyre grip; no lateral force is injected.
-    const maxRoad=Math.min(.52,Math.atan2(2.63*11.85,speed*speed+.01)+.023);
-    const cmd=(maxRoad*driver)*(.88+.12*driver*driver);
+    if(driver!==lastSteer){
+      const abs=Math.abs(driver),prev=Math.abs(lastSteer);
+      if(!driver)steerTarget=0;
+      else if(driver*lastSteer<=0)steerTarget=sgn(driver)*steeringTravel(abs,speed);
+      else if(abs>prev)steerTarget=sgn(driver)*Math.min(.52,Math.abs(steerTarget)+steeringTravel(abs,speed)-steeringTravel(prev,speed));
+      else steerTarget*=steeringTravel(abs,speed)/Math.max(1e-10,steeringTravel(prev,speed));
+      lastSteer=driver;
+    }
     const rate=clamp(2.05/(1+.075*speed),.45,1.75);
-    gear.steerRack+=clamp(cmd-gear.steerRack,-dt*rate,dt*rate);
+    gear.steerRack+=clamp(steerTarget-gear.steerRack,-dt*rate,dt*rate);
     powertrain(dt,input,p,br);
     for(const w of wheels){basis(w,p,dt);suspension(w,p,dt);}
     antiroll(wheels[0],wheels[1],p,9900);antiroll(wheels[2],wheels[3],p,6100);
-    for(const w of wheels)tyre(w,world,dt,w.front?gear.driveTorque*.5:0,br,hand,p);
+    for(const w of wheels)tyre(w,world,dt,gear.driveTorque*.5*(w.front?frontShare:1-frontShare),br,hand,p);
     // Streamlined sedan drag force acts through chassis nodes, never sets
     // a speed cap. CdA 0.67 m², air density 1.21 kg/m³.
     const vel=p.velocity;if(vel){const v2=vel.x*vel.x+vel.y*vel.y+vel.z*vel.z;
@@ -413,10 +445,12 @@ export function createRunningGear(sim) {
   // Call just after sim.reset() if reusing the same vehicle. This clears tyre
   // bristle and driveline memory; only sim.reset deals with spatial positions.
   gear.reset=()=>{
-    Object.assign(gear,{rpm:870,gear:1,engineOmega:870*TAU/60,engineTorque:0,driveTorque:0,speedKmh:0,forwardSpeed:0,steerRack:0,shiftTime:0,odometer:0,elapsed:0,engineConnected:true});
+    lastSteer=steerTarget=boostFill=0;frontShare=driveline.front;
+    const startRpm=engine.idle-50;
+    Object.assign(gear,{rpm:startRpm,gear:1,engineOmega:startRpm*TAU/60,engineTorque:0,driveTorque:0,speedKmh:0,forwardSpeed:0,steerRack:0,shiftTime:0,odometer:0,elapsed:0,engineConnected:true});
     for(const w of wheels){
       Object.assign(w,{omega:0,angle:0,steer:0,load:0,springLoad:0,compression:0,travel:0,deflection:0,detached:false,punctured:false,
-        pressureKPa:AIRPA/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false,shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',patchN:0});
+        pressureKPa:w.compound.pressure/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false,shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',patchN:0});
       set(w.freeW,0,0,0);set(w.right,1,0,0);set(w.up,0,1,0);set(w.forward,0,0,-1);
       for(const s of w.states)s.bx=s.by=s.bz=0;
     }
@@ -425,8 +459,8 @@ export function createRunningGear(sim) {
   gear.apply=(dt,world,input)=>gear.step(dt,input,world);
   gear.forces=(_s,dt,world,input)=>gear.step(dt,input,world);
   gear.telemetry=()=>({rpm:gear.rpm,gear:gear.gear,speedKmh:gear.speedKmh,forwardSpeed:gear.forwardSpeed,
-    engineTorque:gear.engineTorque,driveTorque:gear.driveTorque,engineConnected:gear.engineConnected,
-    wheels:wheels.map(w=>({key:w.key,omega:w.omega,load:w.load,springLoad:w.springLoad,pressureKPa:w.pressureKPa,
+    engineTorque:gear.engineTorque,driveTorque:gear.driveTorque,engineConnected:gear.engineConnected,config:gear.config,steerRack:gear.steerRack,
+    wheels:wheels.map(w=>({key:w.key,axleTorque:w.axleTorque,omega:w.omega,load:w.load,springLoad:w.springLoad,pressureKPa:w.pressureKPa,
       compression:w.compression,deflection:w.deflection,slip:w.slip,grounded:w.grounded,detached:w.detached,punctured:w.punctured,surface:w.surface,usage:w.usage,skid:w.skid,slipAngle:w.slipAngle}))});
-  return gear;
+  gear.reset();return gear;
 }

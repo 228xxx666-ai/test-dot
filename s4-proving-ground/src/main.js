@@ -9,6 +9,8 @@ import {createFacility} from './facility.js';
 import {createVehicle} from './vehicle.js';
 import {createSedan} from './sedan.js';
 import {createUI} from './ui.js';
+import {readGaragePreference} from './garage-ui.js';
+import {normalizeGarage,garagePaintHex} from './garage-spec.js';
 import {createSound} from './sound.js';
 import {createWitness} from './witness.js';
 const clamp=T.MathUtils.clamp;
@@ -19,8 +21,9 @@ const environment=createEnvironment(),pedals=createPedals(),snd=createSound(),wo
 let renderer,scene,camera,car,display,model,site,witness,reference,ui,tele,ready=false,started=false,paused=false,failed=false,wire=false,slow=false,view='chase',scenario=0,runup=1,padIndex=0,glassTest=0,skystamp=0,headYaw=0,headPitch=0,headHold=0;
 let width=1,height=1,dpr=1,scale=1,frames=0,acc=0,prev=0,yaw=-2.51,pitch=.21,zoom=1,manual=0,realTime=0,uiTime=0,watch=0,watchT=0,seenHit=0,seenParts=0;
 let snap=true,calls=0,tris=0,camDist=7,lastInput={...zero},rawInput={steer:0,throttle:0,brake:0,handbrake:0};
+let carConfig=normalizeGarage(readGaragePreference());
 const focus=new T.Vector3(),desired=new T.Vector3(),aim=new T.Vector3(),camup=new T.Vector3(0,1,0),look=new T.Vector3(),camRight=new T.Vector3(),intent=new T.Vector3(),WUP=new T.Vector3(0,1,0);
-function state(){return {...(tele||{}),ready,started,paused,wire,slow,scenario,runup,padIndex,glassTest,dusk:environment.dusk,environment:{...environment.state},camera:view,muted:snd.muted,reverse:(car?.gear.gear??1)<0,pedalMode:pedals.mode};}
+function state(){return {...(tele||{}),ready,started,paused,wire,slow,scenario,runup,padIndex,glassTest,dusk:environment.dusk,environment:{...environment.state},camera:view,garage:{...carConfig},muted:snd.muted,reverse:(car?.gear.gear??1)<0,pedalMode:pedals.mode};}
 function updateUI(){if(car)tele=car.telemetry();ui?.update(state());}
 function can(){return ready&&started&&!paused&&!failed;}
 function applyEnvironment(){if(!site||!car||skystamp===environment.revision)return;skystamp=environment.revision;
@@ -32,8 +35,15 @@ function reset(say=true){
  display?.sync();headYaw=headPitch=headHold=0;witness?.clear();site?.resetCones();tele=car.telemetry();yaw=started?b.yaw-.22:-2.34;pitch=started?.242:.157;manual=0;snap=true;
  model?.setWire(wire);model?.update(0);updateUI();
 }
+// Garage drafts don't modify a live, potentially damaged car. Apply the full
+// build atomically, set up its real driveline and respawn at the selected station.
+function spawnBuild(config){
+ carConfig=normalizeGarage(config??carConfig);car.gear.setConfig(carConfig);
+ model.setPaint(garagePaintHex(carConfig.color));reset(false);
+}
 const actions={
- start(){if(!ready||failed)return;started=true;paused=false;snd.ready();snd.setActive(true);yaw=-.22;pitch=.246;snap=true;manual=.55;acc=0;updateUI();},
+ start(config){if(!ready||failed)return;spawnBuild(config);started=true;paused=false;snd.ready();snd.setActive(true);yaw=-.22;pitch=.246;snap=true;manual=.55;acc=0;updateUI();},
+ respawn(config){if(!ready||!started||failed)return;paused=false;view='chase';spawnBuild(config);snd.ready();snd.setActive(true);updateUI();},
  pause(){if(!started||failed)return;paused=!paused;acc=0;if(!paused)snd.ready();snd.setActive(!paused);updateUI();},
  reset(){if(can())reset(true);},
  inspect(){if(!can())return;if(view==='inspect'){view='chase';manual=0;zoom=1;}else{
@@ -70,7 +80,7 @@ function placeCamera(dt,input,p){
  }
  if(started&&view==='cockpit'){
   const c=model.cockpitFrame();
-  if(!paused&&(input.lookX||input.lookY)){headYaw=clamp(headYaw-input.lookX*(touch?.0061:.00425),-1.22,1.22);headPitch=clamp(headPitch+input.lookY*(touch?.0044:.0036),-.38,.40);headHold=1.6;}
+  if(!paused&&(input.lookX||input.lookY)){headYaw=clamp(headYaw-input.lookX*(touch?.0061:.00425),-1.22,1.22);headPitch=clamp(headPitch-input.lookY*(touch?.0044:.0036),-.38,.40);headHold=1.6;}
   else if(!paused){headHold=Math.max(0,headHold-dt);if(!headHold){headYaw=damp(headYaw,0,2.4,dt);headPitch=damp(headPitch,0,2.4,dt);}}
   camera.position.copy(c.eye);camera.up.copy(c.up);
   look.copy(c.forward).applyAxisAngle(c.up,headYaw);camRight.crossVectors(look,c.up).normalize();look.applyAxisAngle(camRight,headPitch);
@@ -124,10 +134,10 @@ try{
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  camera=new T.PerspectiveCamera(49,1,.065,380);scene=new T.Scene();scene.background=new T.Color(0xd2d8d1);resize();
- site=createFacility(scene,world,renderer,touch);car=createVehicle({world,...BAYS[0]});display=createPresentation(car);model=createSedan(scene,display.view);witness=createWitness(scene,world);reference=createReference(scene,display.view.sim);
+ site=createFacility(scene,world,renderer,touch);car=createVehicle({world,...BAYS[0],config:carConfig});display=createPresentation(car);model=createSedan(scene,display.view);model.setPaint(garagePaintHex(carConfig.color));witness=createWitness(scene,world);reference=createReference(scene,display.view.sim);
  applyEnvironment();reset(false);ready=true;updateUI();window.addEventListener('resize',resize);
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;paused=true;snd.setActive(false);ui.showError('Graphics context lost. Reload to restore the track.');});
  document.addEventListener('visibilitychange',()=>{prev=acc=0;if(document.hidden&&started&&!paused){paused=true;snd.setActive(false);updateUI();}});
- if(new URLSearchParams(location.search).has('inspect'))Object.defineProperty(window,'__s4',{value:Object.freeze({state:()=>({...state(),...car.telemetry(),x:car.pose().x,y:car.pose().y,z:car.pose().z,lights:structuredClone(car.lights.state),physicsClock:car.clock,displayClock:display.clock,interpolationAlpha:display.alpha,displayPose:{x:display.pose().x,y:display.pose().y,z:display.pose().z},steerRack:display.view.gear.steerRack,steeringWheelRadians:model.steeringWheelRadians,cockpit:model.cockpitState(),glassView:model.glassView?.stats(),lampView:model.lightsView?.stats(),cameraEye:{x:camera.position.x,y:camera.position.y,z:camera.position.z},headYaw,headPitch,gravityMps2:car.sim.gravity,sky:site.skyState(),rigs:world.rigs.map(b=>({angle:b.angle,hits:b.hits,impulse:b.impulse})),frames,calls,tris,yaw,pitch,dpr,quality:scale,inputs:{...lastInput},rawInputs:{...rawInput},pedalMode:pedals.mode,audio:snd.inspect(),guards:car.sim.stats().guardHits,impact:{...car.sim.lastImpact},W:width,H:height})})});
+ if(new URLSearchParams(location.search).has('inspect'))Object.defineProperty(window,'__s4',{value:Object.freeze({state:()=>({...state(),...car.telemetry(),x:car.pose().x,y:car.pose().y,z:car.pose().z,lights:structuredClone(car.lights.state),physicsClock:car.clock,displayClock:display.clock,interpolationAlpha:display.alpha,displayPose:{x:display.pose().x,y:display.pose().y,z:display.pose().z},driveTorque:car.gear.driveTorque,physicalSteerRack:car.gear.steerRack,partContacts:car.contacts.stats(),wheelDrive:car.gear.wheels.map(w=>({id:w.key,torque:w.axleTorque,pressureKPa:w.pressureKPa,surface:w.surface})),paintHex:model.paintHex??null,cameraForward:camera.getWorldDirection(new T.Vector3()).toArray(),steerRack:display.view.gear.steerRack,steeringWheelRadians:model.steeringWheelRadians,cockpit:model.cockpitState(),glassView:model.glassView?.stats(),lampView:model.lightsView?.stats(),cameraEye:{x:camera.position.x,y:camera.position.y,z:camera.position.z},headYaw,headPitch,gravityMps2:car.sim.gravity,sky:site.skyState(),rigs:world.rigs.map(b=>({angle:b.angle,hits:b.hits,impulse:b.impulse})),frames,calls,tris,yaw,pitch,dpr,quality:scale,inputs:{...lastInput},rawInputs:{...rawInput},pedalMode:pedals.mode,audio:snd.inspect(),guards:car.sim.stats().guardHits,impact:{...car.sim.lastImpact},W:width,H:height})})});
  requestAnimationFrame(frame);
 }catch(e){console.error(e);ui.showError('WebGL 2 is unavailable. Enable graphics acceleration or try another browser.');}

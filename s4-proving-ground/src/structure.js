@@ -28,12 +28,13 @@ const M={
   door:   {ea:1.95e5,y:.036,br:.79,p:310,dr:.16,lim:.57,hard:.058},
   hinge:  {ea:1.05e5,y:.070,br:.34,p:65,dr:.120,lim:.30},
   glass:  {ea:1.2e5,y:.040,br:.090,p:10,dr:.105,lim:.12},
+  mirrorCase:{ea:1.75e5,y:.10,br:2.8,p:95,dr:.17,lim:.12,hard:.19},
   lamp:   {ea:3.1e4,y:.05,br:.48,p:50,dr:.125,lim:.40},
   casting:{ea:1.9e6,y:.105,br:.90,p:29,dr:.115,lim:.42},
   mount:  {ea:5.3e4,y:.103,br:.36,p:47,dr:.185,lim:.31},
 };
 export function createStructure(options={}){
-  const nodes=[],beams=[],parts=Object.create(null),wheels=[],chassisAll=[],sockets=[],folds=[];
+  const nodes=[],beams=[],parts=Object.create(null),wheels=[],chassisAll=[],sockets=[],folds=[],pedestals=[];
   let dirty=true,acc=0,steps=0,t=0,guardHits=0,broken=0,touched=0,impactSerial=0,extCount=0;
   let cacheStamp=-1;
   const hitRec={serial:0,speed:0,impulse:0,part:'',time:-10,x:0,y:0,z:0};
@@ -92,7 +93,10 @@ export function createStructure(options={}){
       // A set of clips separately carry load. Once all (or all but one of a
       // heavily torn multi-clip seam) have torn, the last unsupported clip goes.
       if(p.tornMounts===p.mounts.length){p.free=p.detached=true;p.breakStep=steps;}
-      else if(p.mounts.length>=6&&p.tornMounts===p.mounts.length-1)
+      // A three-foot cast mirror pedestal cannot transmit the prying couple
+      // once two feet have torn; the last fastener pulls through its flange.
+      else if((p.castPedestal&&p.mounts.length-p.tornMounts<=2)||
+        (p.mounts.length>=6&&p.tornMounts===p.mounts.length-1))
         for(const j of p.mounts)if(!beams[j].broken)breakBeam(j);
     }
     return true;
@@ -208,9 +212,17 @@ export function createStructure(options={}){
   }
   function guide(part,id,k,gap){return socket(part,id,parts[part].parent||'chassis',k,gap,null);}
   function computeSockets(){
+    // The stalk is a short casting: excessive bending of its measured neck
+    // tears the foot as a unit before the snagged housing can unravel. This
+    // is local material strain, independent of body speed or crash flags.
+    for(const j of pedestals){if(j.part.free)continue;
+      if(j.neck.some(b=>b.peakStrain>.22))for(const i of j.part.mounts)breakBeam(i);
+    }
     const basis=pose().forward;
     for(let i=0;i<sockets.length;i++){
-      const q=sockets[i],p=parts[q.part];if(q.off||p.detached)continue;
+      // A mirror bolted to a torn-off door follows that door, not the car.
+      // detached means disconnected from the chassis; free means its own bolts tore.
+      const q=sockets[i],p=parts[q.part];if(q.off||p.free)continue;
       if(q.legs&&beams[q.legs[0]].broken){q.off=true;continue;}
       if(q.guide&&p.tornMounts){q.off=true;continue;}
       const n=q.node,b=q.base,w=q.w;
@@ -394,16 +406,38 @@ export function createStructure(options={}){
       const n=hood.nodes;fold('hood',n[i*5],n[i*5+1],n[i*5+2],n[(i===4?i-1:i+1)*5+1],51000,.008,.26);
     }
   }
-  component('trunk',lid([1.13,1.61,2.035],[.93,.915,.842],[.67,.714,.69],2),14,'sheet',
-    {indices:[0,1,8],k:1.0,br:.32,reinforce:i=>i===8?.84:1.34,nodeRadius:.034});
+  // Boot: paired forward hinges and an actual centre striker. Two separated
+  // elastomer locators suppress diagonal rocking on the closed opening; they
+  // release on excessive travel or when a real fastener tears. No world anchor.
+  {
+    const boot=component('trunk',lid([1.13,1.61,2.035],[.93,.915,.842],[.67,.714,.69],2),14,'skin',
+      {indices:[0,1,8],k:1.43,yield:.078,br:.96,plim:.037,reinforce:i=>i===8?.91:1.28,
+        socket:i=>[i===8?3.5e5:4.7e5,i===8?.070:.090,i===8?'latch':'hinge'],nodeRadius:.034});
+    const n=boot.nodes;
+    for(let i=0;i<2;i++){
+      guide('trunk',n[4+i],1.2e5,.032);
+      fold('trunk',n[i],n[2+i],n[4+i],n[6],5.3e4,.012,.27);
+    }
+    fold('trunk',n[2],n[6],n[3],n[8],5.7e4,.012,.23);
+  }
   for(const s of [-1,1]){
     const side=s<0?'L':'R';
     for(const front of [true,false]){
       const z=front?-1.32:1.31,key=(front?'F':'R')+side;
       const coords=[[s*.837,.408,z-.54],[s*.86,.653,z-.29],[s*.862,.755,z+.13],[s*.835,.412,z+.55],
         [s*.778,.844,z-.45],[s*.767,.877,z+.51],[s*.676,.686,z+.025]];
-      component('fender'+key,coords,front?7:13,'sheet',
-        {indices:[0,3,4,5],k:front?.71:1.03,br:front?.32:.41,nodeRadius:.037});
+      // The rear quarter belongs to the shell: sill, C-pillar base, rear
+      // apron and inner wheelhouse form a flange around the wheel opening.
+      // The arch between those lands is free to bend and retain a crease.
+      if(front)component('fender'+key,coords,7,'sheet',{indices:[0,3,4,5],k:.71,br:.32,nodeRadius:.037});
+      else{
+        const name='fender'+key,quarter=component(name,coords,13,'skin',
+          {indices:[0,3,4,5,6],k:1.58,yield:.085,br:1.04,plim:.055,
+            socket:i=>[i===6?3.2e5:4.4e5,i===6?.078:.098,'weld flange'],nodeRadius:.037});
+        const n=quarter.nodes;
+        fold(name,n[0],n[1],n[2],n[4],5.4e4,.013,.19);
+        fold(name,n[1],n[2],n[3],n[5],5.4e4,.013,.19);
+      }
     }
     for(const front of [true,false]){
       const za=front?-.807:.142,zb=front?.119:1.065,key=(front?'F':'R')+side,
@@ -423,8 +457,17 @@ export function createStructure(options={}){
 
     }
     const mx=.932;
-    component('mirror'+side,[[s*(mx-.041),.943,-.705],[s*(mx+.065),.982,-.647],[s*(mx+.070),1.050,-.693],[s*(mx-.027),1.025,-.774]],1.5,'lamp',
-      {parent:'doorF'+side,indices:[0,1,3],k:.42,br:.235,nodeRadius:.024});
+    // Keep the 1.5 kg moving housing, but carry it on the sail panel of
+    // its actual door. Three noncollinear feet determine all orientations;
+    // the two extremities of the housing are NOT pinned to an invisible body.
+    const mirror=component('mirror'+side,[[s*(mx-.041),.943,-.705],[s*(mx+.065),.982,-.647],[s*(mx+.070),1.050,-.693],[s*(mx-.027),1.025,-.774],
+      [s*.852,.947,-.765],[s*.841,1.005,-.730]],1.5,'mirrorCase',
+      {parent:'doorF'+side,indices:[0,4,5],k:.72,yield:.080,br:.88,plim:.040,
+        socket:()=>[9.5e4,.016,'sail plate'],nodeRadius:.024});
+    mirror.castPedestal=true;
+    {const n=mirror.nodes,head=new Set([n[1],n[2]]),foot=new Set([n[4],n[5]]);
+     pedestals.push({part:mirror,neck:beams.filter(b=>head.has(b.a)&&foot.has(b.b))});}
+
     for(const front of [true,false]){
       const zs=front?-1:1,key=(front?'F':'R')+side;
       component('lamp'+key,[[s*.59,.696,zs*2.045],[s*.796,.690,zs*1.989],[s*.793,.791,zs*1.962],[s*.599,.783,zs*2.044],[s*.68,.735,zs*1.927]],front?2.5:2,'lamp',

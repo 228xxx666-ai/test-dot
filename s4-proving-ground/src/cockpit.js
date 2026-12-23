@@ -91,24 +91,14 @@ export function createCockpit(parent,vehicle,anchor){
  // Divided grained dash pad and narrow restrained walnut trim for a 1990s civilian saloon.
  H.mesh(station.map(([x,edge])=>[[x,.770,-.488-edge],[x,.782,-.485-edge],[x,.789,-.489-edge]]),0x55463c);
  H.mesh(station.map(([x,edge])=>[[x,.761,-.484-edge],[x,.764,-.484-edge]]),0x68706b,'metal');
- // The steel scuttle seals the space between bonnet, windshield gasket and dash.
- // It must not be possible to see the motor/strut towers through this seam.
- const cx=[-1,-.94,-.77,-.45,0,.45,.77,.94,1];
- H.mesh(cx.map(x=>[[x*.782,.859,-.707],[x*.785,.880+(.010*(1-x*x)),-.751],
-  [x*.790,.901+.023*(1-x*x),-.799-.018*(1-x*x)],[x*.791,.908+.022*(1-x*x),-.833-.019*(1-x*x)],
-  [x*.790,.901+.020*(1-x*x),-.864-.018*(1-x*x)],[x*.773,.879,-.903]]),0x293539);
+ // Only dash-mounted fittings belong in this rigid instrument frame.
+ // A-pillar trim and the scuttle are node-skinned in sedan.js.
  for(const a of [-1,1]){
-  // Closed interior A-pillar extrusion, not two freestanding ribbons separated by daylight.
-  const pillar=[];for(let i=0;i<6;i++){const t=i/5,xc=a*(.787-.198*t),yc=.899+.451*t,zc=-.801+.508*t,rr=.042-.010*t;
-   const row=[];for(let j=0;j<=10;j++){const v=P*2*j/10,n=Math.cos(v)*rr,tx=Math.sin(v)*(.022-.004*t);
-    row.push([xc+tx,yc-.748*n,zc+.663*n]);}pillar.push(row);}
-  H.mesh(pillar,0x737a74);H.box([a*.756,.883,-.717],[.086,.041,.117],0x384547,'vinyl',.016,qq(0,a*.256));
   // Defrost slot at the base of the screen and front corner demister.
   H.box([a*.39,.884,-.735],[.39,.006,.022],trim.black,'vinyl',.004);for(let i=0;i<13;i++)H.box([a*(.224+i*.028),.888,-.735],[.004,.003,.017],trim.vent);
   H.box([a*.642,.878,-.696],[.099,.006,.035],trim.dark,'vinyl',.004);
   for(let i=0;i<5;i++)H.box([a*(.602+i*.018),.884,-.695],[.006,.004,.026],trim.vent);
-  // Padded interior A-pillar trims and headliner returns, visibly distinct from exterior paint.
-  H.mesh([[ [a*.781,.908,-.802],[a*.752,.905,-.756],[a*.737,.898,-.732]],[[a*.681,1.139,-.573],[a*.659,1.136,-.537],[a*.650,1.125,-.527]],[[a*.578,1.352,-.297],[a*.560,1.347,-.262],[a*.570,1.328,-.252]]],0x7c8179);
+
  }
  // Two central directional vents and two outboard eyeball vents with individual louvres.
  function vent(x,y,z,w,h){H.box([x,y,z],[w,h,.019],trim.black,'vinyl',.008);for(let i=0;i<5;i++){const yy=y-h*.32+i*h*.16;H.box([x,yy,z+.013],[w*.88,.0035,.009],trim.vent,'vinyl',.0018,qq(-.18));}H.box([x-.018,y,z+.020],[.021,.009,.008],trim.satin,'metal',.002);}
@@ -150,28 +140,33 @@ export function createCockpit(parent,vehicle,anchor){
  const needles=[];for(const col of [318,699]){const n=new T.Group();n.name=col===318?'tachometer needle':'road speed needle';n.position.set((col/1024-.5)*CLUSTER.w,(.5-157/352)*CLUSTER.h,.0032);gong.add(n);
   const nb=new Batch(mts);const len=.045;nb.mesh([[[-.0017,-.006,.002],[.0017,-.006,.002]],[[-.0015,.030,.002],[.0015,.030,.002]],[[-.00055,len,.002],[.00055,len,.002]]],0xffffff,'needle');nb.done(n,'fluorescent needle');needles.push(n);
   const hb=new Batch(mts);hb.disk([n.position.x,n.position.y,.008],.0042,.0027,trim.dark,'vinyl',14);hb.done(gong,'lower spindle cap');}
- // Upper front mirror black bezel and scuttle-mounted pad. The mirror has a
- // restrained sky tint; no costly second full-scene camera or invented traffic.
- H.box([-.027,1.298,-.478],[.044,.031,.034],trim.plastic||trim.vent,'vinyl',.005,qq(-.42));H.rod([-.027,1.294,-.466],[-.008,1.251,-.410],.008,.012,trim.dark);
- H.box([-.010,1.246,-.400],[.206,.059,.030],trim.black,'vinyl',.008,qq(.105,-.276));H.box([-.010,1.246,-.384],[.191,.046,.006],0x83989a,'mirror',.006,qq(.105,-.276));H.box([.017,1.212,-.395],[.035,.007,.011],trim.dark,'vinyl',.003);
- H.done(mount,'padded dashboard, vents, A pillars and mirror');
+ // The mirror is fastened near the roof header, not to the instrument panel.
+ // Its short solid bracket moves with a local patch of the passenger cell.
+ const mirror=new T.Group();mirror.name='roof-header rearview mirror';parent.add(mirror);
+ const Bmirror=new Batch(mts);
+ Bmirror.box([-.027,1.298,-.478],[.044,.031,.034],trim.plastic||trim.vent,'vinyl',.005,qq(-.42));Bmirror.rod([-.027,1.294,-.466],[-.008,1.251,-.410],.008,.012,trim.dark);
+ Bmirror.box([-.010,1.246,-.400],[.206,.059,.030],trim.black,'vinyl',.008,qq(.105,-.276));Bmirror.box([-.010,1.246,-.384],[.191,.046,.006],0x83989a,'mirror',.006,qq(.105,-.276));Bmirror.box([.017,1.212,-.395],[.035,.007,.011],trim.dark,'vinyl',.003);
+ Bmirror.done(mirror,'header mirror');H.done(mount,'padded dashboard and vents');
  // The mirror and dash use the same ambient strength as the track. Turning on
  // parking/head lights powers period-correct instrument illumination at night.
- const baseNeedle=new T.Color(0xf17945);mount.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+ const baseNeedle=new T.Color(0xf17945);for(const root of [mount,mirror])root.traverse(o=>{if(!o.isMesh)return;const m=o.material;
   if(m===mts.mirror)o.onBeforeRender=(_r,scene)=>{m.uniforms.day.value=T.MathUtils.clamp((scene.environmentIntensity??.72)/.72,0,1)};
   if(m===mts.dial||m===mts.radio||m===mts.needle)o.onBeforeRender=(_r,scene)=>{const a=T.MathUtils.clamp((scene.environmentIntensity??.72)/.72,0,1),powered=(vehicle.lighting?.state??vehicle.lights?.state)?.tail,
    L=T.MathUtils.lerp(powered?.91:.225,1,Math.sqrt(a));if(m===mts.needle)m.color.copy(baseNeedle).multiplyScalar(L);else m.color.setRGB(L,L*(powered?.94:1),L*(powered?.80:1));};
  });
  const ref=[0,.79,-.08],refs=[ref,[.42,.79,-.08],[0,.79,.42]].map(p=>anchor('chassis',...p)),M=new T.Matrix4(),right=v(),back=v(),up=v(),origin=v(),off=v(...ref),eye=v(),fr=v(),worldUp=v(),rect={eye,forward:fr,up:worldUp};
+ const header=[-.027,1.298,-.478],headerOff=v(...header),headerRefs=[header,[header[0]+.18,header[1],header[2]],[header[0],header[1],header[2]+.16]].map(p=>anchor('chassis',...p));
+ function place(root,[a,b,c],offset){right.set(b.x-a.x,b.y-a.y,b.z-a.z);back.set(c.x-a.x,c.y-a.y,c.z-a.z);
+  if(right.lengthSq()>1e-7&&back.lengthSq()>1e-7){right.normalize();up.crossVectors(back,right);if(up.lengthSq()>1e-7){up.normalize();back.crossVectors(right,up).normalize();root.quaternion.setFromRotationMatrix(M.makeBasis(right,up,back));}}
+  root.position.set(a.x,a.y,a.z).sub(origin.copy(offset).applyQuaternion(root.quaternion));
+ }
  let wheelAngle=0,speed=0,rpm=0;
- function update(){const [a,b,c]=refs;right.set(b.x-a.x,b.y-a.y,b.z-a.z);back.set(c.x-a.x,c.y-a.y,c.z-a.z);
-  if(right.lengthSq()>1e-7&&back.lengthSq()>1e-7){right.normalize();up.crossVectors(back,right);if(up.lengthSq()>1e-7){up.normalize();back.crossVectors(right,up).normalize();mount.quaternion.setFromRotationMatrix(M.makeBasis(right,up,back));}}
-  mount.position.set(a.x,a.y,a.z).sub(origin.copy(off).applyQuaternion(mount.quaternion));
+ function update(){place(mount,refs,off);place(mirror,headerRefs,headerOff);
   eye.set(...COCKPIT_VIEW.eye).applyQuaternion(mount.quaternion).add(mount.position);fr.copy(roadFwd).applyQuaternion(mount.quaternion);worldUp.set(0,1,0).applyQuaternion(mount.quaternion);
   const gear=vehicle.gear??vehicle.sim?.runningGear??{};wheelAngle=-T.MathUtils.clamp(Number.isFinite(gear.steerRack)?gear.steerRack:0,-.65,.65)*STEERING_RATIO;ring.rotation.z=wheelAngle;
   speed=Math.abs(Number.isFinite(gear.speedKmh)?gear.speedKmh:(gear.forwardSpeed||0)*3.6);rpm=Math.max(0,gear.rpm||0);
   needles[0].rotation.z=-rad(-132+264*T.MathUtils.clamp(rpm/8000,0,1));needles[1].rotation.z=-rad(-132+264*T.MathUtils.clamp(speed/220,0,1));
  }
- function dispose(){const geoms=new Set();mount.traverse(o=>{if(o.geometry)geoms.add(o.geometry)});for(const g of geoms)g.dispose();for(const m of Object.values(mts))m.dispose();for(const t of Object.values(maps))t.dispose();mount.removeFromParent();}
+ function dispose(){const geoms=new Set();for(const root of [mount,mirror]){root.traverse(o=>{if(o.geometry)geoms.add(o.geometry)});root.removeFromParent();}for(const g of geoms)g.dispose();for(const m of Object.values(mts))m.dispose();for(const t of Object.values(maps))t.dispose();}
  return {update,frame:()=>rect,dispose,get steeringWheelRadians(){return ring.rotation.z},state:()=>({steeringWheelRads:ring.rotation.z,rackRads:vehicle.gear?.steerRack??0,ratio:STEERING_RATIO,speedKmh:speed,rpm,speedNeedleRads:needles[1].rotation.z,tachNeedleRads:needles[0].rotation.z})};
 }

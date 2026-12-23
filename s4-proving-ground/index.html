@@ -4,6 +4,8 @@
   <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
     <symbol id="i-mark" viewBox="0 0 28 24"><path stroke="none" fill="currentColor" d="M1 14 15 1h7L8 14zM1 23l12-12h7L8 23zm17-1 9-9v9z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-inspect" viewBox="0 0 24 24"><circle cx="10.1" cy="10.1" r="6.4"/><path d="m15 15 6 6M7.3 10.1h5.6m-2.8-2.8v5.6"/></symbol>
+    <symbol id="i-setup" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="8.5" cy="18" r="2.5"/></symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.6 9.5A8 8 0 1 1 5 16m-.5-11v5h5"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.6"/></symbol>
@@ -18,14 +20,14 @@
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 5c5.5 0 8 3.2 8 7s-2.5 7-8 7V5zM8.5 7 3 8.5m5.5 2L3 12m5.5 1L3 14.5m5.5 2L3 18"/></symbol><symbol id="i-hazard" viewBox="0 0 24 24"><path d="m12 4 9 15H3zM12 9v4m0 2v.2"/></symbol><symbol id="i-environment" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.1"/><path d="M8 3V1.8M3.3 4.1l-1-.9M2.2 8H1M11.5 4l1-1m1.6 16H5a3.3 3.3 0 0 1-.2-6.6A5 5 0 0 1 14 12a3.6 3.6 0 1 1 1 7z"/></symbol></defs></svg>
 <canvas id="game" tabindex="-1" aria-label="S4 test track. Drag to look around."></canvas><div class="edge" aria-hidden="true"></div>
 <aside class="card intro" id="welcome" aria-label="Choose a test">
- <div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> PALISADE</b><span class="code">S4 / R3</span></div>
+ <div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> PALISADE</b><span class="code">S4 / R4</span></div>
  <div class="title-row"><div class="wordmark">S4<span>/</span></div><div class="title-detail"><h1>PROVING<br>GROUND</h1></div></div>
  <div class="card-body"><div class="spec-strip"><span>Sedan</span><i></i><span id="spec-mass">Soft body</span><i></i><span id="spec-nodes">Frame</span></div>
  <div class="chapter"><span>Test bay</span><b id="intro-series">01 / 04</b></div><div class="scenario-tabs" aria-label="Test bay"><button type="button" data-sc="0" aria-pressed="true">Barrier</button><button type="button" data-sc="1" aria-pressed="false">Suspension</button><button type="button" data-sc="2" aria-pressed="false">Free drive</button><button type="button" data-sc="3" aria-pressed="false">Glass</button></div>
 <div class="runup-row" data-runup-row><span>Run-up</span><div class="runup-options" role="group" aria-label="Distance to barrier"><button type="button" data-run="0">13 m</button><button type="button" data-run="1" aria-pressed="true">54 m</button><button type="button" data-run="2">90 m</button></div></div>
 <div class="runup-row pad-row" data-pad-row hidden><span>Start lane</span><div class="runup-options pad-options" role="group" aria-label="Physical starting lane"><button type="button" data-pad="0" aria-pressed="true">Dry</button><button type="button" data-pad="1">Wet</button><button type="button" data-pad="2">Gravel</button><button type="button" data-pad="3">Grass</button></div></div>
 <div class="runup-row" data-glass-row hidden><span>Impact</span><div class="runup-options" role="group" aria-label="Glass test target"><button type="button" data-glass-test="0" aria-pressed="true">Windshield</button><button type="button" data-glass-test="1">Side window</button></div></div>
- <p class="brief" id="scenario-brief">Drive into the barrier.</p><button id="start" type="button" class="go" disabled><span id="start-label">Loading…</span><svg><use href="#i-arrow"/></svg></button>
+ <p class="brief" id="scenario-brief">Drive into the barrier.</p><button type="button" class="garage-entry" aria-haspopup="dialog" aria-controls="garage-sheet" data-garage-open id="welcome-garage"><svg class="garage-icon"><use href="#i-setup"/></svg><span><b>Vehicle setup</b><small data-garage-summary>FWD · Touring · Road</small></span><i data-garage-swatch aria-hidden="true"></i><svg class="garage-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><button id="start" type="button" class="go" disabled><span id="start-label">Loading…</span><svg><use href="#i-arrow"/></svg></button>
  <div class="start-hint hint-pc"><b>WASD</b> drive <i></i><b>C</b> camera <i></i> drag to look</div>
  <div class="start-hint hint-touch">Steer on the left <i></i> hold brake to reverse</div></div></aside>
 <main id="hud" aria-label="Driving instruments">
@@ -35,16 +37,13 @@
  <section id="widget-damage" class="hud-widget"><div id="instrument-damage" class="instrument-host" aria-label="Vehicle damage diagram"></div></section>
  <section id="widget-status" class="hud-widget"><div class="status-feed" id="status-feed" role="status" aria-live="polite" data-empty="true">
  <div class="app-heading">Status feed</div><ol id="status-lines"></ol></div></section>
- <section id="widget-test" class="hud-widget status-slab"><div class="status-head"><b class="live-dot"></b><span id="scenario-name">Barrier</span><strong id="scenario-code">01 / 04</strong></div>
- <div class="surface-readout" id="surface-readout" title="Surface under the vehicle"><i aria-hidden="true"></i><span id="surface-label">Dry asphalt</span></div>
- <div class="damage-line"><span title="Permanently deformed or broken members">Damage</span><b id="damage-value">0%</b><i></i><span>Lost</span><b id="lost-value">0</b></div>
- <button id="crush-row" type="button" class="crush-readout" aria-label="Inspect front crush" title="Current front structure shortening (F). May change when loaded." hidden><span>Front crush</span><b id="nose-crush">0 cm</b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.1" cy="10.1" r="6.4"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></button>
- <div class="damage-track"><i id="damage-fill"></i></div><div class="wire-legend" id="wire-note" hidden><span><i></i> Frame</span><span><i></i> Permanent strain</span><span id="wire-reference" hidden><i class="ref-dash"></i> Original nose</span><div class="wire-stats"><span>Yielded</span><b id="bent-count">0</b><span>Broken</span><b id="break-count">0</b></div></div></section>
+
  </div>
  <nav class="tool-rail" aria-label="Driving tools"><div class="tool-row">
  <button class="tool" id="widgets-btn" aria-label="Widgets" title="Widgets"><svg><use href="#i-grid"/></svg></button>
  <button class="tool" id="reset-btn" aria-label="Repair car" title="Repair (R)"><svg><use href="#i-reset"/></svg></button>
  <button class="tool" id="camera-btn" aria-label="Switch camera" title="Camera (C)"><svg><use href="#i-camera"/></svg></button>
+ <button class="tool" id="inspect-btn" type="button" aria-label="Inspect car" aria-pressed="false" title="Inspect car (F)"><svg><use href="#i-inspect"/></svg></button>
  <button class="tool" id="pause-btn" aria-label="Pause" title="Pause (Esc)"><svg><use href="#i-pause"/></svg></button></div><div class="tool-row modes">
  <button class="chip" type="button" id="lights-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="lights-pop" title="Lights"><svg><use href="#i-lamp"/></svg><span>Lights</span><i class="sig-dot" aria-hidden="true"></i></button><button class="chip" id="slow-btn" aria-label="Slow motion" aria-pressed="false" title="Slow motion (T)"><svg><use href="#i-slow"/></svg><span id="slow-label">Slow</span></button>
  <button class="chip" id="wire-btn" aria-label="Frame" aria-pressed="false" title="Show frame (X)"><svg><use href="#i-wire"/></svg><span>Frame</span></button></div>
@@ -63,15 +62,41 @@
  <button id="throttle" type="button" class="pedal throttle" aria-label="Throttle"><i class="ribs"></i><span class="pedal-copy"><strong id="gas-label">Gas</strong><small id="gas-hint">forward</small></span></button></div></div></div>
 </main>
 <section id="pause-sheet" class="veil" hidden><div class="card dialog" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
-<div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> PALISADE</b><span class="code">S4 / R3</span></div><div class="card-body"><h2 id="pause-heading">Paused<span>.</span></h2>
+<div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> PALISADE</b><span class="code">S4 / R4</span></div><div class="card-body"><h2 id="pause-heading">Paused<span>.</span></h2>
 <div class="scenario-tabs" aria-label="Test bay"><button type="button" data-sc="0" aria-pressed="true">Barrier</button><button type="button" data-sc="1" aria-pressed="false">Suspension</button><button type="button" data-sc="2" aria-pressed="false">Free drive</button><button type="button" data-sc="3" aria-pressed="false">Glass</button></div>
 <div class="runup-row" data-runup-row><span>Run-up</span><div class="runup-options" role="group" aria-label="Distance to barrier"><button type="button" data-run="0">13 m</button><button type="button" data-run="1" aria-pressed="true">54 m</button><button type="button" data-run="2">90 m</button></div></div>
 <div class="runup-row pad-row" data-pad-row hidden><span>Start lane</span><div class="runup-options pad-options" role="group" aria-label="Physical starting lane"><button type="button" data-pad="0" aria-pressed="true">Dry</button><button type="button" data-pad="1">Wet</button><button type="button" data-pad="2">Gravel</button><button type="button" data-pad="3">Grass</button></div></div>
 <div class="runup-row" data-glass-row hidden><span>Impact</span><div class="runup-options" role="group" aria-label="Glass test target"><button type="button" data-glass-test="0" aria-pressed="true">Windshield</button><button type="button" data-glass-test="1">Side window</button></div></div>
+<button type="button" class="garage-entry" aria-haspopup="dialog" aria-controls="garage-sheet" data-garage-open id="menu-garage"><svg class="garage-icon"><use href="#i-setup"/></svg><span><b>Vehicle setup</b><small data-garage-summary>FWD · Touring · Road</small></span><i data-garage-swatch aria-hidden="true"></i><svg class="garage-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 <div class="guide guide-pc"><p><b>W / ↑</b><span>Throttle</span></p><p><b>S / ↓</b><span>Brake; hold to reverse</span></p><p><b>A D / ← →</b><span>Steer</span></p><p><b>Space</b><span>Handbrake</span></p><p><b>C / drag</b><span>Camera / look</span></p><p><b>X / T</b><span>Frame / slow motion</span></p><p><b>F / R</b><span>Inspect / repair</span></p><p><b>L / N</b><span>Lights / dusk</span></p><p><b>&lt; &gt; /</b><span>Turn signals / hazards</span></p><p><b>Esc</b><span>Resume</span></p></div>
 <div class="guide guide-touch"><p><b>Wheel</b><span>Slide sideways to steer</span></p><p><b>Brake</b><span>Hold to reverse</span></p><p><b>Pedals</b><span>Slide down to ease off</span></p><p><b>Swipe</b><span>Look around</span></p></div>
 <div class="tech-facts"><span id="fact-mass">— kg</span><i></i><span id="fact-nodes">— nodes</span><i></i><span id="fact-beams">— beams</span></div>
 <button id="resume-btn" class="go" type="button">Resume<svg><use href="#i-arrow"/></svg></button><div class="pause-aux"><button id="menu-widgets" class="soundbtn" type="button"><svg><use href="#i-grid"/></svg>Widgets</button><button id="environment-btn" class="soundbtn" type="button" aria-controls="environment-panel" aria-expanded="false"><svg><use href="#i-environment"/></svg>Environment</button><button id="mute-btn" class="soundbtn" type="button"><svg><use id="sound-icon" href="#i-sound"/></svg><span id="sound-label">Mute</span></button></div></div></div></section>
+<dialog id="garage-sheet" class="garage-sheet" aria-labelledby="garage-title">
+ <header class="garage-head"><div class="garage-titles"><div class="garage-kicker"><svg aria-hidden="true"><use href="#i-mark"/></svg> PALISADE <i></i> VEHICLE SETUP</div><h2 id="garage-title">S4 <span>Sedan</span></h2></div><button id="garage-close" type="button" aria-label="Cancel vehicle setup" title="Cancel"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+ <div class="garage-scroll"><div class="garage-stage">
+ <svg class="garage-profile" viewBox="0 0 440 150" role="img" aria-label="S4 side profile and driven axles">
+ <defs>
+ <pattern id="g-grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="#98b9ad" stroke-opacity=".16" stroke-width=".6"/></pattern>
+ <linearGradient id="g-glazing" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#98afb2"/><stop offset="1" stop-color="#374a52"/></linearGradient>
+ <g id="g-wheel"><circle r="19" fill="#121a1e" stroke="#596768" stroke-width="1"/><circle r="11.5" fill="#89958d" stroke="#313e3f" stroke-width="2"/><circle r="8" fill="#344748"/><path d="m0-7.5 0 4m7-1.6-3.5 2m4 5-4-1.5m.9 6.7L2 3.8m-6.4 4L-2 3.8m-6-4 4 .5" fill="none" stroke="#bdc9bc" stroke-width="2.4"/><circle r="2.5" fill="#a2aaa0"/></g>
+ </defs>
+ <rect x="0" y="0" width="440" height="150" fill="url(#g-grid)"/>
+ <path d="M20 111h400m-363 3h330" fill="none" stroke="#8ba097" stroke-opacity=".4" stroke-width="1"/>
+ <path d="m46 89 2-17 11-7 54-5 41-24q8-5 22-6l57-1q23 1 36 11l29 18 38 3 35 6 8 8 1 17-9 5-22 2-2-8q-2-15-17-16-15-1-20 11l-2 13-174 1-3-10q-2-14-17-15-18-1-21 17l-1 6-37-2-12-5z" fill="var(--garage-paint,#528689)" stroke="#101c20" stroke-width="2.3" stroke-linejoin="round"/>
+ <path d="m124 59 34-21q7-4 17-4l58-.5q13 0 22 5l32 20z" fill="url(#g-glazing)" stroke="#1c2a2d" stroke-width="2.5"/>
+ <path d="m190 33-.8 27m52-25 8 24" fill="none" stroke="#263639" stroke-width="3.3"/>
+ <path d="m52 74 61-4 18-9 153-.5 23 5 56 5M49 85l47 2m36 .5 177-.8m42-.9 26-2" stroke="#dcebe1" stroke-opacity=".42" stroke-width="1.4" fill="none"/>
+ <path d="m153 61-4 2-1 22 6 9h43l4-34m1 0-3 34h54l17-18 2-15" stroke="#182a2c" stroke-opacity=".72" stroke-width="1.1" fill="none"/>
+ <path d="m194 67-8 .2m69 0-8 .2" stroke="#c7d5c9" stroke-width="2" fill="none"/><path d="m146 60-7 2 2 4 9-1 1-4z" fill="#384345"/>
+ <path d="m48 73 16-2-1 7-16 1z" fill="#f3d9a8"/><path d="m371 71 7 4 1 6-11-2z" fill="#e88369"/><path d="m49 90 44 2m40 3 175-.5m43-1.5 26-2" stroke="#2b3739" stroke-width="3.1" fill="none"/>
+ <use href="#g-wheel" x="114" y="91"/><use href="#g-wheel" x="329" y="91"/>
+ <g class="garage-axle g-front" transform="translate(114 91)"><circle r="21.5"/><path d="M0 22v13h10"/><text x="15" y="38">FRONT</text></g>
+ <g class="garage-axle g-rear" transform="translate(329 91)"><circle r="21.5"/><path d="M0 22v13h-10"/><text x="-15" y="38" text-anchor="end">REAR</text></g>
+ </svg>
+ </div><div class="garage-settings" id="garage-options"></div></div>
+ <footer class="garage-footer"><button id="garage-cancel" class="garage-back" type="button">Cancel</button><button id="garage-spawn" class="go" type="button"><span id="garage-action">Spawn sedan</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></footer>
+</dialog>
 <section id="environment-panel" hidden></section>
 <section id="widget-panel" class="catalog-shade" hidden><div class="catalog" role="dialog" aria-modal="true" aria-labelledby="catalog-title"><div class="catalog-head"><h2 id="catalog-title">Widgets</h2><button id="catalog-done" type="button" aria-label="Close widgets">Done</button></div>
 <div id="widget-list" class="catalog-list"></div><div class="catalog-size"><span><b id="widget-picked">Digital speed</b><small>Width</small></span><button type="button" id="widget-minus" aria-label="Make selected widget smaller">−</button><output id="widget-size-value">130 px</output><button type="button" id="widget-plus" aria-label="Make selected widget larger">+</button></div>

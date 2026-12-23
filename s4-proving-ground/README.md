@@ -2,9 +2,17 @@
 
 [**Drive the S4**](https://s4-proving-ground.leonid-farm.workers.dev/) · [Download the static game](release/s4-static.zip) · [SHA-256](release/s4-static.zip.sha256)
 
-One original, front-wheel-drive sedan in a closed-course browser simulator. The body, detachable assemblies, suspension and pneumatic tyres carry forces through moving masses. Metal can fold and retain its shape without a panel falling off. No login, third-party runtime assets, or paid service is required to play.
+One original sedan, three drivetrains and four test bays in a closed-course browser simulator. The body, detachable assemblies, suspension and pneumatic tyres carry forces through moving masses. Metal can fold and retain its shape without a panel falling off. No login, third-party runtime assets, or paid service is required to play.
 
-![S4 at the proving ground](docs/s4-preview.jpg)
+![The S4 in Vermilion, in the actual game](docs/s4-r4-paint.jpg)
+
+### Choose your S4
+
+Open **Vehicle setup** before spawning or from **Pause**. Pick front-, rear- or all-wheel drive; a 1.8 L touring, 2.4 L sport or 2.0 L turbo engine; road or drift tyres; and one of six body colours. **Spawn** applies the whole build. Opening the garage or cancelling a draft leaves the current car alone. Repair keeps the chosen setup; the last accepted build is saved in this browser.
+
+![Vehicle setup: a turbo AWD sedan on drift tyres](docs/s4-garage.jpg)
+
+The choices are not skins on a fixed car. FWD/RWD send torque only to the selected axle; AWD splits it 45% front / 55% rear with both axles intact. The engines have separate torque curves and shift points. The drift package retains front grip and uses a higher-pressure, lower-grip rear pair. Paint follows the physical body panels, even after they detach.
 
 ### Drive
 
@@ -16,7 +24,7 @@ One original, front-wheel-drive sedan in a closed-course browser simulator. The 
 | Driver / hood / chase | C | Camera |
 | Look | Drag | Swipe outside the controls |
 | Repair / pause | R / Esc | Repair / Pause |
-| Inspect / show structure | F / X | Tap Front crush / Frame |
+| Inspect / show structure | F / X | Inspect (magnifier) / Frame |
 | Lights / dusk | L / N | Lights menu |
 | Left / right / hazard | < / > / / (comma, period, slash keys) | Lights menu |
 
@@ -31,7 +39,7 @@ The second pedal first brakes forward travel, then engages reverse if held near 
 - **Free drive:** start on dry asphalt, wet asphalt, gravel or grass. Cross the boundary to change grip; the road under each tyre determines it.
 - **Glass:** drive straight at an instrumented swing head. The windshield can keep its star around the point of contact. The side-window lane lets you see tempered glazing crack, granulate and leave an opening. Other windows respond to their own loads, not a global crash effect.
 
-Open **Widgets** to show, hide or resize the analog speed/RPM cluster, compact digital speed, top-down damage map, test data and status feed. **Arrange** moves the boxes. Layouts are saved in this browser, with separate spaces for desktop and both phone orientations.
+Open **Widgets** to show, hide or resize the analog speed/RPM cluster, compact digital speed, top-down damage map and status feed. **Arrange** moves the boxes. Layouts are saved in this browser, with separate spaces for desktop and both phone orientations.
 
 **Pause → Environment** changes time of day, the position and colour of the sun, shadows, fog and the car’s actual gravity. Try a Moon-like 0.15× Earth setting on the ramp, or switch to night and compare dipped and high beams. A day takes three minutes if you turn on the accelerated clock; pause stops it.
 
@@ -41,14 +49,14 @@ Open **Widgets** to show, hide or resize the analog speed/RPM cluster, compact d
 
 ### What is simulated
 
-* 1,350 kg; 376 mass points, 1,214 structural links, 70 shape-retaining folds and 320 additional tyre links. The 960 Hz solver and 120 Hz driving ticks are independent of display refresh. Rendering interpolates real point positions; it never pushes display positions back into the solver.
+* 1,350 kg, including the moving wheels and tyres. The body uses deforming mass points and structural links; separate fold constraints retain permanent creases. The 960 Hz solver and 120 Hz driving ticks are independent of display refresh. Rendering interpolates real point positions; it never pushes display positions back into the solver.
 * Six independently monitored windows. Bonded laminated glass and tempered glass fail differently. The falling granules are a bounded visual approximation, not individually simulated shards.
-* The mild frontal fixture at 30.2 km/h retains roughly 14.5 cm of permanent front compression while the hood and bumper stay attached. In the 40 km/h braking fixture the measured distances to 1 km/h were 7.6 m dry, 11.0 m wet, 12.4 m gravel and 19.5 m grass. These describe this game, not a validated production vehicle.
+* Physical panel and chassis surfaces can react against each other, even after an assembly separates. A detached hood falling onto the roof now lands on the car instead of passing through to the ground. This is a node-on-panel approximation, not collision detection for every decorative polygon.
 * Sound is generated locally: four-cylinder combustion, intake, road, tyres, loose parts and metal/glass impacts. The browser unlocks Web Audio on the Start gesture. Pausing or hiding the game mutes every bus.
 
-This is an independent simulation, **not a BeamNG.drive port**. There is no source or art from that game. The track does not include other vehicles, fully general deformable self-collision, soft soil, hydroplaning, ABS/ESC or validation against a real sedan. Weak devices can fall behind real time; touch-emulated Chromium is not a benchmark of any particular phone.
+This is an independent simulation, **not a BeamNG.drive port**. There is no source or art from that game. The track does not include other vehicles, exhaustive self-collision of every mesh/fold, soft soil, hydroplaning, ABS/ESC or validation against a real sedan. Weak devices can fall behind real time; touch-emulated Chromium is not a benchmark of any particular phone.
 
-[Physics / official references](docs/PHYSICS.md) · [Handling and frame pacing](docs/ROAD-TESTS.md) · [Body attachment and crush](docs/SHELL-TESTS.md) · [Rendered damage](docs/VISUAL.md) · [Vehicle validation](docs/VALIDATION.md) · [Glazing tests](docs/GLASS-TESTS.md)
+[Garage, contact and attachment tests](docs/R4.md) · [Physics / official references](docs/PHYSICS.md) · [Handling and frame pacing](docs/ROAD-TESTS.md) · [Body attachment and crush](docs/SHELL-TESTS.md) · [Rendered damage](docs/VISUAL.md) · [Vehicle validation](docs/VALIDATION.md) · [Glazing tests](docs/GLASS-TESTS.md)
 
 ### Build and test
 

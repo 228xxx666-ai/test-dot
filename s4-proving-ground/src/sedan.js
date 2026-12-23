@@ -15,6 +15,15 @@ const C={body:0x356d98,edge:0x427da4,shade:0x244d74,deep:0x1d3a50,inner:0x273945
  cloth:0x78838a,steel:0xa3afb1,chrome:0xc9d2cf,darkmetal:0x5d6a71,red:0xbf2739,
  redOn:0xfb3d48,amber:0xe7953e,ivory:0xeee9d7,glass:0xb8d3d9,white:0xd9e4e0};
 const COLOR=new Map();function rgb(col){if(!COLOR.has(col))COLOR.set(col,new T.Color(col));return COLOR.get(col)}
+const coatPalette=[C.body,C.edge,C.shade,C.deep],coatRole=new Map(coatPalette.map((c,i)=>[c,i]));
+const bindKey=(part,x,y,z)=>part+':'+Math.round(x*1e5)+','+Math.round(y*1e5)+','+Math.round(z*1e5);
+function coatColors(hex){
+ const base=new T.Color(hex);
+ if(base.getHex()===C.body)return coatPalette.map(c=>rgb(c)); // exact original Lagoon finish
+ const Y=c=>.2126*c.r+.7152*c.g+.0722*c.b,bodyY=Y(rgb(C.body));
+ return coatPalette.map(c=>{const y=Y(rgb(c)),swatch=base.clone();
+  return y<=bodyY?swatch.multiplyScalar(y/bodyY):swatch.lerp(rgb(0xffffff),(y-bodyY)/(1-bodyY));});
+}
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 function interp(tab,z){if(z<=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++)if(z<=tab[i][0]){
  const f=(z-tab[i-1][0])/(tab[i][0]-tab[i-1][0]);return tab[i-1][1]*(1-f)+tab[i][1]*f;}return tab.at(-1)[1]}
@@ -63,9 +72,9 @@ function mkMat(){
 }
 // Geometry construction is all local to createSedan; no external model or textures.
 class Builder{
- constructor(){this.b={};this.state=[];this.panes={}}
- buf(mat){return this.b[mat]??=( {p:[],c:[],parts:[],ix:[]} )}
- vertex(b,part,col,v){const k=b.parts.length,cc=rgb(col);b.p.push(v[0],v[1],v[2]);b.c.push(cc.r,cc.g,cc.b);b.parts.push(part);return k}
+ constructor(){this.b={};this.state=[];this.panes={};this.supports=new Map()}
+ buf(mat){return this.b[mat]??={p:[],c:[],parts:[],ix:[],paintRoles:mat==='paint'?[]:null}}
+ vertex(b,part,col,v){const k=b.parts.length,cc=rgb(col);b.p.push(v[0],v[1],v[2]);b.c.push(cc.r,cc.g,cc.b);b.parts.push(part);if(b.paintRoles)b.paintRoles.push(coatRole.get(col));return k}
  face(part,mat,col,vs){const b=this.buf(mat);const index=vs.map(v=>this.vertex(b,part,col,v));for(let i=1;i<index.length-1;i++)b.ix.push(index[0],index[i],index[i+1])}
  grid(part,mat,col,rows,flip=false){if(!rows.length)return;const b=this.buf(mat),base=b.parts.length,n=rows[0].length;
   rows.forEach(row=>row.forEach(v=>this.vertex(b,part,col,v)));
@@ -213,7 +222,7 @@ function makeShell(B){
    return[t*w,belt(z)+.032+hump,z]
   }));
   B.grid(part,'paint',P,rows);
-  const underside=rows.map(row=>row.map(([x,y,z])=>[x,y-.027,z]));B.grid(part,'trim',C.deep,underside,true);
+  const underside=rows.map(row=>row.map(([x,y,z])=>[x,y-.027,z]));B.grid(part,'paint',C.deep,underside,true);
   if(!back){
    // Folded, painted leading edge closes the bonnet above the lamps and upper grille.
    const lip=rows[0].map(([x,y,z])=>[x,.737+.005*(1-(x/.72)**2),-2.139+.012*(Math.abs(x)/.72)**3]);
@@ -238,11 +247,24 @@ function makeCabin(B){
   B.line('chassis','paint',C.edge,zs.map(z=>[s*rx(z),ry(z)-.056,z]),.014);
   const F=s<0?'doorFL':'doorFR',R=s<0?'doorRL':'doorRR',Q=s<0?'fenderRL':'fenderRR';
   // A- and C-pillars bridge the lower belt to the arched roof edge, without filling the windows.
-  B.grid('chassis','paint',C.body,[
+  // The presswork and the moulded cabin-facing trim are two sides of one A-post.
+  // Every trim point uses the corresponding outer panel's *same* node weights
+  // and surviving cluster, so a folded post cannot leave its liner across the door.
+  const stations=[
    [[s*.800,.884,-.860],[s*.814,.906,-.778]],
    [[s*.713,1.127,-.617],[s*.728,1.132,-.538]],
-   [[s*.597,1.355,-.320],[s*.636,1.369,-.232]]
-  ]);
+   [[s*.597,1.355,-.320],[s*.636,1.369,-.232]]];
+  const post=[],liner=[],widths=[0,.17,.50,.83,1];
+  for(let i=0;i<5;i++){
+   const j=i<2?0:1,t=i/2-j,ends=[0,1].map(k=>mix3(stations[j][k],stations[j+1][k],t));
+   const face=widths.map(v=>mix3(ends[0],ends[1],v));post.push(face);
+   liner.push(face.map((p,k)=>{const depth=[.002,.021,.027,.019,.002][k],edge=widths[k]-.5;
+    const q=[p[0]-s*depth,p[1]-.004,p[2]-.004*edge];
+    B.supports.set(bindKey('chassis',...q),p);return q;}));
+  }
+  B.grid('chassis','paint',C.body,post);
+  B.grid('chassis','trim',0x737a74,liner,true);
+  for(const k of [0,widths.length-1])B.grid('chassis','trim',C.seam,post.map((r,j)=>[r[k],liner[j][k]]));
   B.grid(Q,'paint',C.body,[
    [[s*.614,1.358,.709],[s*.595,1.342,.839]],
    [[s*.693,1.165,.912],[s*.663,1.182,1.060]],
@@ -290,6 +312,13 @@ function makeCabin(B){
   }
  }
  win(true);win(false);
+ // Scuttle, screen seal and wipers all move with the cowl, not the rigid
+ // instruments/column. A dented firewall cannot leave a full-width floating shelf.
+ const cuts=[-1,-.94,-.77,-.45,0,.45,.77,.94,1];
+ B.grid('chassis','trim',0x293539,cuts.map(x=>[[x*.782,.859,-.707],[x*.785,.880+.010*(1-x*x),-.751],
+  [x*.790,.901+.023*(1-x*x),-.799-.018*(1-x*x)],[x*.791,.908+.022*(1-x*x),-.833-.019*(1-x*x)],
+  [x*.790,.901+.020*(1-x*x),-.864-.018*(1-x*x)],[x*.773,.879,-.903]]));
+
  // parcel deck and padded interior, visible through real glazing and after a door detaches.
  B.box('chassis','trim',C.plastic,[0,.884,1.128],[1.41,.067,.40]);
  B.box('chassis','trim',C.seam,[0,.937,1.248],[.267,.038,.058]);
@@ -558,7 +587,7 @@ function bindSkin(B,sim,group,mats){
   if(parts.has(key))return parts.get(key);
   const ids=(sim.parts?.[key]?.nodes||N.flatMap((n,i)=>n.part===key?[i]:[])).map(mapNode);
   if(ids.length<1)throw Error('Missing physical body for '+key);
-  const part={key,ids,edges:[],folds:[],clusters:[],prevBreakKey:-1,hasBreak:false};
+  const part={key,ids,edges:[],folds:[],clusters:[],prevBreakKey:-1,hasBreak:false,wrinkleScale:key.endsWith('Bumper')?.38:1};
   parts.set(key,part);return part
  };
  for(const b of Object.values(B.b))for(const pn of new Set(b.parts))need(pn);
@@ -692,9 +721,10 @@ function bindSkin(B,sim,group,mats){
   cs.sort((a,b)=>b.rank-a.rank);return cs.slice(0,10)
  }
  function bind(pn,x,y,z){
-  const ky=pn+':'+Math.round(x*1e5)+','+Math.round(y*1e5)+','+Math.round(z*1e5);
+  const ky=bindKey(pn,x,y,z);
   if(restP.has(ky))return restP.get(ky);
-  const part=parts.get(pn),neighbors=part.ids.map(i=>{const n=N[i];return [i,(x-n.rx)**2+(y-n.ry)**2+(z-n.rz)**2]})
+  const support=B.supports.get(ky),sx=support?support[0]:x,sy=support?support[1]:y,sz=support?support[2]:z;
+  const part=parts.get(pn),neighbors=part.ids.map(i=>{const n=N[i];return [i,(sx-n.rx)**2+(sy-n.ry)**2+(sz-n.rz)**2]})
     .sort((a,b)=>a[1]-b[1]).slice(0,6);
   const soft=.00008,band=neighbors.at(-1)[1]*1.07+.0001,idx=[],w=[];let total=0;
   for(const [i,d] of neighbors){const k=Math.max(.004,1-d/band)**2/((d+soft)**1.30);idx.push(i);w.push(k);total+=k}
@@ -703,10 +733,11 @@ function bindSkin(B,sim,group,mats){
   points.push({part,primary:idx[0],idx,w,ox:x,oy:y,oz:z,dx:x-drx,dy:y-dry,dz:z-drz,normal,links,x,y,z});
   restP.set(ky,id);return id
  }
- const names=[...parts.keys()];
+ const names=[...parts.keys()];let coatAttribute,coatRoles,basecoatVertex,currentPaint=rgb(C.body).clone();
  for(const [name,b] of Object.entries(B.b)){
   const g=new T.BufferGeometry(),pos=new T.Float32BufferAttribute(b.p,3).setUsage(T.DynamicDrawUsage);
   g.setAttribute('position',pos);g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));g.setIndex(b.ix);
+  if(b.paintRoles){coatAttribute=g.attributes.color;coatRoles=Uint8Array.from(b.paintRoles);basecoatVertex=coatRoles.indexOf(0);}
   if(name==='plate'){const uv=[];for(let i=0;i<b.parts.length;i++){const front=b.parts[i]==='frontBumper';uv.push(.5+(front?-1:1)*b.p[i*3]/.429,.5+(b.p[i*3+1]-(front?.433:.705))/.092)}g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));}
   g.index.setUsage(T.DynamicDrawUsage);g.computeVertexNormals();g.attributes.normal.setUsage(T.DynamicDrawUsage);
   const mesh=new T.Mesh(g,mats[name]);mesh.name='live node skin / '+name;
@@ -753,7 +784,9 @@ function bindSkin(B,sim,group,mats){
      if(isSplit){const s=l.f.q||l.f.b;if(clustersAt[s.a]!==c||clustersAt[s.b]!==c||l.f.q&&clustersAt[s.c]!==c)continue;}
      const val=l.f.H*l.k;pos=Math.max(pos,val);neg=Math.min(neg,val)
     }
-    h=pos+neg;
+    // On flexible bumper skins retain all nodal movement and soften only this
+    // inferred between-support wrinkle; avoid a second layer of tiny creases.
+    h=(pos+neg)*p.part.wrinkleScale;
    }
    dx+=h*p.normal[0];dy+=h*p.normal[1];dz+=h*p.normal[2];
    p.x=x+re[0]*dx+re[3]*dy+re[6]*dz;
@@ -795,7 +828,13 @@ function bindSkin(B,sim,group,mats){
    a=grid[j*K+i],b=grid[j*K+i+1],c=grid[(j+1)*K+i],d=grid[(j+1)*K+i+1],p=(1-x)*(1-y),q=x*(1-y),r=(1-x)*y,t=x*y;
   return out.set(a.x*p+b.x*q+c.x*r+d.x*t,a.y*p+b.y*q+c.y*r+d.y*t,a.z*p+b.z*q+c.z*r+d.z*t);
  }
- const cabinAnchors=[];return {update,anchor:(...args)=>{const a=anchor(...args);cabinAnchors.push(a);return a},updateCabinFrame:()=>update(cabinAnchors),samplePane,vertices:points.length,frames:parts.size}
+ function setPaint(hex){
+  const next=new T.Color(hex);if(next.equals(currentPaint))return;
+  currentPaint.copy(next);const swatches=coatColors(next);
+  for(let i=0;i<coatRoles.length;i++){const c=swatches[coatRoles[i]];coatAttribute.setXYZ(i,c.r,c.g,c.b);}
+  coatAttribute.needsUpdate=true;
+ }
+ const cabinAnchors=[];return {update,setPaint,get paintHex(){return '#'+new T.Color().fromBufferAttribute(coatAttribute,basecoatVertex).getHexString()},anchor:(...args)=>{const a=anchor(...args);cabinAnchors.push(a);return a},updateCabinFrame:()=>update(cabinAnchors),samplePane,vertices:points.length,frames:parts.size}
 }
 function staticMesh(b,mats,parent,label){
  for(const [key,a] of Object.entries(b.b)){
@@ -952,5 +991,5 @@ export function createSedan(scene,vehicle){
   for(const g of gs)g.dispose();for(const m of ms){m.map?.dispose();m.dispose()}
  }
  setWire(false);update();
- return {update,setWire,dispose,group:solid,cockpitFrame:cockpit.frame,cockpitState:cockpit.state,get steeringWheelRadians(){return cockpit.steeringWheelRadians},glassView,lightsView,skinVertices:skin.vertices,skinFrames:skin.frames}
+ return {update,setWire,setPaint:skin.setPaint,get paintHex(){return skin.paintHex},dispose,group:solid,cockpitFrame:cockpit.frame,cockpitState:cockpit.state,get steeringWheelRadians(){return cockpit.steeringWheelRadians},glassView,lightsView,skinVertices:skin.vertices,skinFrames:skin.frames}
 }
