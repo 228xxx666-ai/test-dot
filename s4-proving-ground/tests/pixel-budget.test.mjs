@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createPixelBudget} from '../src/pixel-budget.js';
+test('CPU, tab or missing GPU timing cannot reduce image detail',()=>{for(const t of [null,NaN,4,12]){const b=createPixelBudget(true);for(let i=0;i<200;i++)b.sample(t,115);assert.equal(b.scale,1);}});
+test('confirmed persistent GPU stalls can reduce pixels; GPU headroom restores them',()=>{const b=createPixelBudget(true);for(let i=0;i<180;i++)b.sample(52,65);assert.ok(Math.abs(b.scale-.65)<1e-8);for(let i=0;i<220;i++)b.sample(8,15);assert.equal(b.scale,1);});
+
+test('native launch resolution is fixed by default, also when the GPU is busy',()=>{const b=createPixelBudget();assert.equal(b.adaptive,false);for(let i=0;i<240;i++)b.sample(513,560);assert.equal(b.scale,1);assert.equal(b.gpuMs,null);b.setAdaptive(true);for(let i=0;i<120;i++)b.sample(80,100);assert.ok(b.scale<1);b.setAdaptive(false);assert.equal(b.scale,1);assert.equal(b.gpuMs,null);for(let i=0;i<240;i++)b.sample(513,560);assert.equal(b.scale,1);});

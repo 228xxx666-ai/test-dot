@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 base=Path(__file__).resolve().parents[1]
 dist=base/'dist'
 files={p.relative_to(dist).as_posix():p for p in dist.rglob('*') if p.is_file()}
-assets={p for p in files if re.fullmatch(r'assets/s4-[0-9A-Z]{8}\.(css|js)',p)}
+assets={p for p in files if re.fullmatch(r'assets/s4-(?:[0-9A-Z]{8}|[a-f0-9]{20})\.(css|js)',p)}
 assert len(assets)==2 and {p.split('.')[-1] for p in assets}=={'js','css'},assets
 assert set(files)==assets|{'index.html','favicon.svg','_headers','THREE-LICENSE.txt'},set(files)
 assert all('/'+f in files['index.html'].read_text() for f in assets)

@@ -1,0 +1,17 @@
+{
+  "profile": "portrait",
+  "viewport": [
+    360,
+    740
+  ],
+  "browser": "Chromium / SwiftShader, emulated touch",
+  "passed": true,
+  "firstCars": [
+    1,
+    2
+  ],
+  "recreated": 3,
+  "actualSpawnOffsetMetres": 0.0,
+  "errors": [],
+  "scope": "Visible UI controls; no FPS measurement or physical Android device."
+}

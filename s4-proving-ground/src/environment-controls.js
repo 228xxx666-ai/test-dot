@@ -15,7 +15,7 @@ export function createEnvironmentControls(actions={}){
  const host=document.getElementById('environment-panel'),trigger=document.getElementById('environment-btn');
  if(!host||!trigger)throw Error('Missing Environment UI host or Pause menu button');
  const sheet=document.getElementById('pause-sheet');let opened=false,savedInert=false;
- let value={hour:13.5,fog:0,gravity:1,auto:false},atEnd=false;
+ let value={hour:13.5,fog:0,gravity:1,auto:false,adaptive:false},atEnd=false;
  host.setAttribute('role','dialog');host.setAttribute('aria-modal','true');host.setAttribute('aria-labelledby','env-title');
  trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls',host.id);trigger.setAttribute('aria-expanded','false');
  host.innerHTML='<header class="env-head"><h2 id="env-title">Environment</h2><button class="env-back" id="env-back" type="button"><svg aria-hidden="true" viewBox="0 0 15 15"><path d="m8 3-4.5 4.5L8 12M4 7.5h8"/></svg>Back</button></header>'+
@@ -23,24 +23,26 @@ export function createEnvironmentControls(actions={}){
  '<div class="env-presets" role="group" aria-label="Time presets">'+presets.map(([n,h,icon])=>'<button type="button" data-env-preset="'+n.toLowerCase()+'" aria-label="'+n+'" aria-pressed="false"><svg viewBox="0 0 20 16" aria-hidden="true">'+icon+'</svg>'+n+'</button>').join('')+'</div>'+
  '<label class="env-clock" for="env-auto"><span>Run clock</span><span class="env-rate">3 min / day</span><input id="env-auto" type="checkbox" role="switch"></label>'+
  range('fog','Fog',0,1,.01)+range('gravity','Gravity',.1,2,.05)+
+ '<label class="env-clock" for="env-adaptive"><span>Adaptive resolution</span><span class="env-rate">GPU only</span><input id="env-adaptive" type="checkbox" role="switch"></label>'+
  '<button class="env-defaults" id="env-reset" type="button">Reset to defaults</button></div>';
- const find=k=>host.querySelector('#env-'+k),hour=find('time'),fog=find('fog'),gravity=find('gravity'),auto=find('auto'),back=find('back'),reset=find('reset');
+ const find=k=>host.querySelector('#env-'+k),hour=find('time'),fog=find('fog'),gravity=find('gravity'),auto=find('auto'),adaptive=find('adaptive'),back=find('back'),reset=find('reset');
  const P=[...host.querySelectorAll('[data-env-preset]')],outputs={time:find('time-value'),fog:find('fog-value'),gravity:find('gravity-value')};
  function out(o,content){if(o.textContent!==content)o.textContent=content;}
  function input(el,v,display){if(Math.abs(+el.value-v)>.0005)el.value=String(v);let pct=(v-(+el.min))/(+el.max-(+el.min));el.style.setProperty('--at',(clamp(pct,0,1)*100).toFixed(1)+'%');if(el.getAttribute('aria-valuetext')!==display)el.setAttribute('aria-valuetext',display);}
  function refresh(){if(!opened)return;const h=(+value.hour+24)%24,f=clamp(+value.fog||0,0,1),g=clamp(+value.gravity||1,.1,2);
   if(h>.06&&h<23.99)atEnd=false;
   const tm=clockText(h),fm=Math.round(f*100)+'%',gm=(Math.abs(g-1)<.001?'Earth · ':'')+g.toFixed(2)+' g';
-  input(hour,atEnd&&h<.06?24:h,tm);input(fog,f,fm);input(gravity,g,gm);out(outputs.time,tm);out(outputs.fog,fm);out(outputs.gravity,gm);auto.checked=!!value.auto;
+  input(hour,atEnd&&h<.06?24:h,tm);input(fog,f,fm);input(gravity,g,gm);out(outputs.time,tm);out(outputs.fog,fm);out(outputs.gravity,gm);auto.checked=!!value.auto;adaptive.checked=!!value.adaptive;
   P.forEach((b,i)=>{const a=minutesOf(h),s=minutesOf(presets[i][1]);const yes=(a===s?'true':'false');if(b.getAttribute('aria-pressed')!==yes)b.setAttribute('aria-pressed',yes);});
  }
  function set(p){value={...value,...p};refresh();actions.environment?.(p);}
  function open(){if(opened)return;opened=true;host.hidden=false;trigger.setAttribute('aria-expanded','true');document.documentElement.dataset.environment='open';if(sheet){savedInert=sheet.inert;sheet.inert=true;}refresh();hour.focus({preventScroll:true});}
  function close(){if(!opened)return;opened=false;host.hidden=true;trigger.setAttribute('aria-expanded','false');delete document.documentElement.dataset.environment;if(sheet)sheet.inert=savedInert;if(trigger.isConnected&&!trigger.closest('[hidden]'))trigger.focus({preventScroll:true});}
- function update(s={}){if(s.environment){const en=s.environment;for(const k of ['hour','fog','gravity'])if(Number.isFinite(en[k]))value[k]=en[k];if('auto'in en)value.auto=!!en.auto;}
+ function update(s={}){if('adaptiveResolution' in s)value.adaptive=!!s.adaptiveResolution;if(s.environment){const en=s.environment;for(const k of ['hour','fog','gravity'])if(Number.isFinite(en[k]))value[k]=en[k];if('auto'in en)value.auto=!!en.auto;}
   if(opened&&s.paused===false){close();return;}refresh();}
  trigger.addEventListener('click',open);back.addEventListener('click',close);
  for(const [el,key] of [[hour,'hour'],[fog,'fog'],[gravity,'gravity']])el.addEventListener('input',()=>{let x=+el.value;if(el===hour){atEnd=x>=24;x=atEnd?0:x;}set({[key]:x});});
+ adaptive.addEventListener('change',()=>{value.adaptive=adaptive.checked;actions.adaptiveResolution?.(adaptive.checked);});
  auto.addEventListener('change',()=>set({auto:auto.checked}));P.forEach((b,i)=>b.addEventListener('click',()=>{atEnd=false;set({hour:presets[i][1]});}));
  reset.addEventListener('click',()=>{atEnd=false;actions.environmentReset?.();});
  host.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;

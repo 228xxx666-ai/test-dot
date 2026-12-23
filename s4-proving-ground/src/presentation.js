@@ -12,13 +12,34 @@ function basis(out,a,b,k){mix(out.right,a.right,b.right,k);mix(out.forward,a.for
 function basisShell(){return {right:v(1,0,0),up:v(0,1,0),forward:v(0,0,-1)};}
 function poseShell(){return {...basisShell(),...v(),velocity:v()};}
 function snapshot(s,p){copy(s,p);copy(s.velocity,p.velocity);for(const a of axes)copy(s[a],p[a]);}
+// Never make a hot solver object a JavaScript prototype: a display wrapper
+// per point used to give 462 physically identical masses 462 different maps
+// in V8. The 960 Hz solver then paid for megamorphic reads throughout a run.
+// Sibling views now share one accessor table per kind. Only interpolated DOFs
+// are owned by a view; dynamic damage state, links and telemetry stay live.
+const source=Symbol('physical source');
+function reader(owned) {
+ // Dynamically installed diagnostics can appear *after* a view is created.
+ // Only unknown fields take this fallback; all hot fields have shared getters.
+ const late=new Proxy({},{get(_t,key,receiver){return key===source?undefined:receiver[source]?.[key];}});
+ const proto=Object.create(late),known=new Set(owned);
+ return function viewOf(item) {
+  for(const key of Object.keys(item))if(!known.has(key)){
+   known.add(key);Object.defineProperty(proto,key,{enumerable:true,get(){return this[source][key];}});
+  }
+  const view=Object.create(proto);Object.defineProperty(view,source,{value:item});return view;
+ };
+}
+const nodeView=reader(['x','y','z']),wheelView=reader([...axes,'angle','center','links']),
+ linkView=reader(['a','b']),simView=reader(['nodes','runningGear','pose']),
+ gearView=reader(['wheels',...values]),carView=reader(['sim','gear','clock','pose']);
 export function createPresentation(car){
- const N=car.sim.nodes,cache=new Float64Array(3*N.length),V=N.map(n=>Object.assign(Object.create(n),v(n.x,n.y,n.z)));
+ const N=car.sim.nodes,cache=new Float64Array(3*N.length),V=N.map(n=>Object.assign(nodeView(n),v(n.x,n.y,n.z)));
  const byNode=new Map(N.map((n,i)=>[n,V[i]])),srcW=car.gear.wheels||[],oldW=srcW.map(()=>({...basisShell(),angle:0}));
- const viewW=srcW.map(w=>Object.assign(Object.create(w),basisShell(),{center:V[w.hub],angle:w.angle,links:(w.links||[]).map(l=>({...l,a:byNode.get(l.a),b:byNode.get(l.b)}))}));
- const sim=Object.create(car.sim),gear=Object.create(car.gear),oldGear={},oldPose=poseShell(),render=poseShell();
+ const viewW=srcW.map(w=>Object.assign(wheelView(w),basisShell(),{center:V[w.hub],angle:w.angle,links:(w.links||[]).map(l=>Object.assign(linkView(l),{a:byNode.get(l.a),b:byNode.get(l.b)}))}));
+ const sim=simView(car.sim),gear=gearView(car.gear),oldGear={},oldPose=poseShell(),render=poseShell();
  Object.defineProperties(sim,{nodes:{value:V},pose:{value:()=>render},runningGear:{value:gear}});Object.defineProperty(gear,'wheels',{value:viewW});
- const view=Object.create(car);Object.defineProperties(view,{sim:{value:sim},gear:{value:gear},pose:{value:()=>render},clock:{get:()=>displayClock}});
+ const view=carView(car);Object.defineProperties(view,{sim:{value:sim},gear:{value:gear},pose:{value:()=>render},clock:{get:()=>displayClock}});
  let lastClock=0,displayClock=0,alpha=1;
  function beforeStep(){
   for(let i=0,j=0;i<N.length;i++){const n=N[i];cache[j++]=n.x;cache[j++]=n.y;cache[j++]=n.z;}

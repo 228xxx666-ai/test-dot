@@ -2,9 +2,21 @@
 
 [**Drive the S4**](https://s4-proving-ground.leonid-farm.workers.dev/) · [Download the static game](release/s4-static.zip) · [SHA-256](release/s4-static.zip.sha256) · [Source & reproducible tests](release/s4-source.zip)
 
-One original sedan, three drivetrains and four test bays in a closed-course browser simulator. The body, detachable assemblies, suspension and pneumatic tyres carry forces through moving masses. Metal can fold and retain its shape without a panel falling off. No login, third-party runtime assets, or paid service is required to play.
+A free-drive soft-body sandbox. Put up to four independently configured S4 sedans on the same closed course, switch between them, and compare what an impact actually did. The body, detachable assemblies, suspension and pneumatic tyres carry forces through moving masses. Metal can fold and retain its shape without a panel falling off. No login, third-party runtime assets, or paid service is required to play.
 
 ![The S4 in Vermilion, in the actual game](docs/s4-r4-paint.jpg)
+
+### R6: sandbox and damaged-run performance
+
+Start driving immediately, or set up your first car on the welcome screen. **Free flight** (**V**) leaves the car in the world. Fly to a clear patch and point in the direction the new car should face: **Spawn here** puts it on the ground directly below you. A red footprint means the car would overlap another vehicle or an obstacle. **Setup** (**B**) offers real drivetrains, engine curves, tyres and paint before placement. The old station and run-up selectors are gone; all areas are still physically connected.
+
+Use **Fleet** (**G**) to compare setups and measured damage side by side, drive a particular car or confirm its removal. **J** cycles cars. Switching does not fix a wreck, forget its setup, halt a moving car, or reset the world. Remove all the cars and you can still fly around and spawn again. The fleet is local to the current session, not multiplayer; reloading the page creates a new session.
+
+Free flight: **WASD** or **arrows** move across the ground, **E/Q** move up/down and **Shift** moves faster. Drag to look. Phones have a round movement stick, separate height buttons, and a free camera swipe area. The spawn marker always follows the observer, not the mouse cursor.
+
+[Performance protocol, measurements and remaining limits](docs/R6.md) · [phone: free flight](docs/s4-r6-flight.jpg) · [phone: comparing two cars](docs/s4-r6-fleet.jpg). Optional on-device [FPS meter](https://s4-proving-ground.leonid-farm.workers.dev/?fps=1) is entirely local.
+
+The initial display resolution is fixed by default, including after impacts. For a GPU-limited device you may opt into **Pause → Environment → Adaptive resolution**. Turning it off immediately restores the initial resolution.
 
 ### R5: why the original crash cell felt too hard
 
@@ -14,7 +26,7 @@ Press **X** (on a phone, **Frame**) to hide the bodywork and inspect the actual 
 
 ### Choose your S4
 
-Open **Vehicle setup** before spawning or from **Pause**. Pick front-, rear- or all-wheel drive; a 1.8 L touring, 2.4 L sport or 2.0 L turbo engine; road or drift tyres; and one of six body colours. **Spawn** applies the whole build. Opening the garage or cancelling a draft leaves the current car alone. Repair keeps the chosen setup; the last accepted build is saved in this browser.
+Open **Setup** before entering the sandbox or while flying. The pause menu can also save a preset for the next car. Pick front-, rear- or all-wheel drive; a 1.8 L touring, 2.4 L sport or 2.0 L turbo engine; road or drift tyres; and one of six body colours. **Spawn** in flight adds a separate vehicle; **Save setup** keeps the draft for later. Opening the garage or cancelling a draft leaves the current car alone. Repair keeps the chosen setup; the last accepted build is saved in this browser.
 
 ![Vehicle setup: a turbo AWD sedan on drift tyres](docs/s4-garage.jpg)
 
@@ -40,7 +52,7 @@ The second pedal first brakes forward travel, then engages reverse if held near 
 
 ### Four bays
 
-- **Barrier:** acceleration starts from rest. Try 13 m, reverse clear of the wall and inspect the deformation. Repeat from 90 m. The dashed frame is the original geometry; front crush is the change in distance between physical front and firewall stations.
+- **Barrier:** acceleration starts from rest. Fly to a short or long run-up of your own choosing, spawn facing the barrier, and inspect the deformation after impact. The dashed frame is the original geometry; front crush is the change in distance between physical front and firewall stations.
 - **Suspension:** drive the alternating ripples and the ramp. No animation sets the wheel travel.
 - **Free drive:** start on dry asphalt, wet asphalt, gravel or grass. Cross the boundary to change grip; the road under each tyre determines it.
 - **Glass:** drive straight at an instrumented swing head. The windshield can keep its star around the point of contact. The side-window lane lets you see tempered glazing crack, granulate and leave an opening. Other windows respond to their own loads, not a global crash effect.
@@ -60,7 +72,7 @@ Open **Widgets** to show, hide or resize the analog speed/RPM cluster, compact d
 * Physical panel and chassis surfaces can react against each other, even after an assembly separates. A detached hood falling onto the roof now lands on the car instead of passing through to the ground. This is a node-on-panel approximation, not collision detection for every decorative polygon.
 * Sound is generated locally: four-cylinder combustion, intake, road, tyres, loose parts and metal/glass impacts. The browser unlocks Web Audio on the Start gesture. Pausing or hiding the game mutes every bus.
 
-This is an independent simulation, **not a BeamNG.drive port**. There is no source or art from that game. The track does not include other vehicles, exhaustive self-collision of every mesh/fold, soft soil, hydroplaning, ABS/ESC or validation against a real sedan. Weak devices can fall behind real time; touch-emulated Chromium is not a benchmark of any particular phone.
+This is an independent simulation, **not a BeamNG.drive port**. There is no source or art from that game. This version simulates contact between fleet cars using their physical mass points and structural surfaces, not every decorative polygon. It does not include AI traffic, exhaustive self-collision of every mesh/fold, soft soil, hydroplaning, ABS/ESC or validation against a real sedan. Weak devices can fall behind real time; touch-emulated Chromium is not a benchmark of any particular phone.
 
 [Garage, contact and attachment tests](docs/R4.md) · [Physics / official references](docs/PHYSICS.md) · [Handling and frame pacing](docs/ROAD-TESTS.md) · [Body attachment and crush](docs/SHELL-TESTS.md) · [Rendered damage](docs/VISUAL.md) · [Vehicle validation](docs/VALIDATION.md) · [Glazing tests](docs/GLASS-TESTS.md)
 
@@ -85,11 +97,8 @@ Browser checks exercise the actual compiled game through keys and independent to
 ~~~sh
 python -m pip install playwright pillow numpy
 python -m playwright install chromium
-python tests/desktop-smoke.py --local
-python tests/mobile-smoke.py portrait landscape
-python tests/crash-tour.py --local
-python tests/glazing-lanes.py
-python tests/widget-smoke.py
-python tests/lights-tour.py
-python tests/environment-tour.py desktop phone
+python tests/r6-sandbox-browser.py desktop portrait landscape
 ~~~
+
+Earlier R4/R5 browser tours that explicitly select a numbered station are archived historical protocols for those releases; the R6 entry test navigates the sandbox itself. The physical unit and lab fixtures still address the exact same locations directly.
+

@@ -1,0 +1,545 @@
+{
+  "viewport": [
+    1040,
+    686
+  ],
+  "touch": false,
+  "errors": [],
+  "milestones": [
+    {
+      "event": "initial car",
+      "frames": 29,
+      "activeId": 1,
+      "spectator": false,
+      "fleet": [
+        {
+          "id": 1,
+          "config": {
+            "drive": "fwd",
+            "engine": "touring",
+            "tyres": "road",
+            "color": "lagoon"
+          },
+          "speedKmh": 0.010079486239798454,
+          "damagePct": 0,
+          "frontCrushCm": 0,
+          "brokenBeams": 0,
+          "detached": 0,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": -0.0004881913280127644,
+          "y": -0.02982302234158278,
+          "z": 53.00301428121859
+        }
+      ],
+      "flight": {
+        "active": false,
+        "x": 0,
+        "y": 4,
+        "z": 55,
+        "yaw": 0,
+        "pitch": -0.16
+      },
+      "spawnPose": {
+        "x": 0,
+        "y": 0,
+        "z": 55,
+        "yaw": 0
+      },
+      "resources": {
+        "geometries": 116,
+        "textures": 30,
+        "programs": 28
+      },
+      "x": -0.0002685904438856599,
+      "y": -0.031131944460363426,
+      "z": 53.0031570059652,
+      "broken": 0,
+      "plastified": 0,
+      "physicsClock": 1.0083333333333333
+    },
+    {
+      "event": "real impact in original",
+      "frames": 88,
+      "activeId": 1,
+      "spectator": false,
+      "fleet": [
+        {
+          "id": 1,
+          "config": {
+            "drive": "fwd",
+            "engine": "touring",
+            "tyres": "road",
+            "color": "lagoon"
+          },
+          "speedKmh": 8.496735947600655,
+          "damagePct": 35.129461161651506,
+          "frontCrushCm": 72.6542642960633,
+          "brokenBeams": 48,
+          "detached": 2,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": -0.03540323301753511,
+          "y": 0.06992774892271374,
+          "z": -0.894334441372838
+        }
+      ],
+      "flight": {
+        "active": false,
+        "x": 0,
+        "y": 4,
+        "z": 55,
+        "yaw": 0,
+        "pitch": -0.16
+      },
+      "spawnPose": {
+        "x": 0,
+        "y": 0,
+        "z": 55,
+        "yaw": 0
+      },
+      "resources": {
+        "geometries": 122,
+        "textures": 33,
+        "programs": 30
+      },
+      "x": 0.10479508088947158,
+      "y": 0.024528975914498583,
+      "z": -0.4752682111677911,
+      "broken": 48,
+      "plastified": 457,
+      "physicsClock": 7.483333333333333
+    },
+    {
+      "event": "moved spectator",
+      "frames": 107,
+      "activeId": 1,
+      "spectator": true,
+      "fleet": [
+        {
+          "id": 1,
+          "config": {
+            "drive": "fwd",
+            "engine": "touring",
+            "tyres": "road",
+            "color": "lagoon"
+          },
+          "speedKmh": 4.543474414380888,
+          "damagePct": 35.549335199440165,
+          "frontCrushCm": 76.2955643889719,
+          "brokenBeams": 48,
+          "detached": 2,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": 0.6885271313453165,
+          "y": -0.07943899510418309,
+          "z": 2.1000933728507536
+        }
+      ],
+      "flight": {
+        "active": true,
+        "x": 11.298656771738697,
+        "y": 2.4336910731312624,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842,
+        "pitch": -0.2588666978434729
+      },
+      "spawnPose": {
+        "x": 11.298656771738697,
+        "y": 0,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842
+      },
+      "resources": {
+        "geometries": 126,
+        "textures": 33,
+        "programs": 32
+      },
+      "x": 0.7470935230935886,
+      "y": -0.07981439946871635,
+      "z": 2.434265628810215,
+      "broken": 48,
+      "plastified": 460,
+      "physicsClock": 9.458333333333334
+    },
+    {
+      "event": "second physical car",
+      "frames": 124,
+      "activeId": 2,
+      "spectator": false,
+      "fleet": [
+        {
+          "id": 1,
+          "config": {
+            "drive": "fwd",
+            "engine": "touring",
+            "tyres": "road",
+            "color": "lagoon"
+          },
+          "speedKmh": 1.7731933765503316,
+          "damagePct": 35.549335199440165,
+          "frontCrushCm": 76.38522746241915,
+          "brokenBeams": 48,
+          "detached": 2,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": 1.0344431222481596,
+          "y": -0.08147616508861655,
+          "z": 3.6942293899133367
+        },
+        {
+          "id": 2,
+          "config": {
+            "drive": "awd",
+            "engine": "turbo",
+            "tyres": "drift",
+            "color": "vermilion"
+          },
+          "speedKmh": 0.051266384366803544,
+          "damagePct": 0,
+          "frontCrushCm": 0,
+          "brokenBeams": 0,
+          "detached": 0,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": 11.299459264113368,
+          "y": -0.0446402790772245,
+          "z": 5.348005902705341
+        }
+      ],
+      "flight": {
+        "active": false,
+        "x": 11.298656771738697,
+        "y": 2.4336910731312624,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842,
+        "pitch": -0.2588666978434729
+      },
+      "spawnPose": {
+        "x": 11.298656771738697,
+        "y": 0,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842
+      },
+      "resources": {
+        "geometries": 205,
+        "textures": 37,
+        "programs": 30
+      },
+      "x": 11.298648354629604,
+      "y": -0.024937730296461263,
+      "z": 5.345435596887588,
+      "broken": 0,
+      "plastified": 0,
+      "physicsClock": 0.5416666666666666
+    },
+    {
+      "event": "switched, original preserved",
+      "frames": 152,
+      "activeId": 1,
+      "spectator": false,
+      "fleet": [
+        {
+          "id": 1,
+          "config": {
+            "drive": "fwd",
+            "engine": "touring",
+            "tyres": "road",
+            "color": "lagoon"
+          },
+          "speedKmh": 0.18226664839589904,
+          "damagePct": 35.549335199440165,
+          "frontCrushCm": 76.50506850621585,
+          "brokenBeams": 48,
+          "detached": 2,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": 1.0382372099464703,
+          "y": -0.07709145042354543,
+          "z": 3.720765553676047
+        },
+        {
+          "id": 2,
+          "config": {
+            "drive": "awd",
+            "engine": "turbo",
+            "tyres": "drift",
+            "color": "vermilion"
+          },
+          "speedKmh": 0.00271242115691135,
+          "damagePct": 0,
+          "frontCrushCm": 0,
+          "brokenBeams": 0,
+          "detached": 0,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": 11.298478261565979,
+          "y": -0.027232858119217884,
+          "z": 5.345642048771264
+        }
+      ],
+      "flight": {
+        "active": false,
+        "x": 11.298656771738697,
+        "y": 2.4336910731312624,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842,
+        "pitch": -0.2588666978434729
+      },
+      "spawnPose": {
+        "x": 11.298656771738697,
+        "y": 0,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842
+      },
+      "resources": {
+        "geometries": 205,
+        "textures": 37,
+        "programs": 30
+      },
+      "x": 1.0382372099464703,
+      "y": -0.07709145042354543,
+      "z": 3.720765553676047,
+      "broken": 48,
+      "plastified": 460,
+      "physicsClock": 14.6
+    },
+    {
+      "event": "second removed",
+      "frames": 165,
+      "activeId": 1,
+      "spectator": false,
+      "fleet": [
+        {
+          "id": 1,
+          "config": {
+            "drive": "fwd",
+            "engine": "touring",
+            "tyres": "road",
+            "color": "lagoon"
+          },
+          "speedKmh": 0.1657280632741498,
+          "damagePct": 35.549335199440165,
+          "frontCrushCm": 76.5517556114976,
+          "brokenBeams": 48,
+          "detached": 2,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": 1.038290167802057,
+          "y": -0.07802639458252275,
+          "z": 3.71882233944137
+        }
+      ],
+      "flight": {
+        "active": false,
+        "x": 11.298656771738697,
+        "y": 2.4336910731312624,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842,
+        "pitch": -0.2588666978434729
+      },
+      "spawnPose": {
+        "x": 11.298656771738697,
+        "y": 0,
+        "z": 5.346690964123543,
+        "yaw": 0.09949674109178842
+      },
+      "resources": {
+        "geometries": 123,
+        "textures": 33,
+        "programs": 30
+      },
+      "x": 1.0386025616054926,
+      "y": -0.0776590236789171,
+      "z": 3.7187770233838076,
+      "broken": 48,
+      "plastified": 460,
+      "physicsClock": 16.083333333333332
+    },
+    {
+      "event": "empty world",
+      "frames": 178,
+      "activeId": null,
+      "spectator": true,
+      "fleet": [],
+      "flight": {
+        "active": true,
+        "x": 1.033064201025742,
+        "y": 2.3424548477618385,
+        "z": 10.172873796582701,
+        "yaw": -0.0010660557073850782,
+        "pitch": -0.2459965535545981
+      },
+      "spawnPose": {
+        "x": 1.033064201025742,
+        "y": 0,
+        "z": 10.172873796582701,
+        "yaw": -0.0010660557073850782
+      },
+      "resources": {
+        "geometries": 37,
+        "textures": 29,
+        "programs": 16
+      },
+      "x": null,
+      "y": null,
+      "z": null,
+      "broken": null,
+      "plastified": null,
+      "physicsClock": null
+    },
+    {
+      "event": "spawned after removing last",
+      "frames": 186,
+      "activeId": 3,
+      "spectator": false,
+      "fleet": [
+        {
+          "id": 3,
+          "config": {
+            "drive": "awd",
+            "engine": "turbo",
+            "tyres": "drift",
+            "color": "vermilion"
+          },
+          "speedKmh": 0.05765020512045284,
+          "damagePct": 0,
+          "frontCrushCm": 0,
+          "brokenBeams": 0,
+          "detached": 0,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": 1.0334999660317232,
+          "y": -0.039089071768087735,
+          "z": 10.173458689956947
+        }
+      ],
+      "flight": {
+        "active": false,
+        "x": 1.033064201025742,
+        "y": 2.3424548477618385,
+        "z": 10.172873796582701,
+        "yaw": -0.0010660557073850782,
+        "pitch": -0.2459965535545981
+      },
+      "spawnPose": {
+        "x": 1.033064201025742,
+        "y": 0,
+        "z": 10.172873796582701,
+        "yaw": -0.0010660557073850782
+      },
+      "resources": {
+        "geometries": 119,
+        "textures": 33,
+        "programs": 27
+      },
+      "x": 1.0328681566297084,
+      "y": -0.020447555842127443,
+      "z": 10.171144178523424,
+      "broken": 0,
+      "plastified": 0,
+      "physicsClock": 0.6416666666666666
+    },
+    {
+      "event": "three additional release/recreate cycles in same WebGL renderer",
+      "frames": 250,
+      "activeId": 6,
+      "spectator": false,
+      "fleet": [
+        {
+          "id": 6,
+          "config": {
+            "drive": "awd",
+            "engine": "turbo",
+            "tyres": "drift",
+            "color": "vermilion"
+          },
+          "speedKmh": 0.03843021402274822,
+          "damagePct": 0,
+          "frontCrushCm": 0,
+          "brokenBeams": 0,
+          "detached": 0,
+          "massKg": 1350.0000000000032,
+          "sleeping": false,
+          "x": -7.093956967966406,
+          "y": -0.020348799896707185,
+          "z": 27.38596849224673
+        }
+      ],
+      "flight": {
+        "active": false,
+        "x": -7.0946456352333085,
+        "y": 2.3926923510453038,
+        "z": 27.38763895873774,
+        "yaw": -0.661031129523691,
+        "pitch": -0.24601732597273882
+      },
+      "spawnPose": {
+        "x": -7.0946456352333085,
+        "y": 0,
+        "z": 27.38763895873774,
+        "yaw": -0.661031129523691
+      },
+      "resources": {
+        "geometries": 122,
+        "textures": 34,
+        "programs": 28
+      },
+      "x": -7.094603937298429,
+      "y": -0.02899606102494805,
+      "z": 27.38697154745018,
+      "broken": 0,
+      "plastified": 0,
+      "physicsClock": 0.9249999999999999
+    }
+  ],
+  "backend": "Chromium / SwiftShader; phone is a touch viewport, not physical hardware",
+  "repeatedLifecycle": {
+    "empty": [
+      {
+        "geometries": 37,
+        "textures": 29,
+        "programs": 16
+      },
+      {
+        "geometries": 37,
+        "textures": 29,
+        "programs": 16
+      },
+      {
+        "geometries": 37,
+        "textures": 29,
+        "programs": 16
+      }
+    ],
+    "oneIntact": [
+      {
+        "geometries": 119,
+        "textures": 33,
+        "programs": 27
+      },
+      {
+        "geometries": 119,
+        "textures": 33,
+        "programs": 27
+      },
+      {
+        "geometries": 122,
+        "textures": 34,
+        "programs": 28
+      }
+    ],
+    "pairedGeometryGains": [
+      82,
+      82,
+      85
+    ],
+    "pairedGeometryReleases": [
+      82,
+      82
+    ],
+    "scope": "Natural moving viewpoints: at least 70 actual vehicle geometries were returned every measured cycle. Strict per-object disposal and stable post-warmup counts are checked by r6-browser-resources.py."
+  },
+  "passed": true,
+  "testedArtifactJS_SHA256": "8b85db9c1795be4dde5697f22ea2767a97af07d0f635c400bb2fb7539c2e3ec3"
+}

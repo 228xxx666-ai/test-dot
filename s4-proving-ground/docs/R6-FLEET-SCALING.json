@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "node": "v24.24.0",
+  "scope": "headless physics only, no renderer, separate lanes, 120 Hz controls/960 Hz material",
+  "results": [
+    {
+      "cars": 1,
+      "inactiveScenario": "parked",
+      "ticks": 360,
+      "simSeconds": 3,
+      "cpuMsPerSimS": 179.166,
+      "wallMsPerSimS": 291.13583133333333,
+      "p50TickMs": 1.3942140000001473,
+      "p95TickMs": 7.1842139999998835,
+      "carClockDeltas": [
+        3.0000000000000004
+      ],
+      "sleeping": 0,
+      "peerImpulses": 0
+    },
+    {
+      "cars": 2,
+      "inactiveScenario": "parked",
+      "ticks": 360,
+      "simSeconds": 3,
+      "cpuMsPerSimS": 231.871,
+      "wallMsPerSimS": 328.3912629999998,
+      "p50TickMs": 1.9474960000006831,
+      "p95TickMs": 6.161752999999408,
+      "carClockDeltas": [
+        3.0000000000000004,
+        0
+      ],
+      "sleeping": 1,
+      "peerImpulses": 0
+    },
+    {
+      "cars": 4,
+      "inactiveScenario": "parked",
+      "ticks": 360,
+      "simSeconds": 3,
+      "cpuMsPerSimS": 221.60133333333334,
+      "wallMsPerSimS": 329.33921733333347,
+      "p50TickMs": 1.909921000000395,
+      "p95TickMs": 8.782110000000102,
+      "carClockDeltas": [
+        3.0000000000000004,
+        0,
+        0,
+        0
+      ],
+      "sleeping": 3,
+      "peerImpulses": 0
+    },
+    {
+      "cars": 2,
+      "inactiveScenario": "coasting",
+      "ticks": 360,
+      "simSeconds": 3,
+      "cpuMsPerSimS": 522.0683333333334,
+      "wallMsPerSimS": 679.3289510000001,
+      "p50TickMs": 4.41326300000037,
+      "p95TickMs": 14.706952000000456,
+      "carClockDeltas": [
+        3.0000000000000004,
+        3
+      ],
+      "sleeping": 0,
+      "peerImpulses": 0
+    },
+    {
+      "cars": 4,
+      "inactiveScenario": "coasting",
+      "ticks": 360,
+      "simSeconds": 3,
+      "cpuMsPerSimS": 1070.152,
+      "wallMsPerSimS": 1511.7867916666667,
+      "p50TickMs": 9.570723000000726,
+      "p95TickMs": 28.203647999998793,
+      "carClockDeltas": [
+        3.0000000000000004,
+        3,
+        3,
+        3
+      ],
+      "sleeping": 0,
+      "peerImpulses": 0
+    }
+  ]
+}

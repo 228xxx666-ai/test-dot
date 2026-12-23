@@ -115,7 +115,7 @@ export function createPhysicsDebug(scene,car,model){
  back.onclick=()=>{if(ids.length){num.value=ids[(ids.indexOf(+num.value)+ids.length-1)%ids.length];changed();}};
  next.onclick=()=>{if(ids.length){num.value=ids[(ids.indexOf(+num.value)+1)%ids.length];changed();}};
  num.onchange=changed;debug.addEventListener('keydown',evt=>{if(evt.target===num||evt.target.tagName==='SELECT'){evt.stopPropagation();if(evt.key==='Enter'){evt.target.blur();changed();}}});
- panel();listKinds();return {set(on){if(!!on===active)return;active=!!on;if(active){car.physicsEnergyBaseline?.();document.documentElement.dataset.physicsDebug='on';}else{sim.energy?.stop?.();delete document.documentElement.dataset.physicsDebug;}
+ let disposed=false;panel();listKinds();return {dispose(){if(disposed)return;disposed=true;if(active){sim.energy?.stop?.();delete document.documentElement.dataset.physicsDebug;active=false;}view.dispose();debug.remove();snap=null;},set(on){if(!!on===active)return;active=!!on;if(active){car.physicsEnergyBaseline?.();document.documentElement.dataset.physicsDebug='on';}else{sim.energy?.stop?.();delete document.documentElement.dataset.physicsDebug;}
    debug.hidden=!active;view.set(active);if(active)refresh(performance.now(),true);},refresh,get active(){return active;},inspect(){if(!active)return {active:false,solidHidden:!model.group.visible};
   return {active:true,solidHidden:!model.group.visible,expanded,tab:tabBox.value,pick:pick&&{...pick},view:{...view.stats},sample:structuredClone(snap)};}};
 }

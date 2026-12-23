@@ -1,0 +1,1464 @@
+{
+  "R5": {
+    "chromium": "158.0.8127.0",
+    "graphicsBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": "800 × 500 CSS px, DPR1 requested, identical R5 dynamic quality/camera/driver shell",
+    "testBundleSHA256": "f82f05010e79247a0a62ab9482065904bdf47c4e844b4e4cc4af41eba4ceaaa4",
+    "actualRenderedFrames": 509,
+    "nonGameRafExcluded": 10,
+    "navigationCount": 1,
+    "wallDurationSec": 123.041,
+    "all": {
+      "framesWithPriorTimestamp": 508,
+      "sampledWallS": 122.956,
+      "actualFPS": 4.132,
+      "intervalP50ms": 236.0,
+      "intervalP95ms": 319.3,
+      "worstIntervalMs": 616.4,
+      "callbackP50ms": 228.6,
+      "callbackP95ms": 295.9,
+      "physicsP50ms": 216.9,
+      "physicsMsPerActualTick": 15.465,
+      "modelUpdateP50ms": 7.6,
+      "drawSubmitP50ms": 2.1,
+      "dprMin": 0.65,
+      "dprMax": 1,
+      "callRange": [
+        102,
+        110
+      ],
+      "triangleRange": [
+        120264,
+        120806
+      ],
+      "geometryRange": [
+        118,
+        125
+      ],
+      "textureRange": [
+        28,
+        32
+      ],
+      "JSHeapSampleRangeBytes": [
+        51934037,
+        96699314
+      ]
+    },
+    "clean": {
+      "framesWithPriorTimestamp": 24,
+      "sampledWallS": 4.496,
+      "actualFPS": 5.338,
+      "intervalP50ms": 132.5,
+      "intervalP95ms": 270.2,
+      "worstIntervalMs": 599.2,
+      "callbackP50ms": 127.5,
+      "callbackP95ms": 152.8,
+      "physicsP50ms": 116.3,
+      "physicsMsPerActualTick": 8.37,
+      "modelUpdateP50ms": 7.3,
+      "drawSubmitP50ms": 2.2,
+      "dprMin": 1,
+      "dprMax": 1,
+      "callRange": [
+        103,
+        104
+      ],
+      "triangleRange": [
+        120266,
+        120268
+      ],
+      "geometryRange": [
+        118,
+        119
+      ],
+      "textureRange": [
+        28,
+        29
+      ],
+      "JSHeapSampleRangeBytes": [
+        55504416,
+        87920628
+      ]
+    },
+    "last15s": {
+      "framesWithPriorTimestamp": 63,
+      "sampledWallS": 15.237,
+      "actualFPS": 4.135,
+      "intervalP50ms": 242.1,
+      "intervalP95ms": 275.0,
+      "worstIntervalMs": 316.1,
+      "callbackP50ms": 240.1,
+      "callbackP95ms": 280.7,
+      "physicsP50ms": 228.6,
+      "physicsMsPerActualTick": 16.527,
+      "modelUpdateP50ms": 7,
+      "drawSubmitP50ms": 2.2,
+      "dprMin": 0.65,
+      "dprMax": 0.65,
+      "callRange": [
+        105,
+        105
+      ],
+      "triangleRange": [
+        120654,
+        120654
+      ],
+      "geometryRange": [
+        125,
+        125
+      ],
+      "textureRange": [
+        32,
+        32
+      ],
+      "JSHeapSampleRangeBytes": [
+        52493746,
+        68278474
+      ]
+    },
+    "perPhase": {
+      "clean": {
+        "framesWithPriorTimestamp": 24,
+        "sampledWallS": 4.496,
+        "actualFPS": 5.338,
+        "intervalP50ms": 132.5,
+        "intervalP95ms": 270.2,
+        "worstIntervalMs": 599.2,
+        "callbackP50ms": 127.5,
+        "callbackP95ms": 152.8,
+        "physicsP50ms": 116.3,
+        "physicsMsPerActualTick": 8.37,
+        "modelUpdateP50ms": 7.3,
+        "drawSubmitP50ms": 2.2,
+        "dprMin": 1,
+        "dprMax": 1,
+        "callRange": [
+          103,
+          104
+        ],
+        "triangleRange": [
+          120266,
+          120268
+        ],
+        "geometryRange": [
+          118,
+          119
+        ],
+        "textureRange": [
+          28,
+          29
+        ],
+        "JSHeapSampleRangeBytes": [
+          55504416,
+          87920628
+        ]
+      },
+      "approach1": {
+        "framesWithPriorTimestamp": 26,
+        "sampledWallS": 8.505,
+        "actualFPS": 3.057,
+        "intervalP50ms": 248.1,
+        "intervalP95ms": 483.0,
+        "worstIntervalMs": 529.6,
+        "callbackP50ms": 138.3,
+        "callbackP95ms": 152.1,
+        "physicsP50ms": 126.2,
+        "physicsMsPerActualTick": 8.967,
+        "modelUpdateP50ms": 7.8,
+        "drawSubmitP50ms": 2.1,
+        "dprMin": 1,
+        "dprMax": 1,
+        "callRange": [
+          102,
+          104
+        ],
+        "triangleRange": [
+          120264,
+          120268
+        ],
+        "geometryRange": [
+          119,
+          119
+        ],
+        "textureRange": [
+          29,
+          29
+        ],
+        "JSHeapSampleRangeBytes": [
+          57113113,
+          90216344
+        ]
+      },
+      "after1": {
+        "framesWithPriorTimestamp": 9,
+        "sampledWallS": 2.459,
+        "actualFPS": 3.66,
+        "intervalP50ms": 242.6,
+        "intervalP95ms": 337.0,
+        "worstIntervalMs": 453.0,
+        "callbackP50ms": 239.4,
+        "callbackP95ms": 256.5,
+        "physicsP50ms": 222.2,
+        "physicsMsPerActualTick": 16.45,
+        "modelUpdateP50ms": 11,
+        "drawSubmitP50ms": 2.2,
+        "dprMin": 1,
+        "dprMax": 1,
+        "callRange": [
+          102,
+          104
+        ],
+        "triangleRange": [
+          120264,
+          120268
+        ],
+        "geometryRange": [
+          119,
+          119
+        ],
+        "textureRange": [
+          29,
+          29
+        ],
+        "JSHeapSampleRangeBytes": [
+          63073982,
+          90322565
+        ]
+      },
+      "reverse1": {
+        "framesWithPriorTimestamp": 29,
+        "sampledWallS": 6.701,
+        "actualFPS": 4.327,
+        "intervalP50ms": 235.3,
+        "intervalP95ms": 280.4,
+        "worstIntervalMs": 288.4,
+        "callbackP50ms": 235.7,
+        "callbackP95ms": 268.4,
+        "physicsP50ms": 222.3,
+        "physicsMsPerActualTick": 15.67,
+        "modelUpdateP50ms": 9.2,
+        "drawSubmitP50ms": 2.1,
+        "dprMin": 0.885,
+        "dprMax": 1,
+        "callRange": [
+          104,
+          107
+        ],
+        "triangleRange": [
+          120268,
+          120288
+        ],
+        "geometryRange": [
+          119,
+          120
+        ],
+        "textureRange": [
+          29,
+          30
+        ],
+        "JSHeapSampleRangeBytes": [
+          62438388,
+          93370831
+        ]
+      },
+      "brake1": {
+        "framesWithPriorTimestamp": 17,
+        "sampledWallS": 4.168,
+        "actualFPS": 4.079,
+        "intervalP50ms": 244.3,
+        "intervalP95ms": 264.4,
+        "worstIntervalMs": 282.4,
+        "callbackP50ms": 240.3,
+        "callbackP95ms": 262.9,
+        "physicsP50ms": 220.9,
+        "physicsMsPerActualTick": 16.391,
+        "modelUpdateP50ms": 10.6,
+        "drawSubmitP50ms": 2.3,
+        "dprMin": 0.885,
+        "dprMax": 0.885,
+        "callRange": [
+          107,
+          110
+        ],
+        "triangleRange": [
+          120296,
+          120382
+        ],
+        "geometryRange": [
+          120,
+          122
+        ],
+        "textureRange": [
+          30,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          60769657,
+          91958292
+        ]
+      },
+      "approach2": {
+        "framesWithPriorTimestamp": 37,
+        "sampledWallS": 8.742,
+        "actualFPS": 4.232,
+        "intervalP50ms": 236.0,
+        "intervalP95ms": 314.8,
+        "worstIntervalMs": 318.3,
+        "callbackP50ms": 238,
+        "callbackP95ms": 310.6,
+        "physicsP50ms": 223.1,
+        "physicsMsPerActualTick": 15.849,
+        "modelUpdateP50ms": 9.3,
+        "drawSubmitP50ms": 2.1,
+        "dprMin": 0.885,
+        "dprMax": 0.885,
+        "callRange": [
+          104,
+          110
+        ],
+        "triangleRange": [
+          120382,
+          120806
+        ],
+        "geometryRange": [
+          122,
+          125
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          61420148,
+          93403568
+        ]
+      },
+      "after2": {
+        "framesWithPriorTimestamp": 11,
+        "sampledWallS": 2.414,
+        "actualFPS": 4.557,
+        "intervalP50ms": 213.6,
+        "intervalP95ms": 248.9,
+        "worstIntervalMs": 270.5,
+        "callbackP50ms": 210.2,
+        "callbackP95ms": 240.9,
+        "physicsP50ms": 200,
+        "physicsMsPerActualTick": 14.389,
+        "modelUpdateP50ms": 6.8,
+        "drawSubmitP50ms": 1.9,
+        "dprMin": 0.77,
+        "dprMax": 0.885,
+        "callRange": [
+          106,
+          106
+        ],
+        "triangleRange": [
+          120754,
+          120806
+        ],
+        "geometryRange": [
+          125,
+          125
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          65984585,
+          94541681
+        ]
+      },
+      "reverse2": {
+        "framesWithPriorTimestamp": 150,
+        "sampledWallS": 35.766,
+        "actualFPS": 4.194,
+        "intervalP50ms": 237.2,
+        "intervalP95ms": 285.0,
+        "worstIntervalMs": 464.9,
+        "callbackP50ms": 232.5,
+        "callbackP95ms": 283.2,
+        "physicsP50ms": 220.2,
+        "physicsMsPerActualTick": 15.984,
+        "modelUpdateP50ms": 7.8,
+        "drawSubmitP50ms": 2,
+        "dprMin": 0.65,
+        "dprMax": 0.77,
+        "callRange": [
+          105,
+          107
+        ],
+        "triangleRange": [
+          120654,
+          120730
+        ],
+        "geometryRange": [
+          125,
+          125
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          63147020,
+          96259210
+        ]
+      },
+      "wreck": {
+        "framesWithPriorTimestamp": 205,
+        "sampledWallS": 49.706,
+        "actualFPS": 4.124,
+        "intervalP50ms": 234.9,
+        "intervalP95ms": 316.1,
+        "worstIntervalMs": 616.4,
+        "callbackP50ms": 233.7,
+        "callbackP95ms": 314.7,
+        "physicsP50ms": 222.9,
+        "physicsMsPerActualTick": 16.563,
+        "modelUpdateP50ms": 7,
+        "drawSubmitP50ms": 2.1,
+        "dprMin": 0.65,
+        "dprMax": 0.65,
+        "callRange": [
+          105,
+          105
+        ],
+        "triangleRange": [
+          120654,
+          120654
+        ],
+        "geometryRange": [
+          125,
+          125
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          51934037,
+          96699314
+        ]
+      }
+    },
+    "milestones": [
+      {
+        "label": "start",
+        "wallMs": 3.900000000372529,
+        "frames": 24,
+        "broken": 0,
+        "plastified": 0,
+        "frontCrushCm": 0,
+        "detached": 0,
+        "impactSerial": 0,
+        "simTimeS": 0.7083333333333334,
+        "kmh": 0.06210918361537561,
+        "x": -0.0005490269220250503,
+        "z": 12.551321274159829,
+        "dpr": 1,
+        "calls": 103,
+        "triangles": 120266,
+        "geometries": 118,
+        "textures": 28,
+        "usedJSHeapBytes": 69796660
+      },
+      {
+        "label": "clean",
+        "wallMs": 5013.300000000745,
+        "frames": 49,
+        "broken": 0,
+        "plastified": 0,
+        "frontCrushCm": 0,
+        "detached": 0,
+        "impactSerial": 0,
+        "simTimeS": 3.525,
+        "kmh": 0.007637010632485587,
+        "x": 0.00014054315943648872,
+        "z": 12.552607878168898,
+        "dpr": 1,
+        "calls": 104,
+        "triangles": 120268,
+        "geometries": 119,
+        "textures": 29,
+        "usedJSHeapBytes": 57861860
+      },
+      {
+        "label": "before contact 1",
+        "wallMs": 5016.5,
+        "frames": 49,
+        "broken": 0,
+        "plastified": 0,
+        "frontCrushCm": 0,
+        "detached": 0,
+        "impactSerial": 0,
+        "simTimeS": 3.525,
+        "kmh": 0.007637010632485587,
+        "x": 0.00014054315943648872,
+        "z": 12.552607878168898,
+        "dpr": 1,
+        "calls": 104,
+        "triangles": 120268,
+        "geometries": 119,
+        "textures": 29,
+        "usedJSHeapBytes": 58131548
+      },
+      {
+        "label": "contact 1",
+        "wallMs": 15544,
+        "frames": 83,
+        "broken": 5,
+        "plastified": 329,
+        "frontCrushCm": 26.89217366899004,
+        "detached": 0,
+        "impactSerial": 3,
+        "simTimeS": 7.433333333333334,
+        "kmh": 4.992318388588467,
+        "x": 0.008526755645711682,
+        "z": 1.2801013439496411,
+        "dpr": 1,
+        "calls": 104,
+        "triangles": 120268,
+        "geometries": 119,
+        "textures": 29,
+        "usedJSHeapBytes": 68282401
+      },
+      {
+        "label": "physically clear 1",
+        "wallMs": 26186.60000000056,
+        "frames": 128,
+        "broken": 5,
+        "plastified": 329,
+        "frontCrushCm": 26.29437217140056,
+        "detached": 0,
+        "impactSerial": 3,
+        "simTimeS": 12.608333333333333,
+        "kmh": 1.0728611486747206,
+        "x": 0.5871683554073284,
+        "z": 16.582722876177126,
+        "dpr": 0.885,
+        "calls": 110,
+        "triangles": 120382,
+        "geometries": 122,
+        "textures": 32,
+        "usedJSHeapBytes": 69890657
+      },
+      {
+        "label": "before contact 2",
+        "wallMs": 26413.60000000056,
+        "frames": 129,
+        "broken": 5,
+        "plastified": 329,
+        "frontCrushCm": 25.95254240496758,
+        "detached": 0,
+        "impactSerial": 3,
+        "simTimeS": 12.725,
+        "kmh": 0.9958304635980503,
+        "x": 0.5859671030368545,
+        "z": 16.562977797918933,
+        "dpr": 0.885,
+        "calls": 110,
+        "triangles": 120382,
+        "geometries": 122,
+        "textures": 32,
+        "usedJSHeapBytes": 64363632
+      },
+      {
+        "label": "contact 2",
+        "wallMs": 37569.5,
+        "frames": 177,
+        "broken": 19,
+        "plastified": 434,
+        "frontCrushCm": 49.97712445745475,
+        "detached": 1,
+        "impactSerial": 5,
+        "simTimeS": 18.241666666666667,
+        "kmh": 1.2842484556844225,
+        "x": 0.4087888689050633,
+        "z": 0.18940010445304672,
+        "dpr": 0.77,
+        "calls": 106,
+        "triangles": 120786,
+        "geometries": 125,
+        "textures": 32,
+        "usedJSHeapBytes": 80338265
+      },
+      {
+        "label": "wreck start",
+        "wallMs": 73778.90000000037,
+        "frames": 329,
+        "broken": 19,
+        "plastified": 434,
+        "frontCrushCm": 52.00887971643346,
+        "detached": 1,
+        "impactSerial": 5,
+        "simTimeS": 35.725,
+        "kmh": 0.007462640089648701,
+        "x": 0.41340632886008843,
+        "z": -0.33298505781061144,
+        "dpr": 0.65,
+        "calls": 105,
+        "triangles": 120654,
+        "geometries": 125,
+        "textures": 32,
+        "usedJSHeapBytes": 72854342
+      },
+      {
+        "label": "end",
+        "wallMs": 123040.20000000019,
+        "frames": 532,
+        "broken": 19,
+        "plastified": 434,
+        "frontCrushCm": 52.00656188781686,
+        "detached": 1,
+        "impactSerial": 5,
+        "simTimeS": 59.06666666666666,
+        "kmh": 0.007177093162867996,
+        "x": 0.41340108458027114,
+        "z": -0.33298371190483045,
+        "dpr": 0.65,
+        "calls": 105,
+        "triangles": 120654,
+        "geometries": 125,
+        "textures": 32,
+        "usedJSHeapBytes": 54720050
+      }
+    ],
+    "driveCompletedContacts": 2,
+    "nextReverseAttempt": "reverse 2: Page.wait_for_function: Timeout 35000ms exceeded.",
+    "pageErrors": []
+  },
+  "R6": {
+    "chromium": "158.0.8127.0",
+    "graphicsBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": "800 × 500 CSS px, DPR1 requested, identical R5 dynamic quality/camera/driver shell",
+    "testBundleSHA256": "3701d0fbffb219c25f99ec913b39f2b20f3fb1114ac820904605c07fd08dab3e",
+    "actualRenderedFrames": 498,
+    "nonGameRafExcluded": 13,
+    "navigationCount": 1,
+    "wallDurationSec": 122.862,
+    "all": {
+      "framesWithPriorTimestamp": 497,
+      "sampledWallS": 122.646,
+      "actualFPS": 4.052,
+      "intervalP50ms": 221.6,
+      "intervalP95ms": 504.3,
+      "worstIntervalMs": 1901.8,
+      "callbackP50ms": 43.3,
+      "callbackP95ms": 75.9,
+      "physicsP50ms": 29.2,
+      "physicsMsPerActualTick": 2.439,
+      "modelUpdateP50ms": 7.7,
+      "drawSubmitP50ms": 2.3,
+      "dprMin": 0.65,
+      "dprMax": 1,
+      "callRange": [
+        101,
+        110
+      ],
+      "triangleRange": [
+        120264,
+        122372
+      ],
+      "geometryRange": [
+        118,
+        126
+      ],
+      "textureRange": [
+        28,
+        32
+      ],
+      "JSHeapSampleRangeBytes": [
+        41392885,
+        96911080
+      ]
+    },
+    "clean": {
+      "framesWithPriorTimestamp": 13,
+      "sampledWallS": 4.547,
+      "actualFPS": 2.859,
+      "intervalP50ms": 326.5,
+      "intervalP95ms": 533.8,
+      "worstIntervalMs": 657.1,
+      "callbackP50ms": 50.3,
+      "callbackP95ms": 55.5,
+      "physicsP50ms": 29.8,
+      "physicsMsPerActualTick": 2.135,
+      "modelUpdateP50ms": 10.7,
+      "drawSubmitP50ms": 4.7,
+      "dprMin": 1,
+      "dprMax": 1,
+      "callRange": [
+        103,
+        104
+      ],
+      "triangleRange": [
+        120266,
+        120268
+      ],
+      "geometryRange": [
+        118,
+        119
+      ],
+      "textureRange": [
+        28,
+        29
+      ],
+      "JSHeapSampleRangeBytes": [
+        58776202,
+        83492454
+      ]
+    },
+    "last15s": {
+      "framesWithPriorTimestamp": 87,
+      "sampledWallS": 15.1,
+      "actualFPS": 5.761,
+      "intervalP50ms": 165.5,
+      "intervalP95ms": 310.6,
+      "worstIntervalMs": 541.6,
+      "callbackP50ms": 46.1,
+      "callbackP95ms": 66.1,
+      "physicsP50ms": 32,
+      "physicsMsPerActualTick": 2.593,
+      "modelUpdateP50ms": 7.6,
+      "drawSubmitP50ms": 2,
+      "dprMin": 0.65,
+      "dprMax": 0.65,
+      "callRange": [
+        102,
+        102
+      ],
+      "triangleRange": [
+        122196,
+        122196
+      ],
+      "geometryRange": [
+        124,
+        124
+      ],
+      "textureRange": [
+        32,
+        32
+      ],
+      "JSHeapSampleRangeBytes": [
+        42701229,
+        47522633
+      ]
+    },
+    "perPhase": {
+      "clean": {
+        "framesWithPriorTimestamp": 13,
+        "sampledWallS": 4.547,
+        "actualFPS": 2.859,
+        "intervalP50ms": 326.5,
+        "intervalP95ms": 533.8,
+        "worstIntervalMs": 657.1,
+        "callbackP50ms": 50.3,
+        "callbackP95ms": 55.5,
+        "physicsP50ms": 29.8,
+        "physicsMsPerActualTick": 2.135,
+        "modelUpdateP50ms": 10.7,
+        "drawSubmitP50ms": 4.7,
+        "dprMin": 1,
+        "dprMax": 1,
+        "callRange": [
+          103,
+          104
+        ],
+        "triangleRange": [
+          120266,
+          120268
+        ],
+        "geometryRange": [
+          118,
+          119
+        ],
+        "textureRange": [
+          28,
+          29
+        ],
+        "JSHeapSampleRangeBytes": [
+          58776202,
+          83492454
+        ]
+      },
+      "approach1": {
+        "framesWithPriorTimestamp": 28,
+        "sampledWallS": 15.138,
+        "actualFPS": 1.85,
+        "intervalP50ms": 425.0,
+        "intervalP95ms": 814.2,
+        "worstIntervalMs": 1901.8,
+        "callbackP50ms": 47.7,
+        "callbackP95ms": 82.6,
+        "physicsP50ms": 24.6,
+        "physicsMsPerActualTick": 2.487,
+        "modelUpdateP50ms": 11,
+        "drawSubmitP50ms": 2.9,
+        "dprMin": 1,
+        "dprMax": 1,
+        "callRange": [
+          102,
+          104
+        ],
+        "triangleRange": [
+          120264,
+          120268
+        ],
+        "geometryRange": [
+          119,
+          119
+        ],
+        "textureRange": [
+          29,
+          29
+        ],
+        "JSHeapSampleRangeBytes": [
+          54691073,
+          84912491
+        ]
+      },
+      "after1": {
+        "framesWithPriorTimestamp": 5,
+        "sampledWallS": 2.087,
+        "actualFPS": 2.395,
+        "intervalP50ms": 395.4,
+        "intervalP95ms": 397.5,
+        "worstIntervalMs": 596.0,
+        "callbackP50ms": 58.2,
+        "callbackP95ms": 122.9,
+        "physicsP50ms": 39,
+        "physicsMsPerActualTick": 5.948,
+        "modelUpdateP50ms": 14.4,
+        "drawSubmitP50ms": 3.6,
+        "dprMin": 1,
+        "dprMax": 1,
+        "callRange": [
+          102,
+          102
+        ],
+        "triangleRange": [
+          120264,
+          120264
+        ],
+        "geometryRange": [
+          119,
+          119
+        ],
+        "textureRange": [
+          29,
+          29
+        ],
+        "JSHeapSampleRangeBytes": [
+          66264242,
+          84769150
+        ]
+      },
+      "reverse1": {
+        "framesWithPriorTimestamp": 25,
+        "sampledWallS": 8.461,
+        "actualFPS": 2.955,
+        "intervalP50ms": 317.1,
+        "intervalP95ms": 459.6,
+        "worstIntervalMs": 686.2,
+        "callbackP50ms": 43.3,
+        "callbackP95ms": 77.9,
+        "physicsP50ms": 31.1,
+        "physicsMsPerActualTick": 2.372,
+        "modelUpdateP50ms": 7.7,
+        "drawSubmitP50ms": 2.7,
+        "dprMin": 1,
+        "dprMax": 1,
+        "callRange": [
+          105,
+          106
+        ],
+        "triangleRange": [
+          120268,
+          120294
+        ],
+        "geometryRange": [
+          119,
+          119
+        ],
+        "textureRange": [
+          29,
+          29
+        ],
+        "JSHeapSampleRangeBytes": [
+          64595727,
+          89455819
+        ]
+      },
+      "brake1": {
+        "framesWithPriorTimestamp": 17,
+        "sampledWallS": 5.194,
+        "actualFPS": 3.273,
+        "intervalP50ms": 287.0,
+        "intervalP95ms": 532.7,
+        "worstIntervalMs": 598.4,
+        "callbackP50ms": 41.9,
+        "callbackP95ms": 62.6,
+        "physicsP50ms": 28.9,
+        "physicsMsPerActualTick": 2.167,
+        "modelUpdateP50ms": 9.8,
+        "drawSubmitP50ms": 2.5,
+        "dprMin": 0.885,
+        "dprMax": 0.885,
+        "callRange": [
+          106,
+          110
+        ],
+        "triangleRange": [
+          120302,
+          120406
+        ],
+        "geometryRange": [
+          119,
+          122
+        ],
+        "textureRange": [
+          29,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          64651205,
+          91354975
+        ]
+      },
+      "approach2": {
+        "framesWithPriorTimestamp": 36,
+        "sampledWallS": 8.6,
+        "actualFPS": 4.186,
+        "intervalP50ms": 233.6,
+        "intervalP95ms": 481.8,
+        "worstIntervalMs": 595.3,
+        "callbackP50ms": 35.6,
+        "callbackP95ms": 50.7,
+        "physicsP50ms": 24.1,
+        "physicsMsPerActualTick": 1.853,
+        "modelUpdateP50ms": 6.7,
+        "drawSubmitP50ms": 2.3,
+        "dprMin": 0.885,
+        "dprMax": 0.885,
+        "callRange": [
+          104,
+          110
+        ],
+        "triangleRange": [
+          120400,
+          120410
+        ],
+        "geometryRange": [
+          122,
+          122
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          62451882,
+          90908830
+        ]
+      },
+      "after2": {
+        "framesWithPriorTimestamp": 8,
+        "sampledWallS": 1.917,
+        "actualFPS": 4.172,
+        "intervalP50ms": 214.2,
+        "intervalP95ms": 283.7,
+        "worstIntervalMs": 469.7,
+        "callbackP50ms": 39,
+        "callbackP95ms": 66.8,
+        "physicsP50ms": 28.1,
+        "physicsMsPerActualTick": 2.734,
+        "modelUpdateP50ms": 7.7,
+        "drawSubmitP50ms": 2.2,
+        "dprMin": 0.885,
+        "dprMax": 0.885,
+        "callRange": [
+          104,
+          108
+        ],
+        "triangleRange": [
+          120830,
+          121726
+        ],
+        "geometryRange": [
+          124,
+          126
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          67837671,
+          91470879
+        ]
+      },
+      "reverse2": {
+        "framesWithPriorTimestamp": 36,
+        "sampledWallS": 7.92,
+        "actualFPS": 4.545,
+        "intervalP50ms": 221.6,
+        "intervalP95ms": 416.2,
+        "worstIntervalMs": 842.7,
+        "callbackP50ms": 33.8,
+        "callbackP95ms": 53.6,
+        "physicsP50ms": 20.8,
+        "physicsMsPerActualTick": 1.813,
+        "modelUpdateP50ms": 6.3,
+        "drawSubmitP50ms": 2.1,
+        "dprMin": 0.77,
+        "dprMax": 0.885,
+        "callRange": [
+          104,
+          105
+        ],
+        "triangleRange": [
+          120542,
+          120838
+        ],
+        "geometryRange": [
+          124,
+          124
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          60914823,
+          93603183
+        ]
+      },
+      "brake2": {
+        "framesWithPriorTimestamp": 17,
+        "sampledWallS": 3.763,
+        "actualFPS": 4.518,
+        "intervalP50ms": 197.5,
+        "intervalP95ms": 364.9,
+        "worstIntervalMs": 384.2,
+        "callbackP50ms": 36,
+        "callbackP95ms": 56.4,
+        "physicsP50ms": 24.3,
+        "physicsMsPerActualTick": 1.837,
+        "modelUpdateP50ms": 7.1,
+        "drawSubmitP50ms": 2.3,
+        "dprMin": 0.77,
+        "dprMax": 0.77,
+        "callRange": [
+          106,
+          108
+        ],
+        "triangleRange": [
+          120574,
+          120686
+        ],
+        "geometryRange": [
+          124,
+          124
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          67619507,
+          94576509
+        ]
+      },
+      "approach3": {
+        "framesWithPriorTimestamp": 42,
+        "sampledWallS": 10.325,
+        "actualFPS": 4.068,
+        "intervalP50ms": 233.8,
+        "intervalP95ms": 372.9,
+        "worstIntervalMs": 579.8,
+        "callbackP50ms": 40.1,
+        "callbackP95ms": 62,
+        "physicsP50ms": 27.7,
+        "physicsMsPerActualTick": 2.227,
+        "modelUpdateP50ms": 6.7,
+        "drawSubmitP50ms": 2.2,
+        "dprMin": 0.655,
+        "dprMax": 0.77,
+        "callRange": [
+          102,
+          108
+        ],
+        "triangleRange": [
+          120686,
+          120720
+        ],
+        "geometryRange": [
+          124,
+          124
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          67753916,
+          94717144
+        ]
+      },
+      "after3": {
+        "framesWithPriorTimestamp": 8,
+        "sampledWallS": 1.868,
+        "actualFPS": 4.282,
+        "intervalP50ms": 177.2,
+        "intervalP95ms": 280.4,
+        "worstIntervalMs": 728.2,
+        "callbackP50ms": 45.8,
+        "callbackP95ms": 81.6,
+        "physicsP50ms": 29.3,
+        "physicsMsPerActualTick": 2.7,
+        "modelUpdateP50ms": 12.7,
+        "drawSubmitP50ms": 2.1,
+        "dprMin": 0.655,
+        "dprMax": 0.655,
+        "callRange": [
+          101,
+          102
+        ],
+        "triangleRange": [
+          122360,
+          122366
+        ],
+        "geometryRange": [
+          124,
+          124
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          62792211,
+          88431385
+        ]
+      },
+      "reverse3": {
+        "framesWithPriorTimestamp": 160,
+        "sampledWallS": 35.038,
+        "actualFPS": 4.567,
+        "intervalP50ms": 214.0,
+        "intervalP95ms": 423.8,
+        "worstIntervalMs": 504.3,
+        "callbackP50ms": 48.2,
+        "callbackP95ms": 73.2,
+        "physicsP50ms": 32,
+        "physicsMsPerActualTick": 2.653,
+        "modelUpdateP50ms": 8.2,
+        "drawSubmitP50ms": 2.4,
+        "dprMin": 0.65,
+        "dprMax": 0.655,
+        "callRange": [
+          102,
+          104
+        ],
+        "triangleRange": [
+          122196,
+          122372
+        ],
+        "geometryRange": [
+          124,
+          124
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          41392885,
+          96911080
+        ]
+      },
+      "wreck": {
+        "framesWithPriorTimestamp": 102,
+        "sampledWallS": 17.786,
+        "actualFPS": 5.735,
+        "intervalP50ms": 165.5,
+        "intervalP95ms": 312.7,
+        "worstIntervalMs": 541.6,
+        "callbackP50ms": 45,
+        "callbackP95ms": 66.5,
+        "physicsP50ms": 31.3,
+        "physicsMsPerActualTick": 2.572,
+        "modelUpdateP50ms": 7.7,
+        "drawSubmitP50ms": 2,
+        "dprMin": 0.65,
+        "dprMax": 0.65,
+        "callRange": [
+          102,
+          102
+        ],
+        "triangleRange": [
+          122196,
+          122196
+        ],
+        "geometryRange": [
+          124,
+          124
+        ],
+        "textureRange": [
+          32,
+          32
+        ],
+        "JSHeapSampleRangeBytes": [
+          42588229,
+          47522633
+        ]
+      }
+    },
+    "milestones": [
+      {
+        "label": "start",
+        "wallMs": 2.800000000745058,
+        "frames": 27,
+        "broken": 0,
+        "plastified": 0,
+        "frontCrushCm": 0,
+        "detached": 0,
+        "impactSerial": 0,
+        "simTimeS": 0.7083333333333334,
+        "kmh": 0.06210918361537561,
+        "x": -0.0005490269220250503,
+        "z": 12.551321274159829,
+        "dpr": 1,
+        "calls": 103,
+        "triangles": 120266,
+        "geometries": 118,
+        "textures": 28,
+        "usedJSHeapBytes": 53205306
+      },
+      {
+        "label": "clean",
+        "wallMs": 5008.200000000186,
+        "frames": 41,
+        "broken": 0,
+        "plastified": 0,
+        "frontCrushCm": 0,
+        "detached": 0,
+        "impactSerial": 0,
+        "simTimeS": 2.3166666666666664,
+        "kmh": 0.0027697771767217017,
+        "x": 0.00019218436123418593,
+        "z": 12.552691397700755,
+        "dpr": 1,
+        "calls": 104,
+        "triangles": 120268,
+        "geometries": 119,
+        "textures": 29,
+        "usedJSHeapBytes": 75634450
+      },
+      {
+        "label": "before contact 1",
+        "wallMs": 5021.600000000559,
+        "frames": 41,
+        "broken": 0,
+        "plastified": 0,
+        "frontCrushCm": 0,
+        "detached": 0,
+        "impactSerial": 0,
+        "simTimeS": 2.3166666666666664,
+        "kmh": 0.0027697771767217017,
+        "x": 0.00019218436123418593,
+        "z": 12.552691397700755,
+        "dpr": 1,
+        "calls": 104,
+        "triangles": 120268,
+        "geometries": 119,
+        "textures": 29,
+        "usedJSHeapBytes": 75909850
+      },
+      {
+        "label": "contact 1",
+        "wallMs": 22131.60000000056,
+        "frames": 74,
+        "broken": 5,
+        "plastified": 325,
+        "frontCrushCm": 27.49977754198749,
+        "detached": 0,
+        "impactSerial": 2,
+        "simTimeS": 5.883333333333333,
+        "kmh": 9.883986171187104,
+        "x": 0.0023824406930878297,
+        "z": 0.5619478257029796,
+        "dpr": 1,
+        "calls": 102,
+        "triangles": 120264,
+        "geometries": 119,
+        "textures": 29,
+        "usedJSHeapBytes": 74333318
+      },
+      {
+        "label": "physically clear 1",
+        "wallMs": 35764.60000000056,
+        "frames": 116,
+        "broken": 5,
+        "plastified": 325,
+        "frontCrushCm": 26.786035780462125,
+        "detached": 0,
+        "impactSerial": 2,
+        "simTimeS": 10.583333333333334,
+        "kmh": 0.5909795867435822,
+        "x": 0.5250591819407965,
+        "z": 16.31775409718943,
+        "dpr": 0.885,
+        "calls": 110,
+        "triangles": 120406,
+        "geometries": 122,
+        "textures": 32,
+        "usedJSHeapBytes": 65035502
+      },
+      {
+        "label": "before contact 2",
+        "wallMs": 35768.700000000186,
+        "frames": 116,
+        "broken": 5,
+        "plastified": 325,
+        "frontCrushCm": 26.786035780462125,
+        "detached": 0,
+        "impactSerial": 2,
+        "simTimeS": 10.583333333333334,
+        "kmh": 0.5909795867435822,
+        "x": 0.5250591819407965,
+        "z": 16.31775409718943,
+        "dpr": 0.885,
+        "calls": 110,
+        "triangles": 120406,
+        "geometries": 122,
+        "textures": 32,
+        "usedJSHeapBytes": 65311174
+      },
+      {
+        "label": "contact 2",
+        "wallMs": 46372.700000000186,
+        "frames": 160,
+        "broken": 13,
+        "plastified": 421,
+        "frontCrushCm": 48.418166516743646,
+        "detached": 0,
+        "impactSerial": 5,
+        "simTimeS": 15.058333333333334,
+        "kmh": 5.933100538704003,
+        "x": 0.37336850695189633,
+        "z": 0.7823057370148556,
+        "dpr": 0.885,
+        "calls": 104,
+        "triangles": 120834,
+        "geometries": 124,
+        "textures": 32,
+        "usedJSHeapBytes": 82466167
+      },
+      {
+        "label": "physically clear 2",
+        "wallMs": 57968.700000000186,
+        "frames": 213,
+        "broken": 13,
+        "plastified": 422,
+        "frontCrushCm": 47.94806392818872,
+        "detached": 0,
+        "impactSerial": 5,
+        "simTimeS": 20.583333333333332,
+        "kmh": 0.5227011396014702,
+        "x": -0.35158990487065483,
+        "z": 21.009853093830554,
+        "dpr": 0.77,
+        "calls": 108,
+        "triangles": 120686,
+        "geometries": 124,
+        "textures": 32,
+        "usedJSHeapBytes": 61492628
+      },
+      {
+        "label": "before contact 3",
+        "wallMs": 57971.60000000056,
+        "frames": 213,
+        "broken": 13,
+        "plastified": 422,
+        "frontCrushCm": 47.94806392818872,
+        "detached": 0,
+        "impactSerial": 5,
+        "simTimeS": 20.583333333333332,
+        "kmh": 0.5227011396014702,
+        "x": -0.35158990487065483,
+        "z": 21.009853093830554,
+        "dpr": 0.77,
+        "calls": 108,
+        "triangles": 120686,
+        "geometries": 124,
+        "textures": 32,
+        "usedJSHeapBytes": 61725400
+      },
+      {
+        "label": "contact 3",
+        "wallMs": 70308.60000000056,
+        "frames": 263,
+        "broken": 47,
+        "plastified": 483,
+        "frontCrushCm": 72.13931163418671,
+        "detached": 2,
+        "impactSerial": 11,
+        "simTimeS": 25.841666666666665,
+        "kmh": 5.893581116982811,
+        "x": 7.009003720417673,
+        "z": -0.6378818676128001,
+        "dpr": 0.655,
+        "calls": 102,
+        "triangles": 122366,
+        "geometries": 124,
+        "textures": 32,
+        "usedJSHeapBytes": 67584987
+      },
+      {
+        "label": "wreck start",
+        "wallMs": 105363,
+        "frames": 423,
+        "broken": 48,
+        "plastified": 482,
+        "frontCrushCm": 69.94774277346524,
+        "detached": 2,
+        "impactSerial": 11,
+        "simTimeS": 42.516666666666666,
+        "kmh": 0.00588283796067177,
+        "x": 7.097475326439561,
+        "z": -0.47633540326914436,
+        "dpr": 0.65,
+        "calls": 102,
+        "triangles": 122196,
+        "geometries": 124,
+        "textures": 32,
+        "usedJSHeapBytes": 42676085
+      },
+      {
+        "label": "end",
+        "wallMs": 123016.60000000056,
+        "frames": 525,
+        "broken": 48,
+        "plastified": 482,
+        "frontCrushCm": 69.93239023247261,
+        "detached": 2,
+        "impactSerial": 11,
+        "simTimeS": 53.43333333333333,
+        "kmh": 0.005475961431731816,
+        "x": 7.097672914300291,
+        "z": -0.47641610281215063,
+        "dpr": 0.65,
+        "calls": 102,
+        "triangles": 122196,
+        "geometries": 124,
+        "textures": 32,
+        "usedJSHeapBytes": 44570397
+      }
+    ],
+    "driveCompletedContacts": 3,
+    "nextReverseAttempt": "reverse 3: Page.wait_for_function: Timeout 35000ms exceeded.",
+    "pageErrors": []
+  }
+}

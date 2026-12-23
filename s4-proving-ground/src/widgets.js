@@ -133,7 +133,11 @@ export function createWidgets({onMode,canEdit}={}){
    feed.dataset.empty=String(!lines.length);if(lines.length)request();
   }
  }
+ let vehicleKey=null;
  function update(s){
+  const nextKey=s.spectator?null:(s.activeId??null);
+  if(vehicleKey!==nextKey){vehicleKey=nextKey;past=[];lastClock=-1;lastEventId=null;progress='';feed.dataset.ready='';}
+  if(s.spectator){renderFeed();return;}
   const incoming=s.statusEvents?.length?s.statusEvents[s.statusEvents.length-1].id:null;
   // R starts a new physical session. Never replay a detached part or cracked
   // pane from a previous vehicle, including closely timed repeated repairs.

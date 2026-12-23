@@ -219,14 +219,20 @@ export function createFacility(scene,world,renderer,coarse){
   sun.position.copy(sun.target.position).add(offset);
  }
  const sh=canvasTex(64,64,c=>{const g=c.createRadialGradient(32,32,1,32,32,31.5);g.addColorStop(0,'rgba(24,30,31,.85)');g.addColorStop(.53,'rgba(21,27,28,.69)');g.addColorStop(1,'rgba(19,27,29,0)');c.fillStyle=g;c.fillRect(0,0,64,64);});
- const contactShade=new T.Mesh(new T.PlaneGeometry(2.25,4.95),new T.MeshBasicMaterial({map:sh,transparent:true,opacity:.46,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));contactShade.rotation.x=-Math.PI/2;root.add(contactShade);
- function update(dt,pose){
-  const {x,y,z,forward,velocity}=pose;for(const [g,h] of headRigs){const sh=Math.sin(h.angle);camArm.set(h.ax*sh,-Math.cos(h.angle),h.az*sh);g.quaternion.setFromUnitVectors(downArm,camArm);}
+ // One inexpensive contact shadow per *present* car; none under a free camera.
+ const shadowGeometry=new T.PlaneGeometry(2.25,4.95), shades=[];
+ function update(dt,focus,vehicles){
+  if(!vehicles)vehicles=focus?[focus]:[];
+  const x=focus?.x||0,z=focus?.z||0;for(const [g,h] of headRigs){const sh=Math.sin(h.angle);camArm.set(h.ax*sh,-Math.cos(h.angle),h.az*sh);g.quaternion.setFromUnitVectors(downArm,camArm);}
   sun.target.position.set(Math.round(x*4)/4,.2,Math.round(z*4)/4);sun.position.copy(sun.target.position).add(offset);
-  contactShade.position.set(x,world.height(x,z)+.027,z);contactShade.rotation.z=Math.atan2(-forward.x,-forward.z);contactShade.material.opacity=.45/(1+Math.max(0,y-world.height(x,z)-.7)*1.5);
+  for(let i=0;i<Math.max(vehicles.length,shades.length);i++){
+   const p=vehicles[i];let m=shades[i];
+   if(!m){m=new T.Mesh(shadowGeometry,new T.MeshBasicMaterial({map:sh,transparent:true,opacity:.46,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));m.rotation.x=-Math.PI/2;root.add(m);shades.push(m);}
+   m.visible=!!p;if(!p)continue;m.position.set(p.x,world.height(p.x,p.z)+.027,p.z);m.rotation.z=Math.atan2(-p.forward.x,-p.forward.z);m.material.opacity=.45/(1+Math.max(0,p.y-world.height(p.x,p.z)-.7)*1.5);
+  }
   for(let i=0;i<cones.length;i++){
-   const k=cones[i],dx=k.x-x,dz=k.z-z,dist=Math.hypot(dx,dz),spd=Math.hypot(velocity.x,velocity.z);
-   if(dist<1.38&&spd>1.3){k.vx+=dx/(dist+.1)*spd*dt*5;k.vz+=dz/(dist+.1)*spd*dt*5;k.tip=Math.min(1.46,k.tip+dt*spd*.9);k.twist=Math.atan2(dx,dz);}
+   const k=cones[i];for(const p of vehicles){const dx=k.x-p.x,dz=k.z-p.z;if(Math.abs(dx)>1.38||Math.abs(dz)>1.38)continue;const dist=Math.hypot(dx,dz),spd=Math.hypot(p.velocity.x,p.velocity.z);
+    if(dist<1.38&&spd>1.3){k.vx+=dx/(dist+.1)*spd*dt*5;k.vz+=dz/(dist+.1)*spd*dt*5;k.tip=Math.min(1.46,k.tip+dt*spd*.9);k.twist=Math.atan2(dx,dz);}}
    k.x+=k.vx*dt;k.z+=k.vz*dt;const damp=Math.exp(-2.2*dt);k.vx*=damp;k.vz*=damp;
    ob.position.set(k.x+.34*Math.sin(k.tip)*Math.sin(k.twist),.055+.377*Math.cos(k.tip)+.14*Math.sin(k.tip),k.z+.34*Math.sin(k.tip)*Math.cos(k.twist));
    ob.rotation.set(k.tip,k.twist,0,'YXZ');ob.scale.set(1,1,1);ob.updateMatrix();coneMesh.setMatrixAt(i,ob.matrix);

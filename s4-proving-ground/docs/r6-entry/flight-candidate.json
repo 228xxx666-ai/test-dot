@@ -1,0 +1,30 @@
+{
+  "artifact": {
+    "index.html": "8519d7e072417adb172756953348141764441bb398f9f00c07c4680e956cfa9b",
+    "assets/s4-6b75336f640a2b82d35d.js": "6b75336f640a2b82d35da798fd925d4177f114ae8ba20305788bbee22e802fba",
+    "assets/s4-d43b6aa2ecd5d1865544.css": "d43b6aa2ecd5d186554481367cea2c34c11fcffa863ceb17cbefec9de1fe011a"
+  },
+  "solverAssertions": 8,
+  "actualInputs": "Local built entry, read-only inspect, real keyboard/mouse/CDP multi-touch; software WebGL. Not hardware FPS or physical-phone measurements.",
+  "runs": {
+    "desktop": {
+      "passed": 11,
+      "pageErrors": [],
+      "xzErrorAfterLandingM": 0.0007098640769009478,
+      "headingDotAfterLanding": 0.9999998806909094
+    },
+    "portrait": {
+      "passed": 14,
+      "pageErrors": [],
+      "xzErrorAfterLandingM": 0.001394024978034531,
+      "headingDotAfterLanding": 0.9999999198481833
+    },
+    "landscape": {
+      "passed": 14,
+      "pageErrors": [],
+      "xzErrorAfterLandingM": 0.0007895831751683144,
+      "headingDotAfterLanding": 0.9999998767052665
+    }
+  },
+  "browserAssertions": 39
+}

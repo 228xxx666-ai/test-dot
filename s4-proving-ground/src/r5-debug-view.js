@@ -106,5 +106,5 @@ export function createDebugView(scene,car){const root=new T.Group();root.name='R
 
   L.end();P.end();S.end();s.lineSegments=L.count/2;s.drawPoints=P.count+S.count;last=s;
  }
- return {set(v){root.visible=!!v;},update,get stats(){return last;},get visible(){return root.visible;}};
+ let disposed=false;return {dispose(){if(disposed)return;disposed=true;root.removeFromParent();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});},set(v){root.visible=!!v;},update,get stats(){return last;},get visible(){return root.visible;}};
 }

@@ -1,0 +1,200 @@
+{
+  "passes": 2,
+  "seconds": 40,
+  "protocol": "Single RWD S4 from rest at 30 m, real pedal commands for withdrawal and renewed impacts. 4,800 fixed physics ticks, 1,200 interpolated model updates per skin, alternating order; compares every body/tire index, position, normal, at fixed 5 s intervals. Update time is Node CPU path wall time, NOT FPS.",
+  "node": "v24.24.0",
+  "samples": [
+    {
+      "simSeconds": 5,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 0,
+      "plastified": 0,
+      "frontCrushCm": 0.002112540176901767,
+      "peakKmh": 27.369538021130726,
+      "updateMs": [
+        {
+          "median": 9.710579999999027,
+          "p95": 26.888154000000213
+        },
+        {
+          "median": 12.239736999999877,
+          "p95": 36.33521900000051
+        }
+      ]
+    },
+    {
+      "simSeconds": 10,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 9,
+      "plastified": 375,
+      "frontCrushCm": 40.72468454035244,
+      "peakKmh": 45.0996632384525,
+      "updateMs": [
+        {
+          "median": 15.535660999999891,
+          "p95": 34.69096499999796
+        },
+        {
+          "median": 11.913856000001033,
+          "p95": 38.989761000000726
+        }
+      ]
+    },
+    {
+      "simSeconds": 15,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 9,
+      "plastified": 375,
+      "frontCrushCm": 43.260377439101795,
+      "peakKmh": 26.760114085773484,
+      "updateMs": [
+        {
+          "median": 19.174893999999767,
+          "p95": 38.59108699999706
+        },
+        {
+          "median": 15.210478000000876,
+          "p95": 33.96500599999854
+        }
+      ]
+    },
+    {
+      "simSeconds": 20,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434,
+      "frontCrushCm": 75.1574048506386,
+      "peakKmh": 34.11716488480226,
+      "updateMs": [
+        {
+          "median": 20.39946300000156,
+          "p95": 41.256703999999445
+        },
+        {
+          "median": 16.260016000000178,
+          "p95": 37.47453800000221
+        }
+      ]
+    },
+    {
+      "simSeconds": 25,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434,
+      "frontCrushCm": 76.25150752217004,
+      "peakKmh": 27.673238798991303,
+      "updateMs": [
+        {
+          "median": 22.422395000001416,
+          "p95": 49.48267599999963
+        },
+        {
+          "median": 17.16457499999524,
+          "p95": 36.727052000002004
+        }
+      ]
+    },
+    {
+      "simSeconds": 30,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434,
+      "frontCrushCm": 76.46991381003437,
+      "peakKmh": 21.568120837428303,
+      "updateMs": [
+        {
+          "median": 18.535121999993862,
+          "p95": 36.13652500000171
+        },
+        {
+          "median": 13.169984000000113,
+          "p95": 33.051602999999886
+        }
+      ]
+    },
+    {
+      "simSeconds": 35,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434,
+      "frontCrushCm": 76.05253938035594,
+      "peakKmh": 51.74525190284354,
+      "updateMs": [
+        {
+          "median": 18.90965999999753,
+          "p95": 37.28533500000049
+        },
+        {
+          "median": 13.087725999997929,
+          "p95": 28.965430999996897
+        }
+      ]
+    },
+    {
+      "simSeconds": 40,
+      "callsPerModel": 150,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 49,
+      "plastified": 614,
+      "frontCrushCm": 101.39624171269207,
+      "peakKmh": 57.095747907410946,
+      "updateMs": [
+        {
+          "median": 16.485115000003134,
+          "p95": 42.31516600000032
+        },
+        {
+          "median": 13.229366999992635,
+          "p95": 33.5322340000057
+        }
+      ]
+    }
+  ]
+}

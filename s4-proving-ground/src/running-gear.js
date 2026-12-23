@@ -106,6 +106,9 @@ export function createRunningGear(sim,config={}) {
   gear.setConfig(config);
   sim.runningGear=gear;gear.spinInertiaKgM2=INERTIA;gear.transverseInertiaKgM2=.71;
   const mechanical=createPowerMechanics(sim,gear);gear.massProperties=createMassProperties(sim,gear);
+  // The thermostat and coolant clock do not freeze when a confirmed stationary
+  // fleet car skips its truss solve. No wheel/body forces or pose changes here.
+  gear.stepParked=dt=>mechanical.step(dt,0,gear.engineOmega);
   let splitRear=0;
   function detachWheel(key){const w=typeof key==='string'?wheels.find(a=>a.key===key):wheels[key];if(!w||w.detached)return false;
     w.detached=true;w.axleDamage=1;w.axleTorque=0;w.springLoad=0;

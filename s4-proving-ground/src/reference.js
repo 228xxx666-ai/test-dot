@@ -13,5 +13,5 @@ export function createReference(scene,sim){
  const g=new T.BufferGeometry().setFromPoints(vs),m=new T.LineDashedMaterial({color:0xf4eece,scale:1,dashSize:.078,gapSize:.060,transparent:true,opacity:.65,depthWrite:false});
  const obj=new T.LineSegments(g,m);obj.name='Original front structure / dimensional reference';obj.computeLineDistances();obj.frustumCulled=false;obj.matrixAutoUpdate=false;obj.visible=false;scene.add(obj);
  const v=new T.Vector3(),u=new T.Vector3(),back=new T.Vector3();
- return {update(p,show){obj.visible=!!show;if(!show)return;v.set(p.right.x,p.right.y,p.right.z);u.set(p.up.x,p.up.y,p.up.z);back.set(-p.forward.x,-p.forward.y,-p.forward.z);obj.matrix.makeBasis(v,u,back);obj.matrix.setPosition(p.x,p.y,p.z);obj.matrixWorldNeedsUpdate=true;}};
+ let disposed=false;return {dispose(){if(disposed)return;disposed=true;obj.removeFromParent();g.dispose();m.dispose();},update(p,show){obj.visible=!!show;if(!show)return;v.set(p.right.x,p.right.y,p.right.z);u.set(p.up.x,p.up.y,p.up.z);back.set(-p.forward.x,-p.forward.y,-p.forward.z);obj.matrix.makeBasis(v,u,back);obj.matrix.setPosition(p.x,p.y,p.z);obj.matrixWorldNeedsUpdate=true;}};
 }

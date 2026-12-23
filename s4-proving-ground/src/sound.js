@@ -77,7 +77,7 @@ export function createSound(){
    param(cabin.frequency,view==='cockpit'?(tel.glass?.open?3250:2350):view==='hood'?3550:6100+roll*1000,.13);
  }
  function wheelSpeed(w){if(!w?.length)return 0;return clamp(w.reduce((a,b)=>a+Math.abs(b.omega||0),0)/w.length,0,185);}
- function reset(){glassSerial=0;prevLoads=[];prevH=[];lastBody=0;lastGear=0;driveLoad=0;slipMps=0;lastGearAt=lastBumpAt=-10;}
+ function reset(car=null,broken=0){glassSerial=car?.glass?.serial||0;prevLoads=[];prevH=[];lastBody=broken;lastGear=car?.gear?.gear||0;driveLoad=0;slipMps=0;lastGearAt=lastBumpAt=-10;}
  function inspect(){let rms=0,peak=0,upper=0;if(meter){meter.getFloatTimeDomainData(td);for(const n of td){rms+=n*n;peak=Math.max(peak,Math.abs(n));}rms=Math.sqrt(rms/td.length);meter.getByteFrequencyData(freq);for(let i=10;i<Math.min(70,freq.length);i++)upper+=freq[i];}
   return {state:ctx?.state||(unsupported?'unavailable':'locked'),active,muted:mute,engineHz,load:driveLoad,contactSlip:slipMps,rms,peak,upper,events:{...counts},sequence};}
  return {get muted(){return mute;},ready,setActive,update,hit,inspect,reset,toggle(){mute=!mute;ready();gate();try{localStorage.setItem('s4-lab-mute',mute?'yes':'no');}catch{}}};

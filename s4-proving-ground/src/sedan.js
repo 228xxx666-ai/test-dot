@@ -589,7 +589,7 @@ function bindSkin(B,sim,group,mats){
   if(parts.has(key))return parts.get(key);
   const ids=(sim.parts?.[key]?.nodes||N.flatMap((n,i)=>n.part===key?[i]:[])).map(mapNode);
   if(ids.length<1)throw Error('Missing physical body for '+key);
-  const part={key,ids,edges:[],folds:[],clusters:[],prevBreakKey:-1,hasBreak:false,wrinkleScale:key.endsWith('Bumper')?.38:1};
+  const part={key,ids,edges:[],folds:[],clusters:[],prevBreakKey:-1,hasBreak:false,topChanged:false,restoreFaces:false,foldVersion:0,wrinkleScale:key.endsWith('Bumper')?.38:1};
   // The plastic side return wraps behind the inner flange. The thin folded
   // wing must travel with the *near inner surface of this moving cover*, not
   // with the single triangle spanning its opposite end and free facing skin.
@@ -628,7 +628,7 @@ function bindSkin(B,sim,group,mats){
   const dx=(c.rx-a.rx)/L,dy=(c.ry-a.ry)/L,dz=(c.rz-a.rz)/L,
    X=.5*(a.rx+c.rx),Y=.5*(a.ry+c.ry),Z=.5*(a.rz+c.rz),n=outward(part.key,X,Y,Z);
   if(Math.abs(dx*n[0]+dy*n[1]+dz*n[2])>.63)continue; // in-sheet gauge, not a through-thickness brace
-  const source={b,a,c,L,dx,dy,dz,X,Y,Z,H:0,key:part.key,
+  const source={owner:part,b,a,c,L,dx,dy,dz,X,Y,Z,H:0,key:part.key,
    cap:part.key.endsWith('Bumper')?.083:part.key.startsWith('door')?.071:.117};
   folds.push(source);part.folds.push(source);
  }
@@ -641,7 +641,7 @@ function bindSkin(B,sim,group,mats){
   const v=V(w.rx-b.rx,w.ry-b.ry,w.rz-b.rz),wlen=v.length();if(L<.05||wlen<.015)continue;
   u.divideScalar(L);const sn=V().crossVectors(u,v).normalize(),n=outward(q.part,b.rx,b.ry,b.rz),orient=sn.dot(V(...n));
   if(Math.abs(orient)<.40)continue; // a through-thickness seam is not a visible ridge on this face
-  const source={q,a,bNode:b,c,L,dx:u.x,dy:u.y,dz:u.z,orient,normal:sn.toArray(),wlen,
+  const source={owner:part,q,a,bNode:b,c,L,dx:u.x,dy:u.y,dz:u.z,orient,normal:sn.toArray(),wlen,
     A:q.a,B:q.b,C:q.c,t:q.t,cap:q.part.endsWith('Bumper')?.06:.094,H:0};
   folds.push(source);part.folds.push(source);
  }
@@ -673,8 +673,8 @@ function bindSkin(B,sim,group,mats){
   let changed=false;
   for(const p of parts.values()){
    let count=0,sig=0;for(const [e,i] of p.edges)if(e.broken){count++;sig=(Math.imul(sig,33)^i)>>>0}
-   const lookup=sig+count*4294967296;if(lookup===p.prevBreakKey)continue;
-   p.prevBreakKey=lookup;p.hasBreak=count>0;changed=true;
+   const lookup=sig+count*4294967296;p.topChanged=lookup!==p.prevBreakKey;if(!p.topChanged)continue;
+   p.foldVersion++;p.prevBreakKey=lookup;if(p.hasBreak&&!count)p.restoreFaces=true;p.hasBreak=count>0;changed=true;
    const old=p.clusters;p.clusters=[];
    for(const i of p.ids)parent[i]=i;
    if(p.edges.length)for(const [e] of p.edges){if(!e.broken){const a=find(e.a),b=find(e.b);if(a!==b)parent[b]=a}}
@@ -750,7 +750,7 @@ function bindSkin(B,sim,group,mats){
   const normal=outward(pn,x,y,z),links=linksFor(part,x,y,z,normal,idx,w),id=points.length;
   const sideFrame=part.returnFrames?.[x<0?0:1];
   const sideWeight=sideFrame?smoothWing((Math.abs(x)-sideFrame.lo)/sideFrame.w)*smoothWing((sideFrame.outer-sideFrame.sign*z)/sideFrame.h):0;
-  points.push({part,primary:idx[0],idx,w,ox:x,oy:y,oz:z,dx:x-drx,dy:y-dry,dz:z-drz,normal,links,x,y,z,sideFrame,sideWeight});
+  points.push({part,primary:idx[0],idx,w,ox:x,oy:y,oz:z,dx:x-drx,dy:y-dry,dz:z-drz,normal,links,x,y,z,sideFrame,sideWeight,foldVersion:-1,foldH:0,begin:0,end:0});
   restP.set(ky,id);return id
  }
  const names=[...parts.keys()];let coatAttribute,coatRoles,basecoatVertex,currentPaint=rgb(C.body).clone();
@@ -774,44 +774,59 @@ function bindSkin(B,sim,group,mats){
    for(let k=0;k<3;k++){const a=3*faces[j+k],d=3*faces[j+(k+1)%3];big=Math.max(big,(b.p[a]-b.p[d])**2+(b.p[a+1]-b.p[d+1])**2+(b.p[a+2]-b.p[d+2])**2)}
    lim[j/3]=(.11+Math.sqrt(big)*2.55)**2;
   }
-  draws.push({g,pos,map,faces,lim,mesh})
+  // Faces from different material carriers are batched into one draw call. Record their
+  // contiguous runs once: a cracked bumper must not rescan the cabin, rear lamps, etc.
+  const ranges=[];let prior=null;
+  for(let i=0;i<faces.length;i+=3){const part=points[map[faces[i]]].part;
+   if(!prior||prior.part!==part){prior={part,start:i,end:i+3};ranges.push(prior);}else prior.end=i+3;}
+  draws.push({g,pos,map,faces,lim,mesh,ranges})
  }
- const partByName=names.map(n=>parts.get(n));let wasBroken=false;
+ // All anchors are registered at construction. Pack their immutable weights and gather
+ // the live node coordinates once per render rather than dereferencing a distinct node
+ // prototype up to six times per vertex. Float64 preserves the old weighted-sum order.
+ const xyz=new Float64Array(3*N.length);let ids,weights;
+ function seal(){let count=0;for(const p of points)count+=p.idx.length;
+  ids=N.length<65536?new Uint16Array(count):new Uint32Array(count);weights=new Float64Array(count);
+  let k=0;for(const p of points){p.begin=k;for(let i=0;i<p.idx.length;i++,k++){ids[k]=p.idx[i];weights[k]=p.w[i];}p.end=k;p.idx=p.w=null;}
+  // Generators, string keys, paint lists and primitive OBJ-style arrays are build-only.
+  // Never retain an extra uncompressed copy in every parked car.
+  restP.clear();B.supports.clear();B.b={};B.panes={};
+ }
  function update(only=null){
-  const changed=topology();let fractured=false;
-  for(const part of parts.values()){for(const c of part.clusters)rotation(c);if(part.hasBreak)fractured=true}
+  topology();let checkFaces=false;
+  for(const part of parts.values()){for(const c of part.clusters)rotation(c);if(part.hasBreak||part.restoreFaces)checkFaces=true;}
+  for(let i=0,j=0;i<N.length;i++){const n=N[i];xyz[j++]=n.x;xyz[j++]=n.y;xyz[j++]=n.z;}
   for(const part of parts.values())if(part.returnFrames)for(const r of part.returnFrames){
    const c=clustersAt[r.ids[0]];r.cluster=r.ids.every(id=>clustersAt[id]===c)?c:null;
    if(r.cluster){r.fit.update(r.q);r.R.setFromMatrix4(qm.makeRotationFromQuaternion(r.q));}
   }
-  let yielded=false;
-  for(const f of folds){
-   if(f.q){const k=f.q.plastic;f.H=Math.max(-f.cap,Math.min(f.cap,k))*.85;
-    if(Math.abs(f.H)>.0001)yielded=true;continue;}
-   const plastic=Math.max(0,(f.b.original-f.b.rest)-.002*f.L);
-   f.H=plastic>0?Math.min(f.cap,2.1*plastic,.24*Math.sqrt(Math.max(0,2*f.L*plastic-plastic*plastic))):0;
-   if(f.H>.0001)yielded=true
+  let yielded=false;for(const f of folds){
+   const old=f.H;
+   if(f.q)f.H=Math.max(-f.cap,Math.min(f.cap,f.q.plastic))*.85;
+   else{const plastic=Math.max(0,(f.b.original-f.b.rest)-.002*f.L);
+    f.H=plastic>0?Math.min(f.cap,2.1*plastic,.24*Math.sqrt(Math.max(0,2*f.L*plastic-plastic*plastic))):0;}
+   // Irreversible wrinkling changes only under a new yield or reconnected topology.
+   // Deformed positions/rotations still follow the actual physical cage every frame.
+   if(Math.abs(f.H)>.0001)yielded=true;if(f.H!==old)f.owner.foldVersion++;
   }
   for(const p of (only||points)){
-   const c=clustersAt[p.primary],re=c.R.elements,isSplit=p.part.clusters.length>1;
-   let x=0,y=0,z=0,dx=p.dx,dy=p.dy,dz=p.dz,ww=0,rrx=0,rry=0,rrz=0;
-   for(let k=0;k<p.idx.length;k++){
-    const i=p.idx[k],s=p.w[k];if(isSplit&&clustersAt[i]!==c)continue;
-    const n=N[i];x+=n.x*s;y+=n.y*s;z+=n.z*s;
-    if(isSplit){ww+=s;rrx+=n.rx*s;rry+=n.ry*s;rrz+=n.rz*s}
-   }
-   if(isSplit){ww=1/ww;x*=ww;y*=ww;z*=ww;dx=p.ox-rrx*ww;dy=p.oy-rry*ww;dz=p.oz-rrz*ww}
-   let h=0;
-   if(yielded&&p.links.length){let pos=0,neg=0;
-    for(const l of p.links){
+   const part=p.part,c=clustersAt[p.primary],re=c.R.elements,isSplit=part.clusters.length>1;
+   let x=0,y=0,z=0,dx=p.dx,dy=p.dy,dz=p.dz;
+   if(isSplit){let ww=0,rrx=0,rry=0,rrz=0;
+    for(let k=p.begin;k<p.end;k++){const i=ids[k];if(clustersAt[i]!==c)continue;
+     const j=i*3,s=weights[k],n=N[i];x+=xyz[j]*s;y+=xyz[j+1]*s;z+=xyz[j+2]*s;
+     ww+=s;rrx+=n.rx*s;rry+=n.ry*s;rrz+=n.rz*s;}
+    ww=1/ww;x*=ww;y*=ww;z*=ww;dx=p.ox-rrx*ww;dy=p.oy-rry*ww;dz=p.oz-rrz*ww;
+   }else{for(let k=p.begin;k<p.end;k++){const j=3*ids[k],s=weights[k];x+=xyz[j]*s;y+=xyz[j+1]*s;z+=xyz[j+2]*s;}}
+   if(p.foldVersion!==part.foldVersion){
+    let pos=0,neg=0;for(const l of p.links){
      if(l.f.H===0)continue;
      if(isSplit){const s=l.f.q||l.f.b;if(clustersAt[s.a]!==c||clustersAt[s.b]!==c||l.f.q&&clustersAt[s.c]!==c)continue;}
-     const val=l.f.H*l.k;pos=Math.max(pos,val);neg=Math.min(neg,val)
+     const val=l.f.H*l.k;pos=Math.max(pos,val);neg=Math.min(neg,val);
     }
-    // On flexible bumper skins retain all nodal movement and soften only this
-    // inferred between-support wrinkle; avoid a second layer of tiny creases.
-    h=(pos+neg)*p.part.wrinkleScale;
+    p.foldH=(pos+neg)*part.wrinkleScale;p.foldVersion=part.foldVersion;
    }
+   const h=yielded?p.foldH:0;
    dx+=h*p.normal[0];dy+=h*p.normal[1];dz+=h*p.normal[2];
    p.x=x+re[0]*dx+re[3]*dy+re[6]*dz;
    p.y=y+re[1]*dx+re[4]*dy+re[7]*dz;
@@ -830,13 +845,18 @@ function bindSkin(B,sim,group,mats){
    }
   }
   if(only)return;
-  for(const {g,pos,map,faces,lim} of draws){
+  for(const {g,pos,map,faces,lim,ranges} of draws){
    const ar=pos.array;for(let i=0,j=0;i<map.length;i++){
     const p=points[map[i]];ar[j++]=p.x;ar[j++]=p.y;ar[j++]=p.z
    }
-   if(fractured||wasBroken||changed){
+   if(checkFaces){
     const dst=g.index.array;let dirty=false;
-    for(let i=0;i<faces.length;i+=3){
+    for(const run of ranges){
+     if(!run.part.hasBreak){
+      if(run.part.restoreFaces){for(let i=run.start;i<run.end;i+=3)if(dst[i+1]!==faces[i+1]||dst[i+2]!==faces[i+2]){dst[i+1]=faces[i+1];dst[i+2]=faces[i+2];dirty=true;}}
+      continue;
+     }
+     for(let i=run.start;i<run.end;i+=3){
      const a=points[map[faces[i]]],b=points[map[faces[i+1]]],c=points[map[faces[i+2]]];
      let ok=true;if(a.part.hasBreak){
       ok=rootOf[a.primary]===rootOf[b.primary]&&rootOf[a.primary]===rootOf[c.primary];
@@ -846,12 +866,12 @@ function bindSkin(B,sim,group,mats){
      if(dst[i+1]!== (ok?faces[i+1]:faces[i]) || dst[i+2]!== (ok?faces[i+2]:faces[i])){
        dst[i+1]=ok?faces[i+1]:faces[i];dst[i+2]=ok?faces[i+2]:faces[i];dirty=true
      }
-    }
+    }}
     if(dirty)g.index.needsUpdate=true
    }
    pos.needsUpdate=true;normalsFast(g)
   }
-  wasBroken=fractured
+  if(checkFaces)for(const part of parts.values())part.restoreFaces=false;
  }
  // Invisible registration points use the *same* deformable cage and interpolation as the skins.
  // Gaskets remain on the host shell; there is exactly one glazing surface, the fracture renderer.
@@ -870,7 +890,7 @@ function bindSkin(B,sim,group,mats){
   for(let i=0;i<coatRoles.length;i++){const c=swatches[coatRoles[i]];coatAttribute.setXYZ(i,c.r,c.g,c.b);}
   coatAttribute.needsUpdate=true;
  }
- const cabinAnchors=[];return {update,setPaint,get paintHex(){return '#'+new T.Color().fromBufferAttribute(coatAttribute,basecoatVertex).getHexString()},anchor:(...args)=>{const a=anchor(...args);cabinAnchors.push(a);return a},updateCabinFrame:()=>update(cabinAnchors),samplePane,vertices:points.length,frames:parts.size}
+ const cabinAnchors=[];return {update,seal,setPaint,get paintHex(){return '#'+new T.Color().fromBufferAttribute(coatAttribute,basecoatVertex).getHexString()},anchor:(...args)=>{const a=anchor(...args);cabinAnchors.push(a);return a},updateCabinFrame:()=>update(cabinAnchors),samplePane,vertices:points.length,frames:parts.size}
 }
 function staticMesh(b,mats,parent,label){
  for(const [key,a] of Object.entries(b.b)){
@@ -1013,9 +1033,11 @@ export function createSedan(scene,vehicle){
  makeShell(B);makeCabin(B);makeEnds(B);makeEngine(B);coachwork(B);
  const skin=bindSkin(B,sim,solid,mats),wheels=Array.from(physical,w=>createWheel(solid,w,sim.nodes,mats));
  const cockpit=createCockpit(solid,vehicle,skin.anchor),glassView=createGlassView(solid,vehicle,skin.samplePane),lightsView=createLampView(solid,vehicle,skin.anchor,mats);
- const wire=makeWire(scene,sim,physical);
- let shown=false,legacyWire=true,disposed=false;
- function setWire(value,showLegacy=true){shown=!!value;legacyWire=!!showLegacy;solid.visible=!shown;glassView.setVisible(!shown);lightsView.setVisible(!shown);wire.ln.visible=wire.dots.visible=shown&&legacyWire;if(shown&&legacyWire)wire.update()}
+ skin.seal();
+ // The normal sandbox uses the physical inspector, not this legacy overlay. Allocate
+ // the optional line/point buffers only when a consumer explicitly shows them.
+ let wire=null,shown=false,legacyWire=true,disposed=false;
+ function setWire(value,showLegacy=true){shown=!!value;legacyWire=!!showLegacy;solid.visible=!shown;glassView.setVisible(!shown);lightsView.setVisible(!shown);if(shown&&legacyWire&&!wire)wire=makeWire(scene,sim,physical);if(wire){wire.ln.visible=wire.dots.visible=shown&&legacyWire;if(shown&&legacyWire)wire.update()}}
  function update(dt=0){
   if(disposed)return;
   if(shown){if(legacyWire)wire.update();skin.updateCabinFrame();cockpit.update(dt);return}
@@ -1023,8 +1045,9 @@ export function createSedan(scene,vehicle){
  }
  function dispose(){
   if(disposed)return;disposed=true;lightsView.dispose();glassView.dispose();cockpit.dispose();const gs=new Set(),ms=new Set();
-  for(const obj of [solid,wire.ln,wire.dots]){obj.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material)});scene.remove(obj)}
-  for(const g of gs)g.dispose();for(const m of ms){m.map?.dispose();m.dispose()}
+  for(const obj of wire?[solid,wire.ln,wire.dots]:[solid]){obj.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material)});scene.remove(obj)}
+  for(const g of gs)g.dispose();for(const m of Object.values(mats))ms.add(m);
+  const ts=new Set();for(const m of ms){if(m.map)ts.add(m.map);m.dispose();}for(const t of ts)t.dispose();
  }
  setWire(false);update();
  return {update,setWire,setPaint:skin.setPaint,get paintHex(){return skin.paintHex},dispose,group:solid,cockpitFrame:cockpit.frame,cockpitState:cockpit.state,get steeringWheelRadians(){return cockpit.steeringWheelRadians},glassView,lightsView,skinVertices:skin.vertices,skinFrames:skin.frames}

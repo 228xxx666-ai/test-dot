@@ -111,17 +111,26 @@ export function createPartContacts(sim,enabled=true){
    faces.push(f);g.faces.push(f);basis(f,true);
   }
   skin(g.name,tri,(a,b,c,d)=>{tri(a,b,c);tri(a,c,d);});
+  // Consecutive physical faces of the larger panels form local strips of
+  // floor, pipe, lid or bumper. Their swept bounds are exact unions, not a
+  // replacement collision skin. Keep face/node/impulse order unchanged.
+  g.blocks=[];g.blockStamp=-1;g.index=groups.length-1;
+  if(g.faces.length>8)for(let k=0;k<g.faces.length;k+=8){
+   const b={points:[...new Set(g.faces.slice(k,k+8).flatMap(f=>[f.ap,f.bp,f.cp]))]};
+   setBox(b);g.blocks.push(b);
+  }
  }
+ for(const g of groups)g.logKeys=groups.map(v=>g.name<v.name?g.name+'/'+v.name:v.name+'/'+g.name);
  // Mating flanges already in contact in the design pose must not fight their own fasteners.
  // Only that *local* node/face pairing is ignored while both components remain attached.
  for(const f of faces)for(const p of points){if(!p||p.g===f.g)continue;const q=p.n,x=q.rx-f.ox,y=q.ry-f.oy,z=q.rz-f.oz;
   if(Math.abs(x*f.nx+y*f.ny+z*f.nz)<.057&&bary(f,x,y,z,tmp,.08))f.ignore[q.id]=1;}
  const stats={triangles:faces.length,groups:groups.length,updates:0,impulses:0,attachedImpulses:0,looseImpulses:0,normalImpulseNs:0,peakImpulseNs:0,checks:0};
  const getStats=()=>({...stats,crossingRmsM:Math.sqrt(stats.crossingSumSqM2/Math.max(1,stats.crossingSamples)),pairs:{...pairLog}});
- let ticks=0,elapsed=0,period=ROAD_TICKS;
+ let ticks=0,elapsed=0,period=ROAD_TICKS,possibleSlots=0,rejectedSlots=0;
  function reset(){
   stats.crossingSamples=stats.crossingSumSqM2=stats.crossingMaxM=stats.crossing20mm=stats.crossing60mm=0;
-  ticks=0;elapsed=0;period=ROAD_TICKS;stats.updates=stats.impulses=stats.attachedImpulses=stats.looseImpulses=stats.normalImpulseNs=stats.peakImpulseNs=stats.checks=0;
+  ticks=0;elapsed=0;period=ROAD_TICKS;possibleSlots=rejectedSlots=0;for(const g of groups)g.blockStamp=-1;stats.updates=stats.impulses=stats.attachedImpulses=stats.looseImpulses=stats.normalImpulseNs=stats.peakImpulseNs=stats.checks=0;
   for(const k of Object.keys(pairLog))delete pairLog[k];
   for(const f of faces){f.bounds=f.geometry=-1;f.stamp.fill(0);f.side.fill(0);}
   for(const g of groups)for(const p of g.points){const q=p.n;p.px=q.x;p.py=q.y;p.pz=q.z;}
@@ -154,7 +163,14 @@ export function createPartContacts(sim,enabled=true){
   const joined=(!g.away&&!v.away)||(g.part.parent===v.name&&!g.part.free)||(v.part.parent===g.name&&!v.part.free);
   for(const p of g.points){if(!overlaps(p,v))continue;
    const q=p.n;let best=null,bestScore=-Infinity;
-   for(const f of v.faces){if(joined&&f.ignore[q.id])continue;
+   const count=v.faces.length,blocks=v.blocks;possibleSlots+=count;
+   if(blocks.length&&v.blockStamp!==stats.updates){v.blockStamp=stats.updates;
+    for(const box of blocks){setBox(box);for(const n of box.points)union(box,n);}
+   }
+   for(let fi=0;fi<count;){if(blocks.length&&!(fi&7)&&!overlaps(p,blocks[fi>>3])){
+     rejectedSlots+=Math.min(8,count-fi);fi+=8;continue;
+    }
+    const f=v.faces[fi++];if(joined&&f.ignore[q.id])continue;
     if(f.bounds!==stats.updates){f.bounds=stats.updates;const a=f.ap,b=f.bp,c=f.cp;
      f.x0=Math.min(a.x0,b.x0,c.x0);f.x1=Math.max(a.x1,b.x1,c.x1);f.y0=Math.min(a.y0,b.y0,c.y0);f.y1=Math.max(a.y1,b.y1,c.y1);f.z0=Math.min(a.z0,b.z0,c.z0);f.z1=Math.max(a.z1,b.z1,c.z1);
      const islands=sim.materialIslandByNode;
@@ -182,8 +198,8 @@ export function createPartContacts(sim,enabled=true){
      if(best.pane&&hit.depth>=0&&hit.approach>.65&&sim.onGlassContact){
       const nx=-hit.nx,ny=-hit.ny,nz=-hit.nz;for(const [n,w] of [[best.a,hit.wa],[best.b,hit.wb],[best.c,hit.wc]])if(w>.05)sim.onGlassContact(n,nx,ny,nz,hit.approach,j*w);}
 
-     const key=g.name<v.name?g.name+'/'+v.name:v.name+'/'+g.name;pairLog[key]=(pairLog[key]||0)+j;}}
+     const key=g.logKeys[v.index];pairLog[key]=(pairLog[key]||0)+j;}}
   }
  }
- reset();return {step:sample,reset,stats:getStats,get faces(){return faces;},get groups(){return groups;}};
+ reset();return {step:sample,reset,stats:getStats,broadphaseStats:()=>({possibleFaceSlots:possibleSlots,cullSlots:rejectedSlots}),get faces(){return faces;},get groups(){return groups;}};
 }

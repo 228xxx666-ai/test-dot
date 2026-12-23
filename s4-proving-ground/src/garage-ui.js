@@ -16,9 +16,10 @@ export function readGaragePreference(){
 // A draft is kept separate from the active/spawned vehicle. In particular,
 // Escape, Android Back (dialog cancel), and merely opening the setup never
 // reset physics or replace a stored configuration.
-export function createGarageControls({canOpen,onSpawn}){
+export function createGarageControls({canOpen,onOpen,getContext,onAccept,onPreference}){
   const dialog=read('garage-sheet'),host=read('garage-options'),confirm=read('garage-spawn');
   const triggers=[...document.querySelectorAll('[data-garage-open]')];
+  const save=read('garage-save'),note=read('garage-note'),action=read('garage-action');
   let accepted=readGaragePreference(),draft={...accepted},opener=null,wasReady=null;
   const refs={};
   for(const [key,title] of fields){
@@ -43,10 +44,11 @@ export function createGarageControls({canOpen,onSpawn}){
     const label=[accepted.drive.toUpperCase(),find('engine',accepted.engine).label,find('tyres',accepted.tyres).label].join(' · ');
     const paint=find('color',accepted.color).label;
     for(const trigger of triggers){
-      trigger.querySelector('[data-garage-summary]').textContent=label;
-      const chip=trigger.querySelector('[data-garage-swatch]');chip.style.backgroundColor=hex(accepted.color);chip.title=paint;
-      trigger.setAttribute('aria-label','Vehicle setup: '+label+', '+paint);
+      const summary=trigger.querySelector('[data-garage-summary]');if(summary)summary.textContent=label;
+      const chip=trigger.querySelector('[data-garage-swatch]');if(chip){chip.style.backgroundColor=hex(accepted.color);chip.title=paint;}
+      trigger.setAttribute('aria-label',(trigger.id==='welcome-garage'?'First car setup: ':'Next car setup: ')+label+', '+paint);
     }
+    onPreference?.({...accepted});
   }
   function renderDraft(){
     dialog.style.setProperty('--garage-paint',hex(draft.color));dialog.dataset.drive=draft.drive;
@@ -56,13 +58,22 @@ export function createGarageControls({canOpen,onSpawn}){
       refs[key].detail.textContent=spec.detail||spec.label;
     }
   }
+  // The initial build, a parked draft, and a new vehicle at the spectator
+  // are intentionally separate actions. Visiting setup never replaces a car.
+  function context(){return getContext(opener);}
+  function refresh(){
+    if(!dialog.open)return;const ctx=context(),fromFlight=ctx.mode==='spawn';
+    const title=ctx.mode==='start'?'Drive this sedan':fromFlight?'Spawn here':'Save setup';
+    if(action.textContent!==title)action.textContent=title;
+    save.hidden=!fromFlight;confirm.disabled=!wasReady||(fromFlight&&!ctx.allowed);
+    const copy=ctx.mode==='start'?'This will be your first car.':fromFlight?(ctx.allowed?'Spawn this car on the ground below you, or save the setup for later.':ctx.reason+' You can still save the setup.'):'Only future cars will use this setup. Cars already on the map will not change.';
+    if(note.textContent!==copy)note.textContent=copy;
+  }
   function open(trigger){
-    if(dialog.open||!canOpen())return;
+    if(dialog.open||!canOpen(trigger))return;onOpen();
     opener=trigger;draft={...accepted};renderDraft();
-    read('garage-action').textContent=trigger.id==='menu-garage'?'Respawn sedan':'Spawn sedan';
-    dialog.showModal();dialog.querySelector('.garage-scroll').scrollTop=0;
+    dialog.showModal();dialog.querySelector('.garage-scroll').scrollTop=0;refresh();
     for(const b of triggers)b.setAttribute('aria-expanded',String(b===trigger));
-    // Native modal focus trap keeps arrows, Tab and Space off the track.
     dialog.querySelector('input:checked')?.focus({preventScroll:true});
   }
   function close(restore=true){
@@ -70,16 +81,19 @@ export function createGarageControls({canOpen,onSpawn}){
     const previous=opener;opener=null;dialog.close();for(const b of triggers)b.setAttribute('aria-expanded','false');
     if(restore)previous?.focus({preventScroll:true});
   }
+  function accept(saveOnly=false){
+    if(!dialog.open||!wasReady)return;
+    const ctx=context(),op=saveOnly?'save':ctx.mode;
+    if(op==='spawn'&&!ctx.allowed){refresh();return;}
+    accepted={...normalizeGarage(draft)};try{localStorage.setItem(PREF_KEY,JSON.stringify(accepted));}catch{/* Storage is optional. */}
+    renderSummary();close(op==='save');
+    onAccept({...accepted},op);
+  }
   for(const b of triggers){b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>open(b));}
   for(const id of ['garage-cancel','garage-close'])read(id).addEventListener('click',()=>close());
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
-  confirm.addEventListener('click',()=>{
-    if(!canOpen()||!dialog.open)return;
-    const cfg=normalizeGarage(draft);close(false);
-    accepted={...cfg};try{localStorage.setItem(PREF_KEY,JSON.stringify(accepted));}catch{/* Private browsing remains playable. */}
-    renderSummary();onSpawn({...accepted});
-  });
+  confirm.addEventListener('click',()=>accept());save.addEventListener('click',()=>accept(true));
   renderSummary();
-  return {get open(){return dialog.open;},get value(){return {...accepted};},close,
-          setReady(ready){if(ready===wasReady)return;wasReady=ready;for(const b of triggers)b.disabled=!ready;confirm.disabled=!ready;}};
+  return {get open(){return dialog.open;},get value(){return {...accepted};},openFrom:open,close,refresh,
+    setReady(ready){if(ready!==wasReady){wasReady=ready;for(const b of triggers)b.disabled=!ready;}refresh();}};
 }

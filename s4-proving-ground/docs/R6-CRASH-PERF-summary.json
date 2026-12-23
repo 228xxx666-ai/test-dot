@@ -1,0 +1,287 @@
+{
+  "method": "Node.js V8 CPU, single cold scene; no graphics, no FPS inference. Reports contain 24 5-second windows; CPU process time, not elapsed.",
+  "node": "v24.24.0",
+  "v8MapsProbe": {
+    "wall": "Single frontal contact from 16 m/s, no display; names count V8 maps at end of 190 drive ticks. Display-only is a separate clean car.",
+    "R5": {
+      "clean": 1,
+      "afterWallWithoutDisplay": 4,
+      "cleanWithDisplay": 462
+    },
+    "R6": {
+      "clean": 1,
+      "afterWallWithoutDisplay": 1,
+      "cleanWithDisplay": 1
+    }
+  },
+  "screenAdapterAndDriving": {
+    "bitEqualNodeAndVelocityWindows": 24,
+    "impacts": [
+      {
+        "t": 10.941666666666666,
+        "x": -0.0437850965049352,
+        "z": -0.42643906622952593,
+        "kmh": 45.20135256477769,
+        "hitSpeedKmh": 45.3798097741858,
+        "serial": 1,
+        "part": "frontBumper"
+      },
+      {
+        "t": 21.78333333333333,
+        "x": -3.1023901890773744,
+        "z": -0.9945533207013421,
+        "kmh": 34.165924903635236,
+        "hitSpeedKmh": 32.51132247365645,
+        "serial": 3,
+        "part": "chassis"
+      },
+      {
+        "t": 34.483333333333334,
+        "x": 2.1231761127785256,
+        "z": -6.637095923719789,
+        "kmh": 26.031330555746692,
+        "hitSpeedKmh": 22.919326463642353,
+        "serial": 6,
+        "part": "rearBumper"
+      }
+    ],
+    "broken": 24,
+    "detached": 0,
+    "panes": {
+      "front": 0,
+      "rear": 1,
+      "FL": 3,
+      "FR": 3,
+      "RL": 0,
+      "RR": 0
+    },
+    "guards": 0,
+    "stepIndex": 115760,
+    "broadphase": {
+      "possibleFaceSlots": 284321149,
+      "cullSlots": 201513015
+    },
+    "phases": {
+      "clean": {
+        "from": 0,
+        "to": 10,
+        "cpuMsPerSimS": [
+          2772.1454000000003,
+          221.83089999999999
+        ],
+        "cpuSpeedup": 12.496660293944624,
+        "meanWindowP95TickMs": [
+          35.75430850000066,
+          15.665735999999697
+        ],
+        "heapAfterGCMB": [
+          15.209419250488281,
+          14.827735900878906
+        ]
+      },
+      "impacts": {
+        "from": 10,
+        "to": 35,
+        "cpuMsPerSimS": [
+          3132.7636399999997,
+          429.52943999999997
+        ],
+        "cpuSpeedup": 7.293478277065246,
+        "meanWindowP95TickMs": [
+          37.14776040000434,
+          27.561104000000704
+        ],
+        "heapAfterGCMB": [
+          15.980018615722656,
+          15.245223999023438
+        ]
+      },
+      "damagedEarly": {
+        "from": 35,
+        "to": 60,
+        "cpuMsPerSimS": [
+          3088.9136000000003,
+          299.53488
+        ],
+        "cpuSpeedup": 10.312366960402075,
+        "meanWindowP95TickMs": [
+          38.26358379999874,
+          10.963221799999882
+        ],
+        "heapAfterGCMB": [
+          15.588211059570312,
+          15.191444396972656
+        ]
+      },
+      "damagedLate": {
+        "from": 90,
+        "to": 120,
+        "cpuMsPerSimS": [
+          4095.1814333333336,
+          246.45940000000004
+        ],
+        "cpuSpeedup": 16.616048863761467,
+        "meanWindowP95TickMs": [
+          113.20575416668241,
+          6.501504666665521
+        ],
+        "heapAfterGCMB": [
+          15.60162353515625,
+          15.221229553222656
+        ]
+      },
+      "all": {
+        "from": 0,
+        "to": 120,
+        "cpuMsPerSimS": [
+          3353.5878666666667,
+          295.44041666666664
+        ],
+        "cpuSpeedup": 11.351147904893402,
+        "meanWindowP95TickMs": [
+          57.061595416672766,
+          12.797611124999833
+        ],
+        "heapAfterGCMB": [
+          15.60162353515625,
+          15.221229553222656
+        ]
+      }
+    }
+  },
+  "physicsOnly": {
+    "bitEqualNodeAndVelocityWindows": 24,
+    "impacts": [
+      {
+        "t": 10.941666666666666,
+        "x": -0.0437850965049352,
+        "z": -0.42643906622952593,
+        "kmh": 45.20135256477769,
+        "hitSpeedKmh": 45.3798097741858,
+        "serial": 1,
+        "part": "frontBumper"
+      },
+      {
+        "t": 21.78333333333333,
+        "x": -3.1023901890773744,
+        "z": -0.9945533207013421,
+        "kmh": 34.165924903635236,
+        "hitSpeedKmh": 32.51132247365645,
+        "serial": 3,
+        "part": "chassis"
+      },
+      {
+        "t": 34.483333333333334,
+        "x": 2.1231761127785256,
+        "z": -6.637095923719789,
+        "kmh": 26.031330555746692,
+        "hitSpeedKmh": 22.919326463642353,
+        "serial": 6,
+        "part": "rearBumper"
+      }
+    ],
+    "broken": 24,
+    "detached": 0,
+    "panes": {
+      "front": 0,
+      "rear": 1,
+      "FL": 3,
+      "FR": 3,
+      "RL": 0,
+      "RR": 0
+    },
+    "guards": 0,
+    "stepIndex": 115760,
+    "broadphase": {
+      "possibleFaceSlots": 284321149,
+      "cullSlots": 201513015
+    },
+    "phases": {
+      "clean": {
+        "from": 0,
+        "to": 10,
+        "cpuMsPerSimS": [
+          159.8318,
+          184.0061
+        ],
+        "cpuSpeedup": 0.8686222902392909,
+        "meanWindowP95TickMs": [
+          1.7712229999999636,
+          2.1205025000000433
+        ],
+        "heapAfterGCMB": [
+          14.3157958984375,
+          14.463111877441406
+        ]
+      },
+      "impacts": {
+        "from": 10,
+        "to": 35,
+        "cpuMsPerSimS": [
+          290.89,
+          316.76768000000004
+        ],
+        "cpuSpeedup": 0.9183070697111522,
+        "meanWindowP95TickMs": [
+          3.094096199999785,
+          3.5368317999999817
+        ],
+        "heapAfterGCMB": [
+          15.189262390136719,
+          14.823486328125
+        ]
+      },
+      "damagedEarly": {
+        "from": 35,
+        "to": 60,
+        "cpuMsPerSimS": [
+          575.5019599999999,
+          263.05796
+        ],
+        "cpuSpeedup": 2.1877382459743853,
+        "meanWindowP95TickMs": [
+          6.440399999999864,
+          4.669375199999922
+        ],
+        "heapAfterGCMB": [
+          14.820068359375,
+          14.774032592773438
+        ]
+      },
+      "damagedLate": {
+        "from": 90,
+        "to": 120,
+        "cpuMsPerSimS": [
+          762.5743000000001,
+          272.9952
+        ],
+        "cpuSpeedup": 2.7933615682620063,
+        "meanWindowP95TickMs": [
+          25.183976833335084,
+          7.1212878333323415
+        ],
+        "heapAfterGCMB": [
+          14.842086791992188,
+          14.8038330078125
+        ]
+      },
+      "all": {
+        "from": 0,
+        "to": 120,
+        "cpuMsPerSimS": [
+          551.8080333333334,
+          260.5873083333334
+        ],
+        "cpuSpeedup": 2.117555290250289,
+        "meanWindowP95TickMs": [
+          11.499685833333425,
+          5.035368749999701
+        ],
+        "heapAfterGCMB": [
+          14.842086791992188,
+          14.8038330078125
+        ]
+      }
+    }
+  }
+}

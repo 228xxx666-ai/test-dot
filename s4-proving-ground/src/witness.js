@@ -12,7 +12,8 @@ export function createWitness(scene,world){
   const n=Math.min(gn,Math.max(4,Math.round(h.speed*1.7)));for(let i=0;i<n;i++){const a=i*2.3999;
    pts.set([h.x+(i%3)*.035,h.y,h.z],3*i);v.set([Math.sin(a)*(1+i%4),.62+(i%6)*.42,Math.cos(a)*(1+i%3)],3*i);age[i]=.32+(i%8)*.07;}
  }
- return {setVisible(value){ink.visible=dust.visible=!!value;},get visible(){return ink.visible||dust.visible;},clear(){clear();age.fill(0);pts.fill(-800);g.attributes.position.needsUpdate=true;},hit,update(dt,car){
+ let disposed=false;return {dispose(){if(disposed)return;disposed=true;ink.removeFromParent();dust.removeFromParent();
+  ink.dispose();ink.geometry.dispose();ink.material.dispose();dust.geometry.dispose();dust.material.dispose();},setVisible(value){ink.visible=dust.visible=!!value;},get visible(){return ink.visible||dust.visible;},clear(){clear();age.fill(0);pts.fill(-800);g.attributes.position.needsUpdate=true;},hit,update(dt,car){
   if((stamp+=dt)>.065){
    stamp=0;for(let i=0;i<car.gear.wheels.length;i++){
     const w=car.gear.wheels[i],n=car.sim.nodes[w.hub];if(!n)continue;const l=last[i],x=n.x,z=n.z;

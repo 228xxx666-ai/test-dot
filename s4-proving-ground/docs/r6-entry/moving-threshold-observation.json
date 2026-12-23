@@ -1,0 +1,17 @@
+{
+  "protocol": "Natural unreset camera adopts the active chase eye at each deletion. Spawning at that observer every cycle changes positions. This exploration is not a same-view retention test.",
+  "testedArtifactJS_SHA256": "8b85db9c1795be4dde5697f22ea2767a97af07d0f635c400bb2fb7539c2e3ec3",
+  "observedFailureOfMovingThreshold": "('geometries', [{'geometries': 119, 'textures': 33, 'programs': 27}, {'geometries': 119, 'textures': 33, 'programs': 27}, {'geometries': 122, 'textures': 34, 'programs': 28}])",
+  "milestonesBeforeCheck": [
+    "initial car",
+    "real impact in original",
+    "moved spectator",
+    "second physical car",
+    "switched, original preserved",
+    "second removed",
+    "empty world",
+    "spawned after removing last"
+  ],
+  "realBrowserErrors": [],
+  "followUp": "See R6-WEBGL-RESOURCES.json for strictly controlled identical post-warmup counts; desktop.json also reports per-cycle actual release in the moving scenario."
+}

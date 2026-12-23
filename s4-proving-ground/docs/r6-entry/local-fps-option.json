@@ -1,0 +1,1 @@
+{"actualEntry": true, "label": "8.2 FPS \u00b7 100% scale \u00b7 2.6 ms/tick", "diagnostic": {"fps": 8.181818181818182, "physicsMsPerTick": 2.6333333333096807, "modelMsPerFrame": 16.27777777798474, "simSecondsPerWallSecond": 0.4772727272727273, "pixelScale": 1}, "scope": "functional check only, no speed comparison", "errors": []}

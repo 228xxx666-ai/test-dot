@@ -1,0 +1,423 @@
+{
+  "protocol": "Unmodified R6 build; original web entry and real UI. Observe the same spectator mark after every deletion: restore gaze with a real mouse drag and return within 2.4 m with WASD. Warm every static scene geometry once while empty and with working lamps (extra read-only projection; flags restored immediately). Observe Three resource dispose events by true vehicle hierarchy, with no strong references after observation. One full headlamp/inspector/remove warmup, then three measured empty states. All six raw GL handle categories must be identical across those three. Counters hold integers only, never GL objects. Collect GC after removal to measure retention, outside FPS timings.",
+  "assetSHA256": {
+    "s4-238a633a1f8691c831ee.css": "238a633a1f8691c831ee0b2be267036915dae704f70f59b9804300bd4e7d2467",
+    "s4-8b85db9c1795be4dde56.js": "8b85db9c1795be4dde5697f22ea2767a97af07d0f635c400bb2fb7539c2e3ec3"
+  },
+  "checks": [
+    "one owned vehicle and one live inspector 1",
+    "no inspector in empty sandbox 1",
+    "every physical car/inspector resource was disposed once 1",
+    "one owned vehicle and one live inspector 2",
+    "no inspector in empty sandbox 2",
+    "every physical car/inspector resource was disposed once 2",
+    "one owned vehicle and one live inspector 3",
+    "no inspector in empty sandbox 3",
+    "every physical car/inspector resource was disposed once 3",
+    "one owned vehicle and one live inspector 4",
+    "no inspector in empty sandbox 4",
+    "every physical car/inspector resource was disposed once 4",
+    "four complete UI spawn/remove cycles",
+    "no growing retained geometries: [54, 54, 54]",
+    "no growing retained textures: [42, 42, 42]",
+    "no growing retained programs: [28, 28, 28]",
+    "no accumulating WebGL Buffer handles: [216, 216, 216]",
+    "no accumulating WebGL Texture handles: [46, 46, 46]",
+    "no accumulating WebGL Program handles: [28, 28, 28]",
+    "no accumulating WebGL VertexArray handles: [125, 125, 125]",
+    "no accumulating WebGL Renderbuffer handles: [1, 1, 1]",
+    "no accumulating WebGL Framebuffer handles: [5, 5, 5]",
+    "no remaining per-car JS heap after collection (allow JIT/test noise)",
+    "no page or WebGL console errors"
+  ],
+  "captures": [
+    {
+      "frames": 42,
+      "liveCars": 0,
+      "active": null,
+      "spectator": true,
+      "dpr": 1,
+      "resources": {
+        "geometries": 54,
+        "textures": 42,
+        "programs": 18
+      },
+      "calls": 33,
+      "tris": 45489,
+      "heap": 11289405,
+      "debugDom": 0,
+      "flight": {
+        "active": true,
+        "x": -1.4076894200717753,
+        "y": 2.3920242891510273,
+        "z": 59.29714602943169,
+        "yaw": -0.21997160225983778,
+        "pitch": -0.2459019551249717
+      },
+      "gl": {
+        "Buffer": 216,
+        "Texture": 46,
+        "Program": 18,
+        "VertexArray": 67,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "empty before warming"
+    },
+    {
+      "frames": 63,
+      "liveCars": 1,
+      "active": 2,
+      "spectator": false,
+      "dpr": 1,
+      "resources": {
+        "geometries": 139,
+        "textures": 47,
+        "programs": 49
+      },
+      "calls": 41,
+      "tris": 46240,
+      "heap": 70024198,
+      "debugDom": 1,
+      "flight": {
+        "active": false,
+        "x": -1.4076894200717753,
+        "y": 2.3920242891510273,
+        "z": 59.29714602943169,
+        "yaw": -0.21997160225983778,
+        "pitch": -0.2459019551249717
+      },
+      "gl": {
+        "Buffer": 551,
+        "Texture": 51,
+        "Program": 49,
+        "VertexArray": 356,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "car 1 in physical inspector"
+    },
+    {
+      "frames": 94,
+      "liveCars": 0,
+      "active": null,
+      "spectator": true,
+      "dpr": 1,
+      "resources": {
+        "geometries": 54,
+        "textures": 42,
+        "programs": 28
+      },
+      "calls": 33,
+      "tris": 45489,
+      "heap": 12610176,
+      "debugDom": 0,
+      "flight": {
+        "active": true,
+        "x": -2.06436729582352,
+        "y": 2.3920428195391463,
+        "z": 59.48400548196908,
+        "yaw": -0.21997162665718767,
+        "pitch": -0.24590198099408805
+      },
+      "gl": {
+        "Buffer": 216,
+        "Texture": 46,
+        "Program": 28,
+        "VertexArray": 125,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "empty 1",
+      "observedCarResources": {
+        "geometry": {
+          "owned": 94,
+          "disposed": 94,
+          "repeated": 0
+        },
+        "material": {
+          "owned": 48,
+          "disposed": 48,
+          "repeated": 0
+        },
+        "texture": {
+          "owned": 5,
+          "disposed": 5,
+          "repeated": 0
+        },
+        "instanced buffer owner": {
+          "owned": 1,
+          "disposed": 1,
+          "repeated": 0
+        }
+      }
+    },
+    {
+      "frames": 116,
+      "liveCars": 1,
+      "active": 3,
+      "spectator": false,
+      "dpr": 1,
+      "resources": {
+        "geometries": 139,
+        "textures": 47,
+        "programs": 49
+      },
+      "calls": 41,
+      "tris": 46240,
+      "heap": 85257540,
+      "debugDom": 1,
+      "flight": {
+        "active": false,
+        "x": -2.06436729582352,
+        "y": 2.3920428195391463,
+        "z": 59.48400548196908,
+        "yaw": -0.21997162665718767,
+        "pitch": -0.24590198099408805
+      },
+      "gl": {
+        "Buffer": 551,
+        "Texture": 51,
+        "Program": 49,
+        "VertexArray": 356,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "car 2 in physical inspector"
+    },
+    {
+      "frames": 148,
+      "liveCars": 0,
+      "active": null,
+      "spectator": true,
+      "dpr": 1,
+      "resources": {
+        "geometries": 54,
+        "textures": 42,
+        "programs": 28
+      },
+      "calls": 33,
+      "tris": 45489,
+      "heap": 12896443,
+      "debugDom": 0,
+      "flight": {
+        "active": true,
+        "x": -1.7084773994895035,
+        "y": 2.3918901168401585,
+        "z": 59.56900938706848,
+        "yaw": -0.2199716289740955,
+        "pitch": -0.24590197074943398
+      },
+      "gl": {
+        "Buffer": 216,
+        "Texture": 46,
+        "Program": 28,
+        "VertexArray": 125,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "empty 2",
+      "observedCarResources": {
+        "geometry": {
+          "owned": 94,
+          "disposed": 94,
+          "repeated": 0
+        },
+        "material": {
+          "owned": 48,
+          "disposed": 48,
+          "repeated": 0
+        },
+        "texture": {
+          "owned": 5,
+          "disposed": 5,
+          "repeated": 0
+        },
+        "instanced buffer owner": {
+          "owned": 1,
+          "disposed": 1,
+          "repeated": 0
+        }
+      }
+    },
+    {
+      "frames": 167,
+      "liveCars": 1,
+      "active": 4,
+      "spectator": false,
+      "dpr": 1,
+      "resources": {
+        "geometries": 139,
+        "textures": 47,
+        "programs": 49
+      },
+      "calls": 41,
+      "tris": 46240,
+      "heap": 69349737,
+      "debugDom": 1,
+      "flight": {
+        "active": false,
+        "x": -1.7084773994895035,
+        "y": 2.3918901168401585,
+        "z": 59.56900938706848,
+        "yaw": -0.2199716289740955,
+        "pitch": -0.24590197074943398
+      },
+      "gl": {
+        "Buffer": 551,
+        "Texture": 51,
+        "Program": 49,
+        "VertexArray": 356,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "car 3 in physical inspector"
+    },
+    {
+      "frames": 197,
+      "liveCars": 0,
+      "active": null,
+      "spectator": true,
+      "dpr": 1,
+      "resources": {
+        "geometries": 54,
+        "textures": 42,
+        "programs": 28
+      },
+      "calls": 33,
+      "tris": 45489,
+      "heap": 13006539,
+      "debugDom": 0,
+      "flight": {
+        "active": true,
+        "x": -1.5078830388320803,
+        "y": 2.392046873574322,
+        "z": 59.62241922594924,
+        "yaw": -0.21997159316643103,
+        "pitch": -0.24590196696550645
+      },
+      "gl": {
+        "Buffer": 216,
+        "Texture": 46,
+        "Program": 28,
+        "VertexArray": 125,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "empty 3",
+      "observedCarResources": {
+        "geometry": {
+          "owned": 94,
+          "disposed": 94,
+          "repeated": 0
+        },
+        "material": {
+          "owned": 48,
+          "disposed": 48,
+          "repeated": 0
+        },
+        "texture": {
+          "owned": 5,
+          "disposed": 5,
+          "repeated": 0
+        },
+        "instanced buffer owner": {
+          "owned": 1,
+          "disposed": 1,
+          "repeated": 0
+        }
+      }
+    },
+    {
+      "frames": 218,
+      "liveCars": 1,
+      "active": 5,
+      "spectator": false,
+      "dpr": 1,
+      "resources": {
+        "geometries": 139,
+        "textures": 47,
+        "programs": 49
+      },
+      "calls": 41,
+      "tris": 46240,
+      "heap": 89383917,
+      "debugDom": 1,
+      "flight": {
+        "active": false,
+        "x": -1.5078830388320803,
+        "y": 2.392046873574322,
+        "z": 59.62241922594924,
+        "yaw": -0.21997159316643103,
+        "pitch": -0.24590196696550645
+      },
+      "gl": {
+        "Buffer": 551,
+        "Texture": 51,
+        "Program": 49,
+        "VertexArray": 356,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "car 4 in physical inspector"
+    },
+    {
+      "frames": 247,
+      "liveCars": 0,
+      "active": null,
+      "spectator": true,
+      "dpr": 1,
+      "resources": {
+        "geometries": 54,
+        "textures": 42,
+        "programs": 28
+      },
+      "calls": 33,
+      "tris": 45489,
+      "heap": 13089371,
+      "debugDom": 0,
+      "flight": {
+        "active": true,
+        "x": -2.1298456148367464,
+        "y": 2.3918948474620936,
+        "z": 59.65330569502585,
+        "yaw": -0.21997160950323466,
+        "pitch": -0.24590197134924446
+      },
+      "gl": {
+        "Buffer": 216,
+        "Texture": 46,
+        "Program": 28,
+        "VertexArray": 125,
+        "Renderbuffer": 1,
+        "Framebuffer": 5
+      },
+      "label": "empty 4",
+      "observedCarResources": {
+        "geometry": {
+          "owned": 94,
+          "disposed": 94,
+          "repeated": 0
+        },
+        "material": {
+          "owned": 48,
+          "disposed": 48,
+          "repeated": 0
+        },
+        "texture": {
+          "owned": 5,
+          "disposed": 5,
+          "repeated": 0
+        },
+        "instanced buffer owner": {
+          "owned": 1,
+          "disposed": 1,
+          "repeated": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "prewarmedStaticRenderables": 54,
+  "prewarmedWithLamps": 99
+}

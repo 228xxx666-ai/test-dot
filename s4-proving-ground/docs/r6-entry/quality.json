@@ -1,0 +1,88 @@
+{
+  "actualEntry": true,
+  "label": "8.7 FPS \u00b7 100% scale \u00b7 2.5 ms/tick",
+  "diagnostic": {
+    "fps": 8.68466761408495,
+    "physicsMsPerTick": 2.539240506347976,
+    "modelMsPerFrame": 10.709090908650648,
+    "simSecondsPerWallSecond": 0.5197641981156901,
+    "pixelScale": 1
+  },
+  "qualityMilestones": [
+    {
+      "name": "clean context before start",
+      "quality": 1,
+      "adaptiveResolution": false,
+      "paused": false
+    },
+    {
+      "name": "after gameplay FPS sample",
+      "quality": 1,
+      "adaptiveResolution": false,
+      "paused": false
+    },
+    {
+      "name": "quality opt-in defaults off in visible UI",
+      "quality": 1,
+      "adaptiveResolution": false,
+      "paused": true,
+      "uiChecked": false
+    },
+    {
+      "name": "opted in by touch",
+      "quality": 1,
+      "adaptiveResolution": true,
+      "paused": true,
+      "uiChecked": true
+    },
+    {
+      "name": "persisted on after reload",
+      "quality": 1,
+      "adaptiveResolution": true,
+      "paused": false
+    },
+    {
+      "name": "visible persisted checkbox",
+      "quality": 1,
+      "adaptiveResolution": true,
+      "paused": true,
+      "uiChecked": true
+    },
+    {
+      "name": "off restores full quality immediately, while paused",
+      "quality": 1,
+      "adaptiveResolution": false,
+      "paused": true,
+      "uiChecked": false
+    },
+    {
+      "name": "full quality after resume",
+      "quality": 1,
+      "adaptiveResolution": false,
+      "paused": false
+    },
+    {
+      "name": "persisted off after reload",
+      "quality": 1,
+      "adaptiveResolution": false,
+      "paused": false
+    },
+    {
+      "name": "second explicit opt-in",
+      "quality": 1,
+      "adaptiveResolution": true,
+      "paused": true,
+      "uiChecked": true
+    },
+    {
+      "name": "Reset to defaults restores fixed resolution",
+      "quality": 1,
+      "adaptiveResolution": false,
+      "paused": true,
+      "uiChecked": false
+    }
+  ],
+  "scope": "Functional check only, no speed comparison; Chromium SwiftShader; emulated Android touch viewport 480x650",
+  "errors": [],
+  "buildSHA256": "8b85db9c1795be4dde5697f22ea2767a97af07d0f635c400bb2fb7539c2e3ec3"
+}

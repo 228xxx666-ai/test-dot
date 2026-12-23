@@ -55,7 +55,7 @@ export function createStructure(options={}){
   const sim={
     nodes,beams,parts,wheels,folds,sockets,hz:STRUCTURE_HZ,gravity:options.gravity??9.81,
     get time(){return t},get stepIndex(){return steps},lastImpact:hitRec,
-    addNode,addBeam,nearest,step,pose,stats,reset,setVelocity,applyForce,breakBeam,
+    addNode,addBeam,nearest,step,pose,stats,reset,setVelocity,applyForce,breakBeam,observeImpact,
   };
 
   const en=sim.energy=createEnergyLedger(sim);
@@ -65,7 +65,12 @@ export function createStructure(options={}){
     const n={id:i,part:p.name,rx:o.x,ry:o.y,rz:o.z,x:o.x,y:o.y,z:o.z,
       vx:0,vy:0,vz:0,fx:0,fy:0,fz:0,mass:m,invMass:1/m,
       radius:o.radius??.054,contact:o.contact!==false,mu:o.friction??.51,
-      grounded:false,tag:o.tag||'',_sumK:0,_sumC:0,tyreObstacleContact:false,tyreRadius:0,tyreRimAxis:null,tyreRimHalfWidth:0,tyreObstacleSpeedMps:0,tyreObstacleImpulseNs:0};
+      grounded:false,tag:o.tag||'',_sumK:0,_sumC:0,
+      // Every material point has the same layout before and after touching
+      // the ground, a wall, or both in either order. Adding normals on first
+      // impact left the 960-Hz beam/tyre loops handling mixed layouts on later ticks.
+      _ws:-100,_wnx:0,_wny:0,_wnz:0,_gs:-100,_gnx:0,_gny:0,_gnz:0,
+      tyreObstacleContact:false,tyreRadius:0,tyreRimAxis:null,tyreRimHalfWidth:0,tyreObstacleSpeedMps:0,tyreObstacleImpulseNs:0};
     nodes.push(n);p.nodes.push(i);p.mass+=m;dirty=true;
     return i;
   }
@@ -623,6 +628,13 @@ export function createStructure(options={}){
     if(en.audit)en.baseline();
     Object.assign(hitRec,{serial:0,speed:0,impulse:0,time:-10,part:''});cacheStamp=-1;return sim;
   }
+  function observeImpact(n,nx,ny,nz,speed,impulse){
+    if(speed>.65&&sim.onGlassContact)sim.onGlassContact(n,nx,ny,nz,speed,impulse);
+    if(speed>2.7&&(t-hitRec.time>.085||impulse>hitRec.impulse)){
+      if(t-hitRec.time>.085)impactSerial++;
+      Object.assign(hitRec,{serial:impactSerial,speed,impulse,part:n.part,time:t,x:n.x,y:n.y,z:n.z});
+    }
+  }
   function resolve(n,nx,ny,nz,depth,mu,e,surface=null,atTOI=false){
     if(!(depth>0)&&!atTOI)return;
     // Discrete sphere / static-surface contact: one-sided normal impulse,
@@ -659,11 +671,7 @@ export function createStructure(options={}){
     if(surface?.react)surface.react(impulse);
     // Optional glazing observer receives the *local* physical impulse, not
     // the vehicle-wide strongest-hit UI record. No callback on static support.
-    if(!held&&vn<-.65&&sim.onGlassContact)sim.onGlassContact(n,nx,ny,nz,-vn,impulse);
-    if(!held&&-vn>2.7&&(t-hitRec.time>.085||impulse>hitRec.impulse)){
-      if(t-hitRec.time>.085)impactSerial++;
-      Object.assign(hitRec,{serial:impactSerial,speed:-vn,impulse,part:n.part,time:t,x:n.x,y:n.y,z:n.z});
-    }
+    if(!held&&vn<-.65)observeImpact(n,nx,ny,nz,-vn,impulse);
   }
   function rimRadius(n,r,c){
     const a=n.tyreRimAxis;if(!a)return r;const v=Math.min(1,(a.x*c.nx+a.y*c.ny+a.z*c.nz)**2);
