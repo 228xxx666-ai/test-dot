@@ -1,0 +1,16 @@
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile,copyFile,rm} from 'node:fs/promises';
+const out='dist';
+await rm(out,{force:true,recursive:true});await mkdir(out+'/assets',{recursive:true});
+const result=await build({entryPoints:['src/main.js'],bundle:true,format:'esm',target:['es2020'],minify:true,entryNames:'assets/game-[hash]',assetNames:'assets/[name]-[hash]',legalComments:'eof',outdir:out,metafile:true});
+const files=Object.keys(result.metafile.outputs).map(v=>v.replace(/^dist\//,'/'));
+const js=files.find(v=>v.endsWith('.js')),css=files.find(v=>v.endsWith('.css'));
+let html=await readFile('index.html','utf8');
+if(!html.includes('/src/main.js')||!js)throw new Error('Missing HTML entry point');
+html=html.replace('/src/main.js',js);
+if(css)html=html.replace('</head>','<link rel="stylesheet" href="'+css+'">\n</head>');
+await writeFile(out+'/index.html',html);
+await copyFile('favicon.svg',out+'/favicon.svg');
+await copyFile('node_modules/three/LICENSE',out+'/THREE-LICENSE.txt');
+await writeFile(out+'/_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+console.log('Static release:',files.join(', '));

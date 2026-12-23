@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru" data-view="welcome">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153a3e">
+  <meta name="description" content="Рейс открыток: маленькое 3D-приключение пеликана-велокурьера в приморском Порту Ветра.">
+  <meta name="color-scheme" content="light">
+  <title>Пеликан: Порт Ветра • Рейс открыток</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4145'/%3E%3Cpath fill='%23fff2d6' d='M9 34q11 4 22-4-1-15 9-16 9 0 9 9l8 3-14 3q3 10-9 16-14 5-25-11Z'/%3E%3Cpath fill='%23ff784f' d='m41 24 20 2q-8 9-17 4Z'/%3E%3Ccircle cx='43' cy='21' r='1.5' fill='%231a4145'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-pelican" viewBox="0 0 48 40"><path fill="currentColor" stroke="none" d="M2 23c6 1 11 2 17-.5 3-1.3 5.3-3.1 6.1-5.8C23.8 9.9 26.4 4 32.2 4c4.2 0 7 3.2 6.9 7l7.8 2.8-11.8.8c1.7 4.7.7 10.3-4.1 14.2C22 36 10 34 2 23Z"/><path d="M15.5 26.2q9.6 1.5 14.4-7.5" fill="none" stroke="var(--logo-cut, #f8edcf)" stroke-width="1.7" stroke-linecap="round"/><path fill="#ed633e" stroke="none" d="m34.3 12.1 13.5 1.3c-3.9 4.3-9.1 5.2-13.1 3.1Z"/><circle fill="var(--logo-cut, #f8edcf)" cx="33.1" cy="8.6" r="1.15"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-nav" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 2.2 20.5 20l-8.5-4-8.5 4Z"/></symbol>
+      <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.3 6 8.7 7 8.7-7"/></symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.2" cy="16.5" r="3.7"/><circle cx="18.8" cy="16.5" r="3.7"/><path d="m5.2 16.5 4.3-7.7 4.1 7.7H5.2Zm5-5.7h6.9m1.7 5.7L15.6 5H13m-5.8 3.7h4"/></symbol>
+      <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.8" cy="4.3" r="2"/><path d="m7.2 13.5 2.3-4.6 3.8-1 2.7 4.5 3.3 1.3m-6.5-5.3-2.1 7 4 3.8 1.1 3M10.8 15.4l-3.7 6.1"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M4 16h16M6.3 15v-.8a5.7 5.7 0 0 1 11.4 0v.8M11 7.3V5.8a1 1 0 0 1 2 0v1.5M9 19h6m4.5-8.9 2-1.1M4.6 10l-2-1.1"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 3.8v16.4l13-8.2Z"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M12 5 7 9H3v6h4l5 4Zm3.5 3.6a5.2 5.2 0 0 1 0 6.8m2.8-9.6a9 9 0 0 1 0 12.4"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M12 5 7 9H3v6h4l5 4Zm4 4 5 6m0-6-5 6"/></symbol>
+      <symbol id="i-boost" viewBox="0 0 24 24"><path d="m4 18 8-7 8 7M4 11l8-7 8 7" stroke-width="2.6"/></symbol>
+      <symbol id="i-brake" viewBox="0 0 24 24"><path d="M4 18h16M5 6v5m4-8v8m5-4v4m4-5v5M5 11c0 2 3 4 5 4h4c3 0 4-2 4-4"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 7.4M4 4v6h6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5L20 6.8" stroke-width="2.6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    </defs>
+  </svg>
+
+  <canvas id="game" tabindex="-1" aria-label="Трёхмерная игра «Пеликан: Порт Ветра». Для обзора перетащи изображение."></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <aside class="opening" id="welcome" aria-label="Начало игры">
+    <div class="ticket-head">
+      <span class="postal-mark"><svg><use href="#i-pelican"/></svg></span>
+      <span class="imprint"><b>ПОРТОВАЯ ПОЧТА</b><span>Береговая экспедиция</span></span>
+      <span class="serial"><i></i> РЕЙС 01</span>
+    </div>
+    <div class="ticket-main">
+      <div class="ticket-title"><h1>Пеликан</h1><span>Порт Ветра</span></div>
+      <div class="ticket-copy"><span class="eyebrow"><svg><use href="#i-envelope"/></svg> Рейс открыток</span><p>Развези открытки по солнечному порту. Слезай с велосипеда и гуляй пешком.</p></div>
+    </div>
+    <div class="ticket-foot"><button id="start" type="button" class="primary" disabled><span id="start-label">Готовим город…</span><svg><use href="#i-arrow"/></svg></button><span class="hint-desktop"><b>WASD</b> движение · <b>мышь</b> обзор</span><span class="hint-touch">Джойстик слева · обзор свайпом справа</span></div>
+  </aside>
+
+  <section id="hud" aria-label="Приборы и управление">
+    <div class="route-card" id="route-card">
+      <div class="route-brand"><span class="route-emblem"><svg><use href="#i-envelope"/></svg></span><span id="route-series">Рейс открыток</span><b id="route-count">0/5</b></div>
+      <div class="route-inner"><span class="route-arrow" id="nav-disc"><svg id="nav-arrow"><use href="#i-nav"/></svg></span><div class="route-info"><b id="target-name">Первая остановка</b><span id="route-distance">К золотой метке</span></div></div>
+      <div class="route-progress" aria-hidden="true"><i id="progress"></i></div>
+    </div>
+    <div class="tools" aria-label="Настройки"><button id="mute" class="toolbtn" aria-label="Выключить звук" title="Выключить звук"><svg><use id="sound-icon" href="#i-sound"/></svg></button><button id="pause" class="toolbtn" aria-label="Пауза" title="Пауза (Esc)"><svg><use href="#i-pause"/></svg></button></div>
+    <div class="speedometer" aria-label="Скорость"><div class="dial"><svg><use id="mode-icon" href="#i-bike"/></svg><span id="speed">0</span><small>км/ч</small></div><div class="speed-mode"><i></i><span id="mode">В седле</span></div></div>
+    <div class="key-strip" aria-label="Управление"><span><kbd>WASD</kbd> движение</span><span><kbd>E</kbd> <b id="key-mode">слезть</b></span><span><kbd>B</kbd> звонок</span><span><kbd>Shift</kbd> быстрее</span></div>
+    <div class="touch-deck" aria-label="Сенсорное управление">
+      <div id="stick" class="stick" role="group" aria-label="Круглый джойстик движения"><div class="stick-chrome"><i></i><i></i><i></i><i></i></div><span id="stick-knob"></span></div>
+      <div class="action-pad">
+        <button id="mount" class="touch-act act-mount" aria-label="Слезть с велосипеда"><svg><use id="mount-icon" href="#i-walk"/></svg><span id="mount-label">Слезть</span></button>
+        <button id="bell" class="touch-act act-bell" aria-label="Подать звонок"><svg><use href="#i-bell"/></svg><span>Звонок</span></button>
+        <button id="brake" class="touch-act act-brake" aria-label="Тормозить"><svg><use href="#i-brake"/></svg><span>Тормоз</span></button>
+        <button id="boost" class="touch-act act-boost" aria-label="Ускориться"><svg><use href="#i-boost"/></svg><span>Быстрее</span></button>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="veil" id="pause-sheet" hidden aria-label="Игра на паузе">
+    <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+      <span class="eyebrow"><svg><use href="#i-sun"/></svg> Порт Ветра · остановка</span>
+      <h2 id="pause-heading">На паузе</h2>
+      <div class="controls-list list-desktop"><p><b>WASD / ↑↓←→</b><span>Ехать или идти</span></p><p><b>Перетащить мышью</b><span>Осмотреться</span></p><p><b>E / B</b><span>Велосипед / звонок</span></p><p><b>Shift / Пробел</b><span>Ускорение / тормоз</span></p><p><b>R / Esc</b><span>К велосипеду / пауза</span></p></div>
+      <div class="controls-list list-touch"><p><b>Круг слева</b><span>Ехать или идти</span></p><p><b>Свайп по городу</b><span>Осмотреться</span></p><p><b>Кнопка «Слезть»</b><span>Сойти с велосипеда</span></p></div>
+      <button id="resume" class="primary" type="button">Продолжить<svg><use href="#i-play"/></svg></button><button id="reset" class="secondary" type="button"><svg><use href="#i-reset"/></svg>Вернуться к велосипеду</button>
+    </div>
+  </section>
+  <section class="veil" id="error-sheet" hidden><div class="pause-card" role="alert"><span class="eyebrow">Портовая почта</span><h2>Город не загрузился</h2><p id="error-text">Обнови страницу или открой ссылку в браузере с поддержкой WebGL.</p><button id="reload" class="primary" type="button">Обновить<svg><use href="#i-reset"/></svg></button></div></section>
+  <noscript><div class="nojs">Для игры нужен JavaScript. Включи его и обнови страницу.</div></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {createSim,clear,cameraFraction,START,BOUNDS} from '../src/sim.js';
+const go=(sim,i,n,cb)=>{for(let k=0;k<n;k++)sim.step(i,1/60,0,cb)};
+test('bike rolls, steers, coasts and brakes',()=>{const s=createSim();go(s,{y:1},100);assert.ok(s.s.z<20&&s.s.speed>7);const v=s.s.speed;go(s,{},15);assert.ok(s.s.speed<v&&s.s.speed>0);go(s,{x:1,y:1},60);assert.ok(s.s.x>0&&s.s.yaw<0);go(s,{brake:true},90);assert.equal(s.s.speed,0)});
+test('reverse and boost',()=>{const s=createSim();go(s,{y:-1},110);assert.ok(s.s.z>25&&s.s.speed<0);go(s,{y:1,boost:true},240);assert.ok(s.s.speed>12)});
+test('dismount, parked bicycle, walk relative to camera, proximity and remount',()=>{const s=createSim();assert.equal(s.toggle(),'walk');const b=s.s.bikeX;go(s,{x:1},120);assert.ok(s.s.x-b>4);assert.equal(s.s.bikeX,b);assert.equal(s.toggle(),'far');s.reset();assert.equal(s.s.x,b);assert.ok(s.s.riding);assert.equal(s.toggle(),'walk');assert.equal(s.toggle(),'ride');assert.ok(s.s.riding)});
+test('buildings and bounds stop motion',()=>{const wall=[{minX:-8,maxX:8,minZ:12,maxZ:15}];const s=createSim(wall);go(s,{y:1},360);assert.ok(s.s.z>15&&s.s.z<16);assert.ok(clear(s.s.x,s.s.z,.55,wall));const o=createSim();go(o,{y:1},1800);assert.ok(o.s.z>-BOUNDS)});
+test('slide obliquely past a facade; camera does not cut through building',()=>{const b=[{minX:2,maxX:4,minZ:0,maxZ:8}];assert.ok(cameraFraction(0,3,7,3,b)<.3);assert.equal(cameraFraction(0,20,7,20,b),1)});
+test('deliver postcards once, finish, return to another run',()=>{const s=createSim([],[{x:0,z:24},{x:0,z:14}]);let got=0;go(s,{y:1},180,()=>got++);assert.equal(got,2);assert.ok(s.s.finished);const t=s.s.clock;go(s,{y:1},60);assert.equal(s.s.clock,t);s.reset();assert.equal(s.s.delivered,0);assert.deepEqual([s.s.x,s.s.z],[START.x,START.z])});
+
+test('a stopped car blocks the rider without damage; reversing frees them',()=>{const car={x:0,z:13,yaw:0,width:2,length:4};const a=createSim([],[],[car]);go(a,{y:1},240);assert.ok(a.s.z>15.35&&a.s.z<15.55);const before=a.s.z;go(a,{y:-1},100);assert.ok(a.s.z>before+2)});
