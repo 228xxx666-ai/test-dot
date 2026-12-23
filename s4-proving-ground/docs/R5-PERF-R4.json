@@ -1,0 +1,63 @@
+{
+  "nodeVersion": "v24.24.0",
+  "measuredSecondsPerCase": 2,
+  "warmup": "Separate road and impact runs, discarded",
+  "cases": {
+    "road": {
+      "medianCpuMsPerSimS": 156.085,
+      "medianWallMsPerSimS": 417.17788649999966,
+      "medianP95TickMs": 10.828675999999177,
+      "samples": [
+        {
+          "cpuMsPerSimS": 156.085,
+          "wallMsPerSimS": 383.51104600000053,
+          "p50PhysicsTickMs": 1.2960090000015043,
+          "p95PhysicsTickMs": 10.800600999999006,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 175.3855,
+          "wallMsPerSimS": 433.35641750000013,
+          "p50PhysicsTickMs": 1.508324000000357,
+          "p95PhysicsTickMs": 10.828675999999177,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 137.6145,
+          "wallMsPerSimS": 417.17788649999966,
+          "p50PhysicsTickMs": 1.0159210000001622,
+          "p95PhysicsTickMs": 15.003184000001056,
+          "guard": 0
+        }
+      ]
+    },
+    "wall": {
+      "medianCpuMsPerSimS": 254.945,
+      "medianWallMsPerSimS": 737.7275310000005,
+      "medianP95TickMs": 18.217626999998174,
+      "samples": [
+        {
+          "cpuMsPerSimS": 364.424,
+          "wallMsPerSimS": 737.7275310000005,
+          "p50PhysicsTickMs": 4.495887999999468,
+          "p95PhysicsTickMs": 18.217626999998174,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 240.0315,
+          "wallMsPerSimS": 627.026398,
+          "p50PhysicsTickMs": 4.502036999998381,
+          "p95PhysicsTickMs": 14.480449000002409,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 254.945,
+          "wallMsPerSimS": 1062.323773,
+          "p50PhysicsTickMs": 5.760147999997571,
+          "p95PhysicsTickMs": 25.527892000001884,
+          "guard": 0
+        }
+      ]
+    }
+  }
+}

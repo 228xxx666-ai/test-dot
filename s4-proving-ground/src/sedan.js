@@ -1,3 +1,4 @@
+import {createMountFrame} from './mount-frame.js';
 /*
  * PALISADE S4  |  original four-door saloon, model and skinning system.
  * All dimensions in metres. -Z is forward, -X is the driver's left.
@@ -208,11 +209,11 @@ function makeShell(B){
  }
  B.box('chassis','satin',C.darkmetal,[0,.417,-2.047],[1.54,.151,.093]);
  B.box('chassis','satin',C.darkmetal,[0,.418,2.055],[1.56,.105,.082]);
- // Floor exhaust is present even when body and motor have separated.
- B.line('chassis','satin',C.darkmetal,[[.20,.26,-1.31],[.19,.203,-.74],[.15,.184,.56],[.28,.197,1.27],[.43,.22,1.79]],.035);
- B.ell('chassis','satin',C.darkmetal,[.42,.235,1.81],[.108,.073,.189]);
- B.rod('chassis','satin',C.chrome,[.434,.213,1.93],[.44,.196,2.204],.042,.042);
- B.rod('chassis','trim',C.black,[.44,.196,2.196],[.44,.195,2.208],.030,.030);
+ // Existing pipe geometry follows its own deformable mass assembly.
+ B.line('exhaust','satin',C.darkmetal,[[.20,.26,-1.31],[.19,.203,-.74],[.15,.184,.56],[.28,.197,1.27],[.43,.22,1.79]],.035);
+ B.ell('exhaust','satin',C.darkmetal,[.42,.235,1.81],[.108,.073,.189]);
+ B.rod('exhaust','satin',C.chrome,[.434,.213,1.93],[.44,.196,2.204],.042,.042);
+ B.rod('exhaust','trim',C.black,[.44,.196,2.196],[.44,.195,2.208],.030,.030);
  function deck(part,zmin,zmax,steps,back){
   const zs=shortCuts(zmin,zmax,steps*2),tx=[-1,-.975,-.935,-.875,-.80,-.735,-.676,-.615,-.54,-.43,-.32,-.21,-.105,0,.105,.21,.32,.43,.54,.615,.676,.735,.80,.875,.935,.975,1];
   const rows=zs.map(z=>tx.map(t=>{
@@ -583,11 +584,26 @@ function bindSkin(B,sim,group,mats){
  const rootOf=new Int32Array(N.length),parent=new Int32Array(N.length);
  const nodeIx=new Map(N.map((n,i)=>[n,i]));
  const mapNode=i=>typeof i==='number'?i:nodeIx.get(i);
+ const smoothWing=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
  const need=key=>{
   if(parts.has(key))return parts.get(key);
   const ids=(sim.parts?.[key]?.nodes||N.flatMap((n,i)=>n.part===key?[i]:[])).map(mapNode);
   if(ids.length<1)throw Error('Missing physical body for '+key);
   const part={key,ids,edges:[],folds:[],clusters:[],prevBreakKey:-1,hasBreak:false,wrinkleScale:key.endsWith('Bumper')?.38:1};
+  // The plastic side return wraps behind the inner flange. The thin folded
+  // wing must travel with the *near inner surface of this moving cover*, not
+  // with the single triangle spanning its opposite end and free facing skin.
+  // Cache two measured material frames from the cover mesh supplied by the
+  // solver; no chassis/wing geometry or nominal global pose is sampled.
+  if(key.endsWith('Bumper')&&ids.length===20){
+   const depthSign=key==='frontBumper'?-1:1;
+   part.returnFrames=[-1,1].map(side=>{const edge=side<0?0:16,inside=side<0?4:12,
+     local=[edge+1,edge+3,inside+1,inside+3].map(k=>ids[k]),
+     wing=N[ids[edge+1]],neighbour=N[ids[inside+1]],face=N[ids[edge]];
+    return{ids:local,fit:createMountFrame(N,local),q:new T.Quaternion(),R:new T.Matrix3(),
+     lo:Math.abs(neighbour.rx),w:Math.abs(wing.rx-neighbour.rx),outer:depthSign*face.rz,
+     h:Math.abs(wing.rz-face.rz),sign:depthSign};});
+  }
   parts.set(key,part);return part
  };
  for(const b of Object.values(B.b))for(const pn of new Set(b.parts))need(pn);
@@ -633,6 +649,7 @@ function bindSkin(B,sim,group,mats){
  const tmp=V(),tmp1=V(),tmp2=V(),tmp3=V(),tmp4=V(),qm=new T.Matrix4(),qq=new T.Quaternion(),tmpQ=new T.Quaternion();
  function newCluster(ids,previous){
   const c={ids,ri:new T.Matrix3(),R:previous?.R.clone()||new T.Matrix3(),worldQ:previous?.worldQ.clone()||new T.Quaternion(),a:ids[0],b:-1,d:-1};
+  if(ids.length>=3&&/^(lamp|mirror)/.test(N[ids[0]].part))c.materialFrame=createMountFrame(N,ids);
   // Pick a well-conditioned rest triangle, not the closest nearly parallel bolts.
   let aa=ids[0],bb=aa,longest=0;
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
@@ -673,6 +690,7 @@ function bindSkin(B,sim,group,mats){
  }
  topology();
  function rotation(c){
+  if(c.materialFrame){c.materialFrame.update(c.worldQ);c.R.setFromMatrix4(qm.makeRotationFromQuaternion(c.worldQ));return;}
   if(c.b<0)return;
   const a=N[c.a],b=N[c.b];tmp1.set(b.x-a.x,b.y-a.y,b.z-a.z);
   const l=tmp1.length();if(l<1e-7)return;tmp1.multiplyScalar(1/l);
@@ -730,7 +748,9 @@ function bindSkin(B,sim,group,mats){
   for(const [i,d] of neighbors){const k=Math.max(.004,1-d/band)**2/((d+soft)**1.30);idx.push(i);w.push(k);total+=k}
   let drx=0,dry=0,drz=0;for(let i=0;i<w.length;i++){w[i]/=total;const n=N[idx[i]];drx+=n.rx*w[i];dry+=n.ry*w[i];drz+=n.rz*w[i]}
   const normal=outward(pn,x,y,z),links=linksFor(part,x,y,z,normal,idx,w),id=points.length;
-  points.push({part,primary:idx[0],idx,w,ox:x,oy:y,oz:z,dx:x-drx,dy:y-dry,dz:z-drz,normal,links,x,y,z});
+  const sideFrame=part.returnFrames?.[x<0?0:1];
+  const sideWeight=sideFrame?smoothWing((Math.abs(x)-sideFrame.lo)/sideFrame.w)*smoothWing((sideFrame.outer-sideFrame.sign*z)/sideFrame.h):0;
+  points.push({part,primary:idx[0],idx,w,ox:x,oy:y,oz:z,dx:x-drx,dy:y-dry,dz:z-drz,normal,links,x,y,z,sideFrame,sideWeight});
   restP.set(ky,id);return id
  }
  const names=[...parts.keys()];let coatAttribute,coatRoles,basecoatVertex,currentPaint=rgb(C.body).clone();
@@ -760,6 +780,10 @@ function bindSkin(B,sim,group,mats){
  function update(only=null){
   const changed=topology();let fractured=false;
   for(const part of parts.values()){for(const c of part.clusters)rotation(c);if(part.hasBreak)fractured=true}
+  for(const part of parts.values())if(part.returnFrames)for(const r of part.returnFrames){
+   const c=clustersAt[r.ids[0]];r.cluster=r.ids.every(id=>clustersAt[id]===c)?c:null;
+   if(r.cluster){r.fit.update(r.q);r.R.setFromMatrix4(qm.makeRotationFromQuaternion(r.q));}
+  }
   let yielded=false;
   for(const f of folds){
    if(f.q){const k=f.q.plastic;f.H=Math.max(-f.cap,Math.min(f.cap,k))*.85;
@@ -792,6 +816,18 @@ function bindSkin(B,sim,group,mats){
    p.x=x+re[0]*dx+re[3]*dy+re[6]*dz;
    p.y=y+re[1]*dx+re[4]*dy+re[7]*dz;
    p.z=z+re[2]*dx+re[5]*dy+re[8]*dz;
+   if(p.sideWeight>0&&p.sideFrame.cluster===c){const f=p.sideWeight,L=p.sideFrame.R.elements;
+    if(f===1){
+     p.x=x+L[0]*dx+L[3]*dy+L[6]*dz;p.y=y+L[1]*dx+L[4]*dy+L[7]*dz;p.z=z+L[2]*dx+L[5]*dy+L[8]*dz;
+    }else{
+     // Blend orientation on the unit-quaternion sphere, NEVER the two
+     // displaced vertices. Thus a real residual wrinkle or off-plane
+     // distance keeps its magnitude, including on an independently flying lip.
+     const a=c.worldQ,b=p.sideFrame.q,h=a.dot(b)<0?-f:f,g=1-f;
+     tmpQ.set(g*a.x+h*b.x,g*a.y+h*b.y,g*a.z+h*b.z,g*a.w+h*b.w).normalize();
+     tmp.set(dx,dy,dz).applyQuaternion(tmpQ);p.x=x+tmp.x;p.y=y+tmp.y;p.z=z+tmp.z;
+    }
+   }
   }
   if(only)return;
   for(const {g,pos,map,faces,lim} of draws){
@@ -978,11 +1014,11 @@ export function createSedan(scene,vehicle){
  const skin=bindSkin(B,sim,solid,mats),wheels=Array.from(physical,w=>createWheel(solid,w,sim.nodes,mats));
  const cockpit=createCockpit(solid,vehicle,skin.anchor),glassView=createGlassView(solid,vehicle,skin.samplePane),lightsView=createLampView(solid,vehicle,skin.anchor,mats);
  const wire=makeWire(scene,sim,physical);
- let shown=false,disposed=false;
- function setWire(value){shown=!!value;solid.visible=!shown;glassView.setVisible(!shown);lightsView.setVisible(!shown);wire.ln.visible=wire.dots.visible=shown;if(shown)wire.update()}
+ let shown=false,legacyWire=true,disposed=false;
+ function setWire(value,showLegacy=true){shown=!!value;legacyWire=!!showLegacy;solid.visible=!shown;glassView.setVisible(!shown);lightsView.setVisible(!shown);wire.ln.visible=wire.dots.visible=shown&&legacyWire;if(shown&&legacyWire)wire.update()}
  function update(dt=0){
   if(disposed)return;
-  if(shown){wire.update();skin.updateCabinFrame();cockpit.update(dt);return}
+  if(shown){if(legacyWire)wire.update();skin.updateCabinFrame();cockpit.update(dt);return}
   skin.update();for(const w of wheels)w.update();cockpit.update(dt);glassView.update(dt);lightsView.update(dt)
  }
  function dispose(){

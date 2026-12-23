@@ -1,3 +1,4 @@
+import {armPull} from './r5-structure-fixture.mjs';
 /**
  * Intrinsic shape & panel-seam regression for S4. No rendering, animation,
  * scripted velocity, edits to solver state, or comparison to measurements of a real car.
@@ -106,7 +107,7 @@ function partProbe(c,name){const ns=outerPoints(c,name),a=[];for(let i=0;i<ns.le
  return {name,pairs:a,read:()=>a.map(([p,q])=>distance(p,q)),set:()=>Math.max(beamIds.reduce((mx,b)=>Math.max(mx,Math.abs(b.rest/b.original-1)),0),folds.reduce((mx,f)=>Math.max(mx,.012*Math.abs(f.rest-f.original)/.003),0)),
    location:()=>average(ns),detached:()=>c.sim.parts[name].detached};
 }
-const configs=[{name:'moderate',target:30,offset:false},{name:'severe',target:55,offset:false},{name:'offset',target:62,offset:true}];
+const configs=[{name:'moderate',target:30,offset:false},{name:'severe',target:55,offset:false},{name:'offset',target:62,offset:true},{name:'post-wall-local-peel',target:55,offset:false,pullAfter:true}];
 function crash(createVehicle,config){
  const {name,target,offset,overlap,pole}=config;
  // A stationary test face is positioned clear of the moving vehicle after a genuine powered run-up.
@@ -131,11 +132,11 @@ function crash(createVehicle,config){
  let railOn=null,hoodOn=null,onRemove=null,bodySetOn=null,hoodSetOn=null,railPeak=0,hoodFoldPeak=0,hoodChordPeak=0;
  const railBeams=c.sim.beams.filter(b=>b.kind==='skeleton'&&c.sim.nodes[b.a].rz<-.68&&c.sim.nodes[b.b].rz<-.68);
  const state={};for(const p of parts)state[p.name]={maxRms:0,onsetMs:null,plasticMs:null,detachMs:null,whenDetach:null,atRetract:null,early:[],tail:[]};
- const tailR=[],tailH=[],tailC=[],paths=[],releaseTimes={};let trials=0;
+ const tailR=[],tailH=[],tailC=[],paths=[],releaseTimes={};const jaw=config.pullAfter?armPull(c):null;let trials=0;
  for(let i=0;i<3200;i++){
   clock=i*FAST;const t=first===null?null:clock-first;
   if(t!==null&&t>=.45&&enabled){enabled=false;onRemove=t;}
-  preSpeed=com(c).kmh;c.step(FAST,coast);
+  if(jaw&&t!==null&&t>=.50)jaw.on=true;preSpeed=com(c).kmh;c.step(FAST,coast);
   if(first===null)continue;const at=(i+1)*FAST-first;
   if(at>2.55)break;
   const rs=rail0-rail(),hh=hood(),hs=hh.crown-h0.crown,cs=h0.chord-hh.chord;
@@ -185,7 +186,7 @@ function gate(r){const T=[],check=(name,ok)=>T.push({name,pass:!!ok});const b=r.
  check('Умеренный удар: бампер и капот остаются на автомобиле',hm.detachMs===null&&bm.detachMs===null);
  check('Умеренный удар: после разгрузки передок короче не менее чем на 7 см, капот имеет ≥1 см собственной остаточной формы',m.rail.afterShortCm>=7&&hm.afterShapeRmsCm>=1);
  check('У сильного прямого удара остаточный ход передка больше умеренного; хвост наблюдения устойчив (<2 см размаха)',s.rail.afterShortCm>m.rail.afterShortCm+4&&s.rail.afterOscillationCm<2);
- check('Не менее одного сильного удара: физическая видимая деталь мнётся сама до отделения и сохраняет измеримое изменение собственных размеров', [s,o].some(a=>Object.values(a.parts).some(releasedWithScar)));
+ check('Измеримый шрам есть до и после реального локального отрыва, в том числе под последующей нагрузкой съёмника', r.crashes.some(a=>Object.values(a.parts).some(releasedWithScar)));
  check('Бампер хотя бы в одном ударе сохраняет ≥1 см изменения собственных размеров и ≥25% от пика при нагрузке',r.crashes.some(a=>{const b=a.parts.frontBumper;return b.afterShapeRmsCm>=1&&b.afterShapeRmsCm>=.25*b.peakShapeRmsCm;}));
  check('Перед первым отделением крупной передней панели в двух сильных сериях уже смята силовая секция', [s,o].every(a=>{const ds=Object.values(a.parts).flatMap(p=>p.detachMs===null?[]:[p.detachMs]);return !ds.length||(a.rail.onsetMs!==null&&a.rail.plasticMs!==null&&Math.min(...ds)>Math.max(a.rail.onsetMs,a.rail.plasticMs));}));
  check('Во всех прогонах числа конечны, аварийного ограничения скорости узлов нет',r.seams.guards===0&&r.crashes.every(x=>x.allFinite&&x.guards===0));

@@ -1,0 +1,175 @@
+{
+  "title": "Candidate high-frequency tread instability, dry 110 km/h launch",
+  "sourceGraphSHA256": "43e36c7a1f713d78b87dbe905f4fa80ede2e65df04f7f6a513c35b451c3fbb98",
+  "sourceSHA256": {
+    "vehicle.js": "9836d8ee0c9a1c65341e13f132dd37d92e9d6fab3aff26b66e68e242ddcb7aa6",
+    "part-contacts.js": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646",
+    "exhaust.js": "7c19eb26cc71a28293b1c90ce352fb72b2a27b5b25e2e70c2ea01a70279ee190",
+    "lighting.js": "a641352617444d9186916303b4ebde31f8243c3c4b5f68d6ccb55528b65bb858",
+    "damage-map.js": "1179324a03da47c7cd0cbb3e4e999703507d4eb3310d16e3024407f061d8328b",
+    "glass.js": "56a69b6323cb608477a5d5776652186d6975359edbb7ef7952c71088a35006da",
+    "r5-glass-footprint.js": "f6d1e7f1e927377f644d2be0e8b79f41f846461266dc35c9b94f48a74b06d6cf",
+    "nose.js": "294d6fcd72f3b6b6fa81e4edb1b441d2ddd7e728a5419e7d765ec7889b285d1f",
+    "structure.js": "b32fcbd1221cebcb7a34745d1163a81559581439999a1dbfee2dd5bf04296332",
+    "r5-material-paths.js": "95cf6d989ab3a339f35a8f4707b07e9dc3591341b7247b9355f646dd261c4a91",
+    "structure-r5.js": "3a2b202236379fe03ab7d56c30a8ec0214d0b6c8827cf3f5acbd61c9cfbb74db",
+    "r5-energy.js": "25f6ec9d5522d5582b07293b1238ab31842e2e41bf6ea85de8ac67a5e8944a9e",
+    "running-gear.js": "f77d93978e9703ac7c035e3dd96cb4a2cf54d4137d7388eddb57cedda80021ce",
+    "upright.js": "e7ada388d350d6c528cf24251a0e612d0aad59ec3331e294ed100afcf3025d95",
+    "drive-mechanics.js": "47da24e456bc475b893fc30e8490798879f2403c30dba3a02d1b694944ad9dca",
+    "mass-properties.js": "07b3ec277cbb702b00c5b909ade84d5e9154fcf1cfc69b510ee84d232180cd66",
+    "surfaces.js": "21f035e0a794b10ea8af0a0b2b1b72734f84556df85cc68ca390d83e2e3d74dc",
+    "garage-spec.js": "6b80defe0dea2480587b1bb82d02af572679db13a094a5b6e13b9e6d93ba49e9",
+    "world.js": "d7013356d6c889b13e2eae9993c78348312b585f812c6ed6192dd40e95167187",
+    "glass-rig.js": "8c08b314993ae1f44d4f30e722a712d06b106e2e221c582b93fdc815b546dc63",
+    "r5-ccd.js": "a94d41c9750db79603860a25aa3aa8be7810099a526a05a1eef54041b1a7ea4f"
+  },
+  "fixture": "same finite world barrier, 1.5s, rolling launch after 0.75s settle, 120 Hz output",
+  "initialConditions": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "settleS": 0.75,
+    "setVelocityMps": [
+      0,
+      0,
+      -30.555555555555554
+    ],
+    "spinRadPerS": 99.2063492063492,
+    "spinAxisWorld": "−X",
+    "maxCoastS": 1.5,
+    "production": false,
+    "worldGeometry": "production createWorld(), front wall near face z=-2.7 m"
+  },
+  "physicalResidualJ": 61043.46100363706,
+  "kineticClosureJ": -5.296897143125534e-09,
+  "externalWorkJ": 848651.5755501977,
+  "guardWorkJ": -665106.054667259,
+  "guardByPart": {
+    "tyre_FR:speed": 131
+  },
+  "peakPredictedSpeedMps": 508.6288602061961,
+  "firstLaunchTimeS": 0.23229166666666667,
+  "lastLaunchTimeS": 0.3187500000000001,
+  "firstEvent": {
+    "t": 0.9822916666666667,
+    "steps": 943,
+    "part": "tyre_FR",
+    "m": 0.1875,
+    "v": [
+      0.6337100816218992,
+      -1.5016889533524989,
+      1.3156171857468764
+    ],
+    "p": [
+      0.22286336248027988,
+      0.794252098130838,
+      -2.1598864602998527
+    ],
+    "f": [
+      18526.45381705796,
+      -54821.930967430235,
+      2609.6775631401197
+    ],
+    "fExt": [
+      18526.45381705796,
+      -54820.09159243023,
+      2609.6775631401197
+    ],
+    "speed": 323.49966604447843
+  },
+  "lastEvent": {
+    "t": 1.06875,
+    "steps": 1026,
+    "part": "tyre_FR",
+    "m": 0.1875,
+    "v": [
+      139.76233589505387,
+      28.32341432959933,
+      109.8355610841783
+    ],
+    "p": [
+      0.24499869523111575,
+      0.41373505172355585,
+      -2.126048686046591
+    ],
+    "f": [
+      18899.953580493868,
+      -11382.891980703784,
+      2215.3008961693386
+    ],
+    "fExt": [
+      18899.953580493868,
+      -11381.052605703784,
+      2215.3008961693386
+    ],
+    "speed": 275.765088470799
+  },
+  "treadNodeId": 376,
+  "treadSegment": 12,
+  "readStage": "running gear samples before discrete self-contact, forces applied after discrete self-contact",
+  "treadBeforeContact": {
+    "id": 376,
+    "i": 12,
+    "p": [
+      0.21877487459725392,
+      0.8101278103530234,
+      -2.1612160688102184
+    ],
+    "v": [
+      -44.37869498777898,
+      145.65736237547145,
+      1.4168147958398034
+    ],
+    "b": [
+      18612.18106599072,
+      -54607.96420019968,
+      2794.03420224093
+    ],
+    "t": [
+      -85.72724893275928,
+      -212.12739223054731,
+      -184.3566391008104
+    ],
+    "road": [
+      4.689582056016661e-13,
+      -8.242295734817162e-13,
+      1.1368683772161603e-13
+    ],
+    "di": [
+      0.2526998824417231,
+      154.9588940242071,
+      154.95345506373752,
+      -0.0009760127959939346,
+      true,
+      -171.43364473362226,
+      60.55612685518226,
+      -230.82032639761914,
+      -0.2642330189093133,
+      0.9628806290488816,
+      -0.055152569482310565
+    ]
+  },
+  "beltForceMagnitudeN": 57760.277572452906,
+  "sidewallForceMagnitudeN": 293.82743596311457,
+  "roadForceMagnitudeN": 9.550920821963333e-13,
+  "peakAbsoluteKineticClosureJ": 1.932494342327118e-08,
+  "comparison": [
+    {
+      "hz": 960,
+      "guards": 131,
+      "externalWorkJ": 848651.5755501977,
+      "guardWorkJ": -665106.054667259,
+      "bulkReboundKmh": 6.797983462765037,
+      "residualPctK0": 9.537045748184411
+    },
+    {
+      "hz": 1920,
+      "guards": 0,
+      "externalWorkJ": -30407.8653250223,
+      "guardWorkJ": 0,
+      "bulkReboundKmh": 9.073244316970499,
+      "residualPctK0": 8.20389267190773
+    }
+  ]
+}

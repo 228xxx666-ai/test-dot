@@ -1,5 +1,7 @@
 # Проверка S4 / Полигон
 
+> Current release: [R5 independent same-condition crash comparison](R5.md). Earlier sections below document the historical tests and model.
+
 > Исходные числа ниже относятся к более ранним конфигурациям S4. Текущий гараж, контакты, крепления и тесты R4: [Vehicle setup / R4](R4.md).
 
 **Отдельные проверки:** [плавность изображения, сцепление и торможение на четырёх покрытиях](ROAD-TESTS.md); [локальная реакция шести окон и соответствие схеме повреждений](GLASS-TESTS.md); [швы, капот, бампер и момент отрыва](SHELL-TESTS.md).

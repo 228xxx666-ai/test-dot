@@ -1,4 +1,5 @@
 import {GLASS_STATIONS,createGlazingRigs} from './glass-rig.js';
+import {sweepSphereSolid} from './r5-ccd.js';
 import {SURFACES} from "./surfaces.js";
 /** SI metres. The rendered geometry and physical collision map share this file. */
 export const BAYS=[
@@ -47,6 +48,16 @@ const boxes=[
 ];
 for(const s of GLASS_STATIONS)boxes.push({x:s.ballX+2.55,y:1.64,z:s.ballZ,w:.19,h:3.28,d:.20,type:'test-support'});
 const shapes=boxes.map(b=>({...b,minX:b.x-b.w/2,maxX:b.x+b.w/2,minY:b.y-b.h/2,maxY:b.y+b.h/2,minZ:b.z-b.d/2,maxZ:b.z+b.d/2}));
+// Conservative static xz tile lists: keep original index order in each list.
+const TILE=8,MAX_R=1,MIN_X=-128,MIN_Z=-144,TX=32,TZ=36,bins=Array.from({length:TX*TZ},()=>[]);
+const bx=x=>Math.floor((x-MIN_X)/TILE),bz=z=>Math.floor((z-MIN_Z)/TILE);
+for(const a of shapes){const x0=Math.max(0,bx(a.minX-MAX_R)),x1=Math.min(TX-1,bx(a.maxX+MAX_R)),
+ z0=Math.max(0,bz(a.minZ-MAX_R)),z1=Math.min(TZ-1,bz(a.maxZ+MAX_R));
+ for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)bins[z*TX+x].push(a);}
+const no=[];function candidates(x,z,r){
+ if(!(r<=MAX_R))return shapes;const X=bx(x),Z=bz(z);
+ if(X<0||X>=TX||Z<0||Z>=TZ)return shapes; // oversized/external probes keep checked semantics
+ return bins[Z*TX+X]||no;}
 export function createWorld(){
  const rigs=createGlazingRigs();const pole={x:-19,z:-74,r:.42,h:3.7};
  function normal(x,z){
@@ -56,7 +67,7 @@ export function createWorld(){
  }
  function contact(x,y,z,r){
   const moving=rigs.contact(x,y,z,r);if(moving)return moving;
-  for(const a of shapes){
+  for(const a of candidates(x,z,r)){
    if(x<a.minX-r||x>a.maxX+r||y<a.minY-r||y>a.maxY+r||z<a.minZ-r||z>a.maxZ+r)continue;
    const dx=x-clamp(x,a.minX,a.maxX),dy=y-clamp(y,a.minY,a.maxY),dz=z-clamp(z,a.minZ,a.maxZ),d2=dx*dx+dy*dy+dz*dz;
    if(d2>=r*r)continue;
@@ -77,5 +88,10 @@ export function createWorld(){
   }
   return null;
  }
- return {rigs:rigs.heads,advance:rigs.advance,resetProps:rigs.reset,height:terrainHeight,normal,contact,surface:materialAt,grip(x,z){return materialAt(x,z).muStatic/SURFACES.dry.muStatic;},boxes:shapes,pole,bays:BAYS};
+ function sweep(x,y,z,X,Y,Z,r){
+  let h=rigs.sweep(x,y,z,X,Y,Z,r);
+  for(const a of shapes){const q=sweepSphereSolid(x,y,z,X,Y,Z,r,a);if(q&&(!h||q.toi<h.toi))h=q;}
+  const p=sweepSphereSolid(x,y,z,X,Y,Z,r,pole,true);return p&&(!h||p.toi<h.toi)?p:h;
+ }
+ return {sweep,rigs:rigs.heads,contactSpheres:rigs.heads,advance:rigs.advance,resetProps:rigs.reset,height:terrainHeight,normal,contact,surface:materialAt,grip(x,z){return materialAt(x,z).muStatic/SURFACES.dry.muStatic;},boxes:shapes,pole,bays:BAYS};
 }

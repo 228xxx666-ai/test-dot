@@ -1,8 +1,10 @@
+import {exhaustSkin} from './exhaust.js';
 /** S4's own deforming contact skin. The triangles below are *physical* surfaces:
  * they address the same moving masses as the beams, not the painted geometry.
  * Nothing is projected to a fixed/undamaged chassis and no crash triggers are used. */
 const SKIN=.021, ROAD_TICKS=8, IMPACT_TICKS=4, MIN_AREA2=1e-10;
 function skin(name,tri,quad){
+ if(name==='exhaust')return exhaustSkin(tri,quad);
  if(name==='chassis'){
   // Floor, firewall, rear bulkhead, roof. No big solid box over the wheelhouses or engine bay.
   for(let i=0;i<10;i++){let k=i*4;quad(k,k+1,k+5,k+4);}
@@ -31,7 +33,7 @@ function skin(name,tri,quad){
   for(let [a,b] of [[0,1],[1,3],[3,2],[2,0]])tri(4,a,b);
  }
 }
-const allowed=n=>n==='chassis'||n==='engine'||n==='hood'||n==='trunk'||n.endsWith('Bumper')||/^(door|mirror|fender|lamp|glass|tyre_)/.test(n);
+const allowed=n=>n==='exhaust'||n==='chassis'||n==='engine'||n==='hood'||n==='trunk'||n.endsWith('Bumper')||/^(door|mirror|fender|lamp|glass|tyre_)/.test(n);
 const setBox=o=>{o.x0=o.y0=o.z0=Infinity;o.x1=o.y1=o.z1=-Infinity;};
 function union(a,b){if(b.x0<a.x0)a.x0=b.x0;if(b.x1>a.x1)a.x1=b.x1;if(b.y0<a.y0)a.y0=b.y0;if(b.y1>a.y1)a.y1=b.y1;if(b.z0<a.z0)a.z0=b.z0;if(b.z1>a.z1)a.z1=b.z1;}
 function overlaps(a,b){return a.x0<=b.x1&&a.x1>=b.x0&&a.y0<=b.y1&&a.y1>=b.y0&&a.z0<=b.z1&&a.z1>=b.z0;}
@@ -74,6 +76,7 @@ export function resolvePartContact(p,a,b,c,h,dt){
  if(!(j>1e-7))return 0;
  let tx=vx-vn*nx,ty=vy-vn*ny,tz=vz-vn*nz;
  const vt=Math.sqrt(tx*tx+ty*ty+tz*tz),tf=vt>1e-6?Math.min(.27*j/vt,1/inv):0;
+ h.energyLossJ=-j*(vn+.5*inv*j)+tf*vt*vt*(1-.5*inv*tf);
  const ix=j*nx-tf*tx,iy=j*ny-tf*ty,iz=j*nz-tf*tz;
  p.vx+=p.invMass*ix;p.vy+=p.invMass*iy;p.vz+=p.invMass*iz;
  const ia=wa*a.invMass,ib=wb*b.invMass,ic=wc*c.invMass;
@@ -81,10 +84,14 @@ export function resolvePartContact(p,a,b,c,h,dt){
  // For a definite crossing restore the entry side locally. The correction only
  // closes a fraction of an actual penetration. Its mass-weighted distribution
  // preserves both assemblies' combined centre of mass; we never move a whole part.
- if(h.crossDepth>.001){const repair=Math.min(.035,h.crossDepth+.001)*.78/inv;
+ if(h.crossDepth>.001){const proj=h.projectionLedger; if(proj)proj.beforeProjection(p,a,b,c);// A shallow crossing gets at most half a skin of geometric recovery.
+  // Beyond one physical skin of penetration, allow a progressively larger
+  // return to the entry side; the old absolute emergency ceiling remains.
+  // Normal/tangential impulses above are not rescaled by a penetration.
+  const repair=Math.min(.035,h.crossDepth,.5*SKIN+.30*Math.max(0,h.crossDepth-SKIN))*.78/inv;
   const x=nx*repair,y=ny*repair,z=nz*repair;
   p.x+=p.invMass*x;p.y+=p.invMass*y;p.z+=p.invMass*z;
-  a.x-=ia*x;a.y-=ia*y;a.z-=ia*z;b.x-=ib*x;b.y-=ib*y;b.z-=ib*z;c.x-=ic*x;c.y-=ic*y;c.z-=ic*z;}
+  a.x-=ia*x;a.y-=ia*y;a.z-=ia*z;b.x-=ib*x;b.y-=ib*y;b.z-=ib*z;c.x-=ic*x;c.y-=ic*y;c.z-=ic*z;if(proj)proj.afterProjection('selfProjectionWorkJ');}
  return j;
 }
 export function createPartContacts(sim,enabled=true){
@@ -110,9 +117,10 @@ export function createPartContacts(sim,enabled=true){
  for(const f of faces)for(const p of points){if(!p||p.g===f.g)continue;const q=p.n,x=q.rx-f.ox,y=q.ry-f.oy,z=q.rz-f.oz;
   if(Math.abs(x*f.nx+y*f.ny+z*f.nz)<.057&&bary(f,x,y,z,tmp,.08))f.ignore[q.id]=1;}
  const stats={triangles:faces.length,groups:groups.length,updates:0,impulses:0,attachedImpulses:0,looseImpulses:0,normalImpulseNs:0,peakImpulseNs:0,checks:0};
- const getStats=()=>({...stats,pairs:{...pairLog}});
+ const getStats=()=>({...stats,crossingRmsM:Math.sqrt(stats.crossingSumSqM2/Math.max(1,stats.crossingSamples)),pairs:{...pairLog}});
  let ticks=0,elapsed=0,period=ROAD_TICKS;
  function reset(){
+  stats.crossingSamples=stats.crossingSumSqM2=stats.crossingMaxM=stats.crossing20mm=stats.crossing60mm=0;
   ticks=0;elapsed=0;period=ROAD_TICKS;stats.updates=stats.impulses=stats.attachedImpulses=stats.looseImpulses=stats.normalImpulseNs=stats.peakImpulseNs=stats.checks=0;
   for(const k of Object.keys(pairLog))delete pairLog[k];
   for(const f of faces){f.bounds=f.geometry=-1;f.stamp.fill(0);f.side.fill(0);}
@@ -149,7 +157,8 @@ export function createPartContacts(sim,enabled=true){
    for(const f of v.faces){if(joined&&f.ignore[q.id])continue;
     if(f.bounds!==stats.updates){f.bounds=stats.updates;const a=f.ap,b=f.bp,c=f.cp;
      f.x0=Math.min(a.x0,b.x0,c.x0);f.x1=Math.max(a.x1,b.x1,c.x1);f.y0=Math.min(a.y0,b.y0,c.y0);f.y1=Math.max(a.y1,b.y1,c.y1);f.z0=Math.min(a.z0,b.z0,c.z0);f.z1=Math.max(a.z1,b.z1,c.z1);
-     f.active=!(f.pane&&sim.glass?.panes[f.pane].open||f.e1?.broken||f.e2?.broken||f.e3?.broken);}
+     const islands=sim.materialIslandByNode;
+     f.active=!(f.pane&&sim.glass?.panes[f.pane].open||f.e1?.broken||f.e2?.broken||f.e3?.broken||islands&&(islands[f.a.id]!==islands[f.b.id]||islands[f.a.id]!==islands[f.c.id]));}
     if(!f.active||!overlaps(p,f))continue;stats.checks++;
     if(f.geometry!==stats.updates){f.geometry=stats.updates;basis(f);if(!f.active)continue;
      const A=f.ap,B=f.bp,C=f.cp,u=B.px-A.px,w=B.py-A.py,t=B.pz-A.pz,v1=C.px-A.px,v2=C.py-A.py,v3=C.pz-A.pz,
@@ -169,12 +178,12 @@ export function createPartContacts(sim,enabled=true){
     const score=approach+targetSpeed(depth,dt);if(score<=Math.max(0,bestScore))continue;
     bestScore=score;best=f;hit.wa=tmp.wa;hit.wb=tmp.wb;hit.wc=tmp.wc;hit.nx=side*f.nx;hit.ny=side*f.ny;hit.nz=side*f.nz;hit.depth=depth;hit.approach=approach;hit.crossDepth=Math.max(0,-d);hit.side=side;
    }
-   if(best){const j=resolvePartContact(q,best.a,best.b,best.c,hit,dt);if(j>0){best.side[q.id]=hit.side;best.stamp[q.id]=stats.updates;stats.impulses++;if(g.away||v.away)stats.looseImpulses++;else stats.attachedImpulses++;stats.normalImpulseNs+=j;if(j>stats.peakImpulseNs)stats.peakImpulseNs=j;
+   if(best){hit.projectionLedger=sim.energy?.projections?sim.energy:null;const j=resolvePartContact(q,best.a,best.b,best.c,hit,dt);if(j>0){if(sim.energy?.audit)sim.energy.sums.selfContactLossJ+=hit.energyLossJ;if(hit.crossDepth>.001){stats.crossingSamples++;stats.crossingSumSqM2+=hit.crossDepth*hit.crossDepth;stats.crossingMaxM=Math.max(stats.crossingMaxM,hit.crossDepth);if(hit.crossDepth>.020)stats.crossing20mm++;if(hit.crossDepth>.060)stats.crossing60mm++;}best.side[q.id]=hit.side;best.stamp[q.id]=stats.updates;stats.impulses++;if(g.away||v.away)stats.looseImpulses++;else stats.attachedImpulses++;stats.normalImpulseNs+=j;if(j>stats.peakImpulseNs)stats.peakImpulseNs=j;
      if(best.pane&&hit.depth>=0&&hit.approach>.65&&sim.onGlassContact){
       const nx=-hit.nx,ny=-hit.ny,nz=-hit.nz;for(const [n,w] of [[best.a,hit.wa],[best.b,hit.wb],[best.c,hit.wc]])if(w>.05)sim.onGlassContact(n,nx,ny,nz,hit.approach,j*w);}
 
      const key=g.name<v.name?g.name+'/'+v.name:v.name+'/'+g.name;pairLog[key]=(pairLog[key]||0)+j;}}
   }
  }
- reset();return {step:sample,reset,stats:getStats};
+ reset();return {step:sample,reset,stats:getStats,get faces(){return faces;},get groups(){return groups;}};
 }

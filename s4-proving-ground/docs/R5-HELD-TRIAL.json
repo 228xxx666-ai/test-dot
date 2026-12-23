@@ -1,0 +1,315 @@
+{
+  "status": "Archived experiment, not shipped. No changes were made to production for this comparison.",
+  "method": "Two pre-P2 RC2 snapshots on the same live finite wall. Each witnessed trajectory was repeated without the independent recorder and its final physical state matched by hash. Counts are confirmed passages through a finite intact material triangle, not passage of a whole solid. Exit through a triangle edge censors an episode and is not counted as a return.",
+  "variants": {
+    "standard": "Selected progressive contact repair on impact cadence.",
+    "held": "Repeated unilateral impulse, plus a bounded coordinate repair on a still valid, previously crossed moving face even without a new approach. Release if the material tears, opens, degenerates, or the point exits its barycentric domain."
+  },
+  "sourceSHA256": {
+    "standard": {
+      "src/damage-map.js": "1179324a03da47c7cd0cbb3e4e999703507d4eb3310d16e3024407f061d8328b",
+      "src/drive-mechanics.js": "47da24e456bc475b893fc30e8490798879f2403c30dba3a02d1b694944ad9dca",
+      "src/exhaust.js": "7c19eb26cc71a28293b1c90ce352fb72b2a27b5b25e2e70c2ea01a70279ee190",
+      "src/garage-spec.js": "6b80defe0dea2480587b1bb82d02af572679db13a094a5b6e13b9e6d93ba49e9",
+      "src/glass-rig.js": "8c08b314993ae1f44d4f30e722a712d06b106e2e221c582b93fdc815b546dc63",
+      "src/glass.js": "098ac8ca137cd25e139fcb3ec4e46a2ae4e946f0391bec8945a602667074ea3c",
+      "src/lighting.js": "a641352617444d9186916303b4ebde31f8243c3c4b5f68d6ccb55528b65bb858",
+      "src/mass-properties.js": "07b3ec277cbb702b00c5b909ade84d5e9154fcf1cfc69b510ee84d232180cd66",
+      "src/nose.js": "294d6fcd72f3b6b6fa81e4edb1b441d2ddd7e728a5419e7d765ec7889b285d1f",
+      "src/part-contacts.js": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646",
+      "src/r5-ccd.js": "a94d41c9750db79603860a25aa3aa8be7810099a526a05a1eef54041b1a7ea4f",
+      "src/r5-energy.js": "25f6ec9d5522d5582b07293b1238ab31842e2e41bf6ea85de8ac67a5e8944a9e",
+      "src/r5-glass-footprint.js": "2e46295e83548afa60c714d84ca0b226c425b6d5adec02274dd25086f6c94c83",
+      "src/r5-material-paths.js": "95cf6d989ab3a339f35a8f4707b07e9dc3591341b7247b9355f646dd261c4a91",
+      "src/running-gear.js": "939168a6393d5a82e8ffd79869d9feb03730da371544f83f9462b1763266e4e3",
+      "src/structure-r5.js": "3a2b202236379fe03ab7d56c30a8ec0214d0b6c8827cf3f5acbd61c9cfbb74db",
+      "src/structure.js": "1ccdabac3ad2e6b168643b02ff6c5504f39b9ecae9a1b3ab73b268a9c61b75a3",
+      "src/surfaces.js": "21f035e0a794b10ea8af0a0b2b1b72734f84556df85cc68ca390d83e2e3d74dc",
+      "src/upright.js": "e7ada388d350d6c528cf24251a0e612d0aad59ec3331e294ed100afcf3025d95",
+      "src/vehicle.js": "99e24d353008045e24a2aeb46e11102b02e256377bc7b5fd3ba10b9608a46f14",
+      "src/world.js": "d7013356d6c889b13e2eae9993c78348312b585f812c6ed6192dd40e95167187"
+    },
+    "held": {
+      "src/damage-map.js": "1179324a03da47c7cd0cbb3e4e999703507d4eb3310d16e3024407f061d8328b",
+      "src/drive-mechanics.js": "47da24e456bc475b893fc30e8490798879f2403c30dba3a02d1b694944ad9dca",
+      "src/exhaust.js": "7c19eb26cc71a28293b1c90ce352fb72b2a27b5b25e2e70c2ea01a70279ee190",
+      "src/garage-spec.js": "6b80defe0dea2480587b1bb82d02af572679db13a094a5b6e13b9e6d93ba49e9",
+      "src/glass-rig.js": "8c08b314993ae1f44d4f30e722a712d06b106e2e221c582b93fdc815b546dc63",
+      "src/glass.js": "098ac8ca137cd25e139fcb3ec4e46a2ae4e946f0391bec8945a602667074ea3c",
+      "src/lighting.js": "a641352617444d9186916303b4ebde31f8243c3c4b5f68d6ccb55528b65bb858",
+      "src/mass-properties.js": "07b3ec277cbb702b00c5b909ade84d5e9154fcf1cfc69b510ee84d232180cd66",
+      "src/nose.js": "294d6fcd72f3b6b6fa81e4edb1b441d2ddd7e728a5419e7d765ec7889b285d1f",
+      "src/part-contacts.js": "cea777a8aa241f7485e15cb62af936cf2e5c4e46b637d34e88d6e883c085d5b1",
+      "src/r5-ccd.js": "a94d41c9750db79603860a25aa3aa8be7810099a526a05a1eef54041b1a7ea4f",
+      "src/r5-energy.js": "25f6ec9d5522d5582b07293b1238ab31842e2e41bf6ea85de8ac67a5e8944a9e",
+      "src/r5-glass-footprint.js": "2e46295e83548afa60c714d84ca0b226c425b6d5adec02274dd25086f6c94c83",
+      "src/r5-material-paths.js": "95cf6d989ab3a339f35a8f4707b07e9dc3591341b7247b9355f646dd261c4a91",
+      "src/running-gear.js": "939168a6393d5a82e8ffd79869d9feb03730da371544f83f9462b1763266e4e3",
+      "src/structure-r5.js": "3a2b202236379fe03ab7d56c30a8ec0214d0b6c8827cf3f5acbd61c9cfbb74db",
+      "src/structure.js": "1ccdabac3ad2e6b168643b02ff6c5504f39b9ecae9a1b3ab73b268a9c61b75a3",
+      "src/surfaces.js": "21f035e0a794b10ea8af0a0b2b1b72734f84556df85cc68ca390d83e2e3d74dc",
+      "src/upright.js": "e7ada388d350d6c528cf24251a0e612d0aad59ec3331e294ed100afcf3025d95",
+      "src/vehicle.js": "99e24d353008045e24a2aeb46e11102b02e256377bc7b5fd3ba10b9608a46f14",
+      "src/world.js": "d7013356d6c889b13e2eae9993c78348312b585f812c6ed6192dd40e95167187"
+    }
+  },
+  "productionSourceGraph": "See R5-TIMESTEP.json for the separately verified final 21-module freeze2 graph.",
+  "rows": [
+    {
+      "variant": "standard",
+      "case": "front",
+      "kmh": 75,
+      "sameMeasuredAndUnmeasuredTrajectorySHA256": "cb1f1119c8c3615a33f0fe6ef5bed97e2b3bc3f397120db76e7b47818e3e3499",
+      "guardCount": 0,
+      "energyResidualAsPctOfEntryNodeK": 11.956768204277056,
+      "connectedCarReboundKmh": 6.5604808439858155,
+      "positionRepairSelfPotentialChangeKJ": 42.315585431203004,
+      "kineticEquationClosureJ": 5.959009286016226e-09,
+      "acceptedSampleNativeStepMaxOppositeM": 0.1557903732367178,
+      "confirmedEntries": 70,
+      "overOneSkinForTwoNativeTicks": 19,
+      "stillOppositeAtHorizon": 2,
+      "worstFinalOppositeM": 0.4316295114147077,
+      "longestStillOppositeS": 1.7220909118652343,
+      "crossingOutcomes": {
+        "left-finite-triangle-unknown": {
+          "count": 25,
+          "farOnTwoTicks": 12,
+          "longestS": 1.1069368998209637,
+          "maxDepthM": 0.4979583184935572,
+          "maxLastOppositeM": 0.48078594450139917
+        },
+        "returned-to-entry-side": {
+          "count": 43,
+          "farOnTwoTicks": 5,
+          "longestS": 0.11912460327148444,
+          "maxDepthM": 0.07152267951987569,
+          "maxLastOppositeM": 0
+        },
+        "still-on-opposite-side-at-horizon": {
+          "count": 2,
+          "farOnTwoTicks": 2,
+          "longestS": 1.7220909118652343,
+          "maxDepthM": 0.48526649514519715,
+          "maxLastOppositeM": 0.4316295114147077
+        }
+      }
+    },
+    {
+      "variant": "standard",
+      "case": "offset",
+      "kmh": 75,
+      "sameMeasuredAndUnmeasuredTrajectorySHA256": "b7de5d89e40579463d8e53ccae12da33d4b766ed7a9c0673794933a5b264b17b",
+      "guardCount": 0,
+      "energyResidualAsPctOfEntryNodeK": 12.991205780330972,
+      "connectedCarReboundKmh": 5.507876728412328,
+      "positionRepairSelfPotentialChangeKJ": 51.108810002542135,
+      "kineticEquationClosureJ": -2.4156179279088974e-09,
+      "acceptedSampleNativeStepMaxOppositeM": 0.17580161928966578,
+      "confirmedEntries": 193,
+      "overOneSkinForTwoNativeTicks": 34,
+      "stillOppositeAtHorizon": 4,
+      "worstFinalOppositeM": 0.273355333919701,
+      "longestStillOppositeS": 1.7398668924967449,
+      "crossingOutcomes": {
+        "left-finite-triangle-unknown": {
+          "count": 32,
+          "farOnTwoTicks": 17,
+          "longestS": 1.4711326599121093,
+          "maxDepthM": 0.49265199194469317,
+          "maxLastOppositeM": 0.437437220040899
+        },
+        "returned-to-entry-side": {
+          "count": 157,
+          "farOnTwoTicks": 13,
+          "longestS": 0.23399327596028646,
+          "maxDepthM": 0.10348299079403761,
+          "maxLastOppositeM": 0
+        },
+        "still-on-opposite-side-at-horizon": {
+          "count": 4,
+          "farOnTwoTicks": 4,
+          "longestS": 1.7398668924967449,
+          "maxDepthM": 0.40793356334387076,
+          "maxLastOppositeM": 0.273355333919701
+        }
+      }
+    },
+    {
+      "variant": "standard",
+      "case": "front",
+      "kmh": 110,
+      "sameMeasuredAndUnmeasuredTrajectorySHA256": "7e29eed7f0defbb9d36884b3b132b41441d5bbe0c1e3e43a302fb16615e1bdd0",
+      "guardCount": 0,
+      "energyResidualAsPctOfEntryNodeK": 7.826176125594832,
+      "connectedCarReboundKmh": 7.208163736498122,
+      "positionRepairSelfPotentialChangeKJ": 52.43398080034708,
+      "kineticEquationClosureJ": -1.0652001947164536e-08,
+      "acceptedSampleNativeStepMaxOppositeM": 0.271984270581957,
+      "confirmedEntries": 204,
+      "overOneSkinForTwoNativeTicks": 69,
+      "stillOppositeAtHorizon": 9,
+      "worstFinalOppositeM": 0.4022025466576904,
+      "longestStillOppositeS": 1.768836212158203,
+      "crossingOutcomes": {
+        "left-finite-triangle-unknown": {
+          "count": 67,
+          "farOnTwoTicks": 43,
+          "longestS": 0.8079429626464844,
+          "maxDepthM": 0.47386356320209355,
+          "maxLastOppositeM": 0.47386356320209355
+        },
+        "returned-to-entry-side": {
+          "count": 125,
+          "farOnTwoTicks": 15,
+          "longestS": 0.3179857889811198,
+          "maxDepthM": 0.09551564638750507,
+          "maxLastOppositeM": 0
+        },
+        "face-broke/opened": {
+          "count": 3,
+          "farOnTwoTicks": 2,
+          "longestS": 0.014935048421223951,
+          "maxDepthM": 0.04027795477934924,
+          "maxLastOppositeM": 0.027573707942261133
+        },
+        "still-on-opposite-side-at-horizon": {
+          "count": 9,
+          "farOnTwoTicks": 9,
+          "longestS": 1.768836212158203,
+          "maxDepthM": 0.404790068283194,
+          "maxLastOppositeM": 0.4022025466576904
+        }
+      }
+    },
+    {
+      "variant": "held",
+      "case": "front",
+      "kmh": 75,
+      "sameMeasuredAndUnmeasuredTrajectorySHA256": "02bca3c44eac50ad629b2ffe0d92f8a60181d092c7d4ceff10f8f2e1cad3f979",
+      "guardCount": 0,
+      "energyResidualAsPctOfEntryNodeK": 32.64013641031137,
+      "connectedCarReboundKmh": 11.41913342494203,
+      "positionRepairSelfPotentialChangeKJ": 115.03301313591673,
+      "kineticEquationClosureJ": 2.561137080192566e-09,
+      "acceptedSampleNativeStepMaxOppositeM": 0.22037651069906025,
+      "confirmedEntries": 65,
+      "overOneSkinForTwoNativeTicks": 18,
+      "stillOppositeAtHorizon": 0,
+      "worstFinalOppositeM": 0,
+      "longestStillOppositeS": 0,
+      "crossingOutcomes": {
+        "left-finite-triangle-unknown": {
+          "count": 17,
+          "farOnTwoTicks": 8,
+          "longestS": 1.151776377360026,
+          "maxDepthM": 0.22011293487112643,
+          "maxLastOppositeM": 0.22011293487112643
+        },
+        "returned-to-entry-side": {
+          "count": 48,
+          "farOnTwoTicks": 10,
+          "longestS": 0.16747105916341146,
+          "maxDepthM": 0.25141585459216037,
+          "maxLastOppositeM": 0
+        }
+      }
+    },
+    {
+      "variant": "held",
+      "case": "offset",
+      "kmh": 75,
+      "sameMeasuredAndUnmeasuredTrajectorySHA256": "63459602a6f5c9dd8ddf810071bf21eaca28359003df4ecceaa3093ab70a3bf5",
+      "guardCount": 0,
+      "energyResidualAsPctOfEntryNodeK": 21.700159132263895,
+      "connectedCarReboundKmh": 5.910350462537971,
+      "positionRepairSelfPotentialChangeKJ": 82.44936040052963,
+      "kineticEquationClosureJ": -3.6088749766349792e-09,
+      "acceptedSampleNativeStepMaxOppositeM": 0.3279420247364857,
+      "confirmedEntries": 79,
+      "overOneSkinForTwoNativeTicks": 27,
+      "stillOppositeAtHorizon": 0,
+      "worstFinalOppositeM": 0,
+      "longestStillOppositeS": 0,
+      "crossingOutcomes": {
+        "left-finite-triangle-unknown": {
+          "count": 29,
+          "farOnTwoTicks": 12,
+          "longestS": 0.22947209676106767,
+          "maxDepthM": 0.35107113044753213,
+          "maxLastOppositeM": 0.21706842786805786
+        },
+        "returned-to-entry-side": {
+          "count": 50,
+          "farOnTwoTicks": 15,
+          "longestS": 0.2880465189615885,
+          "maxDepthM": 0.13699882952454873,
+          "maxLastOppositeM": 0
+        }
+      }
+    },
+    {
+      "variant": "held",
+      "case": "front",
+      "kmh": 110,
+      "sameMeasuredAndUnmeasuredTrajectorySHA256": "0bc73fcfaf853aad2eeeca9e58054cf60276abd69c0a64e6acb0d66702e3140b",
+      "guardCount": 0,
+      "energyResidualAsPctOfEntryNodeK": 12.976211593562539,
+      "connectedCarReboundKmh": 9.057340927289935,
+      "positionRepairSelfPotentialChangeKJ": 92.98819825976717,
+      "kineticEquationClosureJ": -2.3632310330867767e-08,
+      "acceptedSampleNativeStepMaxOppositeM": 0.42588139203160785,
+      "confirmedEntries": 319,
+      "overOneSkinForTwoNativeTicks": 74,
+      "stillOppositeAtHorizon": 3,
+      "worstFinalOppositeM": 0.09469830388880912,
+      "longestStillOppositeS": 1.4465538024902345,
+      "crossingOutcomes": {
+        "left-finite-triangle-unknown": {
+          "count": 85,
+          "farOnTwoTicks": 45,
+          "longestS": 0.30399246215820314,
+          "maxDepthM": 0.4497001783650155,
+          "maxLastOppositeM": 0.3384083383470257
+        },
+        "returned-to-entry-side": {
+          "count": 231,
+          "farOnTwoTicks": 27,
+          "longestS": 0.451525624593099,
+          "maxDepthM": 0.15077312896087586,
+          "maxLastOppositeM": 0
+        },
+        "still-on-opposite-side-at-horizon": {
+          "count": 3,
+          "farOnTwoTicks": 2,
+          "longestS": 1.4465538024902345,
+          "maxDepthM": 0.14791144069557363,
+          "maxLastOppositeM": 0.09469830388880912
+        }
+      }
+    }
+  ],
+  "velocityOnlyExploration": {
+    "status": "Energy-only auxiliary result; the complete independent horizon-witness series was not available at freeze. Not used to claim penetration prevention.",
+    "rows": [
+      {
+        "mode": "front",
+        "kmh": 75,
+        "energyResidualAsPctOfEntryNodeK": 0.5868087643184897,
+        "connectedCarReboundKmh": 7.445518246182162
+      },
+      {
+        "mode": "offset",
+        "kmh": 75,
+        "energyResidualAsPctOfEntryNodeK": -0.8224599393857495,
+        "connectedCarReboundKmh": 6.129211950282197
+      },
+      {
+        "mode": "front",
+        "kmh": 110,
+        "energyResidualAsPctOfEntryNodeK": 0.7204631986752862,
+        "connectedCarReboundKmh": 7.50351712416384
+      }
+    ]
+  }
+}

@@ -1,0 +1,3987 @@
+{
+  "experiment": "Independent S4 material-marker and local retention bench; not a certified physical vehicle or the production barrier matrix.",
+  "protocol": {
+    "command": "node tests/r5-structure-bench.mjs PATH",
+    "reference": "published R4 build 4ded9a0",
+    "setUp": "Full 1350 kg vehicle with gravity. Settle 0.75 s, apply common translational speed and initial rolling wheel angular velocity, then coast into a fixed plane with no driver input. Plane initially 33 mm beyond the shell contact extent. Offset uses signed distance to the edge of a solid quadrant. Sample 120 Hz for 1 s. Each run starts undamaged.",
+    "shrinkMm": "Settled reference chord minus chord after 1 s, in mm, not world-axis projected extent of flying debris; negative means lengthened. L/R hub chords null when one hub is detached, named in sideState. Length nose cell fireToB and roof are material marker chords.",
+    "reboundKmh": "Peak cage reference velocity in wall-normal away direction, not the momentum of the connected vehicle and not a detached point or a restitution coefficient.",
+    "initialKJ": "Sum of node kinetic energies after launch including initial wheel rotation.",
+    "residualKJ": "Sum of node kinetic energies at the end; not irreversible work or the energy of the connected body.",
+    "mountRead": "Lamp rigid triad vs local nearby ring triad; no global body pose or socket strain reused. intactOnlyPeakMmDeg gives independent maxima of translation mm and angle deg while all legs hold; finalMmDeg end translation and angle. The reference triad can itself crumple locally.",
+    "legsAndTorn": "Directional beam count; two or three directional legs may represent one bolt.",
+    "roadAndRear": "Separate game-rig run: node tests/mount-r4.bench.mjs. p95/peak relative fit in mm on 222 rough-road samples, separate gentle/hard reverse impact."
+  },
+  "R4": [
+    {
+      "speed": 10,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 2,
+        "nose": 2,
+        "cell": 0,
+        "fireToB": 0,
+        "roof": 0,
+        "L": -1,
+        "R": -2,
+        "towerL": 1,
+        "towerR": 0
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            15.6,
+            18.7
+          ],
+          "finalMmDeg": [
+            2.1,
+            1.8
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            15.9,
+            26.9
+          ],
+          "finalMmDeg": [
+            5.1,
+            7.9
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            11.9,
+            12.5
+          ],
+          "finalMmDeg": [
+            5,
+            5.5
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            12.2,
+            13.6
+          ],
+          "finalMmDeg": [
+            2.6,
+            3.2
+          ]
+        }
+      },
+      "reboundKmh": 6.34,
+      "residualKJ": 0.7,
+      "initialKJ": 5.29,
+      "brokenStructural": 0,
+      "plasticStructural": 2,
+      "detached": [],
+      "maxLamp": {
+        "lampFL": [
+          15.6,
+          18.7
+        ],
+        "lampFR": [
+          15.9,
+          26.9
+        ],
+        "lampRL": [
+          11.9,
+          12.5
+        ],
+        "lampRR": [
+          12.2,
+          13.6
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 30,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 138,
+        "nose": 139,
+        "cell": 0,
+        "fireToB": 0,
+        "roof": -1,
+        "L": 1,
+        "R": -2,
+        "towerL": -4,
+        "towerR": -4
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            125.7,
+            160.6
+          ],
+          "finalMmDeg": [
+            66.6,
+            47.1
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            84.8,
+            156
+          ],
+          "finalMmDeg": [
+            18.5,
+            122.3
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            110.4,
+            95.4
+          ],
+          "finalMmDeg": [
+            109.2,
+            57.9
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            112.4,
+            98.1
+          ],
+          "finalMmDeg": [
+            109.1,
+            65.7
+          ]
+        }
+      },
+      "reboundKmh": 10.87,
+      "residualKJ": 1.06,
+      "initialKJ": 47.61,
+      "brokenStructural": 0,
+      "plasticStructural": 15,
+      "detached": [],
+      "maxLamp": {
+        "lampFL": [
+          125.7,
+          160.6
+        ],
+        "lampFR": [
+          84.8,
+          156
+        ],
+        "lampRL": [
+          110.4,
+          95.4
+        ],
+        "lampRR": [
+          112.4,
+          98.1
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 50,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 606,
+        "nose": 608,
+        "cell": -2,
+        "fireToB": -2,
+        "roof": 2,
+        "L": -7,
+        "R": -7,
+        "towerL": 8,
+        "towerR": 11
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            43,
+            41.8
+          ],
+          "finalMmDeg": [
+            229.9,
+            162
+          ]
+        },
+        "lampFR": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            42.8,
+            49.4
+          ],
+          "finalMmDeg": [
+            236.5,
+            155.5
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            123.5,
+            180
+          ],
+          "finalMmDeg": [
+            117,
+            178.1
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            105.6,
+            106.9
+          ],
+          "finalMmDeg": [
+            13,
+            32.5
+          ]
+        }
+      },
+      "reboundKmh": 22.79,
+      "residualKJ": 2.79,
+      "initialKJ": 132.25,
+      "brokenStructural": 0,
+      "plasticStructural": 27,
+      "detached": [
+        "frontBumper"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          238.6,
+          176.9
+        ],
+        "lampFR": [
+          283.1,
+          179.6
+        ],
+        "lampRL": [
+          123.5,
+          180
+        ],
+        "lampRR": [
+          105.6,
+          106.9
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 75,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 718,
+        "nose": 714,
+        "cell": 1,
+        "fireToB": 0,
+        "roof": 2,
+        "L": 77,
+        "R": 104,
+        "towerL": 62,
+        "towerR": 84
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            45.6,
+            13.7
+          ],
+          "finalMmDeg": [
+            147.5,
+            169.8
+          ]
+        },
+        "lampFR": {
+          "torn": 2,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            45.7,
+            13.3
+          ],
+          "finalMmDeg": [
+            183.4,
+            99
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            161.6,
+            179.1
+          ],
+          "finalMmDeg": [
+            91,
+            155
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            157.4,
+            178
+          ],
+          "finalMmDeg": [
+            89.3,
+            63
+          ]
+        }
+      },
+      "reboundKmh": 26.8,
+      "residualKJ": 8.1,
+      "initialKJ": 297.55,
+      "brokenStructural": 0,
+      "plasticStructural": 42,
+      "detached": [
+        "frontBumper",
+        "mirrorL",
+        "mirrorR",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          239.3,
+          178.4
+        ],
+        "lampFR": [
+          193.5,
+          179.5
+        ],
+        "lampRL": [
+          161.6,
+          179.1
+        ],
+        "lampRR": [
+          157.4,
+          178
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 105,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 1248,
+        "nose": 1127,
+        "cell": 22,
+        "fireToB": 20,
+        "roof": 1,
+        "L": 545,
+        "R": 638,
+        "towerL": 358,
+        "towerR": 593
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            46.2,
+            13.9
+          ],
+          "finalMmDeg": [
+            204.5,
+            111.1
+          ]
+        },
+        "lampFR": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            46.4,
+            13.1
+          ],
+          "finalMmDeg": [
+            226,
+            97.8
+          ]
+        },
+        "lampRL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            146.1,
+            159.8
+          ],
+          "finalMmDeg": [
+            310.1,
+            103.7
+          ]
+        },
+        "lampRR": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            133.4,
+            143.8
+          ],
+          "finalMmDeg": [
+            272.5,
+            127.1
+          ]
+        }
+      },
+      "reboundKmh": 23.78,
+      "residualKJ": 54.87,
+      "initialKJ": 583.2,
+      "brokenStructural": 0,
+      "plasticStructural": 60,
+      "detached": [
+        "frontBumper",
+        "mirrorL",
+        "mirrorR",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          281.8,
+          178.7
+        ],
+        "lampFR": [
+          280.8,
+          179.7
+        ],
+        "lampRL": [
+          329,
+          179.8
+        ],
+        "lampRR": [
+          327.1,
+          179.9
+        ]
+      },
+      "guard": 6111
+    },
+    {
+      "speed": 130,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 1441,
+        "nose": 1269,
+        "cell": 63,
+        "fireToB": 54,
+        "roof": -4,
+        "L": 836,
+        "R": 901,
+        "towerL": 673,
+        "towerR": 669
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            39.4,
+            28.1
+          ],
+          "finalMmDeg": [
+            197.7,
+            156.6
+          ]
+        },
+        "lampFR": {
+          "torn": 6,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            39.4,
+            27.2
+          ],
+          "finalMmDeg": [
+            4916.6,
+            119.7
+          ]
+        },
+        "lampRL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            145.2,
+            176.9
+          ],
+          "finalMmDeg": [
+            305.9,
+            97.9
+          ]
+        },
+        "lampRR": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            127.7,
+            147.5
+          ],
+          "finalMmDeg": [
+            197,
+            132
+          ]
+        }
+      },
+      "reboundKmh": 28.9,
+      "residualKJ": 52.73,
+      "initialKJ": 893.98,
+      "brokenStructural": 0,
+      "plasticStructural": 66,
+      "detached": [
+        "frontBumper",
+        "rearBumper",
+        "mirrorL",
+        "mirrorR",
+        "lampFR",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          201.3,
+          176.4
+        ],
+        "lampFR": [
+          4916.6,
+          179.6
+        ],
+        "lampRL": [
+          358.7,
+          176.9
+        ],
+        "lampRR": [
+          302.5,
+          179.3
+        ]
+      },
+      "guard": 5416
+    },
+    {
+      "speed": 160,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 1697,
+        "nose": 1199,
+        "cell": 142,
+        "fireToB": 122,
+        "roof": -5,
+        "L": 960,
+        "R": 1023,
+        "towerL": 855,
+        "towerR": 788
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 6,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            53.5,
+            13.6
+          ],
+          "finalMmDeg": [
+            309.3,
+            174.7
+          ]
+        },
+        "lampFR": {
+          "torn": 6,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            53.6,
+            13.3
+          ],
+          "finalMmDeg": [
+            4137.7,
+            90
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            157.6,
+            179
+          ],
+          "finalMmDeg": [
+            107.6,
+            144.1
+          ]
+        },
+        "lampRR": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            153.9,
+            171.4
+          ],
+          "finalMmDeg": [
+            194,
+            103.1
+          ]
+        }
+      },
+      "reboundKmh": 19.85,
+      "residualKJ": 43.92,
+      "initialKJ": 1354.2,
+      "brokenStructural": 0,
+      "plasticStructural": 91,
+      "detached": [
+        "frontBumper",
+        "mirrorL",
+        "lampFL",
+        "doorFR",
+        "mirrorR",
+        "lampFR",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          376.7,
+          179.9
+        ],
+        "lampFR": [
+          4137.7,
+          178.7
+        ],
+        "lampRL": [
+          157.6,
+          179
+        ],
+        "lampRR": [
+          345.5,
+          178.5
+        ]
+      },
+      "guard": 5040
+    },
+    {
+      "speed": 200,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 2482,
+        "nose": 1216,
+        "cell": 220,
+        "fireToB": 183,
+        "roof": 25,
+        "L": null,
+        "R": 1590,
+        "towerL": 1449,
+        "towerR": 1441
+      },
+      "sideState": {
+        "L": [
+          "FL"
+        ],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            48.2,
+            16.4
+          ],
+          "finalMmDeg": [
+            242.7,
+            139.2
+          ]
+        },
+        "lampFR": {
+          "torn": 6,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            48.6,
+            15.9
+          ],
+          "finalMmDeg": [
+            1661.1,
+            4.2
+          ]
+        },
+        "lampRL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            145.7,
+            156.2
+          ],
+          "finalMmDeg": [
+            230.1,
+            171.4
+          ]
+        },
+        "lampRR": {
+          "torn": 6,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            140.5,
+            160.6
+          ],
+          "finalMmDeg": [
+            10106.6,
+            96.3
+          ]
+        }
+      },
+      "reboundKmh": 21.25,
+      "residualKJ": 19.67,
+      "initialKJ": 2115.93,
+      "brokenStructural": 0,
+      "plasticStructural": 121,
+      "detached": [
+        "frontBumper",
+        "rearBumper",
+        "doorFL",
+        "mirrorL",
+        "doorFR",
+        "mirrorR",
+        "lampFR",
+        "lampRR",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          253.3,
+          178.5
+        ],
+        "lampFR": [
+          1661.1,
+          179.2
+        ],
+        "lampRL": [
+          285.9,
+          179.5
+        ],
+        "lampRR": [
+          10106.6,
+          179.5
+        ]
+      },
+      "guard": 2753
+    },
+    {
+      "speed": 42,
+      "mode": "rear",
+      "shrinkMm": {
+        "length": 556,
+        "nose": 1,
+        "cell": 0,
+        "fireToB": 0,
+        "roof": 0,
+        "L": 5,
+        "R": 7,
+        "towerL": -1,
+        "towerR": 1
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            123.6,
+            120
+          ],
+          "finalMmDeg": [
+            117.4,
+            81.6
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            110.3,
+            109.4
+          ],
+          "finalMmDeg": [
+            106.9,
+            63
+          ]
+        },
+        "lampRL": {
+          "torn": 2,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            42.4,
+            35.8
+          ],
+          "finalMmDeg": [
+            156.5,
+            178
+          ]
+        },
+        "lampRR": {
+          "torn": 2,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            41.4,
+            36.1
+          ],
+          "finalMmDeg": [
+            157.6,
+            108.7
+          ]
+        }
+      },
+      "reboundKmh": 15.56,
+      "residualKJ": 6.34,
+      "initialKJ": 93.31,
+      "brokenStructural": 0,
+      "plasticStructural": 18,
+      "detached": [
+        "rearBumper"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          123.6,
+          120
+        ],
+        "lampFR": [
+          110.3,
+          109.4
+        ],
+        "lampRL": [
+          190.6,
+          178.4
+        ],
+        "lampRR": [
+          193.7,
+          176.8
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 60,
+      "mode": "offset",
+      "shrinkMm": {
+        "length": 600,
+        "nose": 563,
+        "cell": 2,
+        "fireToB": 1,
+        "roof": 3,
+        "L": 543,
+        "R": 33,
+        "towerL": 482,
+        "towerR": 21
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 4,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            44.1,
+            16.4
+          ],
+          "finalMmDeg": [
+            245.1,
+            176.8
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            130,
+            125.8
+          ],
+          "finalMmDeg": [
+            112.8,
+            110.7
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            88.3,
+            109
+          ],
+          "finalMmDeg": [
+            9.3,
+            15.2
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            141.3,
+            179.9
+          ],
+          "finalMmDeg": [
+            121.9,
+            173.6
+          ]
+        }
+      },
+      "reboundKmh": 8.48,
+      "residualKJ": 3.88,
+      "initialKJ": 190.43,
+      "brokenStructural": 0,
+      "plasticStructural": 24,
+      "detached": [
+        "mirrorL",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          264.1,
+          179.6
+        ],
+        "lampFR": [
+          130,
+          125.8
+        ],
+        "lampRL": [
+          88.3,
+          109
+        ],
+        "lampRR": [
+          141.3,
+          179.9
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 42,
+      "mode": "left",
+      "shrinkMm": {
+        "length": -1,
+        "nose": 0,
+        "cell": 0,
+        "fireToB": 0,
+        "roof": 0,
+        "L": -1,
+        "R": -4,
+        "towerL": 1,
+        "towerR": 0
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            78.8,
+            126.5
+          ],
+          "finalMmDeg": [
+            29.6,
+            54.2
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            111.6,
+            179.8
+          ],
+          "finalMmDeg": [
+            101.1,
+            177.6
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            127.4,
+            122.3
+          ],
+          "finalMmDeg": [
+            124.1,
+            91.2
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            140.3,
+            171.8
+          ],
+          "finalMmDeg": [
+            110,
+            142.2
+          ]
+        }
+      },
+      "reboundKmh": 20.92,
+      "residualKJ": 0.16,
+      "initialKJ": 91.88,
+      "brokenStructural": 0,
+      "plasticStructural": 0,
+      "detached": [
+        "mirrorL",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          78.8,
+          126.5
+        ],
+        "lampFR": [
+          111.6,
+          179.8
+        ],
+        "lampRL": [
+          127.4,
+          122.3
+        ],
+        "lampRR": [
+          140.3,
+          171.8
+        ]
+      },
+      "guard": 0
+    }
+  ],
+  "RC1Diagnostic": {
+    "R5": [
+      {
+        "speed": 10,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 12,
+          "nose": 11,
+          "cell": 0,
+          "fireToB": 0,
+          "roof": 0,
+          "L": -1,
+          "R": 2,
+          "towerL": 0,
+          "towerR": 1
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              21.4,
+              12.1
+            ],
+            "finalMmDeg": [
+              9.2,
+              2.2
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              20.7,
+              12.1
+            ],
+            "finalMmDeg": [
+              12.5,
+              4.6
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              6.5,
+              4.4
+            ],
+            "finalMmDeg": [
+              1.3,
+              0.4
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              5.8,
+              3.9
+            ],
+            "finalMmDeg": [
+              1.3,
+              0.3
+            ]
+          }
+        },
+        "reboundKmh": 5.57,
+        "residualKJ": 0.69,
+        "initialKJ": 5.29,
+        "brokenStructural": 0,
+        "plasticStructural": 7,
+        "detached": [],
+        "maxLamp": {
+          "lampFL": [
+            21.4,
+            12.1
+          ],
+          "lampFR": [
+            20.7,
+            12.1
+          ],
+          "lampRL": [
+            6.5,
+            4.4
+          ],
+          "lampRR": [
+            5.8,
+            3.9
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 30,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 255,
+          "nose": 256,
+          "cell": 0,
+          "fireToB": 0,
+          "roof": 1,
+          "L": -11,
+          "R": -7,
+          "towerL": 14,
+          "towerR": 4
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              95.4,
+              138.7
+            ],
+            "finalMmDeg": [
+              15.4,
+              16.4
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              64.4,
+              90.9
+            ],
+            "finalMmDeg": [
+              22.9,
+              23.3
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              19.3,
+              13.9
+            ],
+            "finalMmDeg": [
+              0.7,
+              1.1
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              21,
+              13.3
+            ],
+            "finalMmDeg": [
+              0.2,
+              0.7
+            ]
+          }
+        },
+        "reboundKmh": 12.41,
+        "residualKJ": 0.85,
+        "initialKJ": 47.61,
+        "brokenStructural": 2,
+        "plasticStructural": 32,
+        "detached": [],
+        "maxLamp": {
+          "lampFL": [
+            95.4,
+            138.7
+          ],
+          "lampFR": [
+            64.4,
+            90.9
+          ],
+          "lampRL": [
+            19.3,
+            13.9
+          ],
+          "lampRR": [
+            21,
+            13.3
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 50,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 543,
+          "nose": 539,
+          "cell": -1,
+          "fireToB": -1,
+          "roof": 0,
+          "L": 121,
+          "R": 146,
+          "towerL": 98,
+          "towerR": 82
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              95.8,
+              176.2
+            ],
+            "finalMmDeg": [
+              10.5,
+              30.6
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              91.1,
+              110.6
+            ],
+            "finalMmDeg": [
+              21.2,
+              18.8
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              18.4,
+              9.2
+            ],
+            "finalMmDeg": [
+              5.4,
+              1.3
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              16.8,
+              10.6
+            ],
+            "finalMmDeg": [
+              4.9,
+              1.9
+            ]
+          }
+        },
+        "reboundKmh": 12.95,
+        "residualKJ": 1.14,
+        "initialKJ": 132.25,
+        "brokenStructural": 3,
+        "plasticStructural": 49,
+        "detached": [],
+        "maxLamp": {
+          "lampFL": [
+            95.8,
+            176.2
+          ],
+          "lampFR": [
+            91.1,
+            110.6
+          ],
+          "lampRL": [
+            18.4,
+            9.2
+          ],
+          "lampRR": [
+            16.8,
+            10.6
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 75,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 993,
+          "nose": 974,
+          "cell": 2,
+          "fireToB": -1,
+          "roof": 3,
+          "L": 636,
+          "R": 635,
+          "towerL": 343,
+          "towerR": 352
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              74.1,
+              164.4
+            ],
+            "finalMmDeg": [
+              66,
+              133.6
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              69.4,
+              146.9
+            ],
+            "finalMmDeg": [
+              16.1,
+              86.5
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              31.4,
+              27
+            ],
+            "finalMmDeg": [
+              6.4,
+              2.7
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              25.7,
+              17.5
+            ],
+            "finalMmDeg": [
+              9.5,
+              3.1
+            ]
+          }
+        },
+        "reboundKmh": 11.94,
+        "residualKJ": 1.25,
+        "initialKJ": 297.55,
+        "brokenStructural": 3,
+        "plasticStructural": 79,
+        "detached": [
+          "engine",
+          "glassRear"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            74.1,
+            164.4
+          ],
+          "lampFR": [
+            69.4,
+            146.9
+          ],
+          "lampRL": [
+            31.4,
+            27
+          ],
+          "lampRR": [
+            25.7,
+            17.5
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 105,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 1412,
+          "nose": 1195,
+          "cell": 116,
+          "fireToB": 105,
+          "roof": 4,
+          "L": 786,
+          "R": 688,
+          "towerL": 651,
+          "towerR": 694
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              92.7,
+              179.7
+            ],
+            "finalMmDeg": [
+              36.1,
+              118.9
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              83.8,
+              174.1
+            ],
+            "finalMmDeg": [
+              71.5,
+              156.7
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              40.8,
+              33.2
+            ],
+            "finalMmDeg": [
+              30.8,
+              15.2
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              33.8,
+              28
+            ],
+            "finalMmDeg": [
+              7.6,
+              10.1
+            ]
+          }
+        },
+        "reboundKmh": 11.37,
+        "residualKJ": 0.62,
+        "initialKJ": 583.2,
+        "brokenStructural": 3,
+        "plasticStructural": 142,
+        "detached": [
+          "mirrorL",
+          "engine",
+          "glassRear",
+          "exhaust"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            92.7,
+            179.7
+          ],
+          "lampFR": [
+            83.8,
+            174.1
+          ],
+          "lampRL": [
+            40.8,
+            33.2
+          ],
+          "lampRR": [
+            33.8,
+            28
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 130,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 1968,
+          "nose": 1178,
+          "cell": 549,
+          "fireToB": 537,
+          "roof": 61,
+          "L": 1606,
+          "R": 1387,
+          "towerL": 1262,
+          "towerR": 1065
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              89.4,
+              179.6
+            ],
+            "finalMmDeg": [
+              64.1,
+              175.2
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              113.1,
+              179.8
+            ],
+            "finalMmDeg": [
+              80.8,
+              91.3
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              50.5,
+              38.3
+            ],
+            "finalMmDeg": [
+              30.5,
+              20.1
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              47.9,
+              32.7
+            ],
+            "finalMmDeg": [
+              20.1,
+              17.1
+            ]
+          }
+        },
+        "reboundKmh": 8.98,
+        "residualKJ": 0.19,
+        "initialKJ": 893.98,
+        "brokenStructural": 3,
+        "plasticStructural": 171,
+        "detached": [
+          "mirrorL",
+          "mirrorR",
+          "engine",
+          "glassRear",
+          "exhaust"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            89.4,
+            179.6
+          ],
+          "lampFR": [
+            113.1,
+            179.8
+          ],
+          "lampRL": [
+            50.5,
+            38.3
+          ],
+          "lampRR": [
+            47.9,
+            32.7
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 160,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 2712,
+          "nose": 1201,
+          "cell": 973,
+          "fireToB": 839,
+          "roof": 275,
+          "L": 1497,
+          "R": 1985,
+          "towerL": 1806,
+          "towerR": 1613
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              108.6,
+              179.9
+            ],
+            "finalMmDeg": [
+              102.7,
+              159
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              98.5,
+              180
+            ],
+            "finalMmDeg": [
+              68.5,
+              179.6
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              64,
+              42.3
+            ],
+            "finalMmDeg": [
+              37.3,
+              22.9
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              66.4,
+              39
+            ],
+            "finalMmDeg": [
+              34.4,
+              24.5
+            ]
+          }
+        },
+        "reboundKmh": 5.26,
+        "residualKJ": 0.13,
+        "initialKJ": 1354.19,
+        "brokenStructural": 1,
+        "plasticStructural": 190,
+        "detached": [
+          "mirrorL",
+          "mirrorR",
+          "engine",
+          "glassRear",
+          "exhaust"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            108.6,
+            179.9
+          ],
+          "lampFR": [
+            98.5,
+            180
+          ],
+          "lampRL": [
+            64,
+            42.3
+          ],
+          "lampRR": [
+            66.4,
+            39
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 200,
+        "mode": "front",
+        "shrinkMm": {
+          "length": 3167,
+          "nose": 1151,
+          "cell": 1375,
+          "fireToB": 1087,
+          "roof": 944,
+          "L": 2543,
+          "R": 1966,
+          "towerL": 2374,
+          "towerR": 2097
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              100.7,
+              177.9
+            ],
+            "finalMmDeg": [
+              87.1,
+              124.8
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              119.8,
+              178.2
+            ],
+            "finalMmDeg": [
+              110.4,
+              161.3
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              95.3,
+              77.8
+            ],
+            "finalMmDeg": [
+              72.2,
+              38.2
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              106.7,
+              98.2
+            ],
+            "finalMmDeg": [
+              70.6,
+              54.8
+            ]
+          }
+        },
+        "reboundKmh": 8.36,
+        "residualKJ": 0.48,
+        "initialKJ": 2115.92,
+        "brokenStructural": 5,
+        "plasticStructural": 222,
+        "detached": [
+          "doorFL",
+          "mirrorL",
+          "mirrorR",
+          "engine",
+          "glassRear",
+          "exhaust"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            100.7,
+            177.9
+          ],
+          "lampFR": [
+            119.8,
+            178.2
+          ],
+          "lampRL": [
+            95.3,
+            77.8
+          ],
+          "lampRR": [
+            106.7,
+            98.2
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 42,
+        "mode": "rear",
+        "shrinkMm": {
+          "length": 336,
+          "nose": 11,
+          "cell": 0,
+          "fireToB": 0,
+          "roof": 0,
+          "L": -3,
+          "R": -1,
+          "towerL": 13,
+          "towerR": 11
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              31.6,
+              24.6
+            ],
+            "finalMmDeg": [
+              18.9,
+              11.2
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              30.8,
+              29
+            ],
+            "finalMmDeg": [
+              13.6,
+              13.3
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              103.4,
+              179.5
+            ],
+            "finalMmDeg": [
+              98.5,
+              159.3
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              94.4,
+              177.7
+            ],
+            "finalMmDeg": [
+              85.4,
+              136.3
+            ]
+          }
+        },
+        "reboundKmh": 13.83,
+        "residualKJ": 4.62,
+        "initialKJ": 93.31,
+        "brokenStructural": 4,
+        "plasticStructural": 51,
+        "detached": [
+          "exhaust"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            31.6,
+            24.6
+          ],
+          "lampFR": [
+            30.8,
+            29
+          ],
+          "lampRL": [
+            103.4,
+            179.5
+          ],
+          "lampRR": [
+            94.4,
+            177.7
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 60,
+        "mode": "offset",
+        "shrinkMm": {
+          "length": 628,
+          "nose": 539,
+          "cell": 53,
+          "fireToB": 43,
+          "roof": 32,
+          "L": 600,
+          "R": 25,
+          "towerL": 506,
+          "towerR": 42
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              88.4,
+              179.8
+            ],
+            "finalMmDeg": [
+              70.5,
+              174.6
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              21.7,
+              29.4
+            ],
+            "finalMmDeg": [
+              12.2,
+              7.8
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              19.4,
+              10.7
+            ],
+            "finalMmDeg": [
+              1.6,
+              1.6
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              16.4,
+              8
+            ],
+            "finalMmDeg": [
+              2.8,
+              2.2
+            ]
+          }
+        },
+        "reboundKmh": 5.48,
+        "residualKJ": 1.58,
+        "initialKJ": 190.43,
+        "brokenStructural": 0,
+        "plasticStructural": 60,
+        "detached": [
+          "glassRear"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            88.4,
+            179.8
+          ],
+          "lampFR": [
+            21.7,
+            29.4
+          ],
+          "lampRL": [
+            19.4,
+            10.7
+          ],
+          "lampRR": [
+            16.4,
+            8
+          ]
+        },
+        "guard": 0
+      },
+      {
+        "speed": 42,
+        "mode": "left",
+        "shrinkMm": {
+          "length": 1,
+          "nose": 1,
+          "cell": 3,
+          "fireToB": 0,
+          "roof": 2,
+          "L": 3,
+          "R": 0,
+          "towerL": -6,
+          "towerR": 12
+        },
+        "sideState": {
+          "L": [],
+          "R": []
+        },
+        "mountRead": {
+          "lampFL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              42.3,
+              31.6
+            ],
+            "finalMmDeg": [
+              31.2,
+              19
+            ]
+          },
+          "lampFR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              45.2,
+              28.1
+            ],
+            "finalMmDeg": [
+              16.1,
+              4.8
+            ]
+          },
+          "lampRL": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              39.7,
+              39.7
+            ],
+            "finalMmDeg": [
+              16.6,
+              19.7
+            ]
+          },
+          "lampRR": {
+            "torn": 0,
+            "legs": 6,
+            "intactOnlyPeakMmDeg": [
+              50.4,
+              22
+            ],
+            "finalMmDeg": [
+              14.4,
+              2.7
+            ]
+          }
+        },
+        "reboundKmh": 12.48,
+        "residualKJ": 0.35,
+        "initialKJ": 91.88,
+        "brokenStructural": 0,
+        "plasticStructural": 64,
+        "detached": [
+          "engine",
+          "glassRear"
+        ],
+        "maxLamp": {
+          "lampFL": [
+            42.3,
+            31.6
+          ],
+          "lampFR": [
+            45.2,
+            28.1
+          ],
+          "lampRL": [
+            39.7,
+            39.7
+          ],
+          "lampRR": [
+            50.4,
+            22
+          ]
+        },
+        "guard": 0
+      }
+    ],
+    "R5RoadAndRear": {
+      "idle": {
+        "frames": 30,
+        "peakTerrainM": 0,
+        "mirror": {
+          "p95Mm": 1.66,
+          "peakMm": 1.85
+        },
+        "quarter": {
+          "p95Mm": 1.08,
+          "peakMm": 1.12
+        },
+        "trunk": {
+          "p95Mm": 3.4,
+          "peakMm": 3.45
+        },
+        "torn": 0,
+        "detached": [],
+        "guard": 0
+      },
+      "rough": {
+        "frames": 222,
+        "peakTerrainM": 0.16,
+        "mirror": {
+          "p95Mm": 8.04,
+          "peakMm": 20.16
+        },
+        "quarter": {
+          "p95Mm": 4.34,
+          "peakMm": 12.05
+        },
+        "trunk": {
+          "p95Mm": 5.68,
+          "peakMm": 17.03
+        },
+        "torn": 0,
+        "detached": [],
+        "guard": 0
+      },
+      "roll": {
+        "speed": 10,
+        "peakRailMm": 2.09,
+        "residualRailMm": -0.15,
+        "peakLidMm": 1.05,
+        "residualLidMm": -0.44,
+        "trunk": {
+          "torn": 0,
+          "free": false,
+          "plasticPanelMm": 0,
+          "foldMm": 0
+        },
+        "quarterL": {
+          "torn": 0,
+          "free": false,
+          "plasticPanelMm": 0,
+          "foldMm": 0
+        },
+        "quarterR": {
+          "torn": 0,
+          "free": false,
+          "plasticPanelMm": 0,
+          "foldMm": 0
+        },
+        "mirrorsTorn": 0,
+        "guard": 0
+      },
+      "crash": {
+        "speed": 42,
+        "peakRailMm": 432.36,
+        "residualRailMm": 302.59,
+        "peakLidMm": 468.58,
+        "residualLidMm": 405.88,
+        "trunk": {
+          "torn": 0,
+          "free": false,
+          "plasticPanelMm": 429.22,
+          "foldMm": 165.86
+        },
+        "quarterL": {
+          "torn": 0,
+          "free": false,
+          "plasticPanelMm": 263.95,
+          "foldMm": 0
+        },
+        "quarterR": {
+          "torn": 0,
+          "free": false,
+          "plasticPanelMm": 256.56,
+          "foldMm": 0.67
+        },
+        "mirrorsTorn": 0,
+        "guard": 0
+      }
+    },
+    "shellRig": {
+      "note": "Separate structure only, no gravity; hit a fixed plane for 1 s, remove wall, retain actual fasteners. RMS and p95 of absolute changes in all 190 Euclidean material chords of the cover after another 1.3 s (no pose or skin fitting).",
+      "speed30": {
+        "rmsMm": 10.426,
+        "p95Mm": 22.576,
+        "maxNonFoamPermanentFoldMm": 28.486
+      },
+      "speed40": {
+        "rmsMm": 13.225,
+        "p95Mm": 30.5,
+        "maxNonFoamPermanentFoldMm": 28.768
+      },
+      "speed50Pull": {
+        "comment": "After 1 s impact the external moving pull fixture acts across actual joint, until every remaining leg physically fails; no direct failure/pose writing. 12 legs initially live. Tick 1/960 s from pull start.",
+        "stepsAndTornLegs": [
+          [
+            65,
+            2
+          ],
+          [
+            84,
+            6
+          ],
+          [
+            640,
+            8
+          ],
+          [
+            684,
+            10
+          ],
+          [
+            689,
+            12
+          ]
+        ],
+        "gripPeakN": 6200,
+        "fixtureWorkJ": 3527.216,
+        "guards": 0
+      }
+    },
+    "R5PaintReturnAB": {
+      "protocol": "Same car, source physics and mesh vertices, same 35 m of production 16 cm ripple strip. 60 bumper-to-fender contacts across both ends, 22 door seams. Skin only: an offset of the side return from its own mass interpolation uses a local inner-flange material orientation from its four same-side masses rather than the single entire fascia frame. The direction is continuously blended as a proper unit quaternion; compensating chassis or fender forces do not exist. See tests/paint-seams.mjs. Decomposition in moving chassis frame: massMotion is the change of the blended underlying point masses; skinOffsetMotion is the change of the displayed offset from this interpolation. A/B decomposition at the same left corner, time, facing and road position.",
+      "testedSkinSha256": "a2b11dfcb20788ebc09191f81250f1c092165648c2b02965e04016858251a135",
+      "R5BeforeVisualRegistrationFix": {
+        "frames": 44,
+        "spanM": 33.91036043376922,
+        "terrainM": 0.1599976330925232,
+        "kmh": [
+          24.499040406017595,
+          41.71587799105265
+        ],
+        "guards": 0,
+        "broken": 0,
+        "door": {
+          "pairs": 22,
+          "p50ChangeMm": 0.2818023104117981,
+          "p95ChangeMm": 1.3003726738377817,
+          "peakChangeMm": 4.2639874023697555,
+          "peakInterface": "doorRL/fenderRL"
+        },
+        "bumper": {
+          "pairs": 60,
+          "p50ChangeMm": 0.9403203723356195,
+          "p95ChangeMm": 9.56834142776176,
+          "peakChangeMm": 45.36695661709788,
+          "peakInterface": "frontBumper/fenderFL"
+        },
+        "sameCornerSameFrame": {
+          "i": 820,
+          "carz": 9.917644200428406,
+          "requested": [
+            -0.85,
+            0.534,
+            -1.907
+          ],
+          "restGap": 0.0022635334630407224,
+          "gap": 0.0476304900801386
+        },
+        "localAxesMm": {
+          "frontBumper": {
+            "massMotion": [
+              2.06,
+              -73.13,
+              16.99
+            ],
+            "skinOffsetMotion": [
+              3.89,
+              -33.81,
+              2.68
+            ],
+            "socketsStatus": [
+              {
+                "id": 109,
+                "role": "carrier",
+                "offsetMm": [
+                  -0.56,
+                  -0.42,
+                  0.84
+                ],
+                "released": false
+              },
+              {
+                "id": 111,
+                "role": "carrier",
+                "offsetMm": [
+                  0.22,
+                  -0.79,
+                  -1.16
+                ],
+                "released": false
+              }
+            ]
+          },
+          "fenderFL": {
+            "massMotion": [
+              1.45,
+              -58.72,
+              12.08
+            ],
+            "skinOffsetMotion": [
+              -0.13,
+              -3.76,
+              -2.86
+            ],
+            "socketsStatus": [
+              {
+                "id": 182,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -0.49,
+                  -0.28,
+                  1.74
+                ],
+                "released": false
+              },
+              {
+                "id": 185,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -0.12,
+                  -0.2,
+                  0.12
+                ],
+                "released": false
+              },
+              {
+                "id": 186,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -1.09,
+                  1.41,
+                  -1.04
+                ],
+                "released": false
+              },
+              {
+                "id": 187,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -0.42,
+                  -0.43,
+                  -0.45
+                ],
+                "released": false
+              }
+            ]
+          }
+        }
+      },
+      "R5AfterVisualRegistrationFix": {
+        "frames": 44,
+        "spanM": 33.91036043376922,
+        "terrainM": 0.1599976330925232,
+        "kmh": [
+          24.499040406017595,
+          41.71587799105265
+        ],
+        "guards": 0,
+        "broken": 0,
+        "door": {
+          "pairs": 22,
+          "p50ChangeMm": 0.2818023104117981,
+          "p95ChangeMm": 1.3003726738377817,
+          "peakChangeMm": 4.2639874023697555,
+          "peakInterface": "doorRL/fenderRL"
+        },
+        "bumper": {
+          "pairs": 60,
+          "p50ChangeMm": 0.8268004024306261,
+          "p95ChangeMm": 6.332813310430819,
+          "peakChangeMm": 27.899282927788956,
+          "peakInterface": "frontBumper/fenderFR"
+        },
+        "sameCornerSameFrame": {
+          "i": 820,
+          "carz": 9.917644200428406,
+          "requested": [
+            -0.85,
+            0.534,
+            -1.907
+          ],
+          "restGap": 0.0029509927922133795,
+          "gap": 0.012534821884122454
+        },
+        "localAxesMm": {
+          "frontBumper": {
+            "massMotion": [
+              2.06,
+              -73.13,
+              16.99
+            ],
+            "skinOffsetMotion": [
+              0.48,
+              4.2,
+              -0.32
+            ],
+            "socketsStatus": [
+              {
+                "id": 109,
+                "role": "carrier",
+                "offsetMm": [
+                  -0.56,
+                  -0.42,
+                  0.84
+                ],
+                "released": false
+              },
+              {
+                "id": 111,
+                "role": "carrier",
+                "offsetMm": [
+                  0.22,
+                  -0.79,
+                  -1.16
+                ],
+                "released": false
+              }
+            ]
+          },
+          "fenderFL": {
+            "massMotion": [
+              1.45,
+              -58.72,
+              12.08
+            ],
+            "skinOffsetMotion": [
+              -0.13,
+              -3.76,
+              -2.86
+            ],
+            "socketsStatus": [
+              {
+                "id": 182,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -0.49,
+                  -0.28,
+                  1.74
+                ],
+                "released": false
+              },
+              {
+                "id": 185,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -0.12,
+                  -0.2,
+                  0.12
+                ],
+                "released": false
+              },
+              {
+                "id": 186,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -1.09,
+                  1.41,
+                  -1.04
+                ],
+                "released": false
+              },
+              {
+                "id": 187,
+                "role": "bolted flange",
+                "offsetMm": [
+                  -0.42,
+                  -0.43,
+                  -0.45
+                ],
+                "released": false
+              }
+            ]
+          }
+        }
+      },
+      "historicalNote": "Diagnostic RC1 before later contact-order / fixed brake / fracture numerical changes. Same-source A/B established registration error, not the final gap measurement."
+    },
+    "R5RearGlassAt75": {
+      "bench": "r5-structure-bench full-width plane, 75 km/h. Event time is the observation callback since launch (120 Hz), not an exact interpolated event time. Independent geometry/part probe, not the regulatory behaviour of actual glass.",
+      "lastIntactSampleS": 0.06667,
+      "adhesiveDisplacementMm": [
+        9.62,
+        9.47,
+        31.08,
+        25.73
+      ],
+      "alreadyReleasedAtSample": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "firstShatterSampleS": 0.075,
+      "trigger": "rim-twist",
+      "pane": "rear tempered",
+      "laterClearSampleS": 0.11667,
+      "exitReason": "clearance",
+      "mountBreakReason": "tempered-pane-fracture at step 800; other directional leg on each base released by same-fastener"
+    }
+  },
+  "R5": [
+    {
+      "speed": 10,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 12,
+        "nose": 11,
+        "cell": 0,
+        "fireToB": 0,
+        "roof": 0,
+        "L": -1,
+        "R": 2,
+        "towerL": 0,
+        "towerR": 1
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            21.4,
+            12.1
+          ],
+          "finalMmDeg": [
+            9.2,
+            2.2
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            20.7,
+            12.1
+          ],
+          "finalMmDeg": [
+            12.5,
+            4.6
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            6.5,
+            4.4
+          ],
+          "finalMmDeg": [
+            1.3,
+            0.4
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            5.8,
+            3.9
+          ],
+          "finalMmDeg": [
+            1.3,
+            0.3
+          ]
+        }
+      },
+      "reboundKmh": 5.57,
+      "residualKJ": 0.69,
+      "initialKJ": 5.29,
+      "brokenStructural": 0,
+      "plasticStructural": 7,
+      "detached": [],
+      "maxLamp": {
+        "lampFL": [
+          21.4,
+          12.1
+        ],
+        "lampFR": [
+          20.7,
+          12.1
+        ],
+        "lampRL": [
+          6.5,
+          4.4
+        ],
+        "lampRR": [
+          5.8,
+          3.9
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 30,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 256,
+        "nose": 257,
+        "cell": 0,
+        "fireToB": 0,
+        "roof": 0,
+        "L": -9,
+        "R": -6,
+        "towerL": 14,
+        "towerR": 3
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            90.3,
+            138.4
+          ],
+          "finalMmDeg": [
+            15.9,
+            15.6
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            64.1,
+            91
+          ],
+          "finalMmDeg": [
+            23.6,
+            25
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            19.1,
+            13.8
+          ],
+          "finalMmDeg": [
+            0.7,
+            1.1
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            20.9,
+            13.2
+          ],
+          "finalMmDeg": [
+            0.5,
+            0.8
+          ]
+        }
+      },
+      "reboundKmh": 12.38,
+      "residualKJ": 0.82,
+      "initialKJ": 47.61,
+      "brokenStructural": 2,
+      "plasticStructural": 31,
+      "detached": [],
+      "maxLamp": {
+        "lampFL": [
+          90.3,
+          138.4
+        ],
+        "lampFR": [
+          64.1,
+          91
+        ],
+        "lampRL": [
+          19.1,
+          13.8
+        ],
+        "lampRR": [
+          20.9,
+          13.2
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 50,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 547,
+        "nose": 542,
+        "cell": -1,
+        "fireToB": -1,
+        "roof": 0,
+        "L": 122,
+        "R": 149,
+        "towerL": 96,
+        "towerR": 86
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            96.4,
+            178
+          ],
+          "finalMmDeg": [
+            14.4,
+            27.3
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            91.9,
+            110.7
+          ],
+          "finalMmDeg": [
+            15,
+            14.9
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            19.2,
+            9.2
+          ],
+          "finalMmDeg": [
+            6.1,
+            1.4
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            16.7,
+            10.6
+          ],
+          "finalMmDeg": [
+            3.1,
+            2.1
+          ]
+        }
+      },
+      "reboundKmh": 13.49,
+      "residualKJ": 1.12,
+      "initialKJ": 132.25,
+      "brokenStructural": 3,
+      "plasticStructural": 49,
+      "detached": [],
+      "maxLamp": {
+        "lampFL": [
+          96.4,
+          178
+        ],
+        "lampFR": [
+          91.9,
+          110.7
+        ],
+        "lampRL": [
+          19.2,
+          9.2
+        ],
+        "lampRR": [
+          16.7,
+          10.6
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 75,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 920,
+        "nose": 884,
+        "cell": 15,
+        "fireToB": 13,
+        "roof": 3,
+        "L": 605,
+        "R": 588,
+        "towerL": 304,
+        "towerR": 300
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            72.3,
+            152.9
+          ],
+          "finalMmDeg": [
+            43.4,
+            90.2
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            66.8,
+            167.9
+          ],
+          "finalMmDeg": [
+            51.1,
+            127.5
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            31.4,
+            24.3
+          ],
+          "finalMmDeg": [
+            5.2,
+            3.6
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            25.7,
+            17.6
+          ],
+          "finalMmDeg": [
+            8.3,
+            5.6
+          ]
+        }
+      },
+      "reboundKmh": 5.3,
+      "residualKJ": 0.62,
+      "initialKJ": 297.55,
+      "brokenStructural": 3,
+      "plasticStructural": 80,
+      "detached": [
+        "engine",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          72.3,
+          152.9
+        ],
+        "lampFR": [
+          66.8,
+          167.9
+        ],
+        "lampRL": [
+          31.4,
+          24.3
+        ],
+        "lampRR": [
+          25.7,
+          17.6
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 105,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 1377,
+        "nose": 1112,
+        "cell": 177,
+        "fireToB": 173,
+        "roof": 9,
+        "L": 961,
+        "R": 780,
+        "towerL": 606,
+        "towerR": 656
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            80.7,
+            167.6
+          ],
+          "finalMmDeg": [
+            61.3,
+            157.2
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            83.8,
+            173.8
+          ],
+          "finalMmDeg": [
+            48.4,
+            173.8
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            40.8,
+            33.7
+          ],
+          "finalMmDeg": [
+            27.9,
+            16
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            34,
+            28.6
+          ],
+          "finalMmDeg": [
+            2.6,
+            10.5
+          ]
+        }
+      },
+      "reboundKmh": 8.97,
+      "residualKJ": 0.36,
+      "initialKJ": 583.2,
+      "brokenStructural": 3,
+      "plasticStructural": 131,
+      "detached": [
+        "mirrorL",
+        "mirrorR",
+        "engine",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          80.7,
+          167.6
+        ],
+        "lampFR": [
+          83.8,
+          173.8
+        ],
+        "lampRL": [
+          40.8,
+          33.7
+        ],
+        "lampRR": [
+          34,
+          28.6
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 130,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 1922,
+        "nose": 1155,
+        "cell": 548,
+        "fireToB": 541,
+        "roof": 44,
+        "L": 1139,
+        "R": 978,
+        "towerL": 1224,
+        "towerR": 919
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            89.3,
+            179.9
+          ],
+          "finalMmDeg": [
+            64.5,
+            166
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            95.8,
+            179.1
+          ],
+          "finalMmDeg": [
+            82.4,
+            121.9
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            47.8,
+            33.7
+          ],
+          "finalMmDeg": [
+            35.4,
+            17.3
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            52.9,
+            31.6
+          ],
+          "finalMmDeg": [
+            18.5,
+            15.9
+          ]
+        }
+      },
+      "reboundKmh": 9.31,
+      "residualKJ": 0.72,
+      "initialKJ": 893.98,
+      "brokenStructural": 2,
+      "plasticStructural": 169,
+      "detached": [
+        "mirrorL",
+        "mirrorR",
+        "engine",
+        "glassRear",
+        "exhaust"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          89.3,
+          179.9
+        ],
+        "lampFR": [
+          95.8,
+          179.1
+        ],
+        "lampRL": [
+          47.8,
+          33.7
+        ],
+        "lampRR": [
+          52.9,
+          31.6
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 160,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 2782,
+        "nose": 1213,
+        "cell": 1007,
+        "fireToB": 841,
+        "roof": 310,
+        "L": 1486,
+        "R": 1854,
+        "towerL": 1892,
+        "towerR": 1622
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            101.8,
+            179.5
+          ],
+          "finalMmDeg": [
+            97.6,
+            169.3
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            99,
+            179.1
+          ],
+          "finalMmDeg": [
+            91.8,
+            151.9
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            63.5,
+            46.9
+          ],
+          "finalMmDeg": [
+            45.4,
+            30.2
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            68.9,
+            42.5
+          ],
+          "finalMmDeg": [
+            39.6,
+            25.1
+          ]
+        }
+      },
+      "reboundKmh": 5.33,
+      "residualKJ": 0.2,
+      "initialKJ": 1354.19,
+      "brokenStructural": 2,
+      "plasticStructural": 187,
+      "detached": [
+        "mirrorL",
+        "mirrorR",
+        "engine",
+        "glassRear",
+        "exhaust"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          101.8,
+          179.5
+        ],
+        "lampFR": [
+          99,
+          179.1
+        ],
+        "lampRL": [
+          63.5,
+          46.9
+        ],
+        "lampRR": [
+          68.9,
+          42.5
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 200,
+      "mode": "front",
+      "shrinkMm": {
+        "length": 3153,
+        "nose": 1140,
+        "cell": 1171,
+        "fireToB": 959,
+        "roof": 932,
+        "L": 1700,
+        "R": 2194,
+        "towerL": 2321,
+        "towerR": 1968
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            113.7,
+            176.3
+          ],
+          "finalMmDeg": [
+            96,
+            137.9
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            105.6,
+            178
+          ],
+          "finalMmDeg": [
+            32.1,
+            42.8
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            100.8,
+            68.4
+          ],
+          "finalMmDeg": [
+            69.1,
+            32.4
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            104.1,
+            87.1
+          ],
+          "finalMmDeg": [
+            64.7,
+            35.9
+          ]
+        }
+      },
+      "reboundKmh": 8.78,
+      "residualKJ": 0.32,
+      "initialKJ": 2115.92,
+      "brokenStructural": 5,
+      "plasticStructural": 223,
+      "detached": [
+        "mirrorL",
+        "mirrorR",
+        "engine",
+        "glassRear",
+        "exhaust"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          113.7,
+          176.3
+        ],
+        "lampFR": [
+          105.6,
+          178
+        ],
+        "lampRL": [
+          100.8,
+          68.4
+        ],
+        "lampRR": [
+          104.1,
+          87.1
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 42,
+      "mode": "rear",
+      "shrinkMm": {
+        "length": 335,
+        "nose": 11,
+        "cell": 0,
+        "fireToB": 0,
+        "roof": 0,
+        "L": -3,
+        "R": -1,
+        "towerL": 13,
+        "towerR": 11
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            32.1,
+            24.6
+          ],
+          "finalMmDeg": [
+            19,
+            11.3
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            30.7,
+            28.9
+          ],
+          "finalMmDeg": [
+            13.5,
+            12.9
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            106.3,
+            178.1
+          ],
+          "finalMmDeg": [
+            52.8,
+            54.7
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            94.9,
+            178.2
+          ],
+          "finalMmDeg": [
+            82.5,
+            129.3
+          ]
+        }
+      },
+      "reboundKmh": 13.87,
+      "residualKJ": 4.61,
+      "initialKJ": 93.31,
+      "brokenStructural": 4,
+      "plasticStructural": 51,
+      "detached": [
+        "exhaust"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          32.1,
+          24.6
+        ],
+        "lampFR": [
+          30.7,
+          28.9
+        ],
+        "lampRL": [
+          106.3,
+          178.1
+        ],
+        "lampRR": [
+          94.9,
+          178.2
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 60,
+      "mode": "offset",
+      "shrinkMm": {
+        "length": 618,
+        "nose": 497,
+        "cell": 76,
+        "fireToB": 63,
+        "roof": 37,
+        "L": 575,
+        "R": 25,
+        "towerL": 509,
+        "towerR": 58
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            90.9,
+            179.9
+          ],
+          "finalMmDeg": [
+            77.2,
+            171.2
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            20.6,
+            29.3
+          ],
+          "finalMmDeg": [
+            10.8,
+            21.6
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            17.8,
+            7.4
+          ],
+          "finalMmDeg": [
+            1.3,
+            1.1
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            18.9,
+            8.7
+          ],
+          "finalMmDeg": [
+            3.2,
+            2.1
+          ]
+        }
+      },
+      "reboundKmh": 5.85,
+      "residualKJ": 2.11,
+      "initialKJ": 190.43,
+      "brokenStructural": 0,
+      "plasticStructural": 57,
+      "detached": [
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          90.9,
+          179.9
+        ],
+        "lampFR": [
+          20.6,
+          29.3
+        ],
+        "lampRL": [
+          17.8,
+          7.4
+        ],
+        "lampRR": [
+          18.9,
+          8.7
+        ]
+      },
+      "guard": 0
+    },
+    {
+      "speed": 42,
+      "mode": "left",
+      "shrinkMm": {
+        "length": 4,
+        "nose": 4,
+        "cell": 3,
+        "fireToB": 1,
+        "roof": 2,
+        "L": 1,
+        "R": 5,
+        "towerL": -3,
+        "towerR": 12
+      },
+      "sideState": {
+        "L": [],
+        "R": []
+      },
+      "mountRead": {
+        "lampFL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            41.5,
+            31
+          ],
+          "finalMmDeg": [
+            28.1,
+            20
+          ]
+        },
+        "lampFR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            45.2,
+            28.2
+          ],
+          "finalMmDeg": [
+            15.2,
+            4.4
+          ]
+        },
+        "lampRL": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            39.7,
+            39.7
+          ],
+          "finalMmDeg": [
+            16.7,
+            20.1
+          ]
+        },
+        "lampRR": {
+          "torn": 0,
+          "legs": 6,
+          "intactOnlyPeakMmDeg": [
+            50.4,
+            22
+          ],
+          "finalMmDeg": [
+            14.4,
+            2.9
+          ]
+        }
+      },
+      "reboundKmh": 12.43,
+      "residualKJ": 0.32,
+      "initialKJ": 91.88,
+      "brokenStructural": 0,
+      "plasticStructural": 64,
+      "detached": [
+        "engine",
+        "glassRear"
+      ],
+      "maxLamp": {
+        "lampFL": [
+          41.5,
+          31
+        ],
+        "lampFR": [
+          45.2,
+          28.2
+        ],
+        "lampRL": [
+          39.7,
+          39.7
+        ],
+        "lampRR": [
+          50.4,
+          22
+        ]
+      },
+      "guard": 0
+    }
+  ],
+  "R5RoadAndRear": {
+    "idle": {
+      "frames": 30,
+      "peakTerrainM": 0,
+      "mirror": {
+        "p95Mm": 1.6634898255909856,
+        "peakMm": 1.8546704406934855
+      },
+      "quarter": {
+        "p95Mm": 1.0796380827429424,
+        "peakMm": 1.1158214369037598
+      },
+      "trunk": {
+        "p95Mm": 3.404942119912769,
+        "peakMm": 3.445734386420943
+      },
+      "torn": 0,
+      "detached": [],
+      "guard": 0
+    },
+    "rough": {
+      "frames": 222,
+      "peakTerrainM": 0.1599908589299322,
+      "mirror": {
+        "p95Mm": 8.04357726356103,
+        "peakMm": 20.163413717962698
+      },
+      "quarter": {
+        "p95Mm": 4.34355625373389,
+        "peakMm": 12.04962587627185
+      },
+      "trunk": {
+        "p95Mm": 5.681871490655924,
+        "peakMm": 17.030373716639478
+      },
+      "torn": 0,
+      "detached": [],
+      "guard": 0
+    },
+    "roll": {
+      "speed": 10,
+      "peakRailMm": 2.086794641390277,
+      "residualRailMm": -0.1524817347635654,
+      "peakLidMm": 1.052622666602998,
+      "residualLidMm": -0.439326311902688,
+      "trunk": {
+        "torn": 0,
+        "free": false,
+        "plasticPanelMm": 0,
+        "foldMm": 0
+      },
+      "quarterL": {
+        "torn": 0,
+        "free": false,
+        "plasticPanelMm": 0,
+        "foldMm": 0
+      },
+      "quarterR": {
+        "torn": 0,
+        "free": false,
+        "plasticPanelMm": 0,
+        "foldMm": 0
+      },
+      "mirrorsTorn": 0,
+      "guard": 0
+    },
+    "crash": {
+      "speed": 42,
+      "peakRailMm": 432.52697045267485,
+      "residualRailMm": 302.4092250270054,
+      "peakLidMm": 468.0940748016263,
+      "residualLidMm": 406.57645749566973,
+      "trunk": {
+        "torn": 0,
+        "free": false,
+        "plasticPanelMm": 430.8390525394294,
+        "foldMm": 166.05021004485047
+      },
+      "quarterL": {
+        "torn": 0,
+        "free": false,
+        "plasticPanelMm": 264.13739961402626,
+        "foldMm": 0
+      },
+      "quarterR": {
+        "torn": 0,
+        "free": false,
+        "plasticPanelMm": 254.57438504813868,
+        "foldMm": 0.6309241546618577
+      },
+      "mirrorsTorn": 0,
+      "guard": 0
+    }
+  },
+  "shellRig": {
+    "note": "Separate structure only, no gravity; hit a fixed plane for 1 s, remove wall, retain actual fasteners. RMS and p95 of absolute changes in all 190 Euclidean material chords of the cover after another 1.3 s (no pose or skin fitting).",
+    "speed30": {
+      "rmsMm": 10.426352967014713,
+      "p95Mm": 22.57603524496643,
+      "maxNonFoamPermanentFoldMm": 28.486063685835894,
+      "legs": 12,
+      "free": false,
+      "guards": 0
+    },
+    "speed40": {
+      "rmsMm": 13.225010742470436,
+      "p95Mm": 30.500361599776316,
+      "maxNonFoamPermanentFoldMm": 28.768342823207018,
+      "legs": 12,
+      "free": false,
+      "guards": 0
+    },
+    "speed50Pull": {
+      "initialTorn": 0,
+      "legs": 12,
+      "free": true,
+      "farFree": false,
+      "stepsAndTornLegs": [
+        [
+          65,
+          2
+        ],
+        [
+          84,
+          6
+        ],
+        [
+          640,
+          8
+        ],
+        [
+          684,
+          10
+        ],
+        [
+          689,
+          12
+        ]
+      ],
+      "gripPeakN": 6200,
+      "fixtureWorkJ": 3527.2156591267676,
+      "guards": 0,
+      "comment": "After 1 s impact the external moving pull fixture acts across actual joint, until every remaining leg physically fails; no direct failure/pose writing. 12 legs initially live. Tick 1/960 s from pull start."
+    }
+  },
+  "R5PaintReturn": {
+    "asphalt": {
+      "frames": 43,
+      "spanM": 33.533641580574965,
+      "terrainM": 0,
+      "kmh": [
+        24.578368038299576,
+        45.27233390539546
+      ],
+      "guards": 0,
+      "broken": 0,
+      "door": {
+        "pairs": 22,
+        "p50ChangeMm": 0.1413870023259274,
+        "p95ChangeMm": 0.5374107312746479,
+        "peakChangeMm": 1.0434105459781307,
+        "peakInterface": "doorRR/fenderRR"
+      },
+      "bumper": {
+        "pairs": 60,
+        "p50ChangeMm": 0.3264808904640025,
+        "p95ChangeMm": 1.3978962821113197,
+        "peakChangeMm": 3.745479955847791,
+        "peakInterface": "frontBumper/fenderFL"
+      }
+    },
+    "ripple": {
+      "frames": 44,
+      "spanM": 33.91036344196797,
+      "terrainM": 0.15999763329195674,
+      "kmh": [
+        24.499040406017595,
+        41.715907892636544
+      ],
+      "guards": 0,
+      "broken": 0,
+      "door": {
+        "pairs": 22,
+        "p50ChangeMm": 0.28187214016946355,
+        "p95ChangeMm": 1.3008913163299365,
+        "peakChangeMm": 4.2639874023697555,
+        "peakInterface": "doorRL/fenderRL"
+      },
+      "bumper": {
+        "pairs": 60,
+        "p50ChangeMm": 0.8263583836648075,
+        "p95ChangeMm": 6.332772255832089,
+        "peakChangeMm": 27.899282927788956,
+        "peakInterface": "frontBumper/fenderFR"
+      }
+    }
+  },
+  "R5RearGlassAt75": {
+    "before": {
+      "t": 0.06666666666666667,
+      "pres": [
+        [
+          0.009619415489976395,
+          false
+        ],
+        [
+          0.009468831930169584,
+          false
+        ],
+        [
+          0.031079118366229258,
+          false
+        ],
+        [
+          0.025734567964499112,
+          false
+        ]
+      ],
+      "peak": 0.9026855339828757
+    },
+    "stages": [
+      [
+        0.075,
+        2,
+        "rim-twist",
+        0.6116525831499539,
+        [
+          [
+            "crack",
+            "rim-twist",
+            0.15,
+            0.82
+          ]
+        ]
+      ],
+      [
+        0.11666666666666667,
+        3,
+        "clearance",
+        0.6116525831499539,
+        [
+          [
+            "crack",
+            "rim-twist",
+            0.15,
+            0.82
+          ]
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "tempered-pane-fracture",
+        800
+      ],
+      [
+        "same-fastener",
+        800
+      ],
+      [
+        "tempered-pane-fracture",
+        800
+      ],
+      [
+        "same-fastener",
+        800
+      ],
+      [
+        "tempered-pane-fracture",
+        800
+      ],
+      [
+        "same-fastener",
+        800
+      ],
+      [
+        "tempered-pane-fracture",
+        800
+      ],
+      [
+        "same-fastener",
+        800
+      ]
+    ],
+    "guard": 0
+  },
+  "R5SourceSha256": {
+    "src/audio-materials.js": "aabe3c934eb67e7db543ac3a8ca6fd3995f0510bcbe60437e98f1b27b05c9b4e",
+    "src/cockpit.js": "332f5734dca30d84d24a3af9018abfab1cca95b5c99b523ef41c478a4313170a",
+    "src/damage-map.js": "1179324a03da47c7cd0cbb3e4e999703507d4eb3310d16e3024407f061d8328b",
+    "src/drive-mechanics.js": "47da24e456bc475b893fc30e8490798879f2403c30dba3a02d1b694944ad9dca",
+    "src/environment-controls.js": "b20a77de3a9b631bc796bda28e52768add705cc846844eb0921111e6caf80fc7",
+    "src/environment.js": "3ea029ba1a418d8fc77bcda42748fece01a1c6e5315538b74e8da313ab065ae5",
+    "src/exhaust.js": "7c19eb26cc71a28293b1c90ce352fb72b2a27b5b25e2e70c2ea01a70279ee190",
+    "src/facility.js": "0b3411aaa9b6e8e3dde21fbabe81a59625d6751e9d08f8d985989b1b45295d44",
+    "src/garage-spec.js": "6b80defe0dea2480587b1bb82d02af572679db13a094a5b6e13b9e6d93ba49e9",
+    "src/garage-ui.js": "648256a8a2dc2edfbf6d4365ea54f5fb3e45f5c7f7eb5b3ac1675a5b2a953aa8",
+    "src/glass-rig.js": "8c08b314993ae1f44d4f30e722a712d06b106e2e221c582b93fdc815b546dc63",
+    "src/glass-view.js": "b9f7a71d837af3bea74904e6de5d9e910492c750c1571c92b907678d32bb2686",
+    "src/glass.js": "098ac8ca137cd25e139fcb3ec4e46a2ae4e946f0391bec8945a602667074ea3c",
+    "src/instruments.js": "ad09b3042c82c46e3f68eef5f89bc4377bd09ed2c258d62921cea7c7dbc060be",
+    "src/lamp-view.js": "701aa5bf5a9b7bb2abd73306e7ce9337a951ca1887c8815bbcd745bca92c1f1d",
+    "src/light-controls.js": "954494d5dd3dca6ea9ab75e7279556297cc57f755a07affe8202c92dc955e1ae",
+    "src/lighting.js": "a641352617444d9186916303b4ebde31f8243c3c4b5f68d6ccb55528b65bb858",
+    "src/main.js": "128aae5c9e260505c4ba689ec5734256cf5e62d484f2b0957a2e0e3361987c97",
+    "src/mass-properties.js": "07b3ec277cbb702b00c5b909ade84d5e9154fcf1cfc69b510ee84d232180cd66",
+    "src/mount-frame.js": "314f1ccc4b8a591ff3cd88c9fd1742fdabc450c3fef10aedb87bc3ce6df21d3f",
+    "src/nose.js": "294d6fcd72f3b6b6fa81e4edb1b441d2ddd7e728a5419e7d765ec7889b285d1f",
+    "src/part-contacts.js": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646",
+    "src/pedals.js": "8f11e0f6683d2561f415289a02b7da16b4ba764aeba9dd70e2f7a4006b3c9ae8",
+    "src/presentation.js": "80bc72d2af02a6bc6dd0da914091e12a33520b3a923ec8eadfaf2de3063a70be",
+    "src/r5-ccd.js": "a94d41c9750db79603860a25aa3aa8be7810099a526a05a1eef54041b1a7ea4f",
+    "src/r5-debug-data.js": "a10cbeb86efe02fc98791d6233b2fd30743b59aaa288fe80b78a3ed15e0e1b1f",
+    "src/r5-debug-view.js": "852f84d1b039feab0b62ea0455aa4c3e9b11356d1383bf7fb97e1565c7ba1f45",
+    "src/r5-debug.js": "8a7bbc598bbede0b9bfd93dc2e098b37aec4242c1163d6639c18917f7c7ad763",
+    "src/r5-energy.js": "25f6ec9d5522d5582b07293b1238ab31842e2e41bf6ea85de8ac67a5e8944a9e",
+    "src/r5-glass-footprint.js": "2e46295e83548afa60c714d84ca0b226c425b6d5adec02274dd25086f6c94c83",
+    "src/r5-material-paths.js": "95cf6d989ab3a339f35a8f4707b07e9dc3591341b7247b9355f646dd261c4a91",
+    "src/reference.js": "5d6c5c7161c79e9bfab927ab11a88d1a2f33e64b50ec55a50581b22cddc1e8a7",
+    "src/running-gear.js": "939168a6393d5a82e8ffd79869d9feb03730da371544f83f9462b1763266e4e3",
+    "src/sedan.js": "a2b11dfcb20788ebc09191f81250f1c092165648c2b02965e04016858251a135",
+    "src/sound.js": "8c2a395f460693864345201c220ffaeab98d56efdf487b04f646ba4648726e90",
+    "src/structure-r5.js": "3a2b202236379fe03ab7d56c30a8ec0214d0b6c8827cf3f5acbd61c9cfbb74db",
+    "src/structure.js": "8cefb40b7093e3ff216247c1ce69058eed35cd3a3188e67ceb9dd62fbe7b2293",
+    "src/surfaces.js": "21f035e0a794b10ea8af0a0b2b1b72734f84556df85cc68ca390d83e2e3d74dc",
+    "src/ui.js": "5ad2c10d061bd47f24a4e4fc0b8bff60e23948b8b0b3c24398ba4fc5edc36f57",
+    "src/upright.js": "e7ada388d350d6c528cf24251a0e612d0aad59ec3331e294ed100afcf3025d95",
+    "src/vehicle.js": "99e24d353008045e24a2aeb46e11102b02e256377bc7b5fd3ba10b9608a46f14",
+    "src/widgets.js": "c155ee063be57b9a71a670aea36963adc4579a263d9749d1d225f1f345c7cbbe",
+    "src/witness.js": "90ea577062dcf0e1042cb25e3f809cfc9c56f5d6f52b8850670933d20cde32b1",
+    "src/world.js": "9a592f8c3f5dd18dc43cd7835eb1e018278fd60d529a1d38094bffe0c912decd"
+  },
+  "release": "FREEZE2: all R5 primary structure runs performed after the same complete JS source freeze. RC1Diagnostic historical A/B and traces are kept deliberately under their own separate key.",
+  "R5ReleaseFrozenSourceIdentifier": "cf052adea2b69aa6afb24d046f43a7ec34c07d341294a93b48aad4ab55b9226d"
+}

@@ -1,0 +1,574 @@
+{
+  "fixture": "actual local pry force, then free flight",
+  "R4": {
+    "sourceHash": {
+      "src/structure.js": "ba600e100172989ecbe12d1023f9b6f166bad00ece8dca95bd8ab31689bf092d"
+    },
+    "lampRR": {
+      "coupon": "lampRR",
+      "massKg": 2,
+      "model": "free production bare shell, no gravity/road/powertrain/hardware collisions; force-controlled distributed off-centre pull at live fastener feet vs four receiver knots; released fragments are not driven; no break API",
+      "initialVelocity": {
+        "x": 2.25477469,
+        "y": -0.1883895,
+        "z": -0.77445831
+      },
+      "initialAngularMomentum": {
+        "x": 0.00388955,
+        "y": -0.00848107,
+        "z": 0.00670003
+      },
+      "launchPoint": {
+        "x": 0.793,
+        "y": 0.791,
+        "z": 1.962
+      },
+      "feedbackKnots": [
+        {
+          "x": 0.67,
+          "y": 0.68,
+          "z": 1.31
+        },
+        {
+          "x": 0.63,
+          "y": 0.32,
+          "z": 1.31
+        },
+        {
+          "x": 0.78,
+          "y": 0.86,
+          "z": 0.96
+        },
+        {
+          "x": 0.74,
+          "y": 0.32,
+          "z": 0.96
+        }
+      ],
+      "signedPullDirection": {
+        "x": 0.64141266,
+        "y": 0.26057389,
+        "z": 0.72158925
+      },
+      "maxActuatorN": 3358.33333333,
+      "appliedImpulseNs": 218.64149306,
+      "partialStartS": 0.11354167,
+      "partialEndS": 0.12916667,
+      "maxActualSocketGapWhilePartiallyRetainedCm": 0,
+      "release": {
+        "time": 0.13020833,
+        "mode": "fasteners-open",
+        "memberIds": [
+          223,
+          224,
+          225,
+          226,
+          227
+        ],
+        "movingMassKg": 2,
+        "Vprevious": {
+          "x": 7.09938722,
+          "y": 1.38321664,
+          "z": 3.0267478
+        },
+        "V": {
+          "x": 8.22130259,
+          "y": 1.83899476,
+          "z": 4.2889026
+        },
+        "Lprevious": {
+          "x": -0.11516977,
+          "y": -0.08487047,
+          "z": 0.27948812
+        },
+        "L": {
+          "x": -0.36059091,
+          "y": 0.19629414,
+          "z": 0.39610859
+        },
+        "center": {
+          "x": 1.14040898,
+          "y": 0.70969035,
+          "z": 1.98353564
+        },
+        "positionKickResidualM": 0
+      },
+      "freeS": 0.15,
+      "exitVelocity": {
+        "x": 8.22130259,
+        "y": 1.83899476,
+        "z": 4.2889026
+      },
+      "exitAngularMomentum": {
+        "x": -0.36059091,
+        "y": 0.19629414,
+        "z": 0.39610859
+      },
+      "deltaFreeCOMSpeedMps": 0,
+      "deltaFreeAngularMomentumNms": 0,
+      "freeDriftErrorM": 0,
+      "wholeRigDeltaMomentumNs": 0,
+      "otherFullyReleased": [],
+      "guards": 0,
+      "transitions": [
+        {
+          "timeS": 0.11354167,
+          "forceN": 2925,
+          "tornDirections": 2,
+          "all": 6
+        },
+        {
+          "timeS": 0.12604167,
+          "forceN": 3250,
+          "tornDirections": 4,
+          "all": 6
+        },
+        {
+          "timeS": 0.13020833,
+          "forceN": 3358.33333333,
+          "tornDirections": 6,
+          "all": 6
+        }
+      ]
+    },
+    "rearBumper": {
+      "coupon": "rearBumper",
+      "massKg": 13,
+      "model": "free production bare shell, no gravity/road/powertrain/hardware collisions; force-controlled distributed off-centre pull at live fastener feet vs four receiver knots; released fragments are not driven; no break API",
+      "initialVelocity": {
+        "x": 2.25969323,
+        "y": -0.42260794,
+        "z": -1.14444531
+      },
+      "initialAngularMomentum": {
+        "x": 0.06089345,
+        "y": -1.71396928,
+        "z": 1.10886604
+      },
+      "launchPoint": {
+        "x": 0.78,
+        "y": 0.575,
+        "z": 2.218
+      },
+      "feedbackKnots": [
+        {
+          "x": 0.67,
+          "y": 0.68,
+          "z": 1.31
+        },
+        {
+          "x": 0.63,
+          "y": 0.32,
+          "z": 1.31
+        },
+        {
+          "x": 0.74,
+          "y": 0.32,
+          "z": 0.96
+        },
+        {
+          "x": 0.78,
+          "y": 0.86,
+          "z": 0.96
+        }
+      ],
+      "signedPullDirection": {
+        "x": 0.64141266,
+        "y": 0.26057389,
+        "z": 0.72158925
+      },
+      "maxActuatorN": 8179.16666667,
+      "appliedImpulseNs": 1290.77473958,
+      "partialStartS": 0.31041667,
+      "partialEndS": 0.31458333,
+      "maxActualSocketGapWhilePartiallyRetainedCm": 1.65716594,
+      "release": {
+        "time": 0.315625,
+        "mode": "fasteners-open",
+        "memberIds": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "movingMassKg": 13,
+        "Vprevious": {
+          "x": 4.22424375,
+          "y": 0.44293551,
+          "z": 0.18200041
+        },
+        "V": {
+          "x": 4.64461403,
+          "y": 0.61371094,
+          "z": 0.65491697
+        },
+        "Lprevious": {
+          "x": 0.22326822,
+          "y": -2.81215753,
+          "z": 2.11532456
+        },
+        "L": {
+          "x": 0.20149386,
+          "y": 1.00060973,
+          "z": 0.75784692
+        },
+        "center": {
+          "x": 0.83170117,
+          "y": 0.40811141,
+          "z": 1.78714705
+        },
+        "positionKickResidualM": 0
+      },
+      "freeS": 0.15,
+      "exitVelocity": {
+        "x": 4.64461403,
+        "y": 0.61371094,
+        "z": 0.65491697
+      },
+      "exitAngularMomentum": {
+        "x": 0.20149386,
+        "y": 1.00060973,
+        "z": 0.75784692
+      },
+      "deltaFreeCOMSpeedMps": 0,
+      "deltaFreeAngularMomentumNms": 0,
+      "freeDriftErrorM": 0,
+      "wholeRigDeltaMomentumNs": 0,
+      "otherFullyReleased": [],
+      "guards": 0,
+      "transitions": [
+        {
+          "timeS": 0.31041667,
+          "forceN": 8043.75,
+          "tornDirections": 2,
+          "all": 8
+        },
+        {
+          "timeS": 0.3125,
+          "forceN": 8097.91666667,
+          "tornDirections": 4,
+          "all": 8
+        },
+        {
+          "timeS": 0.315625,
+          "forceN": 8179.16666667,
+          "tornDirections": 8,
+          "all": 8
+        }
+      ]
+    }
+  },
+  "R5": {
+    "sourceHash": {
+      "src/exhaust.js": "7c19eb26cc71a28293b1c90ce352fb72b2a27b5b25e2e70c2ea01a70279ee190",
+      "src/r5-energy.js": "25f6ec9d5522d5582b07293b1238ab31842e2e41bf6ea85de8ac67a5e8944a9e",
+      "src/r5-material-paths.js": "95cf6d989ab3a339f35a8f4707b07e9dc3591341b7247b9355f646dd261c4a91",
+      "src/structure-r5.js": "3a2b202236379fe03ab7d56c30a8ec0214d0b6c8827cf3f5acbd61c9cfbb74db",
+      "src/structure.js": "8cefb40b7093e3ff216247c1ce69058eed35cd3a3188e67ceb9dd62fbe7b2293"
+    },
+    "lampRR": {
+      "coupon": "lampRR",
+      "massKg": 2,
+      "model": "free production bare shell, no gravity/road/powertrain/hardware collisions; force-controlled distributed off-centre pull at live fastener feet vs four receiver knots; released fragments are not driven; no break API",
+      "initialVelocity": {
+        "x": 2.2687171,
+        "y": -0.17913199,
+        "z": -0.77606569
+      },
+      "initialAngularMomentum": {
+        "x": 0.00388955,
+        "y": -0.00848107,
+        "z": 0.00670003
+      },
+      "launchPoint": {
+        "x": 0.793,
+        "y": 0.791,
+        "z": 1.962
+      },
+      "feedbackKnots": [
+        {
+          "x": 0.697,
+          "y": 0.898,
+          "z": 1.33
+        },
+        {
+          "x": 0.67,
+          "y": 0.68,
+          "z": 1.31
+        },
+        {
+          "x": 0.63,
+          "y": 0.32,
+          "z": 1.31
+        },
+        {
+          "x": 0.719,
+          "y": 0.901,
+          "z": 1.15
+        }
+      ],
+      "signedPullDirection": {
+        "x": 0.64141266,
+        "y": 0.26057389,
+        "z": 0.72158925
+      },
+      "maxActuatorN": 10697.91666667,
+      "appliedImpulseNs": 2206.4453125,
+      "partialStartS": 0.40729167,
+      "partialEndS": 0.41145833,
+      "maxActualSocketGapWhilePartiallyRetainedCm": 4.36358344,
+      "release": {
+        "time": 0.4125,
+        "mode": "fasteners-open",
+        "memberIds": [
+          281,
+          282,
+          283,
+          284,
+          285
+        ],
+        "movingMassKg": 2,
+        "Vprevious": {
+          "x": 7.57261433,
+          "y": 1.60789343,
+          "z": 6.47598801
+        },
+        "V": {
+          "x": 11.14645768,
+          "y": 3.05976729,
+          "z": 10.49656177
+        },
+        "Lprevious": {
+          "x": -0.00466537,
+          "y": 0.14290477,
+          "z": -0.19523172
+        },
+        "L": {
+          "x": -0.50252919,
+          "y": 1.24007506,
+          "z": -0.14888649
+        },
+        "center": {
+          "x": 1.79538284,
+          "y": 0.73436268,
+          "z": 1.67141269
+        },
+        "positionKickResidualM": 0
+      },
+      "freeS": 0.15,
+      "exitVelocity": {
+        "x": 11.14645768,
+        "y": 3.05976729,
+        "z": 10.49656177
+      },
+      "exitAngularMomentum": {
+        "x": -0.50252919,
+        "y": 1.24007506,
+        "z": -0.14888649
+      },
+      "deltaFreeCOMSpeedMps": 0,
+      "deltaFreeAngularMomentumNms": 0,
+      "freeDriftErrorM": 0,
+      "wholeRigDeltaMomentumNs": 0,
+      "otherFullyReleased": [],
+      "guards": 0,
+      "transitions": [
+        {
+          "timeS": 0.40729167,
+          "forceN": 10562.5,
+          "tornDirections": 2,
+          "all": 6
+        },
+        {
+          "timeS": 0.41041667,
+          "forceN": 10643.75,
+          "tornDirections": 4,
+          "all": 6
+        },
+        {
+          "timeS": 0.4125,
+          "forceN": 10697.91666667,
+          "tornDirections": 6,
+          "all": 6
+        }
+      ]
+    },
+    "rearBumper": {
+      "coupon": "rearBumper",
+      "massKg": 13,
+      "model": "free production bare shell, no gravity/road/powertrain/hardware collisions; force-controlled distributed off-centre pull at live fastener feet vs four receiver knots; released fragments are not driven; no break API",
+      "initialVelocity": {
+        "x": 2.27363564,
+        "y": -0.41335042,
+        "z": -1.14605269
+      },
+      "initialAngularMomentum": {
+        "x": 0.06089345,
+        "y": -1.71396928,
+        "z": 1.10886604
+      },
+      "launchPoint": {
+        "x": 0.78,
+        "y": 0.575,
+        "z": 2.218
+      },
+      "feedbackKnots": [
+        {
+          "x": 0.67,
+          "y": 0.68,
+          "z": 1.31
+        },
+        {
+          "x": 0.697,
+          "y": 0.898,
+          "z": 1.33
+        },
+        {
+          "x": 0.63,
+          "y": 0.32,
+          "z": 1.31
+        },
+        {
+          "x": 0.719,
+          "y": 0.901,
+          "z": 1.15
+        }
+      ],
+      "signedPullDirection": {
+        "x": 0.64141266,
+        "y": 0.26057389,
+        "z": 0.72158925
+      },
+      "maxActuatorN": 14462.5,
+      "appliedImpulseNs": 4029.91536458,
+      "partialStartS": 0.51979167,
+      "partialEndS": 0.55625,
+      "maxActualSocketGapWhilePartiallyRetainedCm": 3.00139903,
+      "release": {
+        "time": 0.55729167,
+        "mode": "fasteners-open",
+        "memberIds": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147
+        ],
+        "movingMassKg": 13,
+        "Vprevious": {
+          "x": 6.81373422,
+          "y": 3.16531796,
+          "z": 3.48725513
+        },
+        "V": {
+          "x": 7.55703796,
+          "y": 3.46728511,
+          "z": 4.32347184
+        },
+        "Lprevious": {
+          "x": 0.36197193,
+          "y": -3.53351844,
+          "z": -2.06418805
+        },
+        "L": {
+          "x": -0.10487392,
+          "y": 3.00190073,
+          "z": -4.00922644
+        },
+        "center": {
+          "x": 1.81667118,
+          "y": 0.61455402,
+          "z": 1.69016302
+        },
+        "positionKickResidualM": 0
+      },
+      "freeS": 0.15,
+      "exitVelocity": {
+        "x": 7.55703796,
+        "y": 3.46728511,
+        "z": 4.32347184
+      },
+      "exitAngularMomentum": {
+        "x": -0.10487392,
+        "y": 3.00190073,
+        "z": -4.00922644
+      },
+      "deltaFreeCOMSpeedMps": 0,
+      "deltaFreeAngularMomentumNms": 0,
+      "freeDriftErrorM": 0,
+      "wholeRigDeltaMomentumNs": 0,
+      "otherFullyReleased": [],
+      "guards": 0,
+      "transitions": [
+        {
+          "timeS": 0.51979167,
+          "forceN": 13487.5,
+          "tornDirections": 2,
+          "all": 12
+        },
+        {
+          "timeS": 0.521875,
+          "forceN": 13541.66666667,
+          "tornDirections": 4,
+          "all": 12
+        },
+        {
+          "timeS": 0.55208333,
+          "forceN": 14327.08333333,
+          "tornDirections": 6,
+          "all": 12
+        },
+        {
+          "timeS": 0.55416667,
+          "forceN": 14381.25,
+          "tornDirections": 8,
+          "all": 12
+        },
+        {
+          "timeS": 0.55625,
+          "forceN": 14435.41666667,
+          "tornDirections": 10,
+          "all": 12
+        },
+        {
+          "timeS": 0.55729167,
+          "forceN": 14462.5,
+          "tornDirections": 12,
+          "all": 12
+        }
+      ]
+    }
+  },
+  "fixtureHash": "5a14e06e3182da60c50b8ee2efceee1697bb72c4898e21da906436482a5a76c7"
+}

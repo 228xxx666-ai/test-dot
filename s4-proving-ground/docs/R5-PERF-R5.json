@@ -1,0 +1,119 @@
+{
+  "nodeVersion": "v24.24.0",
+  "measuredSecondsPerCase": 2,
+  "warmup": "Separate road and impact runs, discarded",
+  "cases": {
+    "road": {
+      "medianCpuMsPerSimS": 438.5305,
+      "medianWallMsPerSimS": 1614.2635979999995,
+      "medianP95TickMs": 30.00539899999967,
+      "samples": [
+        {
+          "cpuMsPerSimS": 425.5405,
+          "wallMsPerSimS": 1353.3790694999998,
+          "p50PhysicsTickMs": 7.9211210000012215,
+          "p95PhysicsTickMs": 30.00539899999967,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 472.3445,
+          "wallMsPerSimS": 1709.8938914999999,
+          "p50PhysicsTickMs": 12.230000999999902,
+          "p95PhysicsTickMs": 31.69968399999925,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 438.5305,
+          "wallMsPerSimS": 1614.2635979999995,
+          "p50PhysicsTickMs": 11.893400000000838,
+          "p95PhysicsTickMs": 29.472035999999207,
+          "guard": 0
+        }
+      ]
+    },
+    "wall": {
+      "medianCpuMsPerSimS": 568.1825,
+      "medianWallMsPerSimS": 2152.6001939999987,
+      "medianP95TickMs": 34.28700499999832,
+      "samples": [
+        {
+          "cpuMsPerSimS": 557.2065,
+          "wallMsPerSimS": 1553.5249695000002,
+          "p50PhysicsTickMs": 10.357485000000452,
+          "p95PhysicsTickMs": 30.47010799999771,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 568.1825,
+          "wallMsPerSimS": 2152.6001939999987,
+          "p50PhysicsTickMs": 16.84477400000469,
+          "p95PhysicsTickMs": 34.28700499999832,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 574.1355,
+          "wallMsPerSimS": 2386.985820499998,
+          "p50PhysicsTickMs": 17.555481000003056,
+          "p95PhysicsTickMs": 38.370849999999336,
+          "guard": 0
+        }
+      ]
+    },
+    "roadAudited": {
+      "medianCpuMsPerSimS": 1271.0345,
+      "medianWallMsPerSimS": 4143.833337000004,
+      "medianP95TickMs": 59.62886700000672,
+      "samples": [
+        {
+          "cpuMsPerSimS": 1327.856,
+          "wallMsPerSimS": 3672.337754,
+          "p50PhysicsTickMs": 26.544150000001537,
+          "p95PhysicsTickMs": 56.51992500000051,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 1271.0345,
+          "wallMsPerSimS": 5085.839055499997,
+          "p50PhysicsTickMs": 37.63997399999789,
+          "p95PhysicsTickMs": 66.85439500000211,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 998.961,
+          "wallMsPerSimS": 4143.833337000004,
+          "p50PhysicsTickMs": 33.35735299999942,
+          "p95PhysicsTickMs": 59.62886700000672,
+          "guard": 0
+        }
+      ]
+    },
+    "wallAudited": {
+      "medianCpuMsPerSimS": 1881.9595,
+      "medianWallMsPerSimS": 4307.1157079999975,
+      "medianP95TickMs": 75.3875340000086,
+      "samples": [
+        {
+          "cpuMsPerSimS": 1894.1645,
+          "wallMsPerSimS": 4966.794618499996,
+          "p50PhysicsTickMs": 39.5354490000027,
+          "p95PhysicsTickMs": 85.85627000000386,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 1446.11,
+          "wallMsPerSimS": 3474.049934499999,
+          "p50PhysicsTickMs": 22.33906399999978,
+          "p95PhysicsTickMs": 70.35411800000293,
+          "guard": 0
+        },
+        {
+          "cpuMsPerSimS": 1881.9595,
+          "wallMsPerSimS": 4307.1157079999975,
+          "p50PhysicsTickMs": 30.688112000003457,
+          "p95PhysicsTickMs": 75.3875340000086,
+          "guard": 0
+        }
+      ]
+    }
+  }
+}

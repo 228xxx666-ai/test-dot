@@ -1,0 +1,717 @@
+{
+  "purpose": "Independent RC1, order-only, rejected compressive plastic set in the tyre belt, and selected tension-only belt. Conditions use actual production rectangular barrier and measured local material contacts. Test-only catalogue.",
+  "principalFixture": "r5-lab.mjs, target speed calibrated to actual first wall touch, 1.8 s after launch. Recoil is connected-car surface-normal speed. Self crossing rms/max in earlier table are pre-correction samples, not geometric solid penetration.",
+  "snapshots": {
+    "ref": {
+      "vehicle.js": "9836d8ee0c9a1c65341e13f132dd37d92e9d6fab3aff26b66e68e242ddcb7aa6",
+      "structure.js": "b32fcbd1221cebcb7a34745d1163a81559581439999a1dbfee2dd5bf04296332",
+      "world.js": "d7013356d6c889b13e2eae9993c78348312b585f812c6ed6192dd40e95167187",
+      "part-contacts.js": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646",
+      "running-gear.js": "f77d93978e9703ac7c035e3dd96cb4a2cf54d4137d7388eddb57cedda80021ce"
+    },
+    "first": {
+      "vehicle.js": "696bb7bad627a126c7c361a5b0412a50a0a6330a104e8ba9cb6b630f09e15d7a",
+      "structure.js": "b32fcbd1221cebcb7a34745d1163a81559581439999a1dbfee2dd5bf04296332",
+      "world.js": "d7013356d6c889b13e2eae9993c78348312b585f812c6ed6192dd40e95167187",
+      "part-contacts.js": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646",
+      "running-gear.js": "f77d93978e9703ac7c035e3dd96cb4a2cf54d4137d7388eddb57cedda80021ce"
+    },
+    "combined2": {
+      "vehicle.js": "696bb7bad627a126c7c361a5b0412a50a0a6330a104e8ba9cb6b630f09e15d7a",
+      "structure.js": "b32fcbd1221cebcb7a34745d1163a81559581439999a1dbfee2dd5bf04296332",
+      "world.js": "d7013356d6c889b13e2eae9993c78348312b585f812c6ed6192dd40e95167187",
+      "part-contacts.js": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646",
+      "running-gear.js": "269ed712a247923be5b28b0aa6fa85a23a42a4e0c950acc99a36dae71cc4c4a0"
+    },
+    "tensile": {
+      "vehicle.js": "696bb7bad627a126c7c361a5b0412a50a0a6330a104e8ba9cb6b630f09e15d7a",
+      "structure.js": "b32fcbd1221cebcb7a34745d1163a81559581439999a1dbfee2dd5bf04296332",
+      "world.js": "d7013356d6c889b13e2eae9993c78348312b585f812c6ed6192dd40e95167187",
+      "part-contacts.js": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646",
+      "running-gear.js": "539fee1c7757a377207dc29cb94350022bd1d3714066a8d6e1f7e1c3b0e52351"
+    }
+  },
+  "tyreColumns": [
+    "corner",
+    "ruptured internal belt links",
+    "torn bead shoulder nodes",
+    "punctured",
+    "final gauge kPa rounded"
+  ],
+  "cases": [
+    {
+      "variant": "first",
+      "v": 75,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -20.81355749246439,
+      "rebound": 6.6798489863011286,
+      "crush": 107.76525915509163,
+      "residualPct": 13.172531746709216,
+      "crossRmsMm": 22.095508071348664,
+      "crossMaxMm": 194.04964617138597,
+      "cross60": 50
+    },
+    {
+      "variant": "first",
+      "v": 75,
+      "mode": "offset",
+      "guards": 0,
+      "externalKJ": -17.070360070679413,
+      "rebound": 6.660040620244098,
+      "crush": 87.88307323512939,
+      "residualPct": 12.615682402837841,
+      "crossRmsMm": 26.874242377757188,
+      "crossMaxMm": 197.99110043400643,
+      "cross60": 155
+    },
+    {
+      "variant": "first",
+      "v": 110,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -28.812922376756994,
+      "rebound": 7.475146241376587,
+      "crush": 116.33180305449235,
+      "residualPct": 7.852285139612303,
+      "crossRmsMm": 23.40742357307011,
+      "crossMaxMm": 290.44170885061374,
+      "cross60": 125
+    },
+    {
+      "variant": "first",
+      "v": 200,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -36.71079273528643,
+      "rebound": 7.032907060959273,
+      "crush": 122.8729277690774,
+      "residualPct": 7.335604834214016,
+      "crossRmsMm": 26.63094341320444,
+      "crossMaxMm": 255.6619397133175,
+      "cross60": 440
+    },
+    {
+      "variant": "first",
+      "v": 50,
+      "mode": "rear",
+      "guards": 0,
+      "externalKJ": -14.761511376846462,
+      "rebound": 13.930814049066871,
+      "crush": 11.854492851807109,
+      "residualPct": 6.543956227038953,
+      "crossRmsMm": 16.44368948822265,
+      "crossMaxMm": 78.73199564452747,
+      "cross60": 5
+    },
+    {
+      "variant": "first",
+      "v": 50,
+      "mode": "side",
+      "guards": 0,
+      "externalKJ": -30.269758898804923,
+      "rebound": 11.3879971046043,
+      "crush": 4.51670559940025,
+      "residualPct": 5.351076788061458,
+      "crossRmsMm": 22.642419549218115,
+      "crossMaxMm": 101.06144004643988,
+      "cross60": 21
+    },
+    {
+      "variant": "ref",
+      "v": 75,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -20.856482271612524,
+      "rebound": 6.672523264050576,
+      "crush": 107.75057900747723,
+      "residualPct": 12.349108090053512,
+      "crossRmsMm": 20.101335557192193,
+      "crossMaxMm": 194.0400175049236,
+      "cross60": 58
+    },
+    {
+      "variant": "ref",
+      "v": 75,
+      "mode": "offset",
+      "guards": 0,
+      "externalKJ": -17.208795564625756,
+      "rebound": 6.81782059805912,
+      "crush": 87.71714954992423,
+      "residualPct": 12.227429865180927,
+      "crossRmsMm": 27.88578167603249,
+      "crossMaxMm": 198.0117361627447,
+      "cross60": 174
+    },
+    {
+      "variant": "ref",
+      "v": 110,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": 2.188344101696281,
+      "rebound": 7.485411058965792,
+      "crush": 116.33032755204651,
+      "residualPct": 7.829462081064276,
+      "crossRmsMm": 35.222964920773144,
+      "crossMaxMm": 290.41923341027564,
+      "cross60": 391
+    },
+    {
+      "variant": "ref",
+      "v": 200,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -19.406879768673914,
+      "rebound": 7.1499849336456025,
+      "crush": 122.78089659062816,
+      "residualPct": 7.489546266939098,
+      "crossRmsMm": 38.177512311266625,
+      "crossMaxMm": 263.07177250200397,
+      "cross60": 715
+    },
+    {
+      "variant": "ref",
+      "v": 50,
+      "mode": "rear",
+      "guards": 0,
+      "externalKJ": -14.758239706640616,
+      "rebound": 13.932075143554394,
+      "crush": 11.85688455459828,
+      "residualPct": 7.241820667718068,
+      "crossRmsMm": 17.023749157570958,
+      "crossMaxMm": 78.6982753638439,
+      "cross60": 12
+    },
+    {
+      "variant": "ref",
+      "v": 50,
+      "mode": "side",
+      "guards": 0,
+      "externalKJ": -28.165951428736985,
+      "rebound": 11.389717931556156,
+      "crush": 4.517055236036849,
+      "residualPct": 5.1197172021357575,
+      "crossRmsMm": 32.99060995307824,
+      "crossMaxMm": 124.16027833035403,
+      "cross60": 82
+    },
+    {
+      "variant": "combined2",
+      "v": 75,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -23.060770658370547,
+      "rebound": 6.658108886235921,
+      "crush": 107.6507576555632,
+      "residualPct": 10.80392518934257,
+      "crossRmsMm": 20.582996370061654,
+      "crossMaxMm": 194.50805664111186,
+      "cross60": 41,
+      "tyres": [
+        [
+          "FL",
+          7,
+          2,
+          true,
+          0
+        ],
+        [
+          "FR",
+          6,
+          1,
+          true,
+          0
+        ],
+        [
+          "RL",
+          8,
+          2,
+          true,
+          0
+        ],
+        [
+          "RR",
+          7,
+          1,
+          true,
+          0
+        ]
+      ]
+    },
+    {
+      "variant": "combined2",
+      "v": 75,
+      "mode": "offset",
+      "guards": 0,
+      "externalKJ": -17.509992138192544,
+      "rebound": 5.062641699926067,
+      "crush": 87.87074858346793,
+      "residualPct": 9.863510612816755,
+      "crossRmsMm": 29.44620239208426,
+      "crossMaxMm": 198.29572123197443,
+      "cross60": 131,
+      "tyres": [
+        [
+          "FL",
+          0,
+          0,
+          false,
+          229
+        ],
+        [
+          "FR",
+          10,
+          3,
+          true,
+          0
+        ],
+        [
+          "RL",
+          0,
+          0,
+          false,
+          259
+        ],
+        [
+          "RR",
+          0,
+          0,
+          false,
+          225
+        ]
+      ]
+    },
+    {
+      "variant": "combined2",
+      "v": 110,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -31.911828835625958,
+      "rebound": 7.359681615309015,
+      "crush": 116.20819808611125,
+      "residualPct": 7.811569115868856,
+      "crossRmsMm": 23.576905842884052,
+      "crossMaxMm": 290.39579935249463,
+      "cross60": 210,
+      "tyres": [
+        [
+          "FL",
+          12,
+          2,
+          true,
+          0
+        ],
+        [
+          "FR",
+          4,
+          1,
+          true,
+          0
+        ],
+        [
+          "RL",
+          7,
+          4,
+          true,
+          0
+        ],
+        [
+          "RR",
+          3,
+          2,
+          true,
+          0
+        ]
+      ]
+    },
+    {
+      "variant": "combined2",
+      "v": 200,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -54.41240432314157,
+      "rebound": 6.625247830639872,
+      "crush": 121.33894424369748,
+      "residualPct": 7.300335610992548,
+      "crossRmsMm": 28.279291354249786,
+      "crossMaxMm": 234.4161847465661,
+      "cross60": 779,
+      "tyres": [
+        [
+          "FL",
+          21,
+          2,
+          true,
+          0
+        ],
+        [
+          "FR",
+          18,
+          6,
+          true,
+          0
+        ],
+        [
+          "RL",
+          20,
+          7,
+          true,
+          0
+        ],
+        [
+          "RR",
+          15,
+          6,
+          true,
+          0
+        ]
+      ]
+    },
+    {
+      "variant": "combined2",
+      "v": 50,
+      "mode": "rear",
+      "guards": 0,
+      "externalKJ": -14.711459509733947,
+      "rebound": 14.12943121475098,
+      "crush": 11.83755204305652,
+      "residualPct": 6.487621746433209,
+      "crossRmsMm": 14.317637285945725,
+      "crossMaxMm": 78.73199564452747,
+      "cross60": 5,
+      "tyres": [
+        [
+          "FL",
+          8,
+          2,
+          true,
+          177
+        ],
+        [
+          "FR",
+          0,
+          0,
+          false,
+          236
+        ],
+        [
+          "RL",
+          4,
+          2,
+          true,
+          177
+        ],
+        [
+          "RR",
+          6,
+          2,
+          true,
+          0
+        ]
+      ]
+    },
+    {
+      "variant": "combined2",
+      "v": 50,
+      "mode": "side",
+      "guards": 0,
+      "externalKJ": -30.310216559325177,
+      "rebound": 11.373383348048055,
+      "crush": 4.500387992103949,
+      "residualPct": 5.260400386833581,
+      "crossRmsMm": 24.3672588919274,
+      "crossMaxMm": 103.50003988311138,
+      "cross60": 22,
+      "tyres": [
+        [
+          "FL",
+          0,
+          0,
+          false,
+          246
+        ],
+        [
+          "FR",
+          0,
+          0,
+          false,
+          250
+        ],
+        [
+          "RL",
+          0,
+          0,
+          false,
+          232
+        ],
+        [
+          "RR",
+          0,
+          0,
+          false,
+          241
+        ]
+      ]
+    },
+    {
+      "variant": "tensile",
+      "v": 75,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -22.72377815403241,
+      "rebound": 6.5604808439858155,
+      "crush": 107.97841380214133,
+      "residualPct": 11.956768204277056,
+      "crossRmsMm": 20.47436825860979,
+      "crossMaxMm": 183.45925080972714,
+      "cross60": 48,
+      "tyres": [
+        [
+          "FL",
+          5,
+          0,
+          false,
+          225
+        ],
+        [
+          "FR",
+          8,
+          0,
+          false,
+          231
+        ],
+        [
+          "RL",
+          0,
+          0,
+          false,
+          236
+        ],
+        [
+          "RR",
+          0,
+          0,
+          false,
+          231
+        ]
+      ]
+    },
+    {
+      "variant": "tensile",
+      "v": 75,
+      "mode": "offset",
+      "guards": 0,
+      "externalKJ": -19.016423629693982,
+      "rebound": 5.507876728412328,
+      "crush": 88.14401986256884,
+      "residualPct": 12.991205780330972,
+      "crossRmsMm": 21.758945275384296,
+      "crossMaxMm": 197.48614581070512,
+      "cross60": 150,
+      "tyres": [
+        [
+          "FL",
+          0,
+          0,
+          false,
+          233
+        ],
+        [
+          "FR",
+          12,
+          3,
+          true,
+          0
+        ],
+        [
+          "RL",
+          0,
+          0,
+          false,
+          242
+        ],
+        [
+          "RR",
+          0,
+          0,
+          false,
+          225
+        ]
+      ]
+    },
+    {
+      "variant": "tensile",
+      "v": 110,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -33.31629105455934,
+      "rebound": 7.208163736498122,
+      "crush": 116.15681031742358,
+      "residualPct": 7.826176125594832,
+      "crossRmsMm": 34.53624849238627,
+      "crossMaxMm": 290.4334774303769,
+      "cross60": 539,
+      "tyres": [
+        [
+          "FL",
+          6,
+          1,
+          true,
+          0
+        ],
+        [
+          "FR",
+          6,
+          0,
+          false,
+          200
+        ],
+        [
+          "RL",
+          1,
+          0,
+          false,
+          236
+        ],
+        [
+          "RR",
+          0,
+          0,
+          false,
+          225
+        ]
+      ]
+    },
+    {
+      "variant": "tensile",
+      "v": 200,
+      "mode": "front",
+      "guards": 0,
+      "externalKJ": -56.132187852824735,
+      "rebound": 6.532758789399042,
+      "crush": 123.15376425117594,
+      "residualPct": 7.3236157100982915,
+      "crossRmsMm": 31.01409265080154,
+      "crossMaxMm": 250.54761481467085,
+      "cross60": 783,
+      "tyres": [
+        [
+          "FL",
+          8,
+          2,
+          true,
+          0
+        ],
+        [
+          "FR",
+          9,
+          2,
+          true,
+          0
+        ],
+        [
+          "RL",
+          19,
+          5,
+          true,
+          0
+        ],
+        [
+          "RR",
+          19,
+          4,
+          true,
+          0
+        ]
+      ]
+    },
+    {
+      "variant": "tensile",
+      "v": 50,
+      "mode": "rear",
+      "guards": 0,
+      "externalKJ": -14.702379343687083,
+      "rebound": 13.973386286239942,
+      "crush": 11.833951349096994,
+      "residualPct": 7.112967822530284,
+      "crossRmsMm": 14.80872626361753,
+      "crossMaxMm": 78.73199564452747,
+      "cross60": 5,
+      "tyres": [
+        [
+          "FL",
+          0,
+          0,
+          false,
+          237
+        ],
+        [
+          "FR",
+          0,
+          0,
+          false,
+          235
+        ],
+        [
+          "RL",
+          0,
+          0,
+          false,
+          233
+        ],
+        [
+          "RR",
+          0,
+          0,
+          false,
+          235
+        ]
+      ]
+    },
+    {
+      "variant": "tensile",
+      "v": 50,
+      "mode": "side",
+      "guards": 0,
+      "externalKJ": -30.43857876451024,
+      "rebound": 11.389284683213468,
+      "crush": 4.517108234662004,
+      "residualPct": 5.220347694716614,
+      "crossRmsMm": 25.99657168048363,
+      "crossMaxMm": 100.80134088600302,
+      "cross60": 17,
+      "tyres": [
+        [
+          "FL",
+          0,
+          0,
+          false,
+          245
+        ],
+        [
+          "FR",
+          0,
+          0,
+          false,
+          238
+        ],
+        [
+          "RL",
+          0,
+          0,
+          false,
+          233
+        ],
+        [
+          "RR",
+          0,
+          0,
+          false,
+          236
+        ]
+      ]
+    }
+  ],
+  "sourceOfRateComparison": "R5-TYRE-GUARD-CASE.json (RC1), R5-TIMESTEP.json (selected production).",
+  "isolation": "same explicit timestep, same restitution/guards/world/self-contact geometry in the four study engines; selected model does not permit irreversible rest shortening under compressive buckling."
+}

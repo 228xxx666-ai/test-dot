@@ -1,3 +1,6 @@
+import {createUpright} from './upright.js';
+import {createWheelMechanics,createPowerMechanics} from './drive-mechanics.js';
+import {createMassProperties} from './mass-properties.js';
 import {SURFACES,surfaceOf} from './surfaces.js';
 import {normalizeGarage,DRIVELINES,ENGINES,TYRES} from './garage-spec.js';
 /*
@@ -42,7 +45,7 @@ function unitSpeed(n,a){return n.vx*a.x+n.vy*a.y+n.vz*a.z;}
 function lengthBetween(a,b){return Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);}
 function fallbackPose(){return {right:v(1,0,0),up:v(0,1,0),forward:v(0,0,-1),velocity:v()};}
 export const wheelSpec=Object.freeze({segmentsPerSide:N,treadPointCount:2*N,outerRadius:R,beadRadius:BEAD,treadNodeRadius:NR,width:.202,
-  massPerWheel:HUB_MASS+N*2*TREAD_MASS,initialPressureKPa:AIRPA/1000,layout:'FWD',wheelbase:2.63,track:1.50});
+  spinInertiaKgM2:INERTIA,transverseInertiaKgM2:.71,massPerWheel:HUB_MASS+N*2*TREAD_MASS,initialPressureKPa:AIRPA/1000,layout:'FWD',wheelbase:2.63,track:1.50});
 // Rack travel for a NEW input. A stationary wheel never recentres because speed
 // changes. Small inputs stay precise; intentional near-lock increments retain
 // extra throw at road speed. This is purely a driver-to-rack mapping.
@@ -60,6 +63,8 @@ export function createRunningGear(sim,config={}) {
     if(!Number.isInteger(idx))throw Error('S4: addNode must return index');
     return idx;
   }
+  const sprungMass=nodes.reduce((s,n)=>s+n.mass,0),sprungZ=nodes.reduce((s,n)=>s+n.mass*n.rz,0)/sprungMass;
+  const zFront=Math.min(...sim.wheels.map(w=>w.z)),zRear=Math.max(...sim.wheels.map(w=>w.z)),frontFraction=clamp((zRear-sprungZ)/(zRear-zFront),0,1);
   const wheels=sim.wheels.map((spec,wid)=>{
     const {x,y,z,key}=spec,side=Math.sign(x),front=z<0,angle=0;
     const hub=point({id:'gear.'+key+'.hub',x,y,z,mass:HUB_MASS,part:'wheel_'+key});
@@ -78,12 +83,17 @@ export function createRunningGear(sim,config={}) {
     for(let sideIdx=0;sideIdx<2;sideIdx++)for(let i=0;i<N;i++){
       const lateral=(sideIdx?1:-1)*HALF,ox=lateral,oy=T*CS[i],oz=-T*SN[i];
       const id=point({id:'gear.'+w.key+'.t'+sideIdx+'.'+i,x:x+ox,y:y+oy,z:z+oz,mass:TREAD_MASS,part:'tyre_'+w.key});
+      // The structural contact pass resolves obstacle CCD once; compliant road footprint
+      // below supplies terrain only, never a second wall force.
+      Object.assign(nodes[id],{tyreObstacleContact:true,tyreRadius:NR,mu:.63});
       w.tread[sideIdx].push(id);
       w.states.push({n:nodes[id],i,lateral,ox,oy,oz,bx:0,by:0,bz:0});
     }
-    const link=(i,j,k,c,hoop=false)=>{const a=w.states[i].n,b=w.states[j].n;w.links.push({a,b,k,c,hoop,l:lengthBetween(a,b)});};
+    const link=(i,j,k,c,hoop=false)=>{const a=w.states[i].n,b=w.states[j].n;w.links.push({a,b,sa:w.states[i],sb:w.states[j],k,c,hoop,l:lengthBetween(a,b)});};
     for(let i=0;i<N;i++){const j=(i+1)%N;link(i,j,81000,15,true);link(N+i,N+j,81000,15,true);link(i,i+N,26500,12);link(i,N+j,12500,7);link(N+i,j,12500,7);}
-    return w;
+    Object.assign(w.center,{tyreObstacleContact:true,tyreRadius:BEAD,tyreRimAxis:w.right,tyreRimHalfWidth:.084,mu:.39});
+    w.spinInertiaKgM2=INERTIA;w.transverseInertiaKgM2=.71;
+    w.hardware=createWheelMechanics(sim,w,frontFraction,sprungMass);w.upright=createUpright(sim,w);return w;
   });
   const gear={wheels,rpm:870,gear:1,engineOmega:870*TAU/60,engineTorque:0,driveTorque:0,
     speedKmh:0,forwardSpeed:0,steerRack:0,shiftTime:0,odometer:0,elapsed:0,engineConnected:true};
@@ -94,72 +104,33 @@ export function createRunningGear(sim,config={}) {
     return gear.config;
   };
   gear.setConfig(config);
-  sim.runningGear=gear;
+  sim.runningGear=gear;gear.spinInertiaKgM2=INERTIA;gear.transverseInertiaKgM2=.71;
+  const mechanical=createPowerMechanics(sim,gear);gear.massProperties=createMassProperties(sim,gear);
+  let splitRear=0;
   function detachWheel(key){const w=typeof key==='string'?wheels.find(a=>a.key===key):wheels[key];if(!w||w.detached)return false;
-    w.detached=true;w.axleDamage=1;w.axleTorque=0;w.springLoad=0;return true;}
+    w.detached=true;w.axleDamage=1;w.axleTorque=0;w.springLoad=0;
+    w.mechanical.shaft=0;w.mechanical.shaftBroken=true;w.mechanical.brake=0;w.mechanical.steering=0;w.mechanical.bearing=0;
+    // The rotating tread/hub ARE the same mass points after separation.
+    // Inherit transverse angular velocity of the last intact upright.
+    return true;}
   function punctureWheel(key){const w=typeof key==='string'?wheels.find(a=>a.key===key):wheels[key];if(!w)return false;w.punctured=true;return true;}
   gear.detachWheel=detachWheel;gear.punctureWheel=punctureWheel;
   function basis(w,pose,dt){
-    if(w.detached){
-      // A detached rolling assembly retains its plane, then tilts as transverse
-      // contact couples act upon its finite transverse inertia.
-      const o=w.freeW,spin=(a)=>{const x=a.x,y=a.y,z=a.z;
-        a.x+=dt*(o.y*z-o.z*y);a.y+=dt*(o.z*x-o.x*z);a.z+=dt*(o.x*y-o.y*x);};
-      spin(w.right);spin(w.up);norm(w.right);const p=dot(w.up,w.right);
-      w.up.x-=p*w.right.x;w.up.y-=p*w.right.y;w.up.z-=p*w.right.z;norm(w.up);cross(w.up,w.right,w.forward);return;
-    }
-    const sec=w.front?gear.steerRack:0,tw=Math.tan(sec);
-    w.steer=Math.atan(2.63*tw/(2.63-w.side*.75*tw)); // Ackermann rack.
-    const ds=Math.sin(w.steer),dc=Math.cos(w.steer),{right:r,up:u,forward:f}=pose;
-    const fw=w.forward,rt=w.right;
-    set(fw,f.x*dc+r.x*ds,f.y*dc+r.y*ds,f.z*dc+r.z*ds);
-    set(rt,r.x*dc-f.x*ds,r.y*dc-f.y*ds,r.z*dc-f.z*ds);
-    // Small static negative camber; live toe also follows damaged lower fore/aft arms.
-    const fore=nodes[w.fore],aft=nodes[w.aft];
-    if(fore&&aft){const ax=fore.x-aft.x,ay=fore.y-aft.y,az=fore.z-aft.z;
-      const toe=clamp((ax*r.x+ay*r.y+az*r.z-w.restArmSide)*.44,-.32,.32),co=Math.cos(toe),si=Math.sin(toe);
-      const fx=fw.x,fy=fw.y,fz=fw.z;
-      set(fw,fx*co+rt.x*si,fy*co+rt.y*si,fz*co+rt.z*si);
-      set(rt,rt.x*co-fx*si,rt.y*co-fy*si,rt.z*co-fz*si);
-    }
-    const cam=w.side*.009,cc=Math.cos(cam),ss=Math.sin(cam),rx=rt.x,ry=rt.y,rz=rt.z;
-    set(rt,rx*cc+u.x*ss,ry*cc+u.y*ss,rz*cc+u.z*ss);
-    set(w.up,u.x*cc-rx*ss,u.y*cc-ry*ss,u.z*cc-rz*ss);
-  }
-  function suspension(w,p,dt){
-    if(w.detached){w.compression=0;w.springLoad=0;return;}
-    const h=w.center,A=nodes[w.anchor],lo=nodes[w.lower],fo=nodes[w.fore],af=nodes[w.aft];
-    const u=p.up,r=p.right,f=p.forward;
-    const ax=.42*lo.x+.29*(fo.x+af.x),ay=.42*lo.y+.29*(fo.y+af.y),az=.42*lo.z+.29*(fo.z+af.z);
-    const vx=.42*lo.vx+.29*(fo.vx+af.vx),vy=.42*lo.vy+.29*(fo.vy+af.vy),vz=.42*lo.vz+.29*(fo.vz+af.vz);
-    const dx=h.x-ax,dy=h.y-ay,dz=h.z-az,rvx=h.vx-vx,rvy=h.vy-vy,rvz=h.vz-vz;
-    const ex=dx*r.x+dy*r.y+dz*r.z-w.restSide,ef=dx*f.x+dy*f.y+dz*f.z-w.restFore;
-    const exv=rvx*r.x+rvy*r.y+rvz*r.z,efv=rvx*f.x+rvy*f.y+rvz*f.z;
-    const K=w.front?31500:27000,staticF=1234*G*(w.front?.56:.44)/2;
-    const length=(A.x-h.x)*u.x+(A.y-h.y)*u.y+(A.z-h.z)*u.z;
-    const rate=(A.vx-h.vx)*u.x+(A.vy-h.vy)*u.y+(A.vz-h.vz)*u.z;
-    const rest=.37+staticF/K,c=rest-length;
-    w.compression=c;w.travel=.37-length;
-    // Progressive bump/rebound stops, asymmetric damper; four independently
-    // resolved wheel masses, with equal and opposite forces on the actual mounts.
-    const bump=Math.max(0,.222-length),droop=Math.max(0,length-.535);
-    const Fs=-K*c+rate*(rate<0?1750:2370)-bump*(120000+170000*bump)+droop*105000;
-    const Fr=-188000*ex-1720*exv,Ff=-122000*ef-1280*efv;
-    const strain=Math.max(Math.abs(ex)/.18,Math.abs(ef)/.23,bump/.19,droop/.21);
-    if(strain>1)w.axleDamage+=dt*(strain-1)*32;
-    if(w.axleDamage>=1||Math.abs(ex)>.40||Math.abs(ef)>.46||length>.98){detachWheel(w.key);return;}
-    const rx=Fr*r.x+Ff*f.x,ry=Fr*r.y+Ff*f.y,rz=Fr*r.z+Ff*f.z;
-    const sx=Fs*u.x,sy=Fs*u.y,sz=Fs*u.z;
-    addF(h,rx+sx,ry+sy,rz+sz);addF(A,-sx,-sy,-sz);
-    addF(lo,-.42*rx,-.42*ry,-.42*rz);addF(fo,-.29*rx,-.29*ry,-.29*rz);addF(af,-.29*rx,-.29*ry,-.29*rz);
-    w.springLoad=-Fs;
+    if(w.detached){w.upright.orientation(dt,false);return;}
+    w.hardware.updateFrame();const {right:r,up:u,forward:f}=w.hardware.rackFrame();
+    const sec=w.front?gear.steerRack*w.mechanical.steering:0,tw=Math.tan(sec);
+    w.steer=Math.atan(2.63*tw/(2.63-w.side*.75*tw)); // Ackermann rack, not prescribed yaw.
+    const ds=Math.sin(w.steer+w.mechanical.toeRad),dc=Math.cos(w.steer+w.mechanical.toeRad);
+    const fx=f.x*dc+r.x*ds,fy=f.y*dc+r.y*ds,fz=f.z*dc+r.z*ds,rx=r.x*dc-f.x*ds,ry=r.y*dc-f.y*ds,rz=r.z*dc-f.z*ds;
+    const cam=w.mechanical.camberRad,cc=Math.cos(cam),ss=Math.sin(cam),target=w.upright.target;
+    set(target.forward,fx,fy,fz);set(target.right,rx*cc+u.x*ss,ry*cc+u.y*ss,rz*cc+u.z*ss);
+    set(target.up,u.x*cc-rx*ss,u.y*cc-ry*ss,u.z*cc-rz*ss);w.upright.orientation(dt,true);
   }
   function antiroll(a,b,p,rate){
-    if(a.detached||b.detached)return;
-    const F=clamp((a.compression-b.compression)*rate,-2900,2900),u=p.up;
-    const x=F*u.x,y=F*u.y,z=F*u.z;
-    addF(a.center,-x,-y,-z);addF(nodes[a.anchor],x,y,z);
-    addF(b.center,x,y,z);addF(nodes[b.anchor],-x,-y,-z);
+    if(a.detached||b.detached||a.members[3].broken||b.members[3].broken){a.antirollN=b.antirollN=0;return;}
+    const F=clamp((a.compression-b.compression)*rate,-2900,2900),u=a.strutAxis,v=b.strutAxis;
+    a.antirollN=F;b.antirollN=-F;addF(a.center,-F*u.x,-F*u.y,-F*u.z);addF(nodes[a.anchor],F*u.x,F*u.y,F*u.z);
+    addF(b.center,F*v.x,F*v.y,F*v.z);addF(nodes[b.anchor],-F*v.x,-F*v.y,-F*v.z);
   }
   function gas(w,dt) {
     // Deformed polygon area of each shoulder, minus circular bead area,
@@ -178,7 +149,7 @@ export function createRunningGear(sim,config={}) {
     // Once open and vented, the inner gas follows atmospheric pressure.
     w.pressureKPa=w.air*Math.max(0,((ATM+w.compound.pressure)/Math.pow(ratio,1.25)-ATM)/1000);
   }
-  function belts(w) {
+  function belts(w,dt) {
     // A pressure-loaded closed belt is already in tension when perfectly
     // round. One shoulder carries half of p * band width * radius. The equal
     // outward pressure resultant is applied separately to each shoulder mass.
@@ -188,37 +159,35 @@ export function createRunningGear(sim,config={}) {
     for(let i=0;i<w.links.length;i++){const t=w.links[i],a=t.a,b=t.b;
       const x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,L=Math.sqrt(x*x+y*y+z*z);
       if(L<1e-7)continue;const inv=1/L,rate=((b.vx-a.vx)*x+(b.vy-a.vy)*y+(b.vz-a.vz)*z)*inv;
-      const k=L<t.l?t.k*.52:t.k;
-      const mag=((t.hoop?tension:0)+k*(L-t.l)+t.c*.24*rate)*inv,fx=x*mag,fy=y*mag,fz=z*mag;
+      if(t.broken){t.forceN=0;continue;}
+      // Steel/textile belts are finite-strain laminates. Their original
+      // circumference and their plastic rest length are different quantities.
+      const total=t.strain=(L-t.l)/t.l,ext=L-(t.rest??t.l);t.peakTension=Math.max(t.peakTension||0,total);t.peakCompression=Math.max(t.peakCompression||0,-total);
+      if(total>.54||((t.damage||0)>.54)){t.broken=true;t.forceN=0;
+        t.breakReason=total>.54?'cord rupture':'cord fatigue';
+        // A torn reinforcement strand is not by itself a through-hole.
+        // An already failed adjacent bead exposes the cavity; an intact
+        // shoulder retains its air until the independent seal law fails.
+        w.brokenCordCount++;if(t.sa.beadTorn||t.sb.beadTorn)w.punctured=true;continue;}
+      const over=ext-.115*t.l;
+      if(over>0){const prev=t.rest??t.l;t.rest=Math.min(1.37*t.l,prev+over*Math.min(1,dt*230));
+        // Strands fracture in tension; simple closing/buckling and
+        // repeated rubber contact during landing cannot consume a tensile
+        // tear allowance. The local knit remains even if one strand tears.
+        t.damage=(t.damage||0)+Math.max(0,t.rest-prev)/t.l;}
+      const e=L-(t.rest??t.l);let k=L<(t.rest??t.l)?t.k*.52:t.k,pre=t.hoop?tension:0;
+      // Post-buckled cloth and steel layers no longer support their original
+      // compressive stiffness. The gas is lost through an open carcass.
+      if(total<-.19){k*=Math.max(.09,.19/Math.abs(total));}
+      const C=t.c*.24;
+      // This large-deformation branch is an implicit scalar material force:
+      // equivalent spring/damper evaluated at the end of the mass-pair kick.
+      // Healthy rolling remains exactly on the previous elastic calibration.
+      let F=pre+k*e+C*rate;if(over>0||t.damage||total<-.19)
+        F=(pre+k*e+(C+dt*k)*rate)/(1+dt*(C+dt*k)*(a.invMass+b.invMass));
+      t.forceN=F;const mag=F*inv,fx=x*mag,fy=y*mag,fz=z*mag;
       addF(a,fx,fy,fz);addF(b,-fx,-fy,-fz);
     }
-  }
-  function friction(w,s,world,dt){
-    const n=s.n;let c=world.contact?.(n.x,n.y,n.z,NR,n);
-    if(!c||!(c.depth>0)){s.bx=s.by=s.bz=0;return;}
-    const nx=c.nx??0,ny=c.ny??1,nz=c.nz??0;
-    const vn=n.vx*nx+n.vy*ny+n.vz*nz;
-    const FN=Math.max(0,167000*c.depth-106*vn*clamp(c.depth/.002,0,1));
-    if(FN<=0){s.bx=s.by=s.bz=0;return;}
-    const tx=n.vx-vn*nx,ty=n.vy-vn*ny,tz=n.vz-vn*nz,slip=Math.sqrt(tx*tx+ty*ty+tz*tz);
-    let bx=s.bx+tx*dt,by=s.by+ty*dt,bz=s.bz+tz*dt;
-    const bn=bx*nx+by*ny+bz*nz;bx-=bn*nx;by-=bn*ny;bz-=bn*nz;
-    const k=23300,d=37;
-    let fx=-k*bx-d*tx,fy=-k*by-d*ty,fz=-k*bz-d*tz;
-    const sf=surfaceOf(world,n.x,n.z),grip=world.surface?sf.muStatic/SURFACES.dry.muStatic:clamp(world.grip?.(n.x,n.z)??1,.12,1.6);
-    // Slip and load sensitivity, combined Coulomb limit: braking uses up
-    // lateral force reserve. Bristles retain static friction at zero speed.
-    const compound=w.compound,smix=slip/(slip+1.12);
-    const mu=grip*(compound.peak+(compound.slide-compound.peak)*smix)*(w.punctured?.64:1)*(1.08-.25*slip/(slip+1.12))*clamp(1-.034*(FN/960-1),.83,1.06);
-    const cap=FN*mu,ft=Math.sqrt(fx*fx+fy*fy+fz*fz);
-    if(ft>cap){const f=cap/ft;fx*=f;fy*=f;fz*=f;
-      bx=-(fx+d*tx)/k;by=-(fy+d*ty)/k;bz=-(fz+d*tz)/k;
-      // Do not store an ever-growing bristle on very large slips.
-      const m=Math.sqrt(bx*bx+by*by+bz*bz),max=cap/k+.007;if(m>max){bx*=max/m;by*=max/m;bz*=max/m;}
-    }
-    s.bx=bx;s.by=by;s.bz=bz;addF(n,FN*nx+fx,FN*ny+fy,FN*nz+fz);
-    w.load+=FN;w.contactCount++;w.slip+=FN*slip;
-    if(FN>7200&&-vn>5.8)w.sidewallDamage+=.035*Math.min(4,-vn/7);
   }
   // Smooth envelope of the *deformed* two shoulders. This is not a ray from
   // a rigid wheel: every quadrature probe follows measured rolling tread
@@ -227,7 +196,7 @@ export function createRunningGear(sim,config={}) {
   function roadPatch(w,world,dt){
     const h=w.center,r=w.right,u=w.up,f=w.forward,omega=w.omega;
     const floor=world.height?world.height(h.x,h.z):0;
-    w.patchN=0;w.usage=0;w.skid=0;w.slipAngle=0;
+    w.patchN=0;w.usage=0;w.skid=0;w.slipAngle=0;w.slipRatio=0;w.fxLong=w.fyLat=w.roadLoad=w.capLong=w.capLat=0;
     if(h.y-floor>.68){w.shearLong=w.shearLat=0;return;}
     const hn=world.normal?.(h.x,h.z);
     const hx=hn?.x??hn?.nx??0,hy=hn?.y??hn?.ny??1,hz=hn?.z??hn?.nz??0;
@@ -265,7 +234,7 @@ export function createRunningGear(sim,config={}) {
       const fn=Math.max(0,183000*depth-140*vn*clamp(depth/.002,0,1))*weightArc;
       if(!(fn>0))continue;
       const ob=w.patch[w.patchN++];ob.a=Av;ob.b=Bv;ob.c=Cv;ob.wa=wa;ob.wb=wb;ob.wc=wc;ob.fn=fn;
-      ob.nx=nx;ob.ny=ny;ob.nz=nz;
+      ob.x=x;ob.y=y;ob.z=z;ob.nx=nx;ob.ny=ny;ob.nz=nz;
       const sf=surfaceOf(world,x,z),scale=world.surface?1:clamp(world.grip?.(x,z)??1,.12,1.6);
       if(fn>most){most=fn;w.surface=sf.id;}
       peakMu+=sf.muStatic*scale*fn;slideMu+=sf.muSlide*scale*fn;transition+=sf.stribeck*fn;exp+=sf.stribeckExp*fn;
@@ -286,7 +255,11 @@ export function createRunningGear(sim,config={}) {
     // at rest and does not erase the contact history at each vertex crossing.
     const soft=shear*il*w.compound.shear*(w.punctured?.55:1),loadRate=clamp(Math.sqrt(load/3300),.18,1.45);
     const klong=188000*soft*loadRate,klat=174000*soft*loadRate;
-    const adv=Math.max(vroll,Math.abs(omega)*.245),relL=adv/.46,relT=adv/.44;
+    const adv=Math.max(vroll,Math.abs(omega)*.245),foot=clamp((load/3300)**.22,.72,1.19);
+    w.relaxLong=.46*foot;w.relaxLat=.44*foot;const relL=adv/w.relaxLong,relT=adv/w.relaxLat;
+    // Measured mean longitudinal material velocity in the patch is zero in pure rolling.
+    // Symmetric denominator remains finite at standstill, wheelspin, and in reverse.
+    w.slipRatio=-sl/Math.max(.7,vroll,Math.abs(h.vx*lx+h.vy*ly+h.vz*lz-sl));
     w.shearLong=(w.shearLong+sl*dt)/(1+relL*dt);
     w.shearLat=(w.shearLat+st*dt)/(1+relT*dt);
     const damLong=245*soft,damLat=310*soft;
@@ -294,13 +267,16 @@ export function createRunningGear(sim,config={}) {
     const mus=peakMu*il*w.compound.peak,mud=slideMu*il*w.compound.slide,vs=Math.max(.08,transition*il);
     const stribeck=1/(1+Math.pow(patchSlip/vs,exp*il));
     const grip=(mud+(mus-mud)*stribeck)*(w.punctured?.62:1)*clamp(1.0-.050*(load/3300-1),.82,1.055);
-    const cap=Math.max(.01,load*grip),demand=Math.sqrt(fl*fl+fs*fs),ratio=demand/cap;
+    // Tread supports a slightly different lateral limit; loose ground yields laterally
+    // earlier than a stiff paved footprint. One ellipse, not two independent caps.
+    const cap=Math.max(.01,load*grip),cy=cap*(.90+.15*clamp(shear*il,0,1)),ratio=Math.hypot(fl/cap,fs/cy);
+    w.capLong=cap;w.capLat=cy;w.roadLoad=load;
     w.usage=clamp(ratio,0,1);
     if(ratio>1){fl/=ratio;fs/=ratio;
       w.shearLong=clamp(-(fl+damLong*sl)/klong,-cap/klong-.006,cap/klong+.006);
       w.shearLat=clamp(-(fs+damLat*st)/klat,-cap/klat-.006,cap/klat+.006);
     }
-    w.skid=clamp((ratio-.82)/.32,0,1)*clamp((patchSlip-.32)/2.0,0,1);
+    w.fxLong=fl;w.fyLat=fs;w.roadShearWorkJ+=(fl*sl+fs*st)*dt;w.skid=clamp((ratio-.82)/.32,0,1)*clamp((patchSlip-.32)/2.0,0,1);
     const tangX=(fl*lx+fs*sx)*il,tangY=(fl*ly+fs*sy)*il,tangZ=(fl*lz+fs*sz)*il;
     for(let i=0;i<w.patchN;i++){const o=w.patch[i],ffx=(o.nx+tangX)*o.fn,ffy=(o.ny+tangY)*o.fn,ffz=(o.nz+tangZ)*o.fn;
       addF(o.a,o.wa*ffx,o.wa*ffy,o.wa*ffz);addF(o.b,o.wb*ffx,o.wb*ffy,o.wb*ffz);addF(o.c,o.wc*ffx,o.wc*ffy,o.wc*ffz);}
@@ -309,8 +285,8 @@ export function createRunningGear(sim,config={}) {
   function tyre(w,world,dt,drive,brake,hand,p){
     const r=w.right,u=w.up,f=w.forward,h=w.center;
     let qspin=0,mx=0,my=0,mz=0,sumX=0,sumY=0,sumZ=0,def=0;
-    w.load=0;w.contactCount=0;w.slip=0;
-    gas(w,dt);belts(w);
+    w.load=0;w.contactCount=0;w.slip=0;w.obstacleImpulseNs=0;w.obstacleContacts=0;
+    gas(w,dt);belts(w,dt);
     const C=Math.cos(w.angle),S=Math.sin(w.angle),P=w.pressureKPa*1000;
     const gasBias=(P-w.compound.pressure*w.air)*APATCH*.55;
     // Two tensioned neighbour links contribute -2*tension*sin(pi/N).
@@ -329,16 +305,28 @@ export function createRunningGear(sim,config={}) {
       const da=dx*r.x+dy*r.y+dz*r.z,dtan=dx*tx+dy*ty+dz*tz;
       // Pressured-beam term plus elastic rubber; tensile sidewall resists
       // centrifugal expansion. The rim becomes a progressive final stop.
-      let Fr=globalP-dr*(11700+gasK/(1+clamp(dr/(T-BEAD)*.52,-.63,.8))+(dr>0?155000*(1+.85*Math.min(1.3,dr/.015)):0))-18*(drV+w.omega*dtan);
-      if(dr<-.063)Fr+=(-.063-dr)*91000;
-      const Ft=-33700*dtan-12*(vx*tx+vy*ty+vz*tz-w.omega*dr),Fa=-39600*da-19*(vx*r.x+vy*r.y+vz*r.z);
-      const fx=Fr*rx+Ft*tx+Fa*r.x,fy=Fr*ry+Ft*ty+Fa*r.y,fz=Fr*rz+Ft*tz+Fa*r.z;
+      // Textile cords carry tension, not unlimited squared strain. If a
+      // shoulder is pulled through its bead seat its material length grows
+      // irreversibly and finally strips. No impact-speed test or node clamp.
+      const cordStrain=Math.max(0,dr-(s.cordSet||0)),cordYield=.017;
+      if(cordStrain>cordYield){s.cordSet=(s.cordSet||0)+cordStrain-cordYield;
+        if(s.cordSet>.038&&!s.beadTorn){s.beadTorn=true;w.punctured=true;}}
+      const cord=Math.max(0,Math.min(cordYield,dr-(s.cordSet||0)));
+      const cordF=s.beadTorn?0:155000*(1+.85*Math.min(1.3,cord/.015))*cord;
+      const rubberTangent=11700+gasK/(1+clamp(dr/(T-BEAD)*.52,-.63,.8)),bead=s.beadTorn?.27:1;
+      const drate=drV+w.omega*dtan;let Fr=globalP-bead*(dr*rubberTangent+cordF+18*drate);
+      if(dr<-.063){const im=n.invMass+h.invMass;
+        Fr+=Math.max(0,(91000*(-.063-dr)-dt*91000*drate)/(1+dt*dt*91000*im));}
+      const Ft=bead*(-33700*dtan-12*(vx*tx+vy*ty+vz*tz-w.omega*dr)),Fa=bead*(-39600*da-19*(vx*r.x+vy*r.y+vz*r.z));
+      s.radialN=Fr;s.tangentN=Ft;s.lateralN=Fa;const fx=Fr*rx+Ft*tx+Fa*r.x,fy=Fr*ry+Ft*ty+Fa*r.y,fz=Fr*rz+Ft*tz+Fa*r.z;
       addF(n,fx,fy,fz);sumX-=fx;sumY-=fy;sumZ-=fz;
       // Equal and opposite generalized torque about the spinning virtual rim.
       qspin+=Fr*dtan-(T+dr)*Ft;
-      if(w.detached){mx-=oy*fz-oz*fy;my-=oz*fx-ox*fz;mz-=ox*fy-oy*fx;}
+      const ax=ox+dx,ay=oy+dy,az=oz+dz;
+      mx-=ay*fz-az*fy;my-=az*fx-ax*fz;mz-=ax*fy-ay*fx;
       def=Math.max(def,-dr);
-      friction(w,s,world,dt);
+      const jwall=n.tyreObstacleImpulseNs||0;if(jwall>0){w.obstacleImpulseNs+=jwall;w.obstacleContacts++;
+        const speed=n.tyreObstacleSpeedMps||0;if(speed>5.8)w.sidewallDamage+=jwall*Math.min(3,speed/9)*.0019;}
     }
     w.prevBasis=true;addF(h,sumX,sumY,sumZ);w.deflection=def;
     roadPatch(w,world,dt);w.grounded=w.contactCount>0;
@@ -347,31 +335,22 @@ export function createRunningGear(sim,config={}) {
     if(w.sidewallDamage>=1)w.punctured=true;
     const spin=w.omega,rollCap=(w.punctured?.038:w.rolling)*w.load*R;
     let driveQ=w.detached?0:drive;
-    const parking=w.front?0:1480*hand;
-    const brMax=w.detached?0:(w.front?1290:805)*brake+parking;
+    const parking=w.front?0:1480*hand*w.mechanical.bearing;
+    const brMax=w.detached?0:(w.front?1290:805)*brake*w.mechanical.brake+parking;
     const resist=rollCap+(w.detached?.26:.48)+.0035*Math.abs(spin);
     // Brake and rolling resistance oppose predicted impulse; they cannot
     // reverse the wheel beyond zero by themselves within one integration step.
     const pred=spin*INERTIA/dt+qspin+driveQ;
     const bq=clamp(-pred,-brMax,brMax);
-    const rr=clamp(-(pred+bq),-resist,resist);
+    const rr=clamp(-(pred+bq),-resist,resist);w.brakeTorqueNm=bq;w.rollingTorqueNm=rr;w.brakeCapacityNm=brMax;
     const total=qspin+driveQ+bq+rr;
-    w.omega+=total*dt/INERTIA;w.angle+=w.omega*dt;
+    w.omega+=total*dt/INERTIA;w.angle+=w.omega*dt;w.brakeWorkJ+=bq*.5*(w.omega+spin)*dt;w.rollingWorkJ+=rr*.5*(w.omega+spin)*dt;
     // Keep trigonometry well conditioned during long sessions.
     if(Math.abs(w.angle)>1e5)w.angle%=TAU;
     w.axleTorque=driveQ;
-    if(!w.detached){
-      // Reaction torque on suspension mounts — pitch/weight transfer is
-      // caused by forces in the actual structure, not a graphics animation.
-      const arm=nodes[w.fore],back=nodes[w.aft],lever=Math.max(.36,lengthBetween(arm,back));
-      const tq=(driveQ+bq)/lever;
-      addF(arm,p.up.x*tq,p.up.y*tq,p.up.z*tq);addF(back,-p.up.x*tq,-p.up.y*tq,-p.up.z*tq);
-    }else{
-      const axial=mx*r.x+my*r.y+mz*r.z;
-      const sdt=dt/.71,wf=w.freeW,loss=Math.max(0,1-.10*dt);
-      wf.x=clamp((wf.x+(mx-axial*r.x)*sdt)*loss,-57,57);
-      wf.y=clamp((wf.y+(my-axial*r.y)*sdt)*loss,-57,57);
-      wf.z=clamp((wf.z+(mz-axial*r.z)*sdt)*loss,-57,57);
+    set(w.upright.load,mx,my,mz);if(!w.detached){
+      // Motor and brake torques react on the actual surviving mount nodes.
+      w.upright.distribute(r.x*(driveQ+bq),r.y*(driveQ+bq),r.z*(driveQ+bq));
     }
   }
   function powertrain(dt,input,p,brake){
@@ -379,38 +358,39 @@ export function createRunningGear(sim,config={}) {
     let vf=vel&&Number.isFinite(vel.x)?dot(vel,p.forward):0;
     if(!vel){for(const w of wheels)vf+=unitSpeed(w.center,p.forward)/4;}
     gear.forwardSpeed=vf;gear.speedKmh=Math.abs(vf)*3.6;
-    if(gear.gear<0&&!rev&&Math.abs(vf)<1.25){gear.gear=1;gear.shiftTime=.14;}
-    if(gear.gear>0&&rev&&Math.abs(vf)<1.25){gear.gear=-1;gear.shiftTime=.14;}
+    if(gear.mechanical.selector>.05&&gear.gear<0&&!rev&&Math.abs(vf)<1.25){gear.gear=1;gear.shiftTime=.14;}
+    if(gear.mechanical.selector>.05&&gear.gear>0&&rev&&Math.abs(vf)<1.25){gear.gear=-1;gear.shiftTime=.14;}
     const gasOK=rev===(gear.gear<0),acc=gasOK?throttle:0;
     // A disconnected shaft opens its axle differential; the AWD splitter can
     // isolate that axle. The *same* fractions reflect speed and deliver torque:
     // shaft power equals the sum of wheel input powers (apart from efficiency).
     const f0=driveline.front,r0=1-f0;
-    const fa=wheels[0].detached||wheels[1].detached?0:f0,ra=wheels[2].detached||wheels[3].detached?0:r0;
+    const fS=Math.min(wheels[0].mechanical.shaft,wheels[1].mechanical.shaft),rS=Math.min(wheels[2].mechanical.shaft,wheels[3].mechanical.shaft);
+    const fa=wheels[0].detached||wheels[1].detached||!fS?0:f0,ra=wheels[2].detached||wheels[3].detached||!rS?0:r0;
     const total=fa+ra;frontShare=total?fa/total:0;
-    const rearShare=total?ra/total:0;
+    const rearShare=splitRear=total?ra/total:0;gear.mechanical.shaftAvailability=frontShare*fS+rearShare*rS;
     const wheelSpeed=.5*(frontShare*(wheels[0].omega+wheels[1].omega)+rearShare*(wheels[2].omega+wheels[3].omega));
     let ratio=RATIOS[gear.gear+1]*FINAL,omega=gear.engineOmega,rpm=omega*60/TAU;
-    if(gear.gear>0&&gear.shiftTime<=0){
+    if(gear.mechanical.selector>.05&&gear.gear>0&&gear.shiftTime<=0){
       const inRpm=Math.abs(wheelSpeed*ratio)*60/TAU;
       if(gear.gear<5&&inRpm>engine.shiftLow+acc*(engine.shiftHigh-engine.shiftLow)){gear.gear++;gear.shiftTime=.22;}
       else if(gear.gear>1&&inRpm<engine.down+acc*205){gear.gear--;gear.shiftTime=.19;}
     }
     ratio=RATIOS[gear.gear+1]*FINAL;const inputOmega=wheelSpeed*ratio;
-    gear.engineConnected=!sim.parts?.engine?.detached;
+    gear.engineConnected=!sim.parts?.engine?.detached&&gear.mechanical.engine>.01;
     const frictionTorque=(8.6+.014*omega+.000022*omega*omega)*engine.drag;
     const idle=Math.min(72,Math.max(0,(engine.idle-rpm)*.144));
     // Turbo table is the full-boost curve; manifold filling depends on rpm/load
     // and relaxes on lift-off, not an instant force multiplier at the tyres.
     const wantBoost=engine.boost?acc*clamp((rpm-1050)/1150,0,1):0;
     boostFill+=(wantBoost-boostFill)*Math.min(1,dt/(wantBoost>boostFill?.32:.12));
-    const eng=gear.engineConnected?torqueAt(engine.curve,rpm)*(1-engine.boost*(1-boostFill))*acc+(1-acc)*idle:0;
+    const eng=gear.engineConnected?gear.mechanical.engine*(torqueAt(engine.curve,rpm)*(1-engine.boost*(1-boostFill))*acc+(1-acc)*idle):0;
     // Finite launch clutch instead of instant gear-speed locking. Differential
     // uses mean axle speed and sends equal torque to the two connected shafts.
     const engaged=gasOK&&gear.engineConnected&&total>0;
     const launch=clamp((rpm-580)/engine.launchBand,.12,1);
     const roll=clamp((Math.abs(inputOmega)-53)/70,0,1);
-    const capacity=engaged&&gear.shiftTime<=0?engine.clutch*Math.max(roll,acc*launch)*(1-.75*brake*(1-roll)):0;
+    const capacity=engaged&&gear.shiftTime<=0?engine.clutch*gear.mechanical.gearbox*gear.mechanical.shaftAvailability*Math.max(roll,acc*launch)*(1-.75*brake*(1-roll)):0;
     const clutch=clamp((omega-inputOmega)*4.65,-capacity,capacity);
     gear.engineOmega=clamp(omega+(eng-frictionTorque-clutch)*dt/engine.inertia,gear.engineConnected?51:0,(engine.limiter+230)*TAU/60);
     gear.rpm=gear.engineOmega*60/TAU;gear.engineTorque=eng;gear.driveTorque=clutch*ratio*driveline.eff;
@@ -432,10 +412,10 @@ export function createRunningGear(sim,config={}) {
     }
     const rate=clamp(2.05/(1+.075*speed),.45,1.75);
     gear.steerRack+=clamp(steerTarget-gear.steerRack,-dt*rate,dt*rate);
-    powertrain(dt,input,p,br);
-    for(const w of wheels){basis(w,p,dt);suspension(w,p,dt);}
+    for(const w of wheels){basis(w,p,dt);if(w.hardware.suspension(dt))detachWheel(w.key);}
+    mechanical.step(dt,clamp(+input.throttle||0,0,1),gear.engineOmega);powertrain(dt,input,p,br);
     antiroll(wheels[0],wheels[1],p,9900);antiroll(wheels[2],wheels[3],p,6100);
-    for(const w of wheels)tyre(w,world,dt,gear.driveTorque*.5*(w.front?frontShare:1-frontShare),br,hand,p);
+    for(const w of wheels){tyre(w,world,dt,gear.driveTorque*.5*(w.front?frontShare:splitRear),br,hand,p);w.hardware.archContact(dt);}
     // Streamlined sedan drag force acts through chassis nodes, never sets
     // a speed cap. CdA 0.67 m², air density 1.21 kg/m³.
     const vel=p.velocity;if(vel){const v2=vel.x*vel.x+vel.y*vel.y+vel.z*vel.z;
@@ -448,19 +428,22 @@ export function createRunningGear(sim,config={}) {
     lastSteer=steerTarget=boostFill=0;frontShare=driveline.front;
     const startRpm=engine.idle-50;
     Object.assign(gear,{rpm:startRpm,gear:1,engineOmega:startRpm*TAU/60,engineTorque:0,driveTorque:0,speedKmh:0,forwardSpeed:0,steerRack:0,shiftTime:0,odometer:0,elapsed:0,engineConnected:true});
-    for(const w of wheels){
-      Object.assign(w,{omega:0,angle:0,steer:0,load:0,springLoad:0,compression:0,travel:0,deflection:0,detached:false,punctured:false,
-        pressureKPa:w.compound.pressure/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false,shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',patchN:0});
-      set(w.freeW,0,0,0);set(w.right,1,0,0);set(w.up,0,1,0);set(w.forward,0,0,-1);
-      for(const s of w.states)s.bx=s.by=s.bz=0;
+    gear.massEpoch=(gear.massEpoch||0)+1;mechanical.reset();for(const w of wheels){
+      w.hardware.reset();w.upright.reset();Object.assign(w,{omega:0,angle:0,steer:0,load:0,springLoad:0,compression:0,travel:0,deflection:0,detached:false,punctured:false,
+        pressureKPa:w.compound.pressure/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false,shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',patchN:0,brokenCordCount:0,roadShearWorkJ:0,brakeWorkJ:0,rollingWorkJ:0,antirollN:0,roadLoad:0,fxLong:0,fyLat:0,capLong:0,capLat:0,relaxLong:.46,relaxLat:.44,slipRatio:0,brakeTorqueNm:0,rollingTorqueNm:0,brakeCapacityNm:0,obstacleImpulseNs:0,obstacleContacts:0});
+      set(w.freeW,0,0,0);const local=w.mountPose;Object.assign(w.right,local.right);Object.assign(w.up,local.up);Object.assign(w.forward,local.forward);
+      w.center.tyreObstacleImpulseNs=w.center.tyreObstacleSpeedMps=0;
+      for(const t of w.links){t.forceN=0;t.rest=t.l;t.damage=0;t.broken=false;t.breakReason=null;t.peakTension=t.peakCompression=t.strain=0;}for(const s of w.states){s.bx=s.by=s.bz=s.cordSet=s.radialN=s.tangentN=s.lateralN=0;s.beadTorn=false;s.n.tyreObstacleImpulseNs=s.n.tyreObstacleSpeedMps=0;}
     }
   };
   gear.tyreLinkCount=wheels.reduce((sum,w)=>sum+w.links.length,0);
   gear.apply=(dt,world,input)=>gear.step(dt,input,world);
   gear.forces=(_s,dt,world,input)=>gear.step(dt,input,world);
   gear.telemetry=()=>({rpm:gear.rpm,gear:gear.gear,speedKmh:gear.speedKmh,forwardSpeed:gear.forwardSpeed,
-    engineTorque:gear.engineTorque,driveTorque:gear.driveTorque,engineConnected:gear.engineConnected,config:gear.config,steerRack:gear.steerRack,
+    engineTorque:gear.engineTorque,driveTorque:gear.driveTorque,engineConnected:gear.engineConnected,mechanical:{...gear.mechanical},config:gear.config,steerRack:gear.steerRack,
     wheels:wheels.map(w=>({key:w.key,axleTorque:w.axleTorque,omega:w.omega,load:w.load,springLoad:w.springLoad,pressureKPa:w.pressureKPa,
-      compression:w.compression,deflection:w.deflection,slip:w.slip,grounded:w.grounded,detached:w.detached,punctured:w.punctured,surface:w.surface,usage:w.usage,skid:w.skid,slipAngle:w.slipAngle}))});
+      compression:w.compression,deflection:w.deflection,brokenCordCount:w.brokenCordCount,peakCordTension:Math.max(...w.links.map(t=>t.peakTension)),peakCordCompression:Math.max(...w.links.map(t=>t.peakCompression)),slip:w.slip,grounded:w.grounded,detached:w.detached,punctured:w.punctured,surface:w.surface,usage:w.usage,skid:w.skid,slipAngle:w.slipAngle,slipRatio:w.slipRatio,roadLoad:w.roadLoad,fxLong:w.fxLong,fyLat:w.fyLat,capLong:w.capLong,capLat:w.capLat,
+      relaxLong:w.relaxLong,relaxLat:w.relaxLat,roadShearWorkJ:w.roadShearWorkJ,brakeWorkJ:w.brakeWorkJ,rollingWorkJ:w.rollingWorkJ,antirollN:w.antirollN,brakeTorqueNm:w.brakeTorqueNm,obstacleImpulseNs:w.obstacleImpulseNs,mechanical:{...w.mechanical},
+      members:w.members.map(m=>({name:m.name,anchor:m.anchor,force:m.force,plastic:m.plastic,broken:m.broken,damage:m.damage,reason:m.reason,failureAtS:m.failureAtS}))}))});
   gear.reset();return gear;
 }

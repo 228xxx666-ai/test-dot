@@ -1,10 +1,16 @@
 # S4 / Proving Ground
 
-[**Drive the S4**](https://s4-proving-ground.leonid-farm.workers.dev/) · [Download the static game](release/s4-static.zip) · [SHA-256](release/s4-static.zip.sha256)
+[**Drive the S4**](https://s4-proving-ground.leonid-farm.workers.dev/) · [Download the static game](release/s4-static.zip) · [SHA-256](release/s4-static.zip.sha256) · [Source & reproducible tests](release/s4-source.zip)
 
 One original sedan, three drivetrains and four test bays in a closed-course browser simulator. The body, detachable assemblies, suspension and pneumatic tyres carry forces through moving masses. Metal can fold and retain its shape without a panel falling off. No login, third-party runtime assets, or paid service is required to play.
 
 ![The S4 in Vermilion, in the actual game](docs/s4-r4-paint.jpg)
+
+### R5: why the original crash cell felt too hard
+
+[Изменения и проверка (по-русски)](docs/R5.md) · [Разбор конструкции](docs/R5-AUDIT.md) · [Crash laboratory: measured before/after](docs/R5-LAB.md) · [Numerical methods](docs/R5-NUMERICS.md) · [Dynamics and broken running gear](docs/R5-DRIVE.md) · [Physics debug / JSON recording](docs/R5-DEBUG.md).
+
+Press **X** (on a phone, **Frame**) to hide the bodywork and inspect the actual masses, connecting members, mount loads, contacts and forces. The crash laboratory compares the same sedan against the same physical wall from 10 to 200 km/h. The figures belong to this model, not to a certified real-world crash test.
 
 ### Choose your S4
 
@@ -68,7 +74,8 @@ npm run dev         # http://127.0.0.1:4179/
 npm test            # component and integration regressions
 npm run bench       # complete physical vehicle, no renderer
 npm run build       # self-contained site in dist/
-npm run pack        # deterministic ZIP + per-file SHA-256, Python 3
+npm run pack        # deterministic playable ZIP + per-file SHA-256, Python 3
+npm run pack:source # complete editable source, reports and tests (no node_modules)
 ~~~
 
 For the downloaded game, extract the ZIP, run `python -m http.server 8000` **inside the extracted folder**, then open http://127.0.0.1:8000. Opening index.html directly is not equivalent to serving its ES module. Cloudflare Workers Static Assets configuration is supplied. The ZIP includes the complete Three.js MIT notice.

@@ -1,3 +1,4 @@
+import {armPull} from './r5-structure-fixture.mjs';
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {createWorld,stationStart} from '../src/world.js';import {createVehicle} from '../src/vehicle.js';import {damageSVG} from './damage-svg-harness.mjs';
 function frontendRun(n){const world=createWorld(),c=createVehicle({world,...stationStart(0,n)});for(let i=0;i<70;i++)c.step(1/120,{brake:.68});let contact=false;const original=world.contact;
@@ -21,8 +22,13 @@ test('real moderate barrier impact paints the corresponding crease and attached 
   assert.equal(t.partDamage[k].damage,0);assert.equal(map[k].state,'intact');}
  assert.ok(t.statusEvents.some(q=>['hood','frontBumper'].includes(q.part)&&q.level==='damage'));
 });
-test('stronger in-game run distinguishes a physically detached bumper from an attached, dented hood in the same frame',()=>{
- const {c,t,map}=frontendRun(1);
+test('a powered crash followed by local peel distinguishes the physically detached bumper and attached dented hood',()=>{
+ const {c,t:direct,map:atWall}=frontendRun(1);
+ assert.equal(direct.partDamage.frontBumper.detached,c.sim.parts.frontBumper.free);
+ assert.equal(atWall.frontBumper.state,c.sim.parts.frontBumper.free?'missing':'damaged');
+ const jaw=armPull(c);jaw.on=true;for(let i=0;i<75&&!c.sim.parts.frontBumper.free;i++)c.step(1/120,{});
+ for(let i=0;i<14;i++)c.step(1/120,{});
+ const t=c.telemetry(),map=damageSVG()(t);
  assert.equal(c.sim.stats().guardHits,0);assert.equal(c.sim.parts.frontBumper.detached,true);assert.equal(c.sim.parts.hood.detached,false);
  assert.equal(t.partDamage.frontBumper.detached,true);assert.equal(map.frontBumper.state,'missing');assert.equal(map.hood.state,'damaged');
  assert.ok(t.statusEvents.some(q=>q.part==='frontBumper'&&q.level==='critical'));

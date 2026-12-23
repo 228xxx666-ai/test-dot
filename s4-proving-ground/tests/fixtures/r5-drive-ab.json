@@ -1,0 +1,653 @@
+{
+  "protocol": "S4 revision comparison/drive 1.0",
+  "R4": {
+    "inventory": {
+      "kg": 1350,
+      "cgRestXYZ": [
+        0,
+        0.599,
+        -0.169
+      ],
+      "tensorPointMassDiagonal": [
+        2196.39,
+        2663.02,
+        715.74
+      ],
+      "staticLoadsN": [
+        3748,
+        3748,
+        2933,
+        2959
+      ],
+      "wheelMassKg": 29,
+      "engineKg": 185
+    },
+    "brake": {
+      "dry": {
+        "m": 11.49,
+        "s": 1.6,
+        "entryKmh": 50,
+        "frontAxleN": 10681,
+        "frontSlipRatio": null,
+        "guard": 0
+      },
+      "wet": {
+        "m": 17.058,
+        "s": 2.35,
+        "entryKmh": 50,
+        "frontAxleN": 9557,
+        "frontSlipRatio": null,
+        "guard": 0
+      },
+      "gravel": {
+        "m": 19.216,
+        "s": 2.667,
+        "entryKmh": 50,
+        "frontAxleN": 9325,
+        "frontSlipRatio": null,
+        "guard": 0
+      },
+      "grass": {
+        "m": 30.431,
+        "s": 4.217,
+        "entryKmh": 50,
+        "frontAxleN": 8625,
+        "frontSlipRatio": null,
+        "guard": 0
+      }
+    },
+    "lane": {
+      "dry": {
+        "peakRearSlipDeg": 2.474,
+        "recoveredRearSlipDeg": 0.018,
+        "maxYawDegS": 28.332,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 2.435,
+        "peakShiftM": 2.048,
+        "wheelLoadBoundsN": [
+          1073,
+          5832
+        ],
+        "guard": 0
+      },
+      "wet": {
+        "peakRearSlipDeg": 2.33,
+        "recoveredRearSlipDeg": 0.012,
+        "maxYawDegS": 26.388,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 2.394,
+        "peakShiftM": 1.291,
+        "wheelLoadBoundsN": [
+          1760,
+          5126
+        ],
+        "guard": 0
+      },
+      "gravel": {
+        "peakRearSlipDeg": 2.834,
+        "recoveredRearSlipDeg": 0.015,
+        "maxYawDegS": 25.14,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 1.996,
+        "peakShiftM": 1.774,
+        "wheelLoadBoundsN": [
+          1985,
+          4928
+        ],
+        "guard": 0
+      },
+      "grass": {
+        "peakRearSlipDeg": 2.676,
+        "recoveredRearSlipDeg": 0.009,
+        "maxYawDegS": 19.379,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 1.3,
+        "peakShiftM": 3.292,
+        "wheelLoadBoundsN": [
+          2253,
+          4433
+        ],
+        "guard": 0
+      }
+    },
+    "bump": {
+      "peakFrontDifferenceMm": 50.152,
+      "lateFrontDifferenceMm": 4.422,
+      "peakRightFrontN": 7474,
+      "detached": 0,
+      "guard": 0
+    },
+    "postImpact": [
+      {
+        "kmh": 0,
+        "offset": false,
+        "travelAfterGasM": 4.433,
+        "wheelTorqueImpulseNms": 2165.684,
+        "peakWheelNm": 847.584,
+        "peakEngineNm": 151.642,
+        "engineConnected": true,
+        "engineFactor": null,
+        "gearboxFactor": null,
+        "radiatorFactor": null,
+        "coolantL": null,
+        "healthFLFR": [
+          null,
+          null
+        ],
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 30,
+        "offset": false,
+        "travelAfterGasM": 4.485,
+        "wheelTorqueImpulseNms": 2166.012,
+        "peakWheelNm": 871.948,
+        "peakEngineNm": 151.867,
+        "engineConnected": true,
+        "engineFactor": null,
+        "gearboxFactor": null,
+        "radiatorFactor": null,
+        "coolantL": null,
+        "healthFLFR": [
+          null,
+          null
+        ],
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 75,
+        "offset": false,
+        "travelAfterGasM": 2.747,
+        "wheelTorqueImpulseNms": 457.548,
+        "peakWheelNm": 292.326,
+        "peakEngineNm": 159.964,
+        "engineConnected": true,
+        "engineFactor": null,
+        "gearboxFactor": null,
+        "radiatorFactor": null,
+        "coolantL": null,
+        "healthFLFR": [
+          null,
+          null
+        ],
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "wheelsLost": [],
+        "guard": 3739
+      },
+      {
+        "kmh": 75,
+        "offset": true,
+        "travelAfterGasM": -4.169,
+        "wheelTorqueImpulseNms": 2184.998,
+        "peakWheelNm": 790.132,
+        "peakEngineNm": 152.034,
+        "engineConnected": true,
+        "engineFactor": null,
+        "gearboxFactor": null,
+        "radiatorFactor": null,
+        "coolantL": null,
+        "healthFLFR": [
+          null,
+          null
+        ],
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 110,
+        "offset": false,
+        "travelAfterGasM": 2.844,
+        "wheelTorqueImpulseNms": 2671.592,
+        "peakWheelNm": 1261.992,
+        "peakEngineNm": 157.851,
+        "engineConnected": true,
+        "engineFactor": null,
+        "gearboxFactor": null,
+        "radiatorFactor": null,
+        "coolantL": null,
+        "healthFLFR": [
+          null,
+          null
+        ],
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "wheelsLost": [],
+        "guard": 13128
+      },
+      {
+        "kmh": 200,
+        "offset": false,
+        "travelAfterGasM": 0.453,
+        "wheelTorqueImpulseNms": 526.811,
+        "peakWheelNm": 1261.992,
+        "peakEngineNm": 159.923,
+        "engineConnected": true,
+        "engineFactor": null,
+        "gearboxFactor": null,
+        "radiatorFactor": null,
+        "coolantL": null,
+        "healthFLFR": [
+          null,
+          null
+        ],
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "wheelsLost": [],
+        "guard": 6275
+      }
+    ]
+  },
+  "R5": {
+    "inventory": {
+      "kg": 1350,
+      "cgRestXYZ": [
+        0.003,
+        0.599,
+        -0.139
+      ],
+      "tensorPointMassDiagonal": [
+        2398.38,
+        2840.86,
+        671.4
+      ],
+      "staticLoadsN": [
+        3650,
+        3638,
+        3045,
+        3023
+      ],
+      "wheelMassKg": 29,
+      "engineKg": 185
+    },
+    "brake": {
+      "dry": {
+        "m": 11.524,
+        "s": 1.6,
+        "entryKmh": 50,
+        "frontAxleN": 11167,
+        "frontSlipRatio": 0.909,
+        "guard": 0
+      },
+      "wet": {
+        "m": 17.064,
+        "s": 2.35,
+        "entryKmh": 50,
+        "frontAxleN": 9744,
+        "frontSlipRatio": 1,
+        "guard": 0
+      },
+      "gravel": {
+        "m": 19.221,
+        "s": 2.667,
+        "entryKmh": 50,
+        "frontAxleN": 9510,
+        "frontSlipRatio": 1,
+        "guard": 0
+      },
+      "grass": {
+        "m": 30.424,
+        "s": 4.208,
+        "entryKmh": 50,
+        "frontAxleN": 8686,
+        "frontSlipRatio": 1,
+        "guard": 0
+      }
+    },
+    "lane": {
+      "dry": {
+        "peakRearSlipDeg": 2.434,
+        "recoveredRearSlipDeg": 0.061,
+        "maxYawDegS": 26.654,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 4.012,
+        "peakShiftM": 1.959,
+        "wheelLoadBoundsN": [
+          866,
+          6886
+        ],
+        "guard": 0
+      },
+      "wet": {
+        "peakRearSlipDeg": 2.934,
+        "recoveredRearSlipDeg": 0.051,
+        "maxYawDegS": 25.665,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 3.516,
+        "peakShiftM": 1.287,
+        "wheelLoadBoundsN": [
+          1165,
+          6290
+        ],
+        "guard": 0
+      },
+      "gravel": {
+        "peakRearSlipDeg": 3.282,
+        "recoveredRearSlipDeg": 0.029,
+        "maxYawDegS": 24.593,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 2.851,
+        "peakShiftM": 1.869,
+        "wheelLoadBoundsN": [
+          1510,
+          5686
+        ],
+        "guard": 0
+      },
+      "grass": {
+        "peakRearSlipDeg": 2.831,
+        "recoveredRearSlipDeg": 0.016,
+        "maxYawDegS": 19.193,
+        "positiveAndNegativeYaw": true,
+        "peakRollDeg": 1.909,
+        "peakShiftM": 3.376,
+        "wheelLoadBoundsN": [
+          1985,
+          4853
+        ],
+        "guard": 0
+      }
+    },
+    "bump": {
+      "peakFrontDifferenceMm": 48.173,
+      "lateFrontDifferenceMm": 8.909,
+      "peakRightFrontN": 7547,
+      "detached": 0,
+      "guard": 0
+    },
+    "postImpact": [
+      {
+        "kmh": 0,
+        "offset": false,
+        "travelAfterGasM": 4.438,
+        "wheelTorqueImpulseNms": 2166.138,
+        "peakWheelNm": 860.627,
+        "peakEngineNm": 151.696,
+        "engineConnected": true,
+        "engineFactor": 1,
+        "gearboxFactor": 1,
+        "selector": 1,
+        "engineMountExcursionM": 0.008,
+        "radiatorFactor": 1,
+        "coolantL": 6,
+        "healthFLFR": [
+          {
+            "brake": 1,
+            "steering": 1,
+            "shaft": 1,
+            "bearing": 1,
+            "toeRad": 0
+          },
+          {
+            "brake": 1,
+            "steering": 1,
+            "shaft": 1,
+            "bearing": 1,
+            "toeRad": 0
+          }
+        ],
+        "members": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 30,
+        "offset": false,
+        "travelAfterGasM": 4.409,
+        "wheelTorqueImpulseNms": 2170.282,
+        "peakWheelNm": 957.131,
+        "peakEngineNm": 151.478,
+        "engineConnected": true,
+        "engineFactor": 1,
+        "gearboxFactor": 1,
+        "selector": 0.989,
+        "engineMountExcursionM": 0.097,
+        "radiatorFactor": 0,
+        "coolantL": 5.157,
+        "healthFLFR": [
+          {
+            "brake": 1,
+            "steering": 1,
+            "shaft": 1,
+            "bearing": 1,
+            "toeRad": 0
+          },
+          {
+            "brake": 1,
+            "steering": 1,
+            "shaft": 1,
+            "bearing": 1,
+            "toeRad": 0
+          }
+        ],
+        "members": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 75,
+        "offset": false,
+        "travelAfterGasM": 0.184,
+        "wheelTorqueImpulseNms": 0,
+        "peakWheelNm": 0,
+        "peakEngineNm": 0,
+        "engineConnected": false,
+        "engineFactor": 0.886,
+        "gearboxFactor": 0.879,
+        "selector": 0,
+        "engineMountExcursionM": 0.377,
+        "radiatorFactor": 0,
+        "coolantL": 5.151,
+        "healthFLFR": [
+          {
+            "brake": 1,
+            "steering": 0.775,
+            "shaft": 0,
+            "bearing": 1,
+            "toeRad": -0.09
+          },
+          {
+            "brake": 1,
+            "steering": 0.851,
+            "shaft": 0.602,
+            "bearing": 1,
+            "toeRad": 0.063
+          }
+        ],
+        "members": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 75,
+        "offset": true,
+        "travelAfterGasM": -0.219,
+        "wheelTorqueImpulseNms": 0,
+        "peakWheelNm": 0,
+        "peakEngineNm": 124.117,
+        "engineConnected": true,
+        "engineFactor": 0.776,
+        "gearboxFactor": 0.768,
+        "selector": 0.152,
+        "engineMountExcursionM": 0.273,
+        "radiatorFactor": 0,
+        "coolantL": 5.149,
+        "healthFLFR": [
+          {
+            "brake": 1,
+            "steering": 0.814,
+            "shaft": 0,
+            "bearing": 1,
+            "toeRad": 0.081
+          },
+          {
+            "brake": 1,
+            "steering": 1,
+            "shaft": 0.656,
+            "bearing": 1,
+            "toeRad": 0
+          }
+        ],
+        "members": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 110,
+        "offset": false,
+        "travelAfterGasM": -0.024,
+        "wheelTorqueImpulseNms": 0,
+        "peakWheelNm": 0,
+        "peakEngineNm": 0,
+        "engineConnected": false,
+        "engineFactor": 0.7,
+        "gearboxFactor": 0.692,
+        "selector": 0.205,
+        "engineMountExcursionM": 0.262,
+        "radiatorFactor": 0,
+        "coolantL": 5.15,
+        "healthFLFR": [
+          {
+            "brake": 1,
+            "steering": 0,
+            "shaft": 0,
+            "bearing": 0.997,
+            "toeRad": -0.028
+          },
+          {
+            "brake": 1,
+            "steering": 0,
+            "shaft": 0,
+            "bearing": 0.999,
+            "toeRad": 0.038
+          }
+        ],
+        "members": [
+          [
+            "lower",
+            "fore",
+            "aft"
+          ],
+          [
+            "lower",
+            "fore",
+            "aft"
+          ],
+          [],
+          []
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      },
+      {
+        "kmh": 200,
+        "offset": false,
+        "travelAfterGasM": 0.001,
+        "wheelTorqueImpulseNms": 0,
+        "peakWheelNm": 0,
+        "peakEngineNm": 0,
+        "engineConnected": false,
+        "engineFactor": 0.219,
+        "gearboxFactor": 0.207,
+        "selector": 0.208,
+        "engineMountExcursionM": 0.261,
+        "radiatorFactor": 0,
+        "coolantL": 5.149,
+        "healthFLFR": [
+          {
+            "brake": 0.976,
+            "steering": 0,
+            "shaft": 0,
+            "bearing": 0.975,
+            "toeRad": -0.111
+          },
+          {
+            "brake": 1,
+            "steering": 0,
+            "shaft": 0,
+            "bearing": 0.97,
+            "toeRad": 0.088
+          }
+        ],
+        "members": [
+          [
+            "lower",
+            "fore",
+            "aft"
+          ],
+          [
+            "lower",
+            "fore",
+            "aft"
+          ],
+          [
+            "lower",
+            "fore",
+            "aft"
+          ],
+          [
+            "lower",
+            "fore",
+            "aft"
+          ]
+        ],
+        "wheelsLost": [],
+        "guard": 0
+      }
+    ]
+  },
+  "R5SourceSha256": "cf052adea2b69aa6afb24d046f43a7ec34c07d341294a93b48aad4ab55b9226d",
+  "R5PartContactsSha256": "419455df03df9be9b23e9ac0440b9099975dafb4c3187f75c7326e2665bcf646"
+}
