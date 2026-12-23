@@ -18,12 +18,14 @@ const emptyWorld={height:()=>0};
 // material certifications. EA in N, yield and break expressed as length ratios.
 // k = EA / rest length, then mass-conditioned for this explicit integrator.
 const M={
-  cell:   {ea:7.0e5,y:.046,br:.58,p:67,dr:.105,lim:.40},
-  cabin:  {ea:4.7e5,y:.051,br:.59,p:62,dr:.100,lim:.40},
-  rail:   {ea:3.1e5,y:.055,br:.68,p:87,dr:.120,lim:.61},
-  tip:    {ea:1.55e5,y:.049,br:.73,p:111,dr:.145,lim:.69},
+  cell:   {ea:9.5e5,y:.079,br:.61,p:83,dr:.16,lim:.31,hard:.22},
+  cabin:  {ea:6.4e5,y:.076,br:.62,p:79,dr:.16,lim:.35,hard:.19},
+  rail:   {ea:6.9e5,y:.066,br:.82,p:170,dr:.17,lim:.48,hard:.25},
+  tip:    {ea:3.15e5,y:.055,br:.84,p:190,dr:.18,lim:.59,hard:.20},
   sheet:  {ea:5.7e4,y:.055,br:.70,p:91,dr:.135,lim:.64},
-  bumper: {ea:4.6e4,y:.10,br:.80,p:77,dr:.155,lim:.66},
+  bumper: {ea:8.1e4,y:.021,br:.94,p:530,dr:.16,lim:.77,hard:.023},
+  skin:   {ea:9.1e4,y:.018,br:.84,p:480,dr:.14,lim:.70,hard:.026},
+  door:   {ea:1.95e5,y:.036,br:.79,p:310,dr:.16,lim:.57,hard:.058},
   hinge:  {ea:1.05e5,y:.070,br:.34,p:65,dr:.120,lim:.30},
   glass:  {ea:1.2e5,y:.040,br:.090,p:10,dr:.105,lim:.12},
   lamp:   {ea:3.1e4,y:.05,br:.48,p:50,dr:.125,lim:.40},
@@ -31,7 +33,7 @@ const M={
   mount:  {ea:5.3e4,y:.103,br:.36,p:47,dr:.185,lim:.31},
 };
 export function createStructure(options={}){
-  const nodes=[],beams=[],parts=Object.create(null),wheels=[],chassisAll=[];
+  const nodes=[],beams=[],parts=Object.create(null),wheels=[],chassisAll=[],sockets=[],folds=[];
   let dirty=true,acc=0,steps=0,t=0,guardHits=0,broken=0,touched=0,impactSerial=0,extCount=0;
   let cacheStamp=-1;
   const hitRec={serial:0,speed:0,impulse:0,part:'',time:-10,x:0,y:0,z:0};
@@ -41,7 +43,7 @@ export function createStructure(options={}){
   });
   const wheelKey=(x,z)=>(z<0?'F':'R')+(x<0?'L':'R');
   const sim={
-    nodes,beams,parts,wheels,hz:STRUCTURE_HZ,gravity:options.gravity??9.81,
+    nodes,beams,parts,wheels,folds,sockets,hz:STRUCTURE_HZ,gravity:options.gravity??9.81,
     get time(){return t},get stepIndex(){return steps},lastImpact:hitRec,
     addNode,addBeam,nearest,step,pose,stats,reset,setVelocity,applyForce,breakBeam,
   };
@@ -68,7 +70,7 @@ export function createStructure(options={}){
     const b0={
       a,b,original,rest:o.rest??original,stiffness:0,damping:0,
       _rawK:o.stiffness??(mat.ea*(o.factor??1)/original),
-      _rawC:o.damping,_dr:o.dampingRatio??mat.dr,_creep:o.plasticRate??mat.p,
+      _hard:o.hardening??mat.hard??0,_rawC:o.damping,_dr:o.dampingRatio??mat.dr,_creep:o.plasticRate??mat.p,
       yieldStrain:o.yieldStrain??mat.y,breakStrain:o.breakStrain??mat.br,
       plasticLimit:o.plasticLimit??mat.lim,kind:o.kind||'panel',part:o.part||n.part,
       broken:false,plastic:0,peakStrain:0,strain:0,yielded:false,damage:0,
@@ -112,6 +114,14 @@ export function createStructure(options={}){
     for(const b of beams){
       const a=nodes[b.a],c=nodes[b.b];
       b.damping*=Math.min(1,cb*a.mass/(a._sumC||1),cb*c.mass/(c._sumC||1));
+    }
+    for(const q of sockets){
+      let im=q.node.invMass;for(let j=0;j<4;j++)im+=q.w[j]*q.w[j]*q.base[j].invMass;
+      q.k=Math.min(q.rawK,.35/(H*H*im));q.c=.57*Math.sqrt(q.k/im);
+    }
+    for(const q of folds){
+      const im=nodes[q.b].invMass+(1-q.t)**2*nodes[q.a].invMass+q.t*q.t*nodes[q.c].invMass+.08*nodes[q.w].invMass;
+      q.k=Math.min(q.rawK,.22/(H*H*im));q.damping=.38*Math.sqrt(q.k/im);
     }
     dirty=false;
   }
@@ -160,6 +170,111 @@ export function createStructure(options={}){
   }
   wheels.sort((a,b)=>a.z-b.z||a.x-b.x);
 
+  // A fastener's receiving land is a material point of an adjoining local
+  // tetrahedron of shell/frame nodes. Shape-function weights are fixed in the
+  // undeformed material: its target moves and crushes WITH the local frame.
+  // A shear bushing removes the free sideways swing of a long two-link pin.
+  // Distribute the opposite force across exactly the same four nodes.
+  function embedding(id,parent){
+    const p=nodes[id],arr=parts[parent].nodes.map(i=>nodes[i]).sort((a,b)=>
+      (a.rx-p.rx)**2+(a.ry-p.ry)**2+(a.rz-p.rz)**2-
+      ((b.rx-p.rx)**2+(b.ry-p.ry)**2+(b.rz-p.rz)**2)).slice(0,16);
+    let best=null,low=Infinity;
+    for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)for(let k=j+1;k<arr.length;k++)for(let l=k+1;l<arr.length;l++){
+      const a=arr[i],b=arr[j],c=arr[k],d=arr[l],bx=b.rx-a.rx,by=b.ry-a.ry,bz=b.rz-a.rz,cx=c.rx-a.rx,cy=c.ry-a.ry,cz=c.rz-a.rz,
+        dx=d.rx-a.rx,dy=d.ry-a.ry,dz=d.rz-a.rz,xx=p.rx-a.rx,yy=p.ry-a.ry,zz=p.rz-a.rz,
+        nx=cy*dz-cz*dy,ny=cz*dx-cx*dz,nz=cx*dy-cy*dx,det=bx*nx+by*ny+bz*nz;
+      if(Math.abs(det)<.012)continue;
+      const wb=(xx*nx+yy*ny+zz*nz)/det,
+        wc=(bx*(yy*dz-zz*dy)+by*(zz*dx-xx*dz)+bz*(xx*dy-yy*dx))/det,
+        wd=(bx*(cy*zz-cz*yy)+by*(cz*xx-cx*zz)+bz*(cx*yy-cy*xx))/det,wa=1-wb-wc-wd;
+      const weights=[wa,wb,wc,wd],set=[a,b,c,d],sumAbs=weights.reduce((s,n)=>s+Math.abs(n),0);
+      if(sumAbs>4.5)continue;
+      let local=0,spread=0;for(let h=0;h<4;h++){
+        const n=set[h],r2=(n.rx-p.rx)**2+(n.ry-p.ry)**2+(n.rz-p.rz)**2;
+        local+=r2*(.05+weights[h]*weights[h]);spread+=r2;
+      }
+      const score=local+.20*(sumAbs-1)**2+.013*spread+.0007/Math.abs(det);
+      if(score<low){low=score;best={base:set,w:weights};}
+    }
+    if(!best)throw new Error('poor fastener support cell: '+p.part);
+    return best;
+  }
+  function socket(part,id,parent,k,gap,legs){
+    const e=embedding(id,parent),n=nodes[id],j={part,node:n,base:e.base,w:e.w,rawK:k,gap,legs,
+      role:legs?'bracket':'guide',guide:!legs,off:false,peak:0,work:0,prev:0,k:0,c:0,
+      bumper:part==='frontBumper'?-1:part==='rearBumper'?1:0};
+    sockets.push(j);return j;
+  }
+  function guide(part,id,k,gap){return socket(part,id,parts[part].parent||'chassis',k,gap,null);}
+  function computeSockets(){
+    const basis=pose().forward;
+    for(let i=0;i<sockets.length;i++){
+      const q=sockets[i],p=parts[q.part];if(q.off||p.detached)continue;
+      if(q.legs&&beams[q.legs[0]].broken){q.off=true;continue;}
+      if(q.guide&&p.tornMounts){q.off=true;continue;}
+      const n=q.node,b=q.base,w=q.w;
+      let x=n.x,y=n.y,z=n.z,vx=n.vx,vy=n.vy,vz=n.vz;
+      for(let j=0;j<4;j++){const h=b[j],v=w[j];x-=h.x*v;y-=h.y*v;z-=h.z*v;vx-=h.vx*v;vy-=h.vy*v;vz-=h.vz*v;}
+      const d2=x*x+y*y+z*z;
+      // Carrier feet are backed in compression. Opening/peel and lateral
+      // shear expend a short cohesive stroke; repeated positive work tears it.
+      const outward=q.bumper?-(x*basis.x+y*basis.y+z*basis.z)*q.bumper:0,
+        comp=outward<0?-outward:0,
+        d=Math.sqrt(Math.max(0,d2-.74*comp*comp));
+      if(d>q.peak)q.peak=d;
+      if(d>.34*q.gap&&d>q.prev)q.work+=q.k*(d-.34*q.gap)*(d-q.prev);
+      q.prev=d;
+      if(d>q.gap*1.17||q.work>q.k*q.gap*q.gap*.23){
+        q.off=true;if(q.legs)breakBeam(q.legs[0]);continue;
+      }
+      const fx=-(q.k*x+q.c*vx),fy=-(q.k*y+q.c*vy),fz=-(q.k*z+q.c*vz);
+      n.fx+=fx;n.fy+=fy;n.fz+=fz;
+      for(let j=0;j<4;j++){const h=b[j],v=w[j];h.fx-=v*fx;h.fy-=v*fy;h.fz-=v*fz;}
+    }
+  }
+
+  // A signed sheet-fold coordinate: normal offset of b from the a--c chord.
+  // w is a local transverse witness. The exact four point gradients make this
+  // mode invariant to any translation or rotation (even on flying debris).
+  // Under overload the stress-free curvature changes permanently; small
+  // vibrations see the original elastic stiffness about that new curvature.
+  function fold(part,a,b,c,w,k,yieldM,limit){
+    const A=nodes[a],B=nodes[b],C=nodes[c],W=nodes[w],ux=C.rx-A.rx,uy=C.ry-A.ry,uz=C.rz-A.rz,
+      vx=W.rx-B.rx,vy=W.ry-B.ry,vz=W.rz-B.rz,du=ux*ux+uy*uy+uz*uz,
+      f=sat(((B.rx-A.rx)*ux+(B.ry-A.ry)*uy+(B.rz-A.rz)*uz)/du,.02,.98),
+      nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,area=hypot(nx,ny,nz),
+      h=((B.rx-A.rx-f*ux)*nx+(B.ry-A.ry-f*uy)*ny+(B.rz-A.rz-f*uz)*nz)/area;
+    if(area<.002)return;
+    const mu=1/(1/B.mass+(1-f)**2/A.mass+f*f/C.mass+.07/W.mass);
+    folds.push({part,a,b,c,w,original:h,rest:h,plastic:0,peak:0,yielded:false,broken:false,t:f,k,
+      rawK:k,damping:.38*Math.sqrt(k*mu),area,yieldM,limit,last:h});
+  }
+  function computeFolds(){
+    for(let j=0;j<folds.length;j++){
+      const q=folds[j];if(q.broken)continue;
+      const A=nodes[q.a],B=nodes[q.b],C=nodes[q.c],W=nodes[q.w],f=q.t,uf=1-f,
+        ux=C.x-A.x,uy=C.y-A.y,uz=C.z-A.z,vx=W.x-B.x,vy=W.y-B.y,vz=W.z-B.z,
+        rx=B.x-A.x-f*ux,ry=B.y-A.y-f*uy,rz=B.z-A.z-f*uz;
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,area=hypot(nx,ny,nz);
+      if(area<q.area*.07){q.broken=true;continue;}const inv=1/area;nx*=inv;ny*=inv;nz*=inv;
+      const h=nx*rx+ny*ry+nz*rz;
+      q.last=h;q.peak=Math.max(q.peak,Math.abs(h-q.original));
+      let dh=h-q.rest,over=Math.abs(dh)-(q.yieldM+.038*Math.abs(q.plastic));
+      if(over>0){
+        q.rest=sat(q.rest+Math.sign(dh)*over*.52,q.original-q.limit,q.original+q.limit);q.plastic=q.rest-q.original;
+        q.yielded=Math.abs(q.plastic)>.002;dh=h-q.rest;
+      }
+      const gx=(rx-h*nx)*inv,gy=(ry-h*ny)*inv,gz=(rz-h*nz)*inv,
+        hx=vy*gz-vz*gy,hy=vz*gx-vx*gz,hz=vx*gy-vy*gx,wx=gy*uz-gz*uy,wy=gz*ux-gx*uz,wz=gx*uy-gy*ux,
+        ax=-uf*nx-hx,ay=-uf*ny-hy,az=-uf*nz-hz,bx=nx-wx,by=ny-wy,bz=nz-wz,cx=-f*nx+hx,cy=-f*ny+hy,cz=-f*nz+hz,
+        rate=ax*A.vx+ay*A.vy+az*A.vz+bx*B.vx+by*B.vy+bz*B.vz+cx*C.vx+cy*C.vy+cz*C.vz+wx*W.vx+wy*W.vy+wz*W.vz,
+        soften=Math.min(1,area/(q.area*.60)),
+        F=-(q.k*dh+q.damping*rate)*soften*soften;
+      A.fx+=F*ax;A.fy+=F*ay;A.fz+=F*az;B.fx+=F*bx;B.fy+=F*by;B.fz+=F*bz;
+      C.fx+=F*cx;C.fy+=F*cy;C.fz+=F*cz;W.fx+=F*wx;W.fy+=F*wy;W.fz+=F*wz;
+    }
+  }
   // Detachable components have independent mass, volume, triangulation and
   // explicit finite-strength mount beams. They never become cosmetic props.
   function component(name,coords,mass,material,mountOptions={}){
@@ -168,8 +283,9 @@ export function createStructure(options={}){
       radius:mountOptions.nodeRadius??.044,friction:material==='glass'?.34:.53});
     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
       if(mountOptions.localSpan&&Math.abs(coords[i][0]-coords[j][0])>mountOptions.localSpan)continue;
+      const link=mountOptions.link?mountOptions.link(i,j,coords):1;if(!link)continue;
       addBeam(p.nodes[i],p.nodes[j],{part:name,kind:'panel',material,
-        factor:(i+j)%3===0?.81:1});
+        factor:((i+j)%3===0?.81:1)*link});
     }
     const parent=mountOptions.parent||'chassis';p.parent=parent;
     const ids=mountOptions.indices||coords.map((_,i)=>i);
@@ -214,25 +330,70 @@ export function createStructure(options={}){
           plasticRate:mountOptions.creep??55,plasticLimit:mountOptions.plim??.29}));
       }
       for(const id of bolt)beams[id]._bolt=bolt;
+      if(mountOptions.socket){
+        const def=mountOptions.socket(index,node);
+        const jnt=socket(name,id,parent,def[0],def[1],bolt);
+        jnt.role=def[2]||'bracket';
+      }
     }
     return p;
   }
   const xyzBox=(x0,x1,y0,y1,z0,z1)=>{
     const a=[];for(const z of [z0,z1])for(const y of [y0,y1])for(const x of [x0,x1])a.push([x,y,z]);return a;};
+  // The bumper is a box-section crash beam with five cross-car stations,
+  // not a single rigid shell. The opening can fold locally between stations.
   for(const s of [-1,1]){
     const front=s<0,bum=front?'frontBumper':'rearBumper',p=[];
-    for(const x of [-.78,0,.78])for(const y of [.39,.575])for(const rearward of [false,true]){
-      const z=s*(rearward?2.057:2.218)+(x===0?s*.016:0);
+    for(const x of [-.78,-.40,0,.40,.78])for(const y of [.39,.575])for(const inner of [false,true]){
+      const z=s*(inner?2.057:2.218)+s*(1-Math.abs(x)/.78)*.023;
       p.push([x,y,z]);
     }
-    component(bum,p,front?15:13,'bumper',{indices:[1,3,9,11],k:.63,yield:.081,br:front?.178:.285,plim:.27,localSpan:.82,nodeRadius:.050});
+    const ids=[1,3,17,19]; // handed outer bolts; inner skeleton carries compression.
+    const bk=component(bum,p,front?15:13,'bumper',{indices:ids,k:1.06,yield:.065,br:.92,plim:.03,
+      // Short polymer/steel clip stack: roughly one centimetre of
+      // shear/peel travel, rather than a rubber tether spanning the crush box.
+      // Pure compression first loads the backing; accumulating peel work at
+      // the flange can finally release a cover which has already folded.
+      socket:()=>[2.9e5,front?.013:.014,'carrier'],link:(i,j)=>{
+        const k=Math.floor(i/4),l=Math.floor(j/4);
+        return (l-k>1)?0:k===l?((i%2)!==(j%2)?1.05:1.29):i%4===j%4?1.32:.58;
+      },nodeRadius:.05});
+    for(let i=1;i<4;i++)for(let row=0;row<4;row++){
+      const n=bk.nodes;fold(bum,n[(i-1)*4+row],n[i*4+row],n[(i+1)*4+row],n[i*4+(row^2)],
+        63000,.008,.28);
+    }
+    // Compression taken by two inner carrier feet, not stretched bungee fibres.
+    guide(bum,bk.nodes[5],9.5e4,.060);guide(bum,bk.nodes[13],9.5e4,.060);
   }
   function lid(zs,ys,ws,latch){
     const a=[];zs.forEach((z,i)=>{for(const s of [-1,1])a.push([s*ws[i],ys[i],z]);});
     a.push([0,ys[1]+.027,zs[1]],[0,ys[1]-.085,zs[1]+.05],[0,ys[latch]-.027,zs[latch]]);return a;
   }
-  component('hood',lid([-2.03,-1.44,-.84],[.815,.855,.91],[.67,.732,.704],0),18,'sheet',
-    {indices:[4,5,8],k:1.04,br:.32,reinforce:i=>i===8?.84:1.34,nodeRadius:.034});
+  // Two-dimensional stamped bonnet: three top gauge points and two channel
+  // flanges per longitudinal section. No long diagonals bypass the fold zone.
+  {
+    const p=[],zs=[-2.03,-1.765,-1.44,-1.14,-.84],ws=[.67,.711,.732,.729,.704],ys=[.815,.841,.855,.884,.91];
+    for(let i=0;i<5;i++){
+      const w=ws[i],z=zs[i],y=ys[i];
+      p.push([-w,y,z],[0,y+.024+(i===2?.014:0),z],[w,y,z],
+        [-w*.53,y-.043,z+.012],[w*.53,y-.043,z+.012]);
+    }
+    const hood=component('hood',p,18,'skin',{
+      indices:[20,22,1],k:1.43,yield:.075,br:.98,plim:.025,reinforce:i=>i===1?.9:1.28,
+      socket:i=>[i===1?2.6e5:3.7e5,i===1?.082:.095,i===1?'latch':'hinge'],
+      link:(i,j)=>{
+        const a=Math.floor(i/5),b=Math.floor(j/5);
+        if(b-a>1||Math.abs(p[i][0]-p[j][0])>1.08)return 0;
+        return a===b?.96:i%5===j%5?1.22:.64;
+      },nodeRadius:.034});
+    for(let i=1;i<4;i++)for(let j=0;j<3;j++){
+      const n=hood.nodes;fold('hood',n[(i-1)*5+j],n[i*5+j],n[(i+1)*5+j],n[i*5+(j===2?1:j+1)],
+        j===1?52000:67000,.009,.32);
+    }
+    for(let i=0;i<5;i++){
+      const n=hood.nodes;fold('hood',n[i*5],n[i*5+1],n[i*5+2],n[(i===4?i-1:i+1)*5+1],51000,.008,.26);
+    }
+  }
   component('trunk',lid([1.13,1.61,2.035],[.93,.915,.842],[.67,.714,.69],2),14,'sheet',
     {indices:[0,1,8],k:1.0,br:.32,reinforce:i=>i===8?.84:1.34,nodeRadius:.034});
   for(const s of [-1,1]){
@@ -248,9 +409,18 @@ export function createStructure(options={}){
       const za=front?-.807:.142,zb=front?.119:1.065,key=(front?'F':'R')+side,
         zta=front?-.39:.165,ztb=front?.10:.761;
       const coords=[[s*.826,.388,za],[s*.835,.39,zb],[s*.862,.876,za],[s*.862,.874,zb],
-        [s*.628,1.338,zta],[s*.628,1.35,ztb],[s*.738,.65,(za+zb)/2],[s*.842,.69,zb]];
-      component('door'+key,coords,front?34:29,'sheet',
-        {indices:[0,2,7],k:1.32,br:.375,reinforce:i=>i===7?.87:1.42,nodeRadius:.042});
+        [s*.628,1.338,zta],[s*.628,1.35,ztb],[s*.710,.65,(za+zb)/2],[s*.842,.69,zb],
+        [s*.678,.455,za+.11],[s*.682,.742,zb-.09],[s*.777,.900,(za+zb)/2]];
+      const name='door'+key;
+      const door=component(name,coords,front?34:29,'door',
+        {indices:[0,2,7],k:1.70,yield:.074,br:.98,plim:.032,reinforce:i=>i===7?.90:1.40,
+          socket:i=>[i===7?4.8e5:6.1e5,i===7?.048:.063,i===7?'latch':'hinge'],
+          nodeRadius:.042});
+      // Seated door: compliant locating wedges and the window-frame rebates
+      // transmit small loads to the adjoining aperture. They unlatch on
+      // excessive local travel or when the actual latch fastener has opened.
+      for(const j of [1,3,4,5])guide(name,door.nodes[j],j<4?1.9e5:1.05e5,j<4?.026:.030);
+
     }
     const mx=.932;
     component('mirror'+side,[[s*(mx-.041),.943,-.705],[s*(mx+.065),.982,-.647],[s*(mx+.070),1.050,-.693],[s*(mx-.027),1.025,-.774]],1.5,'lamp',
@@ -258,7 +428,7 @@ export function createStructure(options={}){
     for(const front of [true,false]){
       const zs=front?-1:1,key=(front?'F':'R')+side;
       component('lamp'+key,[[s*.59,.696,zs*2.045],[s*.796,.690,zs*1.989],[s*.793,.791,zs*1.962],[s*.599,.783,zs*2.044],[s*.68,.735,zs*1.927]],front?2.5:2,'lamp',
-        {indices:[0,2,4],k:.43,br:.215,yield:.068,nodeRadius:.029});
+        {indices:[0,2,4],k:.53,br:.36,yield:.068,nodeRadius:.029});
     }
   }
   component('engine',xyzBox(-.316,.316,.392,.770,-1.59,-1.00),185,'casting',
@@ -269,6 +439,13 @@ export function createStructure(options={}){
       [0,1.164,(zb+zt)*.5+(front?-.040:.040)],[0,1.108,(zb+zt)*.5]],
       front?12:9,'glass',{indices:[0,1,2,3],k:.72,br:.255,plim:.19,nodeRadius:.03});
   }
+  // Rail beam columns have a finite intrinsic bending resistance; compression
+  // can buckle each cross-section locally, not hinge the whole passenger cell.
+  for(const j of [1,2,3,4,6,7,8,9])for(const k of [0,1,2,3]){
+    const inCell=j>=3&&j<=7;
+    fold('chassis',rings[j-1][k],rings[j][k],rings[j+1][k],rings[j][k^1],
+      inCell?148000:93000,inCell?.030:.021,inCell?.19:.25);
+  }
   // Bonnet/boot are held shut by hinges and a latch, but their unstressed
   // sheets physically *rest* on elastomer stops along the aperture edges.
   // These node-pair compression seats can push only; they cannot hold a lid
@@ -278,13 +455,15 @@ export function createStructure(options={}){
       yieldStrain:1e6,breakStrain:1e6,plasticRate:0});
   }
   for(const [side,i] of [['L',0],['R',1]]){
-    seat('hood',i,rings[0][2+i],54000,95);
-    seat('hood',2+i,rings[2][2+i],38000,70);
+    seat('hood',i*2,rings[0][2+i],54000,95);
+    seat('hood',10+i*2,rings[2][2+i],38000,70);
+    seat('hood',5+i*2,rings[1][2+i],27000,60);
+    seat('hood',15+i*2,rings[3][i],27000,60);
     seat('trunk',4+i,rings[10][2+i],45000,84);
     seat('trunk',2+i,rings[9][2+i],34000,64);
     // The top lip of each flexible bumper cover rests against its carrier.
-    seat('frontBumper',i?10:2,rings[0][i],41000,65);
-    seat('rearBumper',i?10:2,rings[10][i],41000,65);
+    seat('frontBumper',i?18:2,rings[0][i],41000,65);
+    seat('rearBumper',i?18:2,rings[10][i],41000,65);
     seat('fenderF'+side,4,rings[1][2+i],26000,55);
     seat('fenderF'+side,5,rings[3][i],29000,55);
     seat('fenderR'+side,4,rings[7][i],27000,54);
@@ -297,7 +476,7 @@ export function createStructure(options={}){
   ch.mass=0;for(const id of ch.nodes){const n=nodes[id];n.mass*=adjust;n.invMass=1/n.mass;ch.mass+=n.mass;}
   extCount=nodes.length;condition();
   const linkedParts=Object.values(parts).filter(p=>p.parent&&p.parent!=='chassis');
-  const refIds=[...rings[4],...rings[6]],sides=[rings[4],rings[6]];
+  const refIds=[...rings[4],...rings[6]];
   const poseState={x:0,y:0,z:0,right:vec(1,0,0),up:vec(0,1,0),forward:vec(0,0,-1),velocity:vec()};
   const refY=refIds.reduce((s,i)=>s+nodes[i].ry,0)/refIds.length,refZ=refIds.reduce((s,i)=>s+nodes[i].rz,0)/refIds.length;
   function pose(){
@@ -326,25 +505,35 @@ export function createStructure(options={}){
       n.fx=n.fy=n.fz=0;n.vx=vx;n.vy=vy;n.vz=vz;n.grounded=false;
     }
     for(const b of beams){b.rest=b.original;b.broken=b.yielded=false;b.plastic=b.peakStrain=b.strain=b.damage=0;}
+    for(const q of sockets){q.off=false;q.peak=q.work=q.prev=0;}
+    for(const q of folds){q.rest=q.last=q.original;q.peak=q.plastic=0;q.broken=q.yielded=false;}
     for(const p of Object.values(parts)){p.detached=p.free=false;p.tornMounts=0;p.breakStep=-1;}
     acc=t=steps=guardHits=broken=touched=impactSerial=0;
     Object.assign(hitRec,{serial:0,speed:0,impulse:0,time:-10,part:''});cacheStamp=-1;return sim;
   }
-  function resolve(n,nx,ny,nz,depth,mu,e){
+  function resolve(n,nx,ny,nz,depth,mu,e,surface=null){
     if(!(depth>0))return;
     // Discrete sphere / static-surface contact: one-sided normal impulse,
     // small restitution, Coulomb tangential impulse, with positional repair.
     const l2=nx*nx+ny*ny+nz*nz;
     if(!(l2>.10&&l2<8))return;
     if(Math.abs(l2-1)>.0005){const inv=1/Math.sqrt(l2);nx*=inv;ny*=inv;nz*=inv;}
-    n.x+=nx*depth;n.y+=ny*depth;n.z+=nz*depth;
-    const vn=n.vx*nx+n.vy*ny+n.vz*nz;
+    const otherIM=Math.max(0,surface?.invMassN||0),sumIM=n.invMass+otherIM,
+      share=otherIM?n.invMass/sumIM:1,repair=depth*share;
+    n.x+=nx*repair;n.y+=ny*repair;n.z+=nz*repair;
+    const ownVN=n.vx*nx+n.vy*ny+n.vz*nz,vn=ownVN-(surface?.normalSpeed||0);
     if(ny>.30)n.grounded=true;
     if(vn>=0)return;
-    const j=-vn*(1+e),tx=n.vx-vn*nx,ty=n.vy-vn*ny,tz=n.vz-vn*nz,
+    // J = -relative_normal_speed (1+e) / (invMass_node + invMass_surface).
+    // For a pendulum the second term is rotational at the contact point.
+    const j=-vn*(1+e)*share,tx=n.vx-ownVN*nx,ty=n.vy-ownVN*ny,tz=n.vz-ownVN*nz,
       tl2=tx*tx+ty*ty+tz*tz,fr=tl2>1e-14?Math.min(1,(mu*j)/Math.sqrt(tl2)):0;
     n.vx+=nx*j-fr*tx;n.vy+=ny*j-fr*ty;n.vz+=nz*j-fr*tz;
     const impulse=n.mass*j;
+    if(surface?.react)surface.react(impulse);
+    // Optional glazing observer receives the *local* physical impulse, not
+    // the vehicle-wide strongest-hit UI record. No callback on static support.
+    if(vn<-.65&&sim.onGlassContact)sim.onGlassContact(n,nx,ny,nz,-vn,impulse);
     if(-vn>2.7&&(t-hitRec.time>.085||impulse>hitRec.impulse)){
       if(t-hitRec.time>.085)impactSerial++;
       Object.assign(hitRec,{serial:impactSerial,speed:-vn,impulse,part:n.part,time:t,x:n.x,y:n.y,z:n.z});
@@ -353,6 +542,8 @@ export function createStructure(options={}){
   function substep(world,external){
     for(let i=0;i<nodes.length;i++){const n=nodes[i];n.fx=0;n.fy=-sim.gravity*n.mass;n.fz=0;n.grounded=false;}
     if(external)external(sim,H,world);
+    if(sim.onGlassForce)sim.onGlassForce(); // transverse rigidity of intact glazing only
+    computeSockets();computeFolds();
     for(let j=0;j<beams.length;j++){
       const b=beams[j];if(b.broken)continue;
       const a=nodes[b.a],c=nodes[b.b],dx=c.x-a.x,dy=c.y-a.y,dz=c.z-a.z,l2=dx*dx+dy*dy+dz*dz;
@@ -365,7 +556,7 @@ export function createStructure(options={}){
       // speed or object identity. Compression buckling permits larger travel.
       const limit=b.breakStrain*(totalStrain<0?(b._isMount?1.16:1.22):1);
       if(peak>limit||b.damage>b.breakStrain*2.8){breakBeam(j);continue;}
-      const over=Math.abs(strain)-b.yieldStrain;
+      const over=Math.abs(strain)-b.yieldStrain-b._hard*Math.abs(b.plastic)/L;
       if(over>0){
         const old=b.rest,dir=strain<0?-1:1;
         b.rest= sat(old+dir*over*L*b._fa,L*(1-b.plasticLimit),L*(1+b.plasticLimit));
@@ -398,9 +589,11 @@ export function createStructure(options={}){
         resolve(n,nx,ny,nz,depth,n.mu,.012);
       }
       if(world.contact){const h=world.contact(n.x,n.y,n.z,n.radius,n);
-        if(h)resolve(n,h.nx,h.ny,h.nz,h.depth,h.mu??n.mu,h.restitution??.025);}
+        if(h)resolve(n,h.nx,h.ny,h.nz,h.depth,h.mu??n.mu,h.restitution??.025,h);}
     }
     steps++;t=steps*H;
+    // Sample the frame and glazing at a fixed 120 Hz, independent of FPS.
+    if((steps&7)===0&&sim.onGlassStep)sim.onGlassStep(8*H,world);
   }
   function step(dt,world=emptyWorld,preForces){
     if(!(dt>0)||!Number.isFinite(dt))return 0;
@@ -417,6 +610,7 @@ export function createStructure(options={}){
       if(b.plastic){plasticMetres+=Math.abs(b.plastic);maxPlastic=Math.max(maxPlastic,Math.abs(b.plastic)/b.original);}
     }
     return {mass,nodes:nodes.length,beams:beams.length,broken,yielded:touched,mountBreaks,plasticMetres,maxPlastic,
+      folds:folds.length,yieldedFolds:folds.reduce((n,q)=>n+Number(q.yielded),0),sockets:sockets.length,
       detached:Object.keys(parts).filter(k=>parts[k].detached),guardHits,step:steps,seconds:t,structureNodes:extCount};
   }
   reset(options);return sim;

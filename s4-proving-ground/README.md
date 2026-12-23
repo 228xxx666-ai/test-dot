@@ -1,63 +1,80 @@
-# S4 / Полигон
+# S4 / Proving Ground
 
-Браузерный полигон для одного вымышленного переднеприводного седана **Palisade S4**. В режиме «Барьер» достаточно удерживать газ: машина сама разгоняется примерно до 51 км/ч. На удар влияет то, какой стороной пришёлся контакт. Попробуйте затем включить каркас и повернуть камеру вокруг смятого носа. В режиме «Подвеска» правая и левая колеи проходят неровности в разной фазе; «Свободный заезд» оставляет место для поворотов и торможения.
+[**Drive the S4**](https://s4-proving-ground.leonid-farm.workers.dev/) · [Download the static game](release/s4-static.zip) · [SHA-256](release/s4-static.zip.sha256)
 
-![Исправный седан перед началом испытания](docs/s4-preview.jpg)
+One original, front-wheel-drive sedan in a closed-course browser simulator. The body, detachable assemblies, suspension and pneumatic tyres carry forces through moving masses. Metal can fold and retain its shape without a panel falling off. No login, third-party runtime assets, or paid service is required to play.
 
-Кадры того же заезда: [после столкновения](docs/s4-crash.jpg) · [в режиме каркаса](docs/s4-wire.jpg) · [управление на экране телефона](docs/s4-phone.png).
+![S4 at the proving ground](docs/s4-preview.jpg)
 
-## Что именно едет и мнётся
+### Drive
 
-- **1 350 кг, 332 узла, 931 структурная связь кузова и креплений (включая 20 опор, работающих только на сжатие).** У каждого узла своя масса. Балки сначала сопротивляются изменению длины, затем могут получить необратимую деформацию или оборваться. Машина не перемещается вдоль заранее заданной траектории; внутри кузова нет направляющего неуязвимого параллелепипеда. Визуальная поверхность привязана к местным узлам.
-- **21 отделяемая сборка** со своими узлами: передний и задний бамперы, капот, крышка багажника, четыре двери, передние и задние боковые панели, четыре световых блока, два зеркала, лобовое и заднее стёкла, двигатель. Оборванная деталь сохраняет массу и скорость. Отдельно могут отрываться колёса. В одной аварии необязательно отходит всё.
-- **Ходовая.** Четыре массивные ступицы, пружины с амортизаторами и ограничителями хода, стабилизаторы; шаг 1/960 с. В четырёх шинах вместе 128 узлов и 320 связей протектора. Давление зависит от оценки объёма воздуха; при утечке шина проседает. Поперечные и продольные контактные силы ограничены доступным сцеплением. Газ задаёт двигателю момент, который через сцепление, пятиступенчатую коробку и передний дифференциал попадает на колёса. В воздухе колёса раскручиваются, но не разгоняют центр масс.
-- **Приборы считают результат.** «Урон» — доля необратимо деформированных или оборванных структурных балок, не очки здоровья. «Отрыв» — число отделившихся сборок. В режиме каркаса видны действующие связи, места остаточной деформации и шины. Замедление ×0,25 меняет ход времени, а не прочность машины.
-
-Принципы изучены по [публичным документам разработчиков BeamNG](docs/PHYSICS.md). Это **не порт BeamNG.drive**, не его движок, не копия автомобиля и не испытание настоящей машины. Меньше узлов; шина и опоры подвески представлены сокращёнными моделями. Контакты с грунтом и препятствиями рассчитываются, но нет полного универсального контакта треугольников, самоколлизий панелей, столкновений двух автомобилей, разбиения стекла на осколки или физики каждого болта. Детали салона, внутренности двигателя и часть отделки не являются отдельными сборками. Код, геометрия, карта и звук оригинальные; Three.js используется для отрисовки, лицензия включена в сборку.
-
-## Управление
-
-| Действие | ПК | Телефон |
+| | Desktop | Touch |
 |---|---|---|
-| Газ, рабочий тормоз | W / S или ↑ / ↓ | Газ и тормоз справа. Удерживайте; сдвиг пальца вниз уменьшает нажатие |
-| Руль | A / D или ← / → | Двигайте круглый руль влево/вправо |
-| Ручник | Пробел | Кнопка стояночного тормоза |
-| Передний / задний ход | V после остановки | D/R после остановки; затем нажмите газ |
-| Обзор, расстояние | Потянуть мышью, колесо | Потянуть сцену, свести/развести два пальца |
-| Вид с капота / снаружи | C | Камера |
-| Каркас / замедление | X / T | Кнопки «Каркас» / «Замедление» |
-| Восстановление на старте | R | Круговая стрелка |
-| Пауза и смена испытания | Esc | Пауза |
+| Forward / reverse | W / S or ↑ / ↓ | Gas / Brake |
+| Steer | A / D or ← / → | Drag the wheel |
+| Handbrake | Space | Handbrake |
+| Driver / hood / chase | C | Camera |
+| Look | Drag | Swipe outside the controls |
+| Repair / pause | R / Esc | Repair / Pause |
+| Inspect / show structure | F / X | Tap Front crush / Frame |
+| Lights / dusk | L / N | Lights menu |
+| Left / right / hazard | < / > / / (comma, period, slash keys) | Lights menu |
 
-## Сборка и проверки
+The second pedal first brakes forward travel, then engages reverse if held near rest. Gas does the opposite when reversing. There is no separate reverse switch. Brake lamps use actual service braking, not the label of the button; reversing lights use the selected gear.
 
-Нужен современный браузер с **WebGL 2**. Вся симуляция работает на устройстве игрока, без аккаунта, сохранения телеметрии или внешних CDN. На слабом устройстве под нагрузкой время симуляции может идти медленнее; разрешение отрисовки регулируется отдельно от шага решателя.
+![Real light pools on the same road, off, dipped and high beam](docs/s4-lamps.jpg)
 
-Из каталога этого проекта (Node.js 20+):
+### Four bays
 
-```sh
+- **Barrier:** acceleration starts from rest. Try 13 m, reverse clear of the wall and inspect the deformation. Repeat from 90 m. The dashed frame is the original geometry; front crush is the change in distance between physical front and firewall stations.
+- **Suspension:** drive the alternating ripples and the ramp. No animation sets the wheel travel.
+- **Free drive:** start on dry asphalt, wet asphalt, gravel or grass. Cross the boundary to change grip; the road under each tyre determines it.
+- **Glass:** drive straight at an instrumented swing head. The windshield can keep its star around the point of contact. The side-window lane lets you see tempered glazing crack, granulate and leave an opening. Other windows respond to their own loads, not a global crash effect.
+
+Open **Widgets** to show, hide or resize the analog speed/RPM cluster, compact digital speed, top-down damage map, test data and status feed. **Arrange** moves the boxes. Layouts are saved in this browser, with separate spaces for desktop and both phone orientations.
+
+**Pause → Environment** changes time of day, the position and colour of the sun, shadows, fog and the car’s actual gravity. Try a Moon-like 0.15× Earth setting on the ramp, or switch to night and compare dipped and high beams. A day takes three minutes if you turn on the accelerated clock; pause stops it.
+
+![Driver's view](docs/s4-cockpit.jpg)
+
+[Widget layout editor](docs/s4-widgets.jpg) · [Environment at night](docs/s4-environment.jpg) · [Touch controls](docs/s4-phone.png) · [Laminated windshield after an impact](docs/s4-glass.jpg)
+
+### What is simulated
+
+* 1,350 kg; 376 mass points, 1,214 structural links, 70 shape-retaining folds and 320 additional tyre links. The 960 Hz solver and 120 Hz driving ticks are independent of display refresh. Rendering interpolates real point positions; it never pushes display positions back into the solver.
+* Six independently monitored windows. Bonded laminated glass and tempered glass fail differently. The falling granules are a bounded visual approximation, not individually simulated shards.
+* The mild frontal fixture at 30.2 km/h retains roughly 14.5 cm of permanent front compression while the hood and bumper stay attached. In the 40 km/h braking fixture the measured distances to 1 km/h were 7.6 m dry, 11.0 m wet, 12.4 m gravel and 19.5 m grass. These describe this game, not a validated production vehicle.
+* Sound is generated locally: four-cylinder combustion, intake, road, tyres, loose parts and metal/glass impacts. The browser unlocks Web Audio on the Start gesture. Pausing or hiding the game mutes every bus.
+
+This is an independent simulation, **not a BeamNG.drive port**. There is no source or art from that game. The track does not include other vehicles, fully general deformable self-collision, soft soil, hydroplaning, ABS/ESC or validation against a real sedan. Weak devices can fall behind real time; touch-emulated Chromium is not a benchmark of any particular phone.
+
+[Physics / official references](docs/PHYSICS.md) · [Handling and frame pacing](docs/ROAD-TESTS.md) · [Body attachment and crush](docs/SHELL-TESTS.md) · [Rendered damage](docs/VISUAL.md) · [Vehicle validation](docs/VALIDATION.md) · [Glazing tests](docs/GLASS-TESTS.md)
+
+### Build and test
+
+From this directory (Node 20+):
+
+~~~sh
 npm ci
-npm run dev
-```
+npm run dev         # http://127.0.0.1:4179/
+npm test            # component and integration regressions
+npm run bench       # complete physical vehicle, no renderer
+npm run build       # self-contained site in dist/
+npm run pack        # deterministic ZIP + per-file SHA-256, Python 3
+~~~
 
-Откройте **http://127.0.0.1:4179/**. Для независимой статики: `npm run build`, затем обслуживайте `dist/` в корне сайта; `wrangler.toml` настроен на Cloudflare Workers Static Assets. Лицензия из `three/LICENSE` автоматически попадает в `dist/THREE-LICENSE.txt`.
+For the downloaded game, extract the ZIP, run `python -m http.server 8000` **inside the extracted folder**, then open http://127.0.0.1:8000. Opening index.html directly is not equivalent to serving its ES module. Cloudflare Workers Static Assets configuration is supplied. The ZIP includes the complete Three.js MIT notice.
 
-```sh
-npm test                    # тесты структуры, ходовой, физического скининга и трассы
-npm run bench               # 16 независимых проверок на машине в сборе
-node tests/bench.mjs --report  # воспроизвести docs/VALIDATION.md
-```
+Browser checks exercise the actual compiled game through keys and independent touch pointers; `?inspect=1` exposes an optional read-only diagnostic view.
 
-[Численные результаты и методика](docs/VALIDATION.md): 0–50 км/ч за **6,30 с**, торможение с 50 до 1 км/ч за **11,68 м**. В контрольном прямом ударе при 55,08 км/ч отделились передний бампер и обе передние фары; при 30,20 км/ч отделилась только левая фара, хотя нос тоже смялся.
-
-Для сквозных проверок физики и органов управления в Chromium, в том числе одновременных касаний на эмулируемом телефоне:
-
-```sh
-npm run build
-python -m pip install playwright
+~~~sh
+python -m pip install playwright pillow numpy
 python -m playwright install chromium
 python tests/desktop-smoke.py --local
 python tests/mobile-smoke.py portrait landscape
-```
-
-Эти тесты проходят игровой путь через экран старта, педали, клавиши и камеру. Параметр `?inspect=1` только открывает считывание фактического состояния; тесты не задают позу или скорость машины. Мобильный сенсорный интерфейс проверяется в Chromium в двух ориентациях; это не замер производительности на физическом телефоне.
+python tests/crash-tour.py --local
+python tests/glazing-lanes.py
+python tests/widget-smoke.py
+python tests/lights-tour.py
+python tests/environment-tour.py desktop phone
+~~~

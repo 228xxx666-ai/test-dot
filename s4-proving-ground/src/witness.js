@@ -19,7 +19,7 @@ export function createWitness(scene,world){
     const sr=Math.abs(w.slip??0),groundSpeed=Math.hypot(n.vx,n.vz);
     // Braking or steering alone does not paint asphalt. Mark only loaded rubber
     // whose physical tread is actually sliding relative to the contact surface.
-    if(l&&(w.load??0)>300&&groundSpeed>.62&&sr>Math.max(1.25,groundSpeed*.15)){
+    if(l&&(w.load??0)>300&&groundSpeed>.62&&(w.skid??0)>.42&&sr>Math.max(.8,groundSpeed*.075)){
      const dx=x-l[0],dz=z-l[1],d=Math.hypot(dx,dz);if(d>.05&&d<2.1){
       o.position.set((x+l[0])*.5,world.height((x+l[0])*.5,(z+l[1])*.5)+.028,(z+l[1])*.5);o.rotation.set(-Math.PI/2,0,-Math.atan2(dx,-dz),'XYZ');o.scale.set(.145,d*1.03,1);o.updateMatrix();ink.setMatrixAt(cursor,o.matrix);cursor=(cursor+1)%N;count=Math.min(N,count+1);ink.count=count;ink.instanceMatrix.needsUpdate=true;
      }

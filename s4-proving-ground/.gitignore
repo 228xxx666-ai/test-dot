@@ -3,3 +3,6 @@
 /.wrangler/
 .env*
 playwright-report/
+
+__pycache__/
+*.py[cod]

@@ -1,12 +1,28 @@
+import {GLASS_STATIONS,createGlazingRigs} from './glass-rig.js';
+import {SURFACES} from "./surfaces.js";
 /** SI metres. The rendered geometry and physical collision map share this file. */
 export const BAYS=[
- {name:'Барьер',subtitle:'Лобовой стенд · 55 метров до бетона',x:0,z:53,yaw:0},
- {name:'Подвеска',subtitle:'Разновысотная гребёнка и профилированная рампа',x:30,z:48,yaw:0},
- {name:'Свободный заезд',subtitle:'Слалом, площадка торможения и смещённый блок',x:-34,z:53,yaw:0}
+ {name:'Barrier',subtitle:'Barrier',x:0,z:53,yaw:0},
+ {name:'Suspension',subtitle:'Suspension',x:30,z:48,yaw:0},
+ {name:'Free drive',subtitle:'Handling pad',x:-34,z:53,yaw:0},
+ {name:'Glass',subtitle:'Glazing rig',x:44,z:43,yaw:0}
 ];
+// Starting positions, not injected velocities. The centre of mass begins
+// at rest at all three marks. Distances are rounded bumper-to-target gaps.
+export const RUNUPS=Object.freeze([{mark:13,z:12.55},{mark:54,z:53},{mark:90,z:89.55}]);
+// Material comes from where each wheel touches; choosing a pad changes only the start coordinates.
+export const FREE_LANES=Object.freeze([{id:'dry',x:-34},{id:'wet',x:-22},{id:'gravel',x:-46},{id:'grass',x:-58}].map(Object.freeze));
+export const APRON=Object.freeze({left:-66,right:66,back:94,front:-110});
+export const GROUND_ZONES=Object.freeze([
+ {id:'gravel',left:66,right:93,front:-71,back:73},{id:'gravel',left:-96,right:-66,front:-88,back:8},
+ ...FREE_LANES.slice(1).map(l=>({id:l.id,left:l.x-5.45,right:l.x+5.45,front:-99,back:71}))
+].map(Object.freeze));
+const inside=(r,x,z)=>x>=r.left&&x<=r.right&&z>=r.front&&z<=r.back;
+export function materialAt(x,z){for(const r of GROUND_ZONES)if(inside(r,x,z))return SURFACES[r.id];return inside(APRON,x,z)?SURFACES.dry:SURFACES.grass;}
+export function stationStart(scenario=0,index=1,pad=0,glass=0){const b=BAYS[scenario]||BAYS[0];return scenario===0?{...b,z:(RUNUPS[index]||RUNUPS[1]).z}:scenario===2?{...b,x:(FREE_LANES[pad]||FREE_LANES[0]).x}:scenario===3?{...b,x:(GLASS_STATIONS[glass]||GLASS_STATIONS[0]).x}:{...b};}
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),sm=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)};
 const up=Object.freeze({x:0,y:1,z:0});
-function surface(x,z){
+function terrainHeight(x,z){
  if(x<=20||x>=40||z>=37||z<=-48)return 0;
  const edge=sm(20,25,x)*sm(40,35,x);
  if(z>1){const u=35-z;
@@ -29,15 +45,17 @@ const boxes=[
  {x:109,y:.76,z:-9,w:1.05,h:1.52,d:241,type:'perimeter'},
  {x:-109,y:.76,z:-9,w:1.05,h:1.52,d:241,type:'perimeter'}
 ];
+for(const s of GLASS_STATIONS)boxes.push({x:s.ballX+2.55,y:1.64,z:s.ballZ,w:.19,h:3.28,d:.20,type:'test-support'});
 const shapes=boxes.map(b=>({...b,minX:b.x-b.w/2,maxX:b.x+b.w/2,minY:b.y-b.h/2,maxY:b.y+b.h/2,minZ:b.z-b.d/2,maxZ:b.z+b.d/2}));
 export function createWorld(){
- const pole={x:-19,z:-74,r:.42,h:3.7};
+ const rigs=createGlazingRigs();const pole={x:-19,z:-74,r:.42,h:3.7};
  function normal(x,z){
    if(x<19.98||x>40.02||z>37.02||z< -48.02)return up;
-   const d=.025,dx=(surface(x+d,z)-surface(x-d,z))/(2*d),dz=(surface(x,z+d)-surface(x,z-d))/(2*d),n=1/Math.sqrt(1+dx*dx+dz*dz);
+   const d=.025,dx=(terrainHeight(x+d,z)-terrainHeight(x-d,z))/(2*d),dz=(terrainHeight(x,z+d)-terrainHeight(x,z-d))/(2*d),n=1/Math.sqrt(1+dx*dx+dz*dz);
    return {x:-dx*n,y:n,z:-dz*n};
  }
  function contact(x,y,z,r){
+  const moving=rigs.contact(x,y,z,r);if(moving)return moving;
   for(const a of shapes){
    if(x<a.minX-r||x>a.maxX+r||y<a.minY-r||y>a.maxY+r||z<a.minZ-r||z>a.maxZ+r)continue;
    const dx=x-clamp(x,a.minX,a.maxX),dy=y-clamp(y,a.minY,a.maxY),dz=z-clamp(z,a.minZ,a.maxZ),d2=dx*dx+dy*dy+dz*dz;
@@ -59,5 +77,5 @@ export function createWorld(){
   }
   return null;
  }
- return {height:surface,normal,contact,grip(x,z){return Math.abs(x)>62||z< -110||z>94?.78:1;},boxes:shapes,pole,bays:BAYS};
+ return {rigs:rigs.heads,advance:rigs.advance,resetProps:rigs.reset,height:terrainHeight,normal,contact,surface:materialAt,grip(x,z){return materialAt(x,z).muStatic/SURFACES.dry.muStatic;},boxes:shapes,pole,bays:BAYS};
 }

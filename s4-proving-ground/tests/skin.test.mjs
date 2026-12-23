@@ -66,3 +66,23 @@ test('Physical pneumatic tread displacement affects only that tyre skin',()=>{
   }
   sedan.dispose();
 });
+
+test('Parking brake / reverse propulsion are not the red service brake; actual reverse gear lights its own pair',()=>{
+ const {sedan,vehicle}=setup(),mat=n=>sedan.group.children.find(m=>m.name==='live node skin / '+n).material;
+ const red=mat('brake'),white=mat('reverse');vehicle.controls.brake=0;vehicle.controls.handbrake=0;vehicle.gear.gear=1;vehicle.lights?.step(0);sedan.update();
+ const redIdle=red.emissiveIntensity,whiteIdle=white.emissiveIntensity;
+ vehicle.controls.handbrake=1;vehicle.lights?.step(0);sedan.update();assert.equal(red.emissiveIntensity,redIdle);assert.equal(white.emissiveIntensity,whiteIdle);
+ vehicle.controls.handbrake=0;vehicle.gear.gear=-1;vehicle.controls.throttle=1;vehicle.lights?.step(0);sedan.update();assert.equal(red.emissiveIntensity,redIdle);assert.ok(white.emissiveIntensity>whiteIdle+.4);
+ vehicle.controls.brake=.75;vehicle.lights?.step(0);sedan.update();assert.ok(red.emissiveIntensity>redIdle+.55);assert.ok(white.emissiveIntensity>whiteIdle+.4);
+ vehicle.controls.brake=0;vehicle.gear.gear=1;vehicle.lights?.step(0);sedan.update();assert.equal(red.emissiveIntensity,redIdle);assert.equal(white.emissiveIntensity,whiteIdle);sedan.dispose();
+});
+test('No visible bridge across a completely severed region of the bumper skin',()=>{
+ const {sedan,vehicle}=setup(),s=vehicle.sim,ids=new Set(s.parts.frontBumper.nodes.filter(i=>s.nodes[i].rx>.17)),g=sedan.group.children.find(o=>o.name==='live node skin / paint').geometry;
+ const old=g.attributes.position.array.slice(),face=g.index.array.slice(),p=g.attributes.position.array;
+ s.beams.forEach((b,j)=>{if(s.nodes[b.a].part==='frontBumper'&&s.nodes[b.b].part==='frontBumper'&&ids.has(b.a)!==ids.has(b.b))s.breakBeam(j);});
+ for(const i of ids)s.nodes[i].x+=8;sedan.update();let travelled=0,dropped=0;const actual=g.index.array;
+ for(let k=0;k<actual.length;k+=3){if(actual[k]===actual[k+1]&&face[k]!==face[k+1]){dropped++;continue;}
+  for(let j=0;j<3;j++){const i=actual[k+j],q=actual[k+(j+1)%3];if(p[i*3]-old[i*3]>7.9)travelled++;
+   const d=(a,u,v)=>Math.hypot(a[3*u]-a[3*v],a[3*u+1]-a[3*v+1],a[3*u+2]-a[3*v+2]);assert.ok(d(p,i,q)<=.111+2.55*d(old,i,q),'stretched bridge');}}
+ assert.ok(travelled>100);assert.ok(dropped>2);sedan.dispose();
+});

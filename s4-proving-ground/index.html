@@ -1,14 +1,6 @@
 <!doctype html>
-<html lang="ru" data-view="welcome">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#191e21">
-  <meta name="description" content="S4 / Полигон. Испытай седан со структурой из узлов и балок, подвеской и разрушаемым кузовом в браузере.">
-  <title>S4 / Полигон • Испытательная лаборатория</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a2022'/%3E%3Cpath d='M9 35 33 12h13L24 35zm1 17 20-20h13L23 52zm25-2 17-17v17z' fill='%23ff7847'/%3E%3C/svg%3E">
-</head>
-<body>
+<html lang="en" data-view="welcome"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191e21"><meta name="description" content="Drive and crash-test the S4 soft-body sedan."><title>S4 / Proving Ground</title><link rel="icon" href="/favicon.svg"></head><body>
   <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
     <symbol id="i-mark" viewBox="0 0 28 24"><path stroke="none" fill="currentColor" d="M1 14 15 1h7L8 14zM1 23l12-12h7L8 23zm17-1 9-9v9z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h16m-6-6 6 6-6 6"/></symbol>
@@ -23,91 +15,67 @@
     <symbol id="i-park" viewBox="0 0 24 24"><path d="M3.3 6.3a10 10 0 0 0 0 11.4m17.4-11.4a10 10 0 0 1 0 11.4"/><circle cx="12" cy="12" r="7"/><path d="M10 15.5v-7h2.5a2 2 0 1 1 0 4H10"/></symbol>
     <symbol id="i-impact" viewBox="0 0 24 24"><path d="m4 14 2-5h10l3 5m-15 0h15v4H4zM5 18v2m13-2v2m-5-6 1-3m6-4 2-2m-2 5 3 .5"/></symbol>
     <symbol id="i-key" viewBox="0 0 24 24"><path d="M5 3h13v13H5zm4 17h9l3-3V8"/><path d="M9 9h4"/></symbol>
-  </defs></svg>
-  <canvas id="game" tabindex="-1" aria-label="Испытательный полигон с седаном. Перетаскивай изображение для обзора."></canvas>
-  <div class="edge" aria-hidden="true"></div>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 5c5.5 0 8 3.2 8 7s-2.5 7-8 7V5zM8.5 7 3 8.5m5.5 2L3 12m5.5 1L3 14.5m5.5 2L3 18"/></symbol><symbol id="i-hazard" viewBox="0 0 24 24"><path d="m12 4 9 15H3zM12 9v4m0 2v.2"/></symbol><symbol id="i-environment" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.1"/><path d="M8 3V1.8M3.3 4.1l-1-.9M2.2 8H1M11.5 4l1-1m1.6 16H5a3.3 3.3 0 0 1-.2-6.6A5 5 0 0 1 14 12a3.6 3.6 0 1 1 1 7z"/></symbol></defs></svg>
+<canvas id="game" tabindex="-1" aria-label="S4 test track. Drag to look around."></canvas><div class="edge" aria-hidden="true"></div>
+<aside class="card intro" id="welcome" aria-label="Choose a test">
+ <div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> PALISADE</b><span class="code">S4 / R3</span></div>
+ <div class="title-row"><div class="wordmark">S4<span>/</span></div><div class="title-detail"><h1>PROVING<br>GROUND</h1></div></div>
+ <div class="card-body"><div class="spec-strip"><span>Sedan</span><i></i><span id="spec-mass">Soft body</span><i></i><span id="spec-nodes">Frame</span></div>
+ <div class="chapter"><span>Test bay</span><b id="intro-series">01 / 04</b></div><div class="scenario-tabs" aria-label="Test bay"><button type="button" data-sc="0" aria-pressed="true">Barrier</button><button type="button" data-sc="1" aria-pressed="false">Suspension</button><button type="button" data-sc="2" aria-pressed="false">Free drive</button><button type="button" data-sc="3" aria-pressed="false">Glass</button></div>
+<div class="runup-row" data-runup-row><span>Run-up</span><div class="runup-options" role="group" aria-label="Distance to barrier"><button type="button" data-run="0">13 m</button><button type="button" data-run="1" aria-pressed="true">54 m</button><button type="button" data-run="2">90 m</button></div></div>
+<div class="runup-row pad-row" data-pad-row hidden><span>Start lane</span><div class="runup-options pad-options" role="group" aria-label="Physical starting lane"><button type="button" data-pad="0" aria-pressed="true">Dry</button><button type="button" data-pad="1">Wet</button><button type="button" data-pad="2">Gravel</button><button type="button" data-pad="3">Grass</button></div></div>
+<div class="runup-row" data-glass-row hidden><span>Impact</span><div class="runup-options" role="group" aria-label="Glass test target"><button type="button" data-glass-test="0" aria-pressed="true">Windshield</button><button type="button" data-glass-test="1">Side window</button></div></div>
+ <p class="brief" id="scenario-brief">Drive into the barrier.</p><button id="start" type="button" class="go" disabled><span id="start-label">Loading…</span><svg><use href="#i-arrow"/></svg></button>
+ <div class="start-hint hint-pc"><b>WASD</b> drive <i></i><b>C</b> camera <i></i> drag to look</div>
+ <div class="start-hint hint-touch">Steer on the left <i></i> hold brake to reverse</div></div></aside>
+<main id="hud" aria-label="Driving instruments">
+ <div id="widget-area">
+ <section id="widget-dial" class="hud-widget"><div id="instrument-dial" class="instrument-host" aria-label="Analog speed and RPM"></div></section>
+ <section id="widget-digital" class="hud-widget instruments"><div id="instrument-digital" class="instrument-host" aria-label="Digital speed"></div></section>
+ <section id="widget-damage" class="hud-widget"><div id="instrument-damage" class="instrument-host" aria-label="Vehicle damage diagram"></div></section>
+ <section id="widget-status" class="hud-widget"><div class="status-feed" id="status-feed" role="status" aria-live="polite" data-empty="true">
+ <div class="app-heading">Status feed</div><ol id="status-lines"></ol></div></section>
+ <section id="widget-test" class="hud-widget status-slab"><div class="status-head"><b class="live-dot"></b><span id="scenario-name">Barrier</span><strong id="scenario-code">01 / 04</strong></div>
+ <div class="surface-readout" id="surface-readout" title="Surface under the vehicle"><i aria-hidden="true"></i><span id="surface-label">Dry asphalt</span></div>
+ <div class="damage-line"><span title="Permanently deformed or broken members">Damage</span><b id="damage-value">0%</b><i></i><span>Lost</span><b id="lost-value">0</b></div>
+ <button id="crush-row" type="button" class="crush-readout" aria-label="Inspect front crush" title="Current front structure shortening (F). May change when loaded." hidden><span>Front crush</span><b id="nose-crush">0 cm</b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.1" cy="10.1" r="6.4"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></button>
+ <div class="damage-track"><i id="damage-fill"></i></div><div class="wire-legend" id="wire-note" hidden><span><i></i> Frame</span><span><i></i> Permanent strain</span><span id="wire-reference" hidden><i class="ref-dash"></i> Original nose</span><div class="wire-stats"><span>Yielded</span><b id="bent-count">0</b><span>Broken</span><b id="break-count">0</b></div></div></section>
+ </div>
+ <nav class="tool-rail" aria-label="Driving tools"><div class="tool-row">
+ <button class="tool" id="widgets-btn" aria-label="Widgets" title="Widgets"><svg><use href="#i-grid"/></svg></button>
+ <button class="tool" id="reset-btn" aria-label="Repair car" title="Repair (R)"><svg><use href="#i-reset"/></svg></button>
+ <button class="tool" id="camera-btn" aria-label="Switch camera" title="Camera (C)"><svg><use href="#i-camera"/></svg></button>
+ <button class="tool" id="pause-btn" aria-label="Pause" title="Pause (Esc)"><svg><use href="#i-pause"/></svg></button></div><div class="tool-row modes">
+ <button class="chip" type="button" id="lights-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="lights-pop" title="Lights"><svg><use href="#i-lamp"/></svg><span>Lights</span><i class="sig-dot" aria-hidden="true"></i></button><button class="chip" id="slow-btn" aria-label="Slow motion" aria-pressed="false" title="Slow motion (T)"><svg><use href="#i-slow"/></svg><span id="slow-label">Slow</span></button>
+ <button class="chip" id="wire-btn" aria-label="Frame" aria-pressed="false" title="Show frame (X)"><svg><use href="#i-wire"/></svg><span>Frame</span></button></div>
+ <span id="view-label" class="view-chip">Chase</span>
+ <div id="lights-pop" class="lights-pop" role="dialog" aria-label="Vehicle lights" hidden>
+ <div class="lp-head"><b>Lights</b><button type="button" data-light-close aria-label="Close lights">×</button></div>
+ <button type="button" class="lp-toggle" id="lamp-mode"><span><svg><use href="#i-lamp"/></svg>Headlights</span><b id="lamp-mode-label">Off</b><kbd>L</kbd></button>
+ <div class="lp-signal"><button type="button" id="signal-left" aria-label="Left turn signal" aria-pressed="false"><svg class="signal-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 9 2v3h5v6H9v3z"/></svg> Left <kbd>&lt;</kbd></button><button type="button" id="signal-hazard" aria-label="Hazards" aria-pressed="false"><svg><use href="#i-hazard"/></svg> <kbd>/</kbd></button><button type="button" id="signal-right" aria-label="Right turn signal" aria-pressed="false">Right <svg class="signal-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m14 8-7-6v3H2v6h5v3z"/></svg><kbd>&gt;</kbd></button></div>
+ <button type="button" class="lp-toggle" id="lamp-daylight"><span>Time of day</span><b id="lamp-daylight-label">Day</b><kbd>N</kbd></button></div></nav>
 
-  <aside class="card intro" id="welcome" aria-label="Выбор испытания">
-    <div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> БЮРО ДИНАМИКИ</b><span class="code">ОБР. 04</span></div>
-    <div class="title-row"><div class="wordmark">S4<span>/</span></div><div class="title-detail"><h1>ПОЛИГОН</h1><span>Независимый симулятор<br>мягкого кузова</span></div></div>
-    <div class="card-body">
-      <div class="spec-strip" id="spec-strip"><span>Седан</span><i></i><span id="spec-mass">Мягкий кузов</span><i></i><span id="spec-nodes">Узлы и балки</span></div>
-      <div class="chapter"><span>Программа испытания</span><b id="intro-series">01 / 03</b></div>
-      <div class="scenario-tabs" aria-label="Программа испытания">
-        <button type="button" data-sc="0" aria-pressed="true">Барьер</button><button type="button" data-sc="1" aria-pressed="false">Подвеска</button><button type="button" data-sc="2" aria-pressed="false">Свободный</button>
-      </div>
-      <p class="brief" id="scenario-brief">Разгони седан к стенду и посмотри, как складывается кузов.</p>
-      <button id="start" type="button" class="go" disabled><span id="start-label">Готовим полигон…</span><svg><use href="#i-arrow"/></svg></button>
-      <div class="start-hint hint-pc"><b>WASD</b> управление <i></i> мышью — обзор</div>
-      <div class="start-hint hint-touch">Руль слева <i></i> педали справа <i></i> обзор свайпом</div>
-    </div>
-  </aside>
-
-  <main id="hud" aria-label="Приборы">
-    <div class="status-slab"><div class="status-head"><b class="live-dot"></b><span>Сессия</span><strong id="scenario-code">01 / 03</strong></div>
-      <div class="status-title" id="scenario-name">Барьер</div>
-      <div class="damage-line"><span title="Доля балок с остаточной деформацией или разрывом">Урон</span><b id="damage-value">0%</b><i></i><span title="Число отделившихся деталей">Отрыв</span><b id="lost-value">0</b></div>
-      <div class="damage-track"><i id="damage-fill"></i></div><div class="wire-legend" id="wire-note" hidden><span><i></i> Балки кузова</span><span><i></i> Остаточная деформация</span></div></div>
-
-    <nav class="tool-rail" aria-label="Быстрые действия">
-      <div class="tool-row">
-        <button class="tool" id="reset-btn" aria-label="Восстановить машину" title="Восстановить (R)"><svg><use href="#i-reset"/></svg></button>
-        <button class="tool" id="camera-btn" aria-label="Сменить вид камеры" title="Вид камеры (C)"><svg><use href="#i-camera"/></svg></button>
-        <button class="tool" id="pause-btn" aria-label="Пауза" title="Пауза (Esc)"><svg><use href="#i-pause"/></svg></button>
-      </div>
-      <div class="tool-row modes">
-        <button class="chip" id="slow-btn" aria-label="Замедление" aria-pressed="false" title="Замедление (T)"><svg><use href="#i-slow"/></svg><span id="slow-label">Замедл.</span></button>
-        <button class="chip" id="wire-btn" aria-label="Каркас узлов" aria-pressed="false" title="Каркас (X)"><svg><use href="#i-wire"/></svg><span>Каркас</span></button>
-      </div>
-    </nav>
-
-    <div class="instruments" aria-label="Скорость, передача и обороты">
-      <div class="metric-head"><span class="model-badge">S4</span><span>Телеметрия</span><em id="view-label">Внешняя камера</em></div>
-      <div class="metric-main"><div class="speed"><b id="speed">0</b><small>км/ч</small></div><div class="gear"><small>ПЕРЕДАЧА</small><b id="gear">1</b></div></div>
-      <div class="tach"><div class="tach-track" aria-hidden="true"><i id="rpm-fill"></i></div><b id="rpm">0</b><small>об/мин</small></div>
-    </div>
-
-    <div class="key-strip"><span><kbd>WASD</kbd> езда</span><span><kbd>V</kbd> задний ход</span><span><kbd>R</kbd> ремонт</span><span><kbd>Esc</kbd> меню</span></div>
-    <div class="touch-deck" aria-label="Органы управления">
-      <div class="steer-outer">
-        <div id="steer" role="group" aria-label="Аналоговый руль: тяни влево и вправо">
-          <i class="steer-tick"></i>
-          <svg id="wheel-art" viewBox="0 0 100 100" aria-hidden="true">
-            <circle class="rim" cx="50" cy="50" r="40"/><path class="top-rim" d="M39 11.8q11-3.5 22 0"/>
-            <path class="spoke" d="m13 43 23 7 7 8 4 29m40-44-23 7-7 8-4 29"/><path class="hub" d="M29 43q21-7 42 0l-4 10-17 12-17-12Z"/>
-            <path class="wheel-mark" d="m43 52 7-7h4l-7 7zm6 4 6-6h4l-6 6z"/>
-          </svg>
-        </div><span class="steer-caption">Руль</span>
-      </div>
-      <div class="pedal-bank">
-        <div class="drive-switches">
-          <button type="button" id="reverse-btn" class="aux" aria-label="Сменить направление движения" title="Сменить направление"><svg><use href="#i-drive"/></svg><span id="direction-label">D / R</span></button>
-          <button type="button" id="handbrake" class="aux" aria-label="Ручной тормоз"><svg><use href="#i-park"/></svg><span>Ручник</span></button>
-        </div>
-        <div class="pedal-row">
-          <button id="brake" type="button" class="pedal brake" aria-label="Педаль тормоза"><i class="ribs"></i><strong>Тормоз</strong></button>
-          <button id="throttle" type="button" class="pedal throttle" aria-label="Педаль газа"><i class="ribs"></i><strong>Газ</strong></button>
-        </div>
-      </div>
-    </div>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  </main>
-
-  <section id="pause-sheet" class="veil" hidden>
-    <div class="card dialog" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
-      <div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> БЮРО ДИНАМИКИ</b><span class="code">S4 / 04</span></div>
-      <div class="card-body"><h2 id="pause-heading">Пауза<span>.</span></h2>
-        <div class="chapter"><span>Программа испытания</span></div>
-        <div class="scenario-tabs" aria-label="Сменить программу"><button type="button" data-sc="0">Барьер</button><button type="button" data-sc="1">Подвеска</button><button type="button" data-sc="2">Свободный</button></div>
-        <div class="guide guide-pc"><p><b>W / S</b><span>Газ / тормоз</span></p><p><b>A / D</b><span>Поворот колёс</span></p><p><b>Пробел / V</b><span>Ручник / задний ход</span></p><p><b>Мышь / C</b><span>Обзор / вид с капота</span></p><p><b>X / T</b><span>Каркас / замедление</span></p><p><b>R / Esc</b><span>Ремонт / пауза</span></p></div>
-        <div class="guide guide-touch"><p><b>Круг слева</b><span>Тяни руль в стороны</span></p><p><b>Газ и тормоз</b><span>Держи; вниз — слабее</span></p><p><b>Свайп по сцене</b><span>Обзор вокруг машины</span></p><p><b>D / R</b><span>Передний / задний ход</span></p></div>
-        <div class="tech-facts"><span id="fact-mass">— кг</span><i></i><span id="fact-nodes">— узл.</span><i></i><span id="fact-beams">— балок</span></div>
-        <button id="resume-btn" class="go" type="button">Продолжить<svg><use href="#i-arrow"/></svg></button>
-        <button id="mute-btn" class="soundbtn" type="button"><svg><use id="sound-icon" href="#i-sound"/></svg><span id="sound-label">Выключить звук</span></button>
-      </div>
-    </div>
-  </section>
-  <section id="error-sheet" class="veil" hidden><div class="card dialog" role="alert"><div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> S4 / ПОЛИГОН</b></div><div class="card-body"><h2>Нет сигнала<span>.</span></h2><p id="error-text"></p><button id="reload" type="button" class="go">Обновить<svg><use href="#i-reset"/></svg></button></div></div></section>
-  <noscript><div class="nojs">Для полигона нужен JavaScript. Включи его и обнови страницу.</div></noscript>
-  <script type="module" src="/src/main.js"></script>
-</body></html>
+ <div class="touch-deck" aria-label="Touch controls"><div class="steer-outer"><div id="steer" role="group" aria-label="Slide left or right to steer"><i class="steer-tick"></i>
+ <svg id="wheel-art" viewBox="0 0 100 100" aria-hidden="true"><circle class="rim" cx="50" cy="50" r="40"/><path class="top-rim" d="M39 11.8q11-3.5 22 0"/><path class="spoke" d="m13 43 23 7 7 8 4 29m40-44-23 7-7 8-4 29"/><path class="hub" d="M29 43q21-7 42 0l-4 10-17 12-17-12Z"/><path class="wheel-mark" d="m43 52 7-7h4l-7 7zm6 4 6-6h4l-6 6z"/></svg></div><span class="steer-caption">STEER</span></div>
+ <div class="pedal-bank"><div class="drive-switches"><div class="drive-range" id="drive-range" aria-label="Transmission range"><b id="direction-label">D</b><span id="range-label">Drive</span></div>
+ <button type="button" id="handbrake" class="aux" aria-label="Handbrake"><svg><use href="#i-park"/></svg><span>Handbrake</span></button></div><div class="pedal-row">
+ <button id="brake" type="button" class="pedal brake" aria-label="Brake; hold to reverse"><i class="ribs"></i><span class="pedal-copy"><strong id="brake-label">Brake</strong><small id="brake-hint">hold: reverse</small></span></button>
+ <button id="throttle" type="button" class="pedal throttle" aria-label="Throttle"><i class="ribs"></i><span class="pedal-copy"><strong id="gas-label">Gas</strong><small id="gas-hint">forward</small></span></button></div></div></div>
+</main>
+<section id="pause-sheet" class="veil" hidden><div class="card dialog" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+<div class="card-head"><b class="brand"><svg><use href="#i-mark"/></svg> PALISADE</b><span class="code">S4 / R3</span></div><div class="card-body"><h2 id="pause-heading">Paused<span>.</span></h2>
+<div class="scenario-tabs" aria-label="Test bay"><button type="button" data-sc="0" aria-pressed="true">Barrier</button><button type="button" data-sc="1" aria-pressed="false">Suspension</button><button type="button" data-sc="2" aria-pressed="false">Free drive</button><button type="button" data-sc="3" aria-pressed="false">Glass</button></div>
+<div class="runup-row" data-runup-row><span>Run-up</span><div class="runup-options" role="group" aria-label="Distance to barrier"><button type="button" data-run="0">13 m</button><button type="button" data-run="1" aria-pressed="true">54 m</button><button type="button" data-run="2">90 m</button></div></div>
+<div class="runup-row pad-row" data-pad-row hidden><span>Start lane</span><div class="runup-options pad-options" role="group" aria-label="Physical starting lane"><button type="button" data-pad="0" aria-pressed="true">Dry</button><button type="button" data-pad="1">Wet</button><button type="button" data-pad="2">Gravel</button><button type="button" data-pad="3">Grass</button></div></div>
+<div class="runup-row" data-glass-row hidden><span>Impact</span><div class="runup-options" role="group" aria-label="Glass test target"><button type="button" data-glass-test="0" aria-pressed="true">Windshield</button><button type="button" data-glass-test="1">Side window</button></div></div>
+<div class="guide guide-pc"><p><b>W / ↑</b><span>Throttle</span></p><p><b>S / ↓</b><span>Brake; hold to reverse</span></p><p><b>A D / ← →</b><span>Steer</span></p><p><b>Space</b><span>Handbrake</span></p><p><b>C / drag</b><span>Camera / look</span></p><p><b>X / T</b><span>Frame / slow motion</span></p><p><b>F / R</b><span>Inspect / repair</span></p><p><b>L / N</b><span>Lights / dusk</span></p><p><b>&lt; &gt; /</b><span>Turn signals / hazards</span></p><p><b>Esc</b><span>Resume</span></p></div>
+<div class="guide guide-touch"><p><b>Wheel</b><span>Slide sideways to steer</span></p><p><b>Brake</b><span>Hold to reverse</span></p><p><b>Pedals</b><span>Slide down to ease off</span></p><p><b>Swipe</b><span>Look around</span></p></div>
+<div class="tech-facts"><span id="fact-mass">— kg</span><i></i><span id="fact-nodes">— nodes</span><i></i><span id="fact-beams">— beams</span></div>
+<button id="resume-btn" class="go" type="button">Resume<svg><use href="#i-arrow"/></svg></button><div class="pause-aux"><button id="menu-widgets" class="soundbtn" type="button"><svg><use href="#i-grid"/></svg>Widgets</button><button id="environment-btn" class="soundbtn" type="button" aria-controls="environment-panel" aria-expanded="false"><svg><use href="#i-environment"/></svg>Environment</button><button id="mute-btn" class="soundbtn" type="button"><svg><use id="sound-icon" href="#i-sound"/></svg><span id="sound-label">Mute</span></button></div></div></div></section>
+<section id="environment-panel" hidden></section>
+<section id="widget-panel" class="catalog-shade" hidden><div class="catalog" role="dialog" aria-modal="true" aria-labelledby="catalog-title"><div class="catalog-head"><h2 id="catalog-title">Widgets</h2><button id="catalog-done" type="button" aria-label="Close widgets">Done</button></div>
+<div id="widget-list" class="catalog-list"></div><div class="catalog-size"><span><b id="widget-picked">Digital speed</b><small>Width</small></span><button type="button" id="widget-minus" aria-label="Make selected widget smaller">−</button><output id="widget-size-value">130 px</output><button type="button" id="widget-plus" aria-label="Make selected widget larger">+</button></div>
+<div class="catalog-footer"><button id="catalog-reset" type="button">Restore defaults</button><button id="catalog-arrange" type="button">Arrange <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6.5 4H12v5.5"/></svg></button></div></div></section>
+<div id="arrange-bar" class="arrange-bar" role="toolbar" aria-label="Arrange widgets" hidden><button type="button" id="arrange-catalog"><svg><use href="#i-grid"/></svg>Widgets</button><span>Drag to move · corner to resize</span><button type="button" id="arrange-done">Done</button></div>
+<section id="error-sheet" class="veil" hidden><div class="card dialog" role="alert"><div class="card-head"><b class="brand">S4 / PROVING GROUND</b></div><div class="card-body"><h2>3D unavailable<span>.</span></h2><p id="error-text"></p><button id="reload" type="button" class="go">Reload<svg><use href="#i-reset"/></svg></button></div></div></section>
+<noscript><div class="nojs">Enable JavaScript to run the proving ground.</div></noscript><script type="module" src="/src/main.js"></script></body></html>

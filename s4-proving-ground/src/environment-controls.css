@@ -1,0 +1,61 @@
+/* S4 field controls: leave the scene exposed while editing. All selectors are
+   panel-local except the menu it temporarily replaces. No graphics overlay tint. */
+html[data-environment=open] #pause-sheet{visibility:hidden;pointer-events:none}
+#environment-panel[hidden]{display:none!important}
+#environment-panel{
+ --env-ink:#e7eddf;--env-muted:#acbeb3;--env-line:#51645e;--env-accent:#f5ae74;
+ position:fixed;z-index:18;right:max(15px,env(safe-area-inset-right));top:50%;
+ transform:translateY(-50%);width:min(337px,calc(100vw - 30px));
+ max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;
+ color:var(--env-ink);font:500 14px/1.26 system-ui,Arial,sans-serif;
+ background:#152327f7;border:1px solid #6f8378;border-radius:4px 11px 6px 6px;
+ box-shadow:0 12px 35px #0e171c66;color-scheme:dark;scrollbar-width:thin;
+}
+#environment-panel *{box-sizing:border-box}
+#environment-panel :focus-visible{outline:2px solid #ffc188;outline-offset:3px}
+#environment-panel .env-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px 9px;border-top:3px solid var(--env-accent);border-bottom:1px solid var(--env-line)}
+#environment-panel h2{color:var(--env-ink);font:720 21px/1.15 system-ui,Arial,sans-serif;margin:0;letter-spacing:-.04em}
+#environment-panel button{color:inherit;cursor:pointer;line-height:1.15;font:inherit;touch-action:manipulation}
+#environment-panel .env-back,#environment-panel .env-defaults{border:1px solid #667971;background:#28383c;border-radius:4px;font-size:12px;font-weight:650;min-height:38px}
+#environment-panel .env-back{display:inline-flex;align-items:center;gap:4px;padding:0 11px}
+#environment-panel .env-back svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+#environment-panel .env-body{padding:10px 15px 12px}
+#environment-panel .env-field{display:block;margin:0 0 7px}
+#environment-panel .env-headline{display:flex;align-items:center;gap:6px;min-height:23px}
+#environment-panel label,#environment-panel .env-label{font-size:13px;font-weight:690}
+#environment-panel output{margin-left:auto;color:#f5c392;font:650 13px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+#environment-panel .env-time output{font-size:17px}
+#environment-panel input[type=range]{display:block;width:100%;margin:0;height:32px;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;accent-color:var(--env-accent);touch-action:none}
+#environment-panel input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,#c98c5d 0 var(--at,0%),#52675f var(--at,0%) 100%)}
+#environment-panel input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:#52675f}
+#environment-panel input[type=range]::-moz-range-progress{height:5px;border-radius:4px;background:#c98c5d}
+#environment-panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:17px;height:17px;margin-top:-6px;background:#f8cc9f;border:2px solid #fef6e8;border-radius:50%;box-shadow:0 1px 3px #0006}
+#environment-panel input[type=range]::-moz-range-thumb{width:14px;height:14px;background:#f8cc9f;border:2px solid #fef6e8;border-radius:50%}
+#environment-panel #env-time::-webkit-slider-runnable-track{background:linear-gradient(90deg,#4d577e,#8c7891 17%,#e0ad7b 27%,#f0d998 48%,#ddaf84 65%,#bd8276 79%,#5f6582 91%,#4d577e)}
+#environment-panel #env-time::-moz-range-track{background:linear-gradient(90deg,#4d577e,#dbad82,#f0d998,#bd8276,#4d577e)}
+#environment-panel .env-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:-1px 0 6px}
+#environment-panel .env-presets button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:43px;padding:3px 1px;border:1px solid #4f625c;background:#24353a;border-radius:4px;color:#c4d2c8;font-size:10px;font-weight:650}
+#environment-panel .env-presets svg{width:20px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+#environment-panel .env-presets button[aria-pressed=true]{color:#ffcb98;border-color:#bf976e;background:#463c32}
+#environment-panel .env-clock{display:flex;align-items:center;gap:7px;min-height:42px;border-bottom:1px solid var(--env-line);margin:0 0 9px;padding-bottom:5px;cursor:pointer}
+#environment-panel .env-rate{color:var(--env-muted);font:550 10px/1.1 ui-monospace,monospace;margin-left:auto}
+#environment-panel #env-auto{width:33px;height:19px;border:1px solid #80968b;-webkit-appearance:none;appearance:none;border-radius:12px;display:inline-block;margin:0 0 0 2px;background:#34443f;position:relative;cursor:pointer}
+#environment-panel #env-auto:before{content:'';position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:#c9d5ca}
+#environment-panel #env-auto:checked{background:#a27147;border-color:#edb17b}
+#environment-panel #env-auto:checked:before{transform:translateX(14px);background:#fff0d6}
+#environment-panel .env-defaults{background:#243236;color:#c5d3c7;width:100%;min-height:37px;margin-top:3px}
+@media (hover:hover){#environment-panel button:hover{border-color:#f1bd86}}
+@media(max-width:540px) and (orientation:portrait){
+ #environment-panel{top:auto;bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right));left:max(10px,env(safe-area-inset-left));width:auto;max-height:72vh;max-height:72dvh;transform:none}
+ #environment-panel .env-head{padding:7px 13px}#environment-panel .env-body{padding:8px 13px 10px}
+ #environment-panel .env-presets button,#environment-panel .env-back,#environment-panel .env-defaults{min-height:44px}
+ #environment-panel input[type=range]{height:38px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #environment-panel{top:max(5px,env(safe-area-inset-top));bottom:max(5px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));max-height:none;transform:none;width:min(318px,48vw)}
+ #environment-panel .env-head{padding:4px 10px}#environment-panel h2{font-size:18px}
+ #environment-panel .env-body{padding:4px 10px 7px}#environment-panel .env-field{margin:0 0 2px}
+ #environment-panel .env-presets button{min-height:35px}#environment-panel .env-clock{margin-bottom:3px;min-height:34px}
+ #environment-panel .env-defaults{margin-top:0}
+}

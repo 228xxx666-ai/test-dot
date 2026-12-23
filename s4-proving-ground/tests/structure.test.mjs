@@ -15,7 +15,11 @@ const energy=s=>s.nodes.reduce((v,n)=>v+n.mass*(n.vx*n.vx+n.vy*n.vy+n.vz*n.vz)*.
   // Edge seats are contact elements, not tethers: zero tensile energy.
   if(b.kind==='seat'&&(s.parts[b.part].detached||d>=0))return v;
   return v+.5*b.stiffness*d*d;
-},0);
+},0)+s.sockets.reduce((v,q)=>{
+  if(q.off||s.parts[q.part].detached||(q.guide&&s.parts[q.part].tornMounts))return v;
+  const [x,y,z]=['x','y','z'].map(k=>q.node[k]-q.base.reduce((z,n,j)=>z+n[k]*q.w[j],0));
+  return v+.5*q.k*(x*x+y*y+z*z);
+},0)+s.folds.reduce((v,q)=>v+(q.broken?0:.5*q.k*(q.last-q.rest)**2),0);
 const momentum=s=>s.nodes.reduce((v,n)=>[v[0]+n.mass*n.vx,v[1]+n.mass*n.vy,v[2]+n.mass*n.vz],[0,0,0]);
 function hit(speedKph,frameHz=120){
   const s=createStructure({gravity:0,z:3,vz:-speedKph/3.6});
@@ -88,6 +92,8 @@ test('fixed simulation is independent of 30 vs 120 Hz rendering; repair restores
   for(let i=0;i<a.nodes.length;i++)near(a.nodes[i].z,b.nodes[i].z,2e-8);
   a.reset({x:2,z:-7});
   for(const q of a.beams){assert.equal(q.rest,q.original);assert.equal(q.broken,false);}
+  for(const q of a.folds){assert.equal(q.rest,q.original);assert.equal(q.plastic,0);assert.equal(q.yielded,false);}
+  for(const q of a.sockets){assert.equal(q.off,false);assert.equal(q.work,0);}
   for(const n of a.nodes){near(n.x,n.rx+2);near(n.y,n.ry);near(n.z,n.rz-7);}
 });
 
@@ -106,4 +112,48 @@ test('closed bonnet, boot lid and engine stay aligned in a complete vehicle at r
     }
     assert.equal(s.stats().yielded,0);assert.equal(s.stats().broken,0);
   }
+});
+
+
+test('signed folding strain and carrier coordinates are objective for a translated/rotated undamaged body',()=>{
+  const s=createStructure({gravity:0,x:103,z:-109,y:4,yaw:1.75,vx:3,vy:-.3,vz:6});
+  const required={hood:10,frontBumper:8,rearBumper:8,chassis:12};
+  for(const [part,n] of Object.entries(required))assert.ok(s.folds.filter(q=>q.part===part).length>=n);
+  run(s,.6);let max=0;
+  for(const q of s.folds){max=Math.max(max,Math.abs(q.last-q.original));assert.equal(q.yielded,false);}
+  for(const q of s.sockets){assert.ok(q.peak<1e-8,q.part);assert.equal(q.off,false);}
+  assert.ok(max<1e-8);assert.equal(s.stats().guardHits,0);
+});
+
+test('a folded front cover retains its own unloaded shape; its scar cannot come from chassis pose or a counter',()=>{
+  const m=hit(30);
+  const own=m.parts.frontBumper,scar=m.folds.filter(q=>q.part==='frontBumper'&&!q.broken);
+  assert.ok(!own.detached,'moderate frontal contact retains the cover');
+  const ids=own.nodes,probes=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+    const a=m.nodes[ids[i]],b=m.nodes[ids[j]],ref=Math.hypot(a.rx-b.rx,a.ry-b.ry,a.rz-b.rz);
+    probes.push(()=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)-ref);
+  }
+  run(m,1.3,air);
+  const rms=Math.sqrt(probes.reduce((tot,f)=>tot+f()**2,0)/probes.length);
+  assert.ok(rms>.012,'cover retains its own shape after removal of every external support: '+rms);
+  assert.ok(scar.some(q=>q.yielded&&Math.abs(q.rest-q.original)>.005),'signed permanent crease');
+  assert.equal(m.stats().guardHits,0);
+});
+
+
+test('a 40 km/h emergency brake loads but never opens the intact door latches or bumper mounts',async()=>{
+  const {createVehicle}=await import('../src/vehicle.js');
+  const world={height:()=>0,normal:()=>({x:0,y:1,z:0}),grip:()=>1,contact:()=>null};
+  const car=createVehicle({world}),s=car.sim;
+  const speed=()=>{const v=s.pose().velocity;return 3.6*Math.hypot(v.x,v.z);};
+  for(let i=0;i<230;i++)car.step(1/120,{brake:.68});
+  for(let i=0;i<1800&&speed()<40;i++)car.step(1/120,{throttle:1});
+  assert.ok(speed()>=40,'achieved by motor torque and tyre contact');
+  const clips=s.sockets.filter(q=>(q.part.endsWith('Bumper')||q.part.startsWith('door'))&&!q.guide);
+  let mx=0,steps=0;
+  while(speed()>.6&&steps++<600){car.step(1/120,{brake:1});for(const q of clips)mx=Math.max(mx,q.prev);}
+  assert.ok(speed()<.6&&steps>30,'real deceleration and load transfer');
+  assert.ok(mx>1e-5&&mx<.008,'nonzero but bounded local shear/opening travel: '+mx);
+  assert.ok(clips.every(q=>!q.off&&q.legs.every(i=>!s.beams[i].broken)));
+  assert.equal(s.stats().broken,0);assert.equal(s.stats().yielded,0);assert.equal(s.stats().guardHits,0);
 });

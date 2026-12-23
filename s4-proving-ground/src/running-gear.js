@@ -1,3 +1,4 @@
+import {SURFACES,surfaceOf} from './surfaces.js';
 /*
  * Palisade S4 running gear — independent, original SI-unit simulation.
  * Public engineering background: BeamNG's pressure-wheel and JBeam docs
@@ -14,7 +15,11 @@
  */
 const N=16, TAU=2*Math.PI, ATM=101325, G=9.81;
 const R=.31, NR=.022, T=R-NR, BEAD=.203, HALF=.079, WIDTH=HALF*2;
-const HUB_MASS=19, TREAD_MASS=10/(2*N), INERTIA=.68;
+// Of each 29 kg unsprung assembly, 6 kg travel with the flexible outer
+// shoulders. Inner carcass, bead, rim, bearing and brake travel with the hub;
+// the rotating subset of that group also contributes the disc inertia.
+const HUB_MASS=23, TREAD_MASS=6/(2*N), INERTIA=.98;
+const S_HALF_ARC=Math.sin(Math.PI/N);
 const APATCH=Math.PI*T*WIDTH/N, AREA_FACTOR=.5*N*Math.sin(TAU/N);
 const VREF=AREA_FACTOR*(T*T-BEAD*BEAD)*WIDTH, AIRPA=225000;
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),sgn=Math.sign;
@@ -23,6 +28,12 @@ const set=(a,x,y,z)=>{a.x=x;a.y=y;a.z=z;return a;};
 const norm=(a)=>{const s=1/Math.max(1e-10,Math.hypot(a.x,a.y,a.z));return set(a,a.x*s,a.y*s,a.z*s);};
 const cross=(a,b,out=v())=>set(out,a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x);
 const addF=(n,x,y,z)=>{n.fx+=x;n.fy+=y;n.fz+=z;};
+// Spatial quadrature stays -/+ relative to the contact normal, while the
+// physical tread masses rotate underneath it. C1 quadratic shape functions
+// return every road reaction to three actual neighbouring tread masses.
+const ARC=TAU/N,QS=ARC/4,QL=8;
+const UC=Array.from({length:2*QL+1},(_,j)=>Math.cos((j-QL)*QS));
+const US=Array.from({length:2*QL+1},(_,j)=>Math.sin((j-QL)*QS));
 const CS=Array.from({length:N},(_,i)=>Math.cos(TAU*i/N)),SN=Array.from({length:N},(_,i)=>Math.sin(TAU*i/N));
 const RATIOS=[-3.36,0,3.54,2.06,1.41,1.03,.82],FINAL=4.10;
 const torqueCurve=[[0,0],[650,82],[900,104],[1800,138],[3200,157],[4250,160],[5000,153],[5800,134],[6500,89],[6800,0]];
@@ -45,7 +56,9 @@ export function createRunningGear(sim) {
     const w={...spec,key:key||['FL','FR','RL','RR'][wid],front,side,hub,center:nodes[hub],tread:[[],[]],links:[],states:[],
       right:v(1,0,0),up:v(0,1,0),forward:v(0,0,-1),omega:0,angle,steer:0,load:0,springLoad:0,compression:0,deflection:0,
       detached:false,punctured:false,pressureKPa:AIRPA/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,
-      axleDamage:0,sidewallDamage:0,axleTorque:0,freeW:v(),prevBasis:false,phCos:1,phSin:0};
+      axleDamage:0,sidewallDamage:0,axleTorque:0,freeW:v(),prevBasis:false,phCos:1,phSin:0,
+      shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',
+      patch:Array.from({length:56},()=>({})),patchN:0};
     const lo=nodes[spec.lower],fo=nodes[spec.fore],af=nodes[spec.aft];
     // Geometry of the real mount triangle: rear fore-pickup is slightly
     // further outboard. Do not introduce artificial rear track/toe at rest.
@@ -58,8 +71,8 @@ export function createRunningGear(sim) {
       w.tread[sideIdx].push(id);
       w.states.push({n:nodes[id],i,lateral,ox,oy,oz,bx:0,by:0,bz:0});
     }
-    const link=(i,j,k,c)=>{const a=w.states[i].n,b=w.states[j].n;w.links.push({a,b,k,c,l:lengthBetween(a,b)});};
-    for(let i=0;i<N;i++){const j=(i+1)%N;link(i,j,56000,15);link(N+i,N+j,56000,15);link(i,i+N,26500,12);link(i,N+j,12500,7);link(N+i,j,12500,7);}
+    const link=(i,j,k,c,hoop=false)=>{const a=w.states[i].n,b=w.states[j].n;w.links.push({a,b,k,c,hoop,l:lengthBetween(a,b)});};
+    for(let i=0;i<N;i++){const j=(i+1)%N;link(i,j,81000,15,true);link(N+i,N+j,81000,15,true);link(i,i+N,26500,12);link(i,N+j,12500,7);link(N+i,j,12500,7);}
     return w;
   });
   const gear={wheels,rpm:870,gear:1,engineOmega:870*TAU/60,engineTorque:0,driveTorque:0,
@@ -149,28 +162,23 @@ export function createRunningGear(sim) {
     w.pressureKPa=w.air*Math.max(0,((ATM+AIRPA)/Math.pow(ratio,1.25)-ATM)/1000);
   }
   function belts(w) {
+    // A pressure-loaded closed belt is already in tension when perfectly
+    // round. One shoulder carries half of p * band width * radius. The equal
+    // outward pressure resultant is applied separately to each shoulder mass.
+    // Leaving out this pair gives a soft ring an artificial standing wave at
+    // ordinary road speed and consumes the engine's power as damper heat.
+    const tension=w.pressureKPa*1000*WIDTH*T*.5;
     for(let i=0;i<w.links.length;i++){const t=w.links[i],a=t.a,b=t.b;
       const x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,L=Math.sqrt(x*x+y*y+z*z);
       if(L<1e-7)continue;const inv=1/L,rate=((b.vx-a.vx)*x+(b.vy-a.vy)*y+(b.vz-a.vz)*z)*inv;
       const k=L<t.l?t.k*.52:t.k;
-      const mag=(k*(L-t.l)+t.c*rate)*inv,fx=x*mag,fy=y*mag,fz=z*mag;
+      const mag=((t.hoop?tension:0)+k*(L-t.l)+t.c*.24*rate)*inv,fx=x*mag,fy=y*mag,fz=z*mag;
       addF(a,fx,fy,fz);addF(b,-fx,-fy,-fz);
     }
   }
-  const contactTmp={nx:0,ny:1,nz:0,depth:0};
-  function floorContact(world,n){
-    const gy=world.height?world.height(n.x,n.z):0;
-    let dep=gy+NR-n.y;
-    if(dep<=0)return null;
-    let normal=world.normal?.(n.x,n.z);
-    let nx=normal?.x??normal?.nx??0,ny=normal?.y??normal?.ny??1,nz=normal?.z??normal?.nz??0;
-    dep=NR-(n.y-gy)*ny;if(dep<=0)return null;
-    contactTmp.nx=nx;contactTmp.ny=ny;contactTmp.nz=nz;contactTmp.depth=dep;return contactTmp;
-  }
   function friction(w,s,world,dt){
     const n=s.n;let c=world.contact?.(n.x,n.y,n.z,NR,n);
-    if(!c||!(c.depth>0))c=floorContact(world,n);
-    if(!c){s.bx=s.by=s.bz=0;return;}
+    if(!c||!(c.depth>0)){s.bx=s.by=s.bz=0;return;}
     const nx=c.nx??0,ny=c.ny??1,nz=c.nz??0;
     const vn=n.vx*nx+n.vy*ny+n.vz*nz;
     const FN=Math.max(0,167000*c.depth-106*vn*clamp(c.depth/.002,0,1));
@@ -180,7 +188,7 @@ export function createRunningGear(sim) {
     const bn=bx*nx+by*ny+bz*nz;bx-=bn*nx;by-=bn*ny;bz-=bn*nz;
     const k=23300,d=37;
     let fx=-k*bx-d*tx,fy=-k*by-d*ty,fz=-k*bz-d*tz;
-    const grip=clamp(world.grip?.(n.x,n.z)??1,.12,1.6);
+    const sf=surfaceOf(world,n.x,n.z),grip=world.surface?sf.muStatic/SURFACES.dry.muStatic:clamp(world.grip?.(n.x,n.z)??1,.12,1.6);
     // Slip and load sensitivity, combined Coulomb limit: braking uses up
     // lateral force reserve. Bristles retain static friction at zero speed.
     const mu=grip*(w.punctured?.64:1)*(1.08-.25*slip/(slip+1.12))*clamp(1-.034*(FN/960-1),.83,1.06);
@@ -194,13 +202,101 @@ export function createRunningGear(sim) {
     w.load+=FN;w.contactCount++;w.slip+=FN*slip;
     if(FN>7200&&-vn>5.8)w.sidewallDamage+=.035*Math.min(4,-vn/7);
   }
+  // Smooth envelope of the *deformed* two shoulders. This is not a ray from
+  // a rigid wheel: every quadrature probe follows measured rolling tread
+  // masses and distributes force back to them. Unlike point-on-ground hits,
+  // support is independent of whether a discrete vertex happens to be down.
+  function roadPatch(w,world,dt){
+    const h=w.center,r=w.right,u=w.up,f=w.forward,omega=w.omega;
+    const floor=world.height?world.height(h.x,h.z):0;
+    w.patchN=0;w.usage=0;w.skid=0;w.slipAngle=0;
+    if(h.y-floor>.68){w.shearLong=w.shearLat=0;return;}
+    const hn=world.normal?.(h.x,h.z);
+    const hx=hn?.x??hn?.nx??0,hy=hn?.y??hn?.ny??1,hz=hn?.z??hn?.nz??0;
+    const du=u.x*hx+u.y*hy+u.z*hz,df=f.x*hx+f.y*hy+f.z*hz;
+    const bottom=Math.atan2(-df,-du),cb=Math.cos(bottom),sb=Math.sin(bottom);
+    const flatAxle=Math.abs(r.x*hx+r.y*hy+r.z*hz)>.85, count=flatAxle?24:UC.length, weightArc=flatAxle?N/24:.25;
+    let load=0,vx=0,vy=0,vz=0,nxx=0,nyy=0,nzz=0,peakMu=0,slideMu=0,transition=0,exp=0,roll=0,shear=0,most=0;
+    for(let row=0;row<2;row++)for(let q=0;q<count;q++){
+      const a=bottom+(flatAxle?(q-12)*TAU/24:(q-QL)*QS);
+      const ca=flatAxle?Math.cos(a):cb*UC[q]-sb*US[q],sa=flatAxle?Math.sin(a):sb*UC[q]+cb*US[q];
+      const ix=(a-w.angle)/ARC,j=Math.floor(ix+.5),t=ix-j,a0=.5-t,a1=.5+t;
+      const wa=.5*a0*a0,wb=.75-t*t,wc=.5*a1*a1;
+      const A=w.states[row*N+((j-1)&15)],B=w.states[row*N+(j&15)],C=w.states[row*N+((j+1)&15)];
+      const ox=r.x*A.lateral+T*(u.x*ca+f.x*sa),oy=r.y*A.lateral+T*(u.y*ca+f.y*sa),oz=r.z*A.lateral+T*(u.z*ca+f.z*sa);
+      const x=h.x+ox+(wa*A.dx+wb*B.dx+wc*C.dx),y=h.y+oy+(wa*A.dy+wb*B.dy+wc*C.dy),z=h.z+oz+(wa*A.dz+wb*B.dz+wc*C.dz);
+      const gh=world.height?world.height(x,z):0;
+      if(y-gh>NR+.025)continue;
+      const n=world.normal?.(x,z),nx=n?.x??n?.nx??0,ny=n?.y??n?.ny??1,nz=n?.z??n?.nz??0;
+      const depth=NR-(y-gh)*ny;if(depth<=0)continue;
+      const tx=f.x*ca-u.x*sa,ty=f.y*ca-u.y*sa,tz=f.z*ca-u.z*sa;
+      const Av=A.n,Bv=B.n,Cv=C.n;
+      // Material velocity at the smooth circular arc, including the small
+      // angular offset missed by simply interpolating straight chords.
+      const pvx=wa*Av.vx+wb*Bv.vx+wc*Cv.vx+omega*T*(tx-wa*A.tx-wb*B.tx-wc*C.tx);
+      const pvy=wa*Av.vy+wb*Bv.vy+wc*Cv.vy+omega*T*(ty-wa*A.ty-wb*B.ty-wc*C.ty);
+      const pvz=wa*Av.vz+wb*Bv.vz+wc*Cv.vz+omega*T*(tz-wa*A.tz-wb*B.tz-wc*C.tz);
+      // A spinning material point enters/leaves a contact patch even when the
+      // wheel's envelope has constant height. Damp envelope motion only: using
+      // material vy here burns power and makes a tyre beat once per tread node.
+      const dax=1/ARC,da=-a0*dax,db=-2*t*dax,dc=a1*dax;
+      const ex=pvx-omega*(T*tx+da*A.dx+db*B.dx+dc*C.dx);
+      const ey=pvy-omega*(T*ty+da*A.dy+db*B.dy+dc*C.dy);
+      const ez=pvz-omega*(T*tz+da*A.dz+db*B.dz+dc*C.dz);
+      const vn=ex*nx+ey*ny+ez*nz;
+      const fn=Math.max(0,183000*depth-140*vn*clamp(depth/.002,0,1))*weightArc;
+      if(!(fn>0))continue;
+      const ob=w.patch[w.patchN++];ob.a=Av;ob.b=Bv;ob.c=Cv;ob.wa=wa;ob.wb=wb;ob.wc=wc;ob.fn=fn;
+      ob.nx=nx;ob.ny=ny;ob.nz=nz;
+      const sf=surfaceOf(world,x,z),scale=world.surface?1:clamp(world.grip?.(x,z)??1,.12,1.6);
+      if(fn>most){most=fn;w.surface=sf.id;}
+      peakMu+=sf.muStatic*scale*fn;slideMu+=sf.muSlide*scale*fn;transition+=sf.stribeck*fn;exp+=sf.stribeckExp*fn;
+      roll+=sf.rolling*fn;shear+=sf.shear*fn;vx+=pvx*fn;vy+=pvy*fn;vz+=pvz*fn;nxx+=nx*fn;nyy+=ny*fn;nzz+=nz*fn;load+=fn;
+    }
+    if(load<.01){w.shearLong=w.shearLat=0;w.rolling=SURFACES.dry.rolling;return;}
+    const il=1/load,ni=1/(Math.sqrt(nxx*nxx+nyy*nyy+nzz*nzz)||1),nx=nxx*ni,ny=nyy*ni,nz=nzz*ni;
+    const nf=f.x*nx+f.y*ny+f.z*nz,fx=f.x-nf*nx,fy=f.y-nf*ny,fz=f.z-nf*nz;
+    const fi=1/(Math.sqrt(fx*fx+fy*fy+fz*fz)||1),lx=fx*fi,ly=fy*fi,lz=fz*fi;
+    const sx=ly*nz-lz*ny,sy=lz*nx-lx*nz,sz=lx*ny-ly*nx;
+    vx*=il;vy*=il;vz*=il;
+    const sl=(vx*lx+vy*ly+vz*lz),st=(vx*sx+vy*sy+vz*sz);
+    const patchSlip=Math.sqrt(sl*sl+st*st),vroll=Math.abs(h.vx*lx+h.vy*ly+h.vz*lz);
+    const hubLat=h.vx*sx+h.vy*sy+h.vz*sz;
+    w.slipAngle=Math.atan2(hubLat,Math.max(.5,vroll));w.rolling=roll*il;
+    // Relaxing transport brush: loaded rubber stores a finite shear displacement;
+    // new rubber enters the footprint as it rolls. This preserves static grip
+    // at rest and does not erase the contact history at each vertex crossing.
+    const soft=shear*il*(w.punctured?.55:1),loadRate=clamp(Math.sqrt(load/3300),.18,1.45);
+    const klong=188000*soft*loadRate,klat=174000*soft*loadRate;
+    const adv=Math.max(vroll,Math.abs(omega)*.245),relL=adv/.46,relT=adv/.44;
+    w.shearLong=(w.shearLong+sl*dt)/(1+relL*dt);
+    w.shearLat=(w.shearLat+st*dt)/(1+relT*dt);
+    const damLong=245*soft,damLat=310*soft;
+    let fl=-klong*w.shearLong-damLong*sl,fs=-klat*w.shearLat-damLat*st;
+    const mus=peakMu*il,mud=slideMu*il,vs=Math.max(.08,transition*il);
+    const stribeck=1/(1+Math.pow(patchSlip/vs,exp*il));
+    const grip=(mud+(mus-mud)*stribeck)*(w.punctured?.62:1)*clamp(1.0-.050*(load/3300-1),.82,1.055);
+    const cap=Math.max(.01,load*grip),demand=Math.sqrt(fl*fl+fs*fs),ratio=demand/cap;
+    w.usage=clamp(ratio,0,1);
+    if(ratio>1){fl/=ratio;fs/=ratio;
+      w.shearLong=clamp(-(fl+damLong*sl)/klong,-cap/klong-.006,cap/klong+.006);
+      w.shearLat=clamp(-(fs+damLat*st)/klat,-cap/klat-.006,cap/klat+.006);
+    }
+    w.skid=clamp((ratio-.82)/.32,0,1)*clamp((patchSlip-.32)/2.0,0,1);
+    const tangX=(fl*lx+fs*sx)*il,tangY=(fl*ly+fs*sy)*il,tangZ=(fl*lz+fs*sz)*il;
+    for(let i=0;i<w.patchN;i++){const o=w.patch[i],ffx=(o.nx+tangX)*o.fn,ffy=(o.ny+tangY)*o.fn,ffz=(o.nz+tangZ)*o.fn;
+      addF(o.a,o.wa*ffx,o.wa*ffy,o.wa*ffz);addF(o.b,o.wb*ffx,o.wb*ffy,o.wb*ffz);addF(o.c,o.wc*ffx,o.wc*ffy,o.wc*ffz);}
+    w.load+=load;w.contactCount+=w.patchN;w.slip+=patchSlip*load;
+  }
   function tyre(w,world,dt,drive,brake,hand,p){
     const r=w.right,u=w.up,f=w.forward,h=w.center;
     let qspin=0,mx=0,my=0,mz=0,sumX=0,sumY=0,sumZ=0,def=0;
     w.load=0;w.contactCount=0;w.slip=0;
     gas(w,dt);belts(w);
     const C=Math.cos(w.angle),S=Math.sin(w.angle),P=w.pressureKPa*1000;
-    const globalP=(P-AIRPA*w.air)*APATCH*.55;
+    const gasBias=(P-AIRPA*w.air)*APATCH*.55;
+    // Two tensioned neighbour links contribute -2*tension*sin(pi/N).
+    const globalP=P*WIDTH*T*S_HALF_ARC+gasBias;
     const gasK=P*APATCH/(T-BEAD)*.87;
     const invdt=1/dt;
     for(let j=0;j<w.states.length;j++){
@@ -210,27 +306,28 @@ export function createRunningGear(sim) {
       const ox=r.x*s.lateral+rx*T,oy=r.y*s.lateral+ry*T,oz=r.z*s.lateral+rz*T;
       const dx=n.x-h.x-ox,dy=n.y-h.y-oy,dz=n.z-h.z-oz;
       const vx=n.vx-h.vx-(w.prevBasis?(ox-s.ox)*invdt:0),vy=n.vy-h.vy-(w.prevBasis?(oy-s.oy)*invdt:0),vz=n.vz-h.vz-(w.prevBasis?(oz-s.oz)*invdt:0);
-      s.ox=ox;s.oy=oy;s.oz=oz;
+      s.ox=ox;s.oy=oy;s.oz=oz;s.dx=dx;s.dy=dy;s.dz=dz;s.tx=tx;s.ty=ty;s.tz=tz;
       const dr=dx*rx+dy*ry+dz*rz,drV=vx*rx+vy*ry+vz*rz;
       const da=dx*r.x+dy*r.y+dz*r.z,dtan=dx*tx+dy*ty+dz*tz;
       // Pressured-beam term plus elastic rubber; tensile sidewall resists
       // centrifugal expansion. The rim becomes a progressive final stop.
-      let Fr=globalP-dr*(11700+gasK/(1+clamp(dr/(T-BEAD)*.52,-.63,.8))+(dr>0?52000:0))-59*drV;
+      let Fr=globalP-dr*(11700+gasK/(1+clamp(dr/(T-BEAD)*.52,-.63,.8))+(dr>0?155000*(1+.85*Math.min(1.3,dr/.015)):0))-18*(drV+w.omega*dtan);
       if(dr<-.063)Fr+=(-.063-dr)*91000;
-      const Ft=-23700*dtan-41*(vx*tx+vy*ty+vz*tz),Fa=-26000*da-44*(vx*r.x+vy*r.y+vz*r.z);
+      const Ft=-33700*dtan-12*(vx*tx+vy*ty+vz*tz-w.omega*dr),Fa=-39600*da-19*(vx*r.x+vy*r.y+vz*r.z);
       const fx=Fr*rx+Ft*tx+Fa*r.x,fy=Fr*ry+Ft*ty+Fa*r.y,fz=Fr*rz+Ft*tz+Fa*r.z;
       addF(n,fx,fy,fz);sumX-=fx;sumY-=fy;sumZ-=fz;
       // Equal and opposite generalized torque about the spinning virtual rim.
-      qspin-=T*Ft;
+      qspin+=Fr*dtan-(T+dr)*Ft;
       if(w.detached){mx-=oy*fz-oz*fy;my-=oz*fx-ox*fz;mz-=ox*fy-oy*fx;}
       def=Math.max(def,-dr);
       friction(w,s,world,dt);
     }
-    w.prevBasis=true;addF(h,sumX,sumY,sumZ);w.deflection=def;w.grounded=w.contactCount>0;
+    w.prevBasis=true;addF(h,sumX,sumY,sumZ);w.deflection=def;
+    roadPatch(w,world,dt);w.grounded=w.contactCount>0;
     if(w.load>0)w.slip/=w.load;
     if(def>.080)w.sidewallDamage+=dt*(def-.080)*95;
     if(w.sidewallDamage>=1)w.punctured=true;
-    const spin=w.omega,rollCap=(w.punctured?.033:.010)*w.load*R;
+    const spin=w.omega,rollCap=(w.punctured?.038:w.rolling)*w.load*R;
     let driveQ=w.detached?0:drive;
     const parking=w.front?0:1480*hand;
     const brMax=w.detached?0:(w.front?1290:805)*brake+parking;
@@ -295,8 +392,14 @@ export function createRunningGear(sim) {
   gear.step=(dt,input={},world=flat)=>{
     if(!(dt>0)||dt>.008)return;
     const p=sim.pose?.()||fallbackPose(),br=clamp(+input.brake||0,0,1),hand=clamp(+input.handbrake||0,0,1);
-    const cmd=clamp(+input.steer||0,-1,1)*.52;
-    gear.steerRack+=clamp(cmd-gear.steerRack,-dt*1.75,dt*1.75);
+    const speed=Math.abs(gear.forwardSpeed),driver=clamp(+input.steer||0,-1,1);
+    // Virtual driver, not a yaw controller: fine movements at road speed,
+    // full mechanical travel when parking. Deliberate full-scale cornering
+    // can still exceed available tyre grip; no lateral force is injected.
+    const maxRoad=Math.min(.52,Math.atan2(2.63*11.85,speed*speed+.01)+.023);
+    const cmd=(maxRoad*driver)*(.88+.12*driver*driver);
+    const rate=clamp(2.05/(1+.075*speed),.45,1.75);
+    gear.steerRack+=clamp(cmd-gear.steerRack,-dt*rate,dt*rate);
     powertrain(dt,input,p,br);
     for(const w of wheels){basis(w,p,dt);suspension(w,p,dt);}
     antiroll(wheels[0],wheels[1],p,9900);antiroll(wheels[2],wheels[3],p,6100);
@@ -313,7 +416,7 @@ export function createRunningGear(sim) {
     Object.assign(gear,{rpm:870,gear:1,engineOmega:870*TAU/60,engineTorque:0,driveTorque:0,speedKmh:0,forwardSpeed:0,steerRack:0,shiftTime:0,odometer:0,elapsed:0,engineConnected:true});
     for(const w of wheels){
       Object.assign(w,{omega:0,angle:0,steer:0,load:0,springLoad:0,compression:0,travel:0,deflection:0,detached:false,punctured:false,
-        pressureKPa:AIRPA/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false});
+        pressureKPa:AIRPA/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false,shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',patchN:0});
       set(w.freeW,0,0,0);set(w.right,1,0,0);set(w.up,0,1,0);set(w.forward,0,0,-1);
       for(const s of w.states)s.bx=s.by=s.bz=0;
     }
@@ -324,6 +427,6 @@ export function createRunningGear(sim) {
   gear.telemetry=()=>({rpm:gear.rpm,gear:gear.gear,speedKmh:gear.speedKmh,forwardSpeed:gear.forwardSpeed,
     engineTorque:gear.engineTorque,driveTorque:gear.driveTorque,engineConnected:gear.engineConnected,
     wheels:wheels.map(w=>({key:w.key,omega:w.omega,load:w.load,springLoad:w.springLoad,pressureKPa:w.pressureKPa,
-      compression:w.compression,deflection:w.deflection,slip:w.slip,grounded:w.grounded,detached:w.detached,punctured:w.punctured}))});
+      compression:w.compression,deflection:w.deflection,slip:w.slip,grounded:w.grounded,detached:w.detached,punctured:w.punctured,surface:w.surface,usage:w.usage,skid:w.skid,slipAngle:w.slipAngle}))});
   return gear;
 }

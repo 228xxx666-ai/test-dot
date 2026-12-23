@@ -190,3 +190,46 @@ html[data-touch=true] .toast{top:calc(var(--top) + 81px);max-width:86vw;font-siz
 .wire-legend>span{display:flex;align-items:center;gap:5px}.wire-legend i{width:9px;height:2px;background:#67d2bf;flex:none}
 .wire-legend>span:last-child i{background:#ff7155}
 html[data-touch=true] .wire-legend{font-size:8px;gap:2px;padding:4px 7px}
+
+/* D/R is measured range, not a gear selector: the two pedals select it after rest. */
+.drive-range{flex:0 0 42%;display:grid;align-content:center;justify-items:center;gap:1px;color:#e4ecdd;background:#172524df;border-left:3px solid #aac5a0;border-radius:2px;pointer-events:none}
+.drive-range b{font:800 16px/.93 Arial,sans-serif;letter-spacing:-.03em}.drive-range span{font-size:7.5px;line-height:1;font-weight:650;color:#d4decb}
+.drive-range[data-range=R]{border-color:#ffb473;background:#302221ef}
+.drive-range[data-range=R] b{color:#ffd193}
+.pedal-copy{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;white-space:nowrap;line-height:1}
+.pedal-copy small{font-size:7.5px;font-weight:650;letter-spacing:-.01em;line-height:1;opacity:.90}
+.crush-readout{display:flex;justify-content:space-between;align-items:center;padding:4px 10px 5px;border-top:1px solid #cfd7cb25;color:#ecdecc;font-size:10px}
+.crush-readout b{font-variant-numeric:tabular-nums;color:#ffbf87;font-size:11px}
+.wire-stats{display:grid;grid-template-columns:1fr auto;row-gap:2px;column-gap:5px;border-top:1px solid #7c98844f;margin-top:1px;padding-top:3px;color:#c5d0c8}
+.wire-stats b{color:#fff1d2;font-variant-numeric:tabular-nums}
+html[data-touch=true] .crush-readout{font-size:9px;padding:3px 8px}html[data-touch=true] .crush-readout b{font-size:10px}
+@media (orientation:landscape) and (max-height:540px){.drive-range b{font-size:13px}.drive-range span,.pedal-copy small{font-size:7px}.pedal-copy{gap:1px}}
+
+button.crush-readout{pointer-events:auto;background:#292c28;align-items:center;text-align:left;width:100%;gap:5px;line-height:1.24;min-height:27px}
+button.crush-readout b{margin-left:auto;white-space:nowrap}button.crush-readout svg{width:14px;height:14px;color:#ffd9a1;flex:none}
+button.crush-readout:active{background:#45352a}
+.wire-legend .ref-dash{background:none;height:0;border-top:1.5px dashed #e6d3ac}
+html[data-touch=true] button.crush-readout{min-height:28px}
+
+.runup-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;padding:2px 0;color:#43544e}
+.runup-row>span{font:650 10px/1.1 Arial,Helvetica,sans-serif;letter-spacing:.015em}
+.runup-options{display:flex;align-items:center;gap:4px}
+.runup-options button{height:28px;min-width:40px;padding:0 6px;border:1px solid #9daaa092;border-radius:3px;font:700 10px/1 ui-monospace,Consolas,monospace;color:#344b43}
+.runup-options button[aria-pressed=true]{color:#252b24;border-color:#bc764d;background:#ffd4aa}
+.runup-options button:active{transform:translateY(1px)}
+@media(orientation:portrait) and (max-width:800px){.runup-row{margin:4px 0 0;padding:0}.runup-options button{height:28px;min-width:46px}}
+@media(orientation:landscape) and (max-height:540px){.runup-row{margin:3px 0 0;padding:0}.runup-row>span{font-size:9px}.runup-options{gap:3px}.runup-options button{height:23px;min-width:35px;font-size:9px}}
+
+/* R3: the small colour swatch follows the actual surface under the car. */
+.surface-readout{display:flex;align-items:center;gap:6px;margin:-3px 10px 6px;font-size:10px;font-weight:600;line-height:1.15;color:#d4dfd6}
+.surface-readout i{display:block;width:12px;height:7px;flex:none;border:1px solid #85958e77;border-radius:1px;background:repeating-linear-gradient(120deg,#99a4a0 0px,#99a4a0 1px,#43504f 1px,#43504f 3px)}
+.surface-readout[data-surface*=wet] i{border-color:#85b5c1;background:repeating-linear-gradient(165deg,#88c5d0 0,#88c5d0 1.4px,#395864 1.4px,#395864 4px)}
+.surface-readout[data-surface*=gravel] i{border-color:#bb9c78;background:radial-gradient(ellipse at 2px 2px,#e6c29d 1px,transparent 1.1px) #776450;background-size:4px 4px}
+.surface-readout[data-surface*=grass] i{border-color:#88a47c;background:repeating-linear-gradient(58deg,#628d60 0,#628d60 1.5px,#405e48 1.5px,#405e48 4px)}
+html[data-touch=true] .surface-readout{margin:-1px 8px 4px;font-size:9px}
+.pad-options{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.pad-options button{min-width:0;font:650 10px/1 Arial,sans-serif;padding:0 6px}
+.pad-row>span{white-space:nowrap}
+#camera-btn[data-view=cockpit]{background:#e2af77;color:#1b2927}#camera-btn[data-view=hood]{background:#bac7bb;color:#1b2927}
+@media(min-width:751px){.status-slab .surface-readout{margin-top:-2px}}
+@media(max-width:365px),(orientation:landscape) and (max-height:540px){.pad-row{gap:4px}.pad-options{gap:2px}.pad-options button{padding:0 5px;font-size:9px}}

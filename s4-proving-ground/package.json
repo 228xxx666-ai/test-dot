@@ -1,14 +1,15 @@
 {
   "name": "palisade-s4-lab",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "S4 Полигон — самостоятельный узлово-балочный симулятор седана",
+  "description": "S4 Proving Ground — original browser soft-body vehicle simulator",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
     "bench": "node tests/bench.mjs",
-    "dev": "npm run build && node scripts/serve.mjs"
+    "dev": "npm run build && node scripts/serve.mjs",
+    "pack": "python3 scripts/pack-static.py"
   },
   "dependencies": {
     "three": "0.174.0"

@@ -1,7 +1,7 @@
 /**
  * Deterministic simulation bench. Same car, structure and wheel solver as the browser.
  * No renderer, image-based damage metric or scripted crash animation.
- * node tests/bench.mjs [--only=idle,drive,turn,bump,impact,course,engine,tyre,clock] [--json] [--report]
+ * node tests/bench.mjs [--only=idle,drive,turn,bump,impact,course,engine,tyre,clock,longrun] [--json] [--report]
  */
 import {createVehicle} from '../src/vehicle.js';
 import {createWorld} from '../src/world.js';
@@ -46,7 +46,7 @@ function dam(c){
 }
 function info(c){const n=c.sim.nodes,b=c.sim.beams,s=stat(c);
  return {massKg:round(s.mass,2),nodeCount:n.length,beamCount:b.length,parts:Object.keys(c.sim.parts).length,
-         wheelCount:wheels(c).length,treadMasses:wheels(c).reduce((a,w)=>a+w.tread.flat().length,0),tyreBeltLinks:c.gear.tyreLinkCount,internalHz:c.sim.hz,breakableBodyGroups:Object.values(c.sim.parts).filter(p=>p.mounts.length>0).length,positiveMass:n.every(n=>n.mass>0),
+         wheelCount:wheels(c).length,socketCount:(c.sim.sockets||[]).length,foldCount:(c.sim.folds||[]).length,treadMasses:wheels(c).reduce((a,w)=>a+w.tread.flat().length,0),tyreBeltLinks:c.gear.tyreLinkCount,internalHz:c.sim.hz,breakableBodyGroups:Object.values(c.sim.parts).filter(p=>p.mounts.length>0).length,positiveMass:n.every(n=>n.mass>0),
          seatCount:b.filter(b=>b.kind==='seat').length,finiteBeamIndices:b.every(b=>Number.isInteger(b.a)&&Number.isInteger(b.b)&&b.a>=0&&b.a<n.length&&b.b>=0&&b.b<n.length&&b.a!==b.b),
          minMass:round(Math.min(...n.map(n=>n.mass)),4),maxMass:round(Math.max(...n.map(n=>n.mass)),2)};
 }
@@ -216,6 +216,15 @@ if(has('tyre')){
    beforeDeflectionM:round(before.def,4),afterDeflectionM:round(front.deflection,4),hubSinkM:round(before.hub-front.center.y,4)};
  check('Выпуск воздуха из одной шины снижает её давление и высоту ступицы, но не спускает соседнюю',front.punctured&&front.pressureKPa<before.kPa*.32&&next.pressureKPa>before.oppositeKPa*.8&&res.tyre.hubSinkM>.007,res.tyre.hubSinkM);
 }
+// Document the speed envelope rather than claiming the fictional car can reach
+// a real-world brochure top speed. Same motor and nonscripted tyre model; only
+// the length of the level, collision-free test surface differs from the game.
+if(has('longrun')){
+ const car=newCar(flat(),{y:.002,yaw:.04});run(car,70/120,{...zero,brake:.68});run(car,1.3,{...zero,brake:.68});
+ let peak=0;const tail=[],samples={};for(let i=1;i<=60/DT;i++){step(car,{...zero,throttle:1});if(i%120!==0)continue;const q=stat(car),k=hspeed(q)*3.6;
+  if(!q.finite)throw Error('Nonfinite constant-throttle run');peak=Math.max(peak,k);if(i*DT>=50)tail.push(k);if(i%1200===0)samples[i/120]=round(k,2);}
+ res.longrun={seconds:60,entrySurface:'flat',terminalMeanKmh:round(tail.reduce((a,b)=>a+b)/tail.length,2),last10sRangeKmh:round(Math.max(...tail)-Math.min(...tail),3),peakKmh:round(peak,2),samples,gear:car.gear.gear,rpm:round(car.gear.rpm,0),guards:dam(car).guards,broken:dam(car).broken};
+}
 if(has('clock')){
  const repeat=dt=>{const car=newCar();for(let i=0;i<5/dt;i++){const settling=i<2/dt;car.step(dt,{...zero,throttle:settling?0:1,brake:settling?1:0});calls.ticks++;}return car;};
  const a=repeat(1/120),b=repeat(1/30);
@@ -226,9 +235,9 @@ if(has('clock')){
 const fileHashes={};
 for(const name of ['structure','running-gear','vehicle','world'])fileHashes[name+'.js']=createHash('sha256').update(await readFile(new URL('../src/'+name+'.js',import.meta.url))).digest('hex');
 function report(r,c){
- const lines=['# Проверка S4 / Полигон','','Это измерения **в собственной симуляции S4**, не сертификация автомобиля и не сравнение результатов с BeamNG.drive. Проверяется та же физическая модель, что вызывается в браузере, но без отрисовки. Все числа ниже вычисляет `node tests/bench.mjs --report`, а не HUD.','','## Как устроен стенд','',
+ const lines=['# Проверка S4 / Полигон','','**Отдельные проверки:** [плавность изображения, сцепление и торможение на четырёх покрытиях](ROAD-TESTS.md); [локальная реакция шести окон и соответствие схеме повреждений](GLASS-TESTS.md); [швы, капот, бампер и момент отрыва](SHELL-TESTS.md).','','Это измерения **в собственной симуляции S4**, не сертификация автомобиля и не сравнение результатов с BeamNG.drive. Проверяется та же физическая модель, что вызывается в браузере, но без отрисовки. Все числа ниже вычисляет `node tests/bench.mjs --report`, а не HUD.','','## Как устроен стенд','',
  'Входной шаг 1/120 с; внутренний шаг задаёт решатель. Если не сказано иначе, новая машина сначала 3 с стоит на плоской горизонтальной дороге с нажатым тормозом. Скорость — горизонтальный модуль скорости общего центра масс узлов, не скорость вращения одного колеса. Траектория торможения интегрируется по этому центру масс.',''];
- if(r.model)lines.push('## Машина и покой','',`Фактическая сумма масс: **${r.model.massKg} кг**; узлы с положительной массой: ${r.model.nodeCount} (точек протектора: ${r.model.treadMasses}). Структурные связи кузова и креплений: ${r.model.beamCount}, из них односторонние контактные опоры: ${r.model.seatCount}; отдельно связи лент шин: ${r.model.tyreBeltLinks}. Кузовные группы с собственными разрушаемыми креплениями: ${r.model.breakableBodyGroups}; колёса: ${r.model.wheelCount}. Массы отдельных узлов: ${r.model.minMass}–${r.model.maxMass} кг.`,'',
+ if(r.model)lines.push('## Машина и покой','',`Фактическая сумма масс: **${r.model.massKg} кг**; узлы с положительной массой: ${r.model.nodeCount} (точек протектора: ${r.model.treadMasses}). Структурные связи кузова и креплений: ${r.model.beamCount}, из них односторонние контактные опоры: ${r.model.seatCount}; отдельно связи лент шин: ${r.model.tyreBeltLinks}. Поперечные опоры креплений и направляющие: ${r.model.socketCount}; физические четырёхточечные складки: ${r.model.foldCount}. Кузовные группы с собственными разрушаемыми креплениями: ${r.model.breakableBodyGroups}; колёса: ${r.model.wheelCount}. Массы отдельных узлов: ${r.model.minMass}–${r.model.maxMass} кг.`,'',
  `За следующие 2 с на тормозе горизонтальный дрейф не превысил ${r.idle.driftM} м, вертикальный — ${r.idle.verticalDriftM} м. Высота центра масс: ${r.idle.comHeightM} м. Реакции четырёх колёс в конце интервала (Н): **${r.idle.loadsN.join(' / ')}**; сумма составляет ${r.idle.loadFraction} от веса машины. Обрывы: ${r.idle.broken}.`,'');
  if(r.drive)lines.push('## Езда','',`Полный газ, плоская дорога: 0–50 км/ч ${r.drive.reached50?'за '+r.drive.t50+' с, пройдено '+r.drive.distanceTo50M+' м':'не достигнуты за 18 с'}. Затем полный тормоз: ${r.drive.kmhBeforeBraking} → ${r.drive.stopTo1?'≤1 км/ч':'не достигнута остановка за 12 с'}, путь **${r.drive.brakingM} м**, время ${r.drive.brakingS} с. Поломки на разгоне и торможении: ${r.drive.broken}. При отдельном заезде задним ходом за 3 с (газ 75%) смещение назад — ${r.drive.reverseZMetres} м.`,'');
  if(r.turn)lines.push('Симметричная проверка руля: разгон до 30 км/ч, затем 1,8 с при 28% газа и 40% руля. Смещение поперёк начальной оси, изменение направления:','',...r.turn.map(a=>`- ${a.steer<0?'Влево':'Вправо'}: x = ${a.deltaX} м, угол = ${a.yawDeg}°, обрывов ${a.broken}.`),'');
@@ -244,6 +253,7 @@ function report(r,c){
  if(r.course)lines.push('## Как это повторить в игре','',`В сцене «Барьер» есть неподвижный бетонный блок. Стенд начинает в штатной позиции с теми же 70 подготовительными шагами (тормоз 68%), что и игровой старт. При немедленном полном газе стенд зафиксировал первый контакт примерно при ${r.course.entryKmh??'н/д'} км/ч. Через две секунды после удара: ${r.course.broken} обрывов, ${r.course.changedRest1mm} связей с остатком >1 мм. Отделившиеся группы: ${r.course.detached.join(', ')||'нет'}.`,'');
  if(r.engine)lines.push('Отдельная проверка моторного тракта: намеренно разомкнули связи опор двигателя в стенде (не выдаётся за результат аварии), дали полный газ на 1,3 с. Максимальный момент от привода: '+r.engine.peakDriveTorqueNm+' Н·м.','');
  if(r.tyre)lines.push('## Отдельная проверка шины','',`После трёх секунд покоя намеренно открывается утечка в передней левой шине. За следующие три секунды её избыточное давление изменилось с ${r.tyre.fromKPa} до ${r.tyre.toKPa} кПа; передняя правая осталась при ${r.tyre.oppositeKPa} кПа. Максимальная радиальная деформация протектора слева: ${round(1000*r.tyre.beforeDeflectionM,1)} → ${round(1000*r.tyre.afterDeflectionM,1)} мм; ступица опустилась на ${round(1000*r.tyre.hubSinkM,1)} мм. Это стендовая проверка пневматической модели, а не утверждение, что шина прокалывается при каждом ударе.`,'');
+ if(r.longrun)lines.push('## Полный газ на длинной прямой','',`На искусственной бесконечной ровной сухой дороге, с полным газом в течение ${r.longrun.seconds} с: через 10 с — ${r.longrun.samples[10]} км/ч, через 30 с — ${r.longrun.samples[30]} км/ч, через 60 с — ${r.longrun.samples[60]} км/ч; среднее за отметки 50–60 с — **${r.longrun.terminalMeanKmh} км/ч** (размах ${r.longrun.last10sRangeKmh} км/ч). В конце — ${r.longrun.gear}-я передача, ${r.longrun.rpm} об/мин, обрывов ${r.longrun.broken}, аварийных ограничений скорости узлов ${r.longrun.guards}. Обычная площадка короче. Это наблюдавшаяся скорость на отметке времени, не доказанная предельная скорость модели и не паспорт реального автомобиля.`, '');
  if(r.clock)lines.push('## Физические часы','',`Те же пять секунд (2 с покоя, затем 3 с газа) поданы кадрами по 1/30 и 1/120 с. Внутренний шаг — 1/${r.clock.innerHz} с, выполнено ${r.clock.ticks30}/${r.clock.ticks120} подшагов. Наибольшее расхождение координат любого узла: ${r.clock.maxNodeDiscrepancyM} м. Это проверка разбиения времени, не замер кадров в секунду на телефоне.`,'');
  lines.push('## Результаты проверок','',...c.map(a=>'- '+(a.pass?'✓':'✗')+' '+a.label),'','Эти режимы не проверяют производительность на всех телефонах или точность воспроизведения реального краш-теста; численная устойчивость в проверенных прогонах не гарантирует её во всех возможных комбинациях нагрузок.');
  lines.push('','**Проверенная версия физики** (SHA‑256 файлов):','',...Object.entries(fileHashes).map(([k,v])=>'- `src/'+k+'`: `'+v+'`'));

@@ -10,5 +10,5 @@ html=html.replace('/src/main.js',js);
 if(css)html=html.replace('</head>','<link rel="stylesheet" href="'+css+'">\n</head>');
 await writeFile(out+'/index.html',html);await copyFile('favicon.svg',out+'/favicon.svg');
 await copyFile('node_modules/three/LICENSE',out+'/THREE-LICENSE.txt');
-await writeFile(out+'/_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+await writeFile(out+'/_headers','/\n  Cache-Control: no-cache, max-age=0, must-revalidate\n/index.html\n  Cache-Control: no-cache, max-age=0, must-revalidate\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 console.log(files.join(', '));
