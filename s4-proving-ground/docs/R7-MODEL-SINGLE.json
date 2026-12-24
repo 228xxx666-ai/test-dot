@@ -1,0 +1,95 @@
+{
+  "method": "R6 compared with R7 render skin on same continuously driven R7 physical vehicle; R5-shell named historical script is parameterized by reference. Real forward/reverse pedals and two impacts. Not an FPS measurement. For exact paired timing on two cars see R7-MODEL.json.",
+  "touchdownEpisodes": 2,
+  "simulatedSeconds": 40,
+  "samples": [
+    {
+      "simSeconds": 5,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 0,
+      "plastified": 0
+    },
+    {
+      "simSeconds": 10,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 9,
+      "plastified": 375
+    },
+    {
+      "simSeconds": 15,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 9,
+      "plastified": 375
+    },
+    {
+      "simSeconds": 20,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434
+    },
+    {
+      "simSeconds": 25,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434
+    },
+    {
+      "simSeconds": 30,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434
+    },
+    {
+      "simSeconds": 35,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 41,
+      "plastified": 434
+    },
+    {
+      "simSeconds": 40,
+      "meshes": 29,
+      "comparedFloats": 239532,
+      "comparedIndices": 129360,
+      "positionMaxAbsM": 0,
+      "normalMaxAbs": 0,
+      "differentIndices": 0,
+      "broken": 49,
+      "plastified": 614
+    }
+  ]
+}

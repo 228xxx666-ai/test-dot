@@ -6,6 +6,8 @@ import {createReference} from './reference.js';
 import * as T from 'three';
 import {createWorld} from './world.js';
 import {createFleet} from './fleet.js';
+import {CONTROL_DT,CONTROL_RATE,createFixedClock} from './fixed-clock.js';
+import {STRUCTURE_HZ} from './structure.js';
 import {createSpectator} from './spectator.js';
 import {createGpuTimer,createPixelBudget} from './pixel-budget.js';
 import {attachFrameMeter} from './frame-meter.js';
@@ -24,14 +26,14 @@ const damp=(a,b,k,dt)=>T.MathUtils.damp(a,b,k,dt);
 const canvas=document.getElementById('game'),touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const environment=createEnvironment(),pedals=createPedals(),snd=createSound(),world=createWorld(),zero={steer:0,brake:0,throttle:0,handbrake:0,reverse:false};
 let renderer,scene,camera,car,display,model,site,witness,reference,ui,tele,physicsDebug,fleet,flight,gpuTimer,ready=false,started=false,paused=false,failed=false,wire=false,slow=false,view='chase',skystamp=0,headYaw=0,headPitch=0,headHold=0;
-let width=1,height=1,dpr=1,scale=1,frames=0,acc=0,prev=0,yaw=-2.51,pitch=.21,zoom=1,manual=0,realTime=0,uiTime=0;
+let width=1,height=1,dpr=1,scale=1,frames=0,prev=0,yaw=-2.51,pitch=.21,zoom=1,manual=0,realTime=0,uiTime=0;
 let snap=true,calls=0,tris=0,camDist=7,lastInput={...zero},rawInput={steer:0,throttle:0,brake:0,handbrake:0};
 let carConfig=normalizeGarage(readGaragePreference());
 const focus=new T.Vector3(),desired=new T.Vector3(),aim=new T.Vector3(),camup=new T.Vector3(0,1,0),look=new T.Vector3(),camRight=new T.Vector3(),intent=new T.Vector3(),WUP=new T.Vector3(0,1,0);
 const initialSpawn=Object.freeze({x:0,z:53,yaw:0});
 const renderPref='s4.gpuAdaptive.v1';
 function readRenderPreference(){try{return localStorage.getItem(renderPref)==='yes';}catch{return false;}}
-const budget=createPixelBudget(readRenderPreference()), poses=[], timing={frameMs:0,physicsMs:0,modelMs:0,drawMs:0,steps:0};
+const budget=createPixelBudget(readRenderPreference()), frameClock=createFixedClock(), poses=[], timing={frameMs:0,physicsMs:0,modelMs:0,drawMs:0,steps:0};
 const driving=()=>can()&&!flight?.active&&!!car;
 const maxCars=4;
 const frameMeter=new URLSearchParams(location.search).has('fps')?attachFrameMeter():null;
@@ -104,8 +106,8 @@ function setAdaptiveResolution(on){if(budget.adaptive!==!!on){gpuTimer?.dispose(
 const actions={
  start(config){if(!ready||failed||started||!fleet.active)return;const e=fleet.active;
    const cfg=normalizeGarage(config??carConfig);e.config=carConfig=cfg;e.car.gear.setConfig(cfg);e.model.setPaint(garagePaintHex(cfg.color));
-   started=true;paused=false;snd.ready();snd.setActive(true);yaw=-.22;pitch=.246;snap=true;manual=.55;acc=0;updateUI();},
- pause(){if(!started||failed)return;paused=!paused;acc=0;inputReset();if(!paused)snd.ready();snd.setActive(driving());updateUI();},
+   started=true;paused=false;snd.ready();snd.setActive(true);yaw=-.22;pitch=.246;snap=true;manual=.55;prev=performance.now();frameClock.reset();updateUI();},
+ pause(){if(!started||failed)return;paused=!paused;prev=performance.now();frameClock.reset();inputReset();if(!paused)snd.ready();snd.setActive(driving());updateUI();},
  reset,spawnCar,driveCar,
  spectate(){if(!started||failed)return false;
    if(flight.active&&fleet.active)return driveCar(fleet.active.id);
@@ -180,22 +182,24 @@ function placeCamera(dt,input,p){
  if(snap||!started)camera.position.copy(desired);else camera.position.lerp(desired,1-Math.exp(-12*dt));
  camera.position.y=Math.max(camera.position.y,world.height(camera.position.x,camera.position.z)+.21);camera.lookAt(aim);snap=false;
 }
+function driveTick(dt){
+ const drive=driving();if(drive){const v=car.pose().velocity;lastInput=pedals.update(dt,rawInput,car.gear.forwardSpeed,car.gear.gear,Math.hypot(v.x,v.z));}
+ fleet.step(dt,drive?lastInput:zero,drive);
+}
 function frame(ms){
  if(failed)return;const wall=prev?Math.max(.0001,(ms-prev)/1000):1/60,elapsed=Math.min(wall,.24);prev=ms;
  const dt=Math.min(.085,elapsed);realTime+=dt;fleetAge+=dt;const input=ui.sample()||zero;
  rawInput.steer=input.steer||0;rawInput.throttle=input.throttle||0;rawInput.brake=input.brake||0;rawInput.handbrake=input.handbrake||0;
  const t0=performance.now();let it=0;
  if(can()){
-  const runDt=Math.min(.115,elapsed)*(slow?.25:1);environment.step(runDt);applyEnvironment();acc+=runDt;
-  while(acc>=1/120&&it<15){
-   const drive=driving();if(drive){const v=car.pose().velocity;lastInput=pedals.update(1/120,rawInput,car.gear.forwardSpeed,car.gear.gear,Math.hypot(v.x,v.z));}
-   fleet.step(1/120,drive?lastInput:zero,drive);acc-=1/120;it++;
-  }
+  it=frameClock.advance(wall,slow?.25:1,driveTick);
+  // Sun/sky automation follows actual simulated time, not abandoned catch-up demand.
+  environment.step(it*CONTROL_DT);applyEnvironment();
  }
  const t1=performance.now();poses.length=0;
  for(const e of fleet.entries){
   const c=e.car,d=e.display,m=e.model;
-  const p=e.sleeping?(e.wasSleeping?d.pose():d.sync()):can()?d.sample(acc*120):d.pose();
+  const p=e.sleeping?(e.wasSleeping?d.pose():d.sync()):can()?d.sample(frameClock.alpha):d.pose();
   poses.push(p);e.reference.update(p,e===fleet.active&&wire&&!physicsDebug?.active&&(tele?.frontCrushCm||0)>1.5);
   if(!e.sleeping&&e.wasSleeping)e.parkedVisibility.set(false);
   if(!paused&&(!e.sleeping||!e.wasSleeping)){m.update(dt);if(e.sleeping)e.parkedVisibility.set(true);}
@@ -211,7 +215,7 @@ function frame(ms){
  if((uiTime+=dt)>.077||!frames){updateUI(false);uiTime=0;
   if(car&&!flight.active)snd.update(tele,lastInput,car,driving(),slow,view);}
  const t2=performance.now();const gpuMs=budget.adaptive?gpuTimer.start():null;renderer.render(scene,camera);if(budget.adaptive)gpuTimer.end();
- timing.frameMs=wall*1000;timing.physicsMs=t1-t0;timing.modelMs=t2-t1;timing.drawMs=performance.now()-t2;timing.steps=it;
+ timing.frameMs=wall*1000;timing.physicsMs=t1-t0;timing.modelMs=t2-t1;timing.drawMs=performance.now()-t2;timing.steps=it;timing.materialSubsteps=it*(STRUCTURE_HZ/CONTROL_RATE);
  frames++;calls=renderer.info.render.calls;tris=renderer.info.render.triangles;
  if(started&&!paused&&budget.sample(gpuMs,wall*1000)){scale=budget.scale;resize();}
  frameMeter?.sample(wall*1000,timing.physicsMs,timing.modelMs,it,scale,can()&&!document.hidden);
@@ -231,7 +235,7 @@ try{
  for(let i=0;i<70;i++)fleet.step(1/120,{brake:.68},true);
  preview.display.sync();preview.model.update(0);applyEnvironment();ready=true;updateUI();window.addEventListener('resize',resize);
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;paused=true;snd.setActive(false);ui.showError('Graphics context lost. Reload to restore the track.');});
- document.addEventListener('visibilitychange',()=>{prev=acc=0;if(document.hidden&&started&&!paused){paused=true;snd.setActive(false);updateUI();}});
- if(new URLSearchParams(location.search).has('inspect'))Object.defineProperty(window,'__s4',{value:Object.freeze({debug:()=>({...physicsDebug?.inspect()??{active:false,solidHidden:!model?.group.visible},cosmeticWitnessVisible:!!witness?.visible}),state:()=>{const common={...state(),frames,calls,tris,dpr,quality:scale,fleetPhysics:fleet.stats(),flight:flight.state(),spawnPose:flight.spawnPose(),localFrameMeter:frameMeter?.value??null,pixelBudget:{adaptive:budget.adaptive,gpuMs:budget.gpuMs,timer:gpuTimer.supported},timing:{...timing},resources:{...renderer.info.memory,programs:renderer.info.programs?.length??null},cameraEye:{x:camera.position.x,y:camera.position.y,z:camera.position.z},cameraForward:camera.getWorldDirection(new T.Vector3()).toArray()};if(!car)return common;return {...common,...car.telemetry(),x:car.pose().x,y:car.pose().y,z:car.pose().z,carForward:{...car.pose().forward},lights:structuredClone(car.lights.state),physicsClock:car.clock,displayClock:display.clock,interpolationAlpha:display.alpha,displayPose:{x:display.pose().x,y:display.pose().y,z:display.pose().z},driveTorque:car.gear.driveTorque,physicalSteerRack:car.gear.steerRack,partContacts:car.contacts.stats(),wheelDrive:car.gear.wheels.map(w=>({id:w.key,torque:w.axleTorque,pressureKPa:w.pressureKPa,surface:w.surface})),paintHex:model.paintHex??null,cameraForward:camera.getWorldDirection(new T.Vector3()).toArray(),steerRack:display.view.gear.steerRack,steeringWheelRadians:model.steeringWheelRadians,cockpit:model.cockpitState(),glassView:model.glassView?.stats(),lampView:model.lightsView?.stats(),cameraEye:{x:camera.position.x,y:camera.position.y,z:camera.position.z},headYaw,headPitch,gravityMps2:car.sim.gravity,sky:site.skyState(),rigs:world.rigs.map(b=>({angle:b.angle,hits:b.hits,impulse:b.impulse})),frames,calls,tris,yaw,pitch,dpr,quality:scale,inputs:{...lastInput},rawInputs:{...rawInput},pedalMode:pedals.mode,audio:snd.inspect(),guards:car.sim.stats().guardHits,impact:{...car.sim.lastImpact},W:width,H:height};}})});
+ document.addEventListener('visibilitychange',()=>{prev=0;frameClock.reset();if(document.hidden&&started&&!paused){paused=true;snd.setActive(false);updateUI();}});
+ if(new URLSearchParams(location.search).has('inspect'))Object.defineProperty(window,'__s4',{value:Object.freeze({debug:()=>({...physicsDebug?.inspect()??{active:false,solidHidden:!model?.group.visible},cosmeticWitnessVisible:!!witness?.visible}),state:()=>{const common={...state(),frames,calls,tris,dpr,quality:scale,fleetPhysics:fleet.stats(),flight:flight.state(),spawnPose:flight.spawnPose(),localFrameMeter:frameMeter?.value??null,pixelBudget:{adaptive:budget.adaptive,gpuMs:budget.gpuMs,timer:gpuTimer.supported},timing:{...timing,clock:{...frameClock.metrics}},resources:{...renderer.info.memory,programs:renderer.info.programs?.length??null},cameraEye:{x:camera.position.x,y:camera.position.y,z:camera.position.z},cameraForward:camera.getWorldDirection(new T.Vector3()).toArray()};if(!car)return common;return {...common,...car.telemetry(),x:car.pose().x,y:car.pose().y,z:car.pose().z,carForward:{...car.pose().forward},lights:structuredClone(car.lights.state),physicsClock:car.clock,displayClock:display.clock,interpolationAlpha:display.alpha,displayPose:{x:display.pose().x,y:display.pose().y,z:display.pose().z},driveTorque:car.gear.driveTorque,physicalSteerRack:car.gear.steerRack,partContacts:car.contacts.stats(),wheelDrive:car.gear.wheels.map(w=>({id:w.key,torque:w.axleTorque,pressureKPa:w.pressureKPa,surface:w.surface})),paintHex:model.paintHex??null,cameraForward:camera.getWorldDirection(new T.Vector3()).toArray(),steerRack:display.view.gear.steerRack,steeringWheelRadians:model.steeringWheelRadians,cockpit:model.cockpitState(),glassView:model.glassView?.stats(),lampView:model.lightsView?.stats(),cameraEye:{x:camera.position.x,y:camera.position.y,z:camera.position.z},headYaw,headPitch,gravityMps2:car.sim.gravity,sky:site.skyState(),rigs:world.rigs.map(b=>({angle:b.angle,hits:b.hits,impulse:b.impulse})),frames,calls,tris,yaw,pitch,dpr,quality:scale,inputs:{...lastInput},rawInputs:{...rawInput},pedalMode:pedals.mode,audio:snd.inspect(),guards:car.sim.stats().guardHits,impact:{...car.sim.lastImpact},W:width,H:height};}})});
  requestAnimationFrame(frame);
 }catch(e){console.error(e);ui.showError('WebGL 2 is unavailable. Enable graphics acceleration or try another browser.');}

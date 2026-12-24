@@ -784,10 +784,31 @@ function bindSkin(B,sim,group,mats){
  // All anchors are registered at construction. Pack their immutable weights and gather
  // the live node coordinates once per render rather than dereferencing a distinct node
  // prototype up to six times per vertex. Float64 preserves the old weighted-sum order.
- const xyz=new Float64Array(3*N.length);let ids,weights;
+ const xyz=new Float64Array(3*N.length);let ids,weights,begin,offset,worldXYZ,anchors;
  function seal(){let count=0;for(const p of points)count+=p.idx.length;
-  ids=N.length<65536?new Uint16Array(count):new Uint32Array(count);weights=new Float64Array(count);
-  let k=0;for(const p of points){p.begin=k;for(let i=0;i<p.idx.length;i++,k++){ids[k]=p.idx[i];weights[k]=p.w[i];}p.end=k;p.idx=p.w=null;}
+  // Each panel normally has one rotating material island, shared by thousands of render
+  // anchors. Lay *unchanged* weights out by panel; the common path then streams numbers,
+  // not tens of thousands of unrelated JS objects, when a second damaged car wakes.
+  ids=3*N.length<65536?new Uint16Array(count):new Uint32Array(count);weights=new Float64Array(count);
+  const owners=new Map();for(const part of parts.values())owners.set(part,[]);
+  for(const p of points)owners.get(p.part).push(p);
+  begin=new Uint32Array(points.length+1);offset=new Float64Array(3*points.length);
+  worldXYZ=new Float64Array(3*points.length);
+  const order=[];let k=0,slot=0;for(const [part,list] of owners){
+   const body=[],sides=[];part.cacheVersion=-1;part.cacheYielded=false;
+   for(const p of list)(p.sideWeight>0?sides:body).push(p);
+   part.bodyStart=slot;
+   for(const p of [...body,...sides]){
+    order[slot]=p;begin[slot]=k;p.slot=slot++;p.begin=k;
+    for(let i=0;i<p.idx.length;i++,k++){ids[k]=3*p.idx[i];weights[k]=p.w[i];}p.end=k;p.idx=p.w=null;
+   }
+   part.bodyEnd=part.bodyStart+body.length;part.sidesEnd=slot;
+  }
+  begin[slot]=k;
+  // Reuse existing maps: they now address the packed output array directly.
+  for(const d of draws)for(let i=0;i<d.map.length;i++)d.map[i]=3*points[d.map[i]].slot;
+  for(let i=0;i<order.length;i++)points[i]=order[i];
+  anchors=[...new Set([...cabinAnchors,...Object.values(paneGrid).flat()])];
   // Generators, string keys, paint lists and primitive OBJ-style arrays are build-only.
   // Never retain an extra uncompressed copy in every parked car.
   restP.clear();B.supports.clear();B.b={};B.panes={};
@@ -809,15 +830,17 @@ function bindSkin(B,sim,group,mats){
    // Deformed positions/rotations still follow the actual physical cage every frame.
    if(Math.abs(f.H)>.0001)yielded=true;if(f.H!==old)f.owner.foldVersion++;
   }
-  for(const p of (only||points)){
+  // Split islands and independent bumper returns retain the complete original per-anchor
+  // transform. A debug-only cockpit update also takes this sparse path.
+  function detailed(p){
    const part=p.part,c=clustersAt[p.primary],re=c.R.elements,isSplit=part.clusters.length>1;
    let x=0,y=0,z=0,dx=p.dx,dy=p.dy,dz=p.dz;
    if(isSplit){let ww=0,rrx=0,rry=0,rrz=0;
-    for(let k=p.begin;k<p.end;k++){const i=ids[k];if(clustersAt[i]!==c)continue;
-     const j=i*3,s=weights[k],n=N[i];x+=xyz[j]*s;y+=xyz[j+1]*s;z+=xyz[j+2]*s;
+    for(let k=p.begin;k<p.end;k++){const j=ids[k],i=j/3;if(clustersAt[i]!==c)continue;
+     const s=weights[k],n=N[i];x+=xyz[j]*s;y+=xyz[j+1]*s;z+=xyz[j+2]*s;
      ww+=s;rrx+=n.rx*s;rry+=n.ry*s;rrz+=n.rz*s;}
     ww=1/ww;x*=ww;y*=ww;z*=ww;dx=p.ox-rrx*ww;dy=p.oy-rry*ww;dz=p.oz-rrz*ww;
-   }else{for(let k=p.begin;k<p.end;k++){const j=3*ids[k],s=weights[k];x+=xyz[j]*s;y+=xyz[j+1]*s;z+=xyz[j+2]*s;}}
+   }else{for(let k=p.begin;k<p.end;k++){const j=ids[k],s=weights[k];x+=xyz[j]*s;y+=xyz[j+1]*s;z+=xyz[j+2]*s;}}
    if(p.foldVersion!==part.foldVersion){
     let pos=0,neg=0;for(const l of p.links){
      if(l.f.H===0)continue;
@@ -843,11 +866,40 @@ function bindSkin(B,sim,group,mats){
      tmp.set(dx,dy,dz).applyQuaternion(tmpQ);p.x=x+tmp.x;p.y=y+tmp.y;p.z=z+tmp.z;
     }
    }
+   const d=3*p.slot;worldXYZ[d]=p.x;worldXYZ[d+1]=p.y;worldXYZ[d+2]=p.z;
   }
-  if(only)return;
+  if(only){for(const p of only)detailed(p);return;}
+  for(const part of parts.values()){
+   if(part.clusters.length!==1){part.cacheVersion=-1;for(let i=part.bodyStart;i<part.bodyEnd;i++)detailed(points[i]);}
+   else{
+    // Irreversible folds change on yields/topology edits, NOT for a rigid translation
+    // of an already dented car. Position interpolation is still recomputed every frame.
+    if(part.cacheVersion!==part.foldVersion||part.cacheYielded!==yielded){
+     part.cacheVersion=part.foldVersion;part.cacheYielded=yielded;
+     for(let i=part.bodyStart;i<part.bodyEnd;i++){const p=points[i];
+      if(p.foldVersion!==part.foldVersion){
+       let lo=0,hi=0;for(const l of p.links){const val=l.f.H*l.k;hi=Math.max(hi,val);lo=Math.min(lo,val);}
+       p.foldH=(hi+lo)*part.wrinkleScale;p.foldVersion=part.foldVersion;
+      }
+      const h=yielded?p.foldH:0,j=3*p.slot;
+      offset[j]=p.dx+h*p.normal[0];offset[j+1]=p.dy+h*p.normal[1];offset[j+2]=p.dz+h*p.normal[2];
+     }
+    }
+    const r=part.clusters[0].R.elements,m00=r[0],m01=r[3],m02=r[6],m10=r[1],m11=r[4],m12=r[7],m20=r[2],m21=r[5],m22=r[8];
+    for(let u=part.bodyStart,j=u*3;u<part.bodyEnd;u++,j+=3){
+     let x=0,y=0,z=0;
+     for(let q=begin[u],end=begin[u+1];q<end;q++){const i=ids[q],s=weights[q];x+=xyz[i]*s;y+=xyz[i+1]*s;z+=xyz[i+2]*s;}
+     const dx=offset[j],dy=offset[j+1],dz=offset[j+2];
+     worldXYZ[j]=x+m00*dx+m01*dy+m02*dz;worldXYZ[j+1]=y+m10*dx+m11*dy+m12*dz;worldXYZ[j+2]=z+m20*dx+m21*dy+m22*dz;
+    }
+   }
+   for(let i=part.bodyEnd;i<part.sidesEnd;i++)detailed(points[i]);
+  }
+  // These are the only externally observable point wrappers (glass, lamps, cockpit).
+  for(const p of anchors){const j=3*p.slot;p.x=worldXYZ[j];p.y=worldXYZ[j+1];p.z=worldXYZ[j+2];}
   for(const {g,pos,map,faces,lim,ranges} of draws){
    const ar=pos.array;for(let i=0,j=0;i<map.length;i++){
-    const p=points[map[i]];ar[j++]=p.x;ar[j++]=p.y;ar[j++]=p.z
+    const q=map[i];ar[j++]=worldXYZ[q];ar[j++]=worldXYZ[q+1];ar[j++]=worldXYZ[q+2]
    }
    if(checkFaces){
     const dst=g.index.array;let dirty=false;
@@ -857,11 +909,13 @@ function bindSkin(B,sim,group,mats){
       continue;
      }
      for(let i=run.start;i<run.end;i+=3){
-     const a=points[map[faces[i]]],b=points[map[faces[i+1]]],c=points[map[faces[i+2]]];
+     const a=points[map[faces[i]]/3],b=points[map[faces[i+1]]/3],c=points[map[faces[i+2]]/3];
      let ok=true;if(a.part.hasBreak){
       ok=rootOf[a.primary]===rootOf[b.primary]&&rootOf[a.primary]===rootOf[c.primary];
-      if(ok){const l=lim[i/3];ok=(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2<=l
-       &&(a.x-c.x)**2+(a.y-c.y)**2+(a.z-c.z)**2<=l&&(b.x-c.x)**2+(b.y-c.y)**2+(b.z-c.z)**2<=l}
+      if(ok){const l=lim[i/3],u=3*a.slot,v=3*b.slot,w=3*c.slot,P=worldXYZ;
+       ok=(P[u]-P[v])**2+(P[u+1]-P[v+1])**2+(P[u+2]-P[v+2])**2<=l
+       &&(P[u]-P[w])**2+(P[u+1]-P[w+1])**2+(P[u+2]-P[w+2])**2<=l
+       &&(P[v]-P[w])**2+(P[v+1]-P[w+1])**2+(P[v+2]-P[w+2])**2<=l;}
      }
      if(dst[i+1]!== (ok?faces[i+1]:faces[i]) || dst[i+2]!== (ok?faces[i+2]:faces[i])){
        dst[i+1]=ok?faces[i+1]:faces[i];dst[i+2]=ok?faces[i+2]:faces[i];dirty=true

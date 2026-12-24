@@ -1,0 +1,454 @@
+{
+  "protocol": "R6->R7 actual fleet and pedals, 285 settling ticks then W from rest, S 45 ticks after first impact, through physical separation. Interleaved high-resolution monotonic wall milliseconds per 1/120 s; inner wrappers add timing overhead to both, shared-host tails are load-sensitive. Not display FPS.",
+  "codeHash": "a8a6497ffd8cd34173c163020276862ab5249fbd7a6b9de6e679dfc025259857",
+  "firstAwake": 186,
+  "firstHit": 189,
+  "lastHit": 532,
+  "final": {
+    "impulses": 61101,
+    "normalImpulseNs": 31368.16293203376,
+    "peakImpulseNs": 17.73074388450434,
+    "contactLossJ": 2570.060324776318,
+    "steps": 8048,
+    "seconds": 8.383333333333333,
+    "cars": 2,
+    "sleeping": 0
+  },
+  "damage": [
+    {
+      "yielded": 75,
+      "broken": 0,
+      "guards": 0,
+      "glass": {
+        "serial": 0,
+        "open": 0,
+        "stages": {
+          "front": 0,
+          "rear": 0,
+          "FL": 0,
+          "FR": 0,
+          "RL": 0,
+          "RR": 0
+        }
+      }
+    },
+    {
+      "yielded": 93,
+      "broken": 0,
+      "guards": 0,
+      "glass": {
+        "serial": 0,
+        "open": 0,
+        "stages": {
+          "front": 0,
+          "rear": 0,
+          "FL": 0,
+          "FR": 0,
+          "RL": 0,
+          "RR": 0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "approach": {
+      "n": 189,
+      "r6Whole": {
+        "p50": 1.7366320000000997,
+        "p95": 5.790819000000283
+      },
+      "r6OutsideCarIntegrators": {
+        "p50": 0.029173000000355387,
+        "p95": 0.07874700000002122
+      },
+      "r7Whole": {
+        "p50": 1.588350999999875,
+        "p95": 2.1749329999997826
+      },
+      "r7OutsideCarIntegrators": {
+        "p50": 0.03134599999975762,
+        "p95": 0.06366600000001199
+      }
+    },
+    "first_15_ticks": {
+      "n": 15,
+      "r6Whole": {
+        "p50": 12.274449000000004,
+        "p95": 218.77119699999957
+      },
+      "r6OutsideCarIntegrators": {
+        "p50": 2.011659999999665,
+        "p95": 15.00959599999942
+      },
+      "r7Whole": {
+        "p50": 10.219563999999991,
+        "p95": 39.35889099999986
+      },
+      "r7OutsideCarIntegrators": {
+        "p50": 1.475615000000289,
+        "p95": 2.9268079999988004
+      }
+    },
+    "pushing": {
+      "n": 30,
+      "r6Whole": {
+        "p50": 10.893766000000142,
+        "p95": 84.4769040000001
+      },
+      "r6OutsideCarIntegrators": {
+        "p50": 3.947447999999895,
+        "p95": 25.13344700000016
+      },
+      "r7Whole": {
+        "p50": 7.0952479999996285,
+        "p95": 70.4205949999996
+      },
+      "r7OutsideCarIntegrators": {
+        "p50": 1.4778759999990143,
+        "p95": 14.278268000001844
+      }
+    },
+    "brake_and_reverse_while_near": {
+      "n": 315,
+      "r6Whole": {
+        "p50": 6.7632659999999305,
+        "p95": 16.448178999999982
+      },
+      "r6OutsideCarIntegrators": {
+        "p50": 2.3488410000027216,
+        "p95": 4.054741000001741
+      },
+      "r7Whole": {
+        "p50": 4.610014000000774,
+        "p95": 10.297179000000142
+      },
+      "r7OutsideCarIntegrators": {
+        "p50": 0.7261489999982587,
+        "p95": 1.35770699999739
+      }
+    },
+    "separated": {
+      "n": 172,
+      "r6Whole": {
+        "p50": 2.3621409999996104,
+        "p95": 3.346515000001091
+      },
+      "r6OutsideCarIntegrators": {
+        "p50": 0.03336700000363635,
+        "p95": 0.0845499999995809
+      },
+      "r7Whole": {
+        "p50": 2.244576999999481,
+        "p95": 3.6380690000005416
+      },
+      "r7OutsideCarIntegrators": {
+        "p50": 0.029444000001603854,
+        "p95": 0.0742500000014843
+      }
+    }
+  },
+  "points": [
+    {
+      "k": 0,
+      "phase": "approach",
+      "deltaImpulses": 0,
+      "bSleeping": true,
+      "axisGapM": 8.000195469056619,
+      "work": {
+        "pairs": 0,
+        "faceSlots": 0,
+        "faceRetained": 0,
+        "faceExact": 0,
+        "nodeSlots": 0,
+        "nodeRetained": 0,
+        "nodeExact": 0
+      }
+    },
+    {
+      "k": 60,
+      "phase": "approach",
+      "deltaImpulses": 0,
+      "bSleeping": true,
+      "axisGapM": 7.698686455339052,
+      "work": {
+        "pairs": 0,
+        "faceSlots": 0,
+        "faceRetained": 0,
+        "faceExact": 0,
+        "nodeSlots": 0,
+        "nodeRetained": 0,
+        "nodeExact": 0
+      }
+    },
+    {
+      "k": 120,
+      "phase": "approach",
+      "deltaImpulses": 0,
+      "bSleeping": true,
+      "axisGapM": 6.639384012224001,
+      "work": {
+        "pairs": 0,
+        "faceSlots": 0,
+        "faceRetained": 0,
+        "faceExact": 0,
+        "nodeSlots": 0,
+        "nodeRetained": 0,
+        "nodeExact": 0
+      }
+    },
+    {
+      "k": 180,
+      "phase": "approach",
+      "deltaImpulses": 0,
+      "bSleeping": true,
+      "axisGapM": 4.864866255433315,
+      "work": {
+        "pairs": 0,
+        "faceSlots": 0,
+        "faceRetained": 0,
+        "faceExact": 0,
+        "nodeSlots": 0,
+        "nodeRetained": 0,
+        "nodeExact": 0
+      }
+    },
+    {
+      "k": 189,
+      "phase": "first_15_ticks",
+      "deltaImpulses": 12,
+      "bSleeping": false,
+      "axisGapM": 4.534844635679168,
+      "work": {
+        "pairs": 1,
+        "faceSlots": 720,
+        "faceRetained": 256,
+        "faceExact": 144,
+        "nodeSlots": 200,
+        "nodeRetained": 32,
+        "nodeExact": 10
+      }
+    },
+    {
+      "k": 219,
+      "phase": "pushing",
+      "deltaImpulses": 220,
+      "bSleeping": false,
+      "axisGapM": 3.838325226423077,
+      "work": {
+        "pairs": 38,
+        "faceSlots": 8425,
+        "faceRetained": 2180,
+        "faceExact": 1098,
+        "nodeSlots": 8627,
+        "nodeRetained": 734,
+        "nodeExact": 134
+      }
+    },
+    {
+      "k": 240,
+      "phase": "brake_and_reverse_while_near",
+      "deltaImpulses": 206,
+      "bSleeping": false,
+      "axisGapM": 3.7470134520085185,
+      "work": {
+        "pairs": 44,
+        "faceSlots": 8033,
+        "faceRetained": 1847,
+        "faceExact": 745,
+        "nodeSlots": 9293,
+        "nodeRetained": 697,
+        "nodeExact": 80
+      }
+    },
+    {
+      "k": 300,
+      "phase": "brake_and_reverse_while_near",
+      "deltaImpulses": 250,
+      "bSleeping": false,
+      "axisGapM": 4.060093436349241,
+      "work": {
+        "pairs": 29,
+        "faceSlots": 6386,
+        "faceRetained": 1489,
+        "faceExact": 703,
+        "nodeSlots": 6922,
+        "nodeRetained": 560,
+        "nodeExact": 114
+      }
+    },
+    {
+      "k": 360,
+      "phase": "brake_and_reverse_while_near",
+      "deltaImpulses": 171,
+      "bSleeping": false,
+      "axisGapM": 4.216569165708437,
+      "work": {
+        "pairs": 14,
+        "faceSlots": 4870,
+        "faceRetained": 1225,
+        "faceExact": 724,
+        "nodeSlots": 4111,
+        "nodeRetained": 340,
+        "nodeExact": 86
+      }
+    },
+    {
+      "k": 420,
+      "phase": "brake_and_reverse_while_near",
+      "deltaImpulses": 172,
+      "bSleeping": false,
+      "axisGapM": 4.237287544690771,
+      "work": {
+        "pairs": 15,
+        "faceSlots": 4969,
+        "faceRetained": 1224,
+        "faceExact": 739,
+        "nodeSlots": 4161,
+        "nodeRetained": 325,
+        "nodeExact": 86
+      }
+    },
+    {
+      "k": 480,
+      "phase": "brake_and_reverse_while_near",
+      "deltaImpulses": 162,
+      "bSleeping": false,
+      "axisGapM": 4.312828635944939,
+      "work": {
+        "pairs": 8,
+        "faceSlots": 3452,
+        "faceRetained": 1088,
+        "faceExact": 618,
+        "nodeSlots": 1926,
+        "nodeRetained": 210,
+        "nodeExact": 54
+      }
+    },
+    {
+      "k": 540,
+      "phase": "brake_and_reverse_while_near",
+      "deltaImpulses": 0,
+      "bSleeping": false,
+      "axisGapM": 4.6395445857679345,
+      "work": {
+        "pairs": 1,
+        "faceSlots": 144,
+        "faceRetained": 36,
+        "faceExact": 0,
+        "nodeSlots": 20,
+        "nodeRetained": 2,
+        "nodeExact": 0
+      }
+    },
+    {
+      "k": 600,
+      "phase": "separated",
+      "deltaImpulses": 0,
+      "bSleeping": false,
+      "axisGapM": 5.704154880526826,
+      "work": {
+        "pairs": 0,
+        "faceSlots": 0,
+        "faceRetained": 0,
+        "faceExact": 0,
+        "nodeSlots": 0,
+        "nodeRetained": 0,
+        "nodeExact": 0
+      }
+    },
+    {
+      "k": 660,
+      "phase": "separated",
+      "deltaImpulses": 0,
+      "bSleeping": false,
+      "axisGapM": 7.520168632256295,
+      "work": {
+        "pairs": 0,
+        "faceSlots": 0,
+        "faceRetained": 0,
+        "faceExact": 0,
+        "nodeSlots": 0,
+        "nodeRetained": 0,
+        "nodeExact": 0
+      }
+    },
+    {
+      "k": 720,
+      "phase": "separated",
+      "deltaImpulses": 0,
+      "bSleeping": false,
+      "axisGapM": 10.123986471612099,
+      "work": {
+        "pairs": 0,
+        "faceSlots": 0,
+        "faceRetained": 0,
+        "faceExact": 0,
+        "nodeSlots": 0,
+        "nodeRetained": 0,
+        "nodeExact": 0
+      }
+    }
+  ],
+  "digests": [
+    {
+      "k": 0,
+      "digest": "36c4b9d632585b6920986529b10d9aea09a3390a04a2fe7654be52c88d33d9fd"
+    },
+    {
+      "k": 60,
+      "digest": "9e8471dfd60e95e63a41623efb792e5cc56d65be6fa778a2545ba3802a67ab20"
+    },
+    {
+      "k": 120,
+      "digest": "5e7bc721377acc07d24f1633cd17d140f5e90a4d4ce62af71162eb5f1be291a1"
+    },
+    {
+      "k": 180,
+      "digest": "80b9802958c7f662bb45b092ed8f481e31c46fc478b4fcb99860c023d7afc288"
+    },
+    {
+      "k": 189,
+      "digest": "df5735f8d7090755d2fd66b84ad66cba59617aae4ed4aec153e3193c21f31fad"
+    },
+    {
+      "k": 219,
+      "digest": "0dd10e3fac036ecd6102c6c6f26b0767c3fe2121d357f93416d24fecc4e7bb74"
+    },
+    {
+      "k": 240,
+      "digest": "9dda65207917310abe66f039648482fdeb578b9f0364a6bb1dc8537eac2dbefc"
+    },
+    {
+      "k": 300,
+      "digest": "72003ccefd25916f4f1ded9ff23a73144e7efbad650af5f271f4eaa66348909f"
+    },
+    {
+      "k": 360,
+      "digest": "76a9feef542b3f89c82ed1a507d83b86e1943ec83e3784971d28a4b556ed5f14"
+    },
+    {
+      "k": 420,
+      "digest": "0b52bc316650a54bc698819da6db9f6cfde5779f1db6cb0e10e9228ebf763c35"
+    },
+    {
+      "k": 480,
+      "digest": "a51d38b2c66ce3af66989dd76db8f4da78457a358e06ef58b9104b06db18a4af"
+    },
+    {
+      "k": 540,
+      "digest": "585c435e872c4444df23eee30de1567e61a20acf5ee43e05b905f0f3b6e2e4bb"
+    },
+    {
+      "k": 600,
+      "digest": "d0bcf32e4ad232eafd8fcae00d3b108a9674d6d197b74cefab4760b999d38d66"
+    },
+    {
+      "k": 660,
+      "digest": "c534460f45564c538696671863bd9fd87ac4e0778e1952448f701e6a00dec083"
+    },
+    {
+      "k": 720,
+      "digest": "3f2298420e1743adfd68f8499c58082846dd79ba3ead325be92825ff1f5f4267"
+    }
+  ]
+}

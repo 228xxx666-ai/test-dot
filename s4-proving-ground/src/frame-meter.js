@@ -16,5 +16,5 @@ export function attachFrameMeter(){
  const badge=document.createElement('output');badge.id='s4-fps';badge.setAttribute('aria-live','off');badge.title='One-second local frame measurement · no data sent';
  Object.assign(badge.style,{position:'fixed',zIndex:'8',left:'50%',bottom:'max(6px, env(safe-area-inset-bottom))',transform:'translateX(-50%)',pointerEvents:'none',padding:'3px 8px',borderRadius:'4px',color:'#f4fbf7',background:'#18231edd',font:'600 10px/1.35 ui-monospace, monospace',whiteSpace:'nowrap'});
  badge.textContent='FPS · ready';document.body.appendChild(badge);
- return createFrameMeter(s=>{badge.textContent=s.fps.toFixed(1)+' FPS · '+Math.round(s.pixelScale*100)+'% scale · '+s.physicsMsPerTick.toFixed(1)+' ms/tick';});
+ return createFrameMeter(s=>{badge.textContent=s.fps.toFixed(1)+' FPS · '+Math.round(s.pixelScale*100)+'% scale · '+s.physicsMsPerTick.toFixed(1)+' ms/tick · sim '+s.simSecondsPerWallSecond.toFixed(2)+'×';});
 }

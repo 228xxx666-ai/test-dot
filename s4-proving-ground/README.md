@@ -6,6 +6,10 @@ A free-drive soft-body sandbox. Put up to four independently configured S4 sedan
 
 ![The S4 in Vermilion, in the actual game](docs/s4-r4-paint.jpg)
 
+### R7: car-to-car impact performance
+
+A second sedan still wakes, exchanges impulses through its actual panels and tyres, takes permanent damage, and can be pushed or driven away. R7 cuts the cost of checking repeated contact and updating both damaged body meshes. It does not lower resolution or swap in a rigid collision box. On a device that cannot keep up, long physics catch-up bursts yield to drawing and input; the optional [FPS meter](https://s4-proving-ground.leonid-farm.workers.dev/?fps=1) now reports simulation speed separately. [Measured before/after, physics equivalence and limits](docs/R7.md).
+
 ### R6: sandbox and damaged-run performance
 
 Start driving immediately, or set up your first car on the welcome screen. **Free flight** (**V**) leaves the car in the world. Fly to a clear patch and point in the direction the new car should face: **Spawn here** puts it on the ground directly below you. A red footprint means the car would overlap another vehicle or an obstacle. **Setup** (**B**) offers real drivetrains, engine curves, tyres and paint before placement. The old station and run-up selectors are gone; all areas are still physically connected.

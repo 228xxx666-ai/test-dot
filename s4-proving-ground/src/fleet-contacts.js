@@ -10,22 +10,35 @@ function grow(b,x,y,z,X,Y,Z,r){
  if(y-r<b.y0)b.y0=y-r;if(Y+r>b.y1)b.y1=Y+r;
  if(z-r<b.z0)b.z0=z-r;if(Z+r>b.z1)b.z1=Z+r;
 }
-function makePoint(n){return {n,r:n.tyreObstacleContact?(n.tyreRimAxis?n.tyreRimHalfWidth:n.tyreRadius):n.radius};}
+// Keep broad-phase bounds packed in one fixed buffer. Mixing groups, point wrappers
+// and several shapes of lazily initialized faces at the same AABB call site made
+// a squeezed pair's tens of thousands of *rejected* candidates especially costly.
+const STRIDE=6;
+function intersects(x0,x1,y0,y1,z0,z1,boxes,i){
+ return x0<=boxes[i+1]&&x1>=boxes[i]&&y0<=boxes[i+3]&&y1>=boxes[i+2]&&z0<=boxes[i+5]&&z1>=boxes[i+4];
+}
+function makePoint(n){return {n,box:0,r:n.tyreObstacleContact?(n.tyreRimAxis?n.tyreRimHalfWidth:n.tyreRadius):n.radius};}
+function makeFace(a,b,c,e1,e2,e3,pane,tire=false){
+ return {a,b,c,e1,e2,e3,pane,tire,stamp:-1,live:false,ux:NaN,uy:NaN,uz:NaN,vx:NaN,vy:NaN,vz:NaN,nx:NaN,ny:NaN,nz:NaN,uu:NaN,vv:NaN,uv:NaN};
+}
 function tireSkin(g,w,sim,byId){
  // A parked tyre is not an invisible box. The two real tread rows form
  // its rolling surface. A broken belt link opens the triangles it held.
  const N=w.tread[0].length,links=new Map(),key=(i,j)=>Math.min(i,j)*sim.nodes.length+Math.max(i,j);
  for(const l of w.links)links.set(key(l.a.id,l.b.id),l);
- function tri(i,j,k){g.faces.push({a:byId[i],b:byId[j],c:byId[k],e1:links.get(key(i,j)),e2:links.get(key(i,k)),e3:links.get(key(j,k)),tire:true});}
+ function tri(i,j,k){g.faces.push(makeFace(byId[i],byId[j],byId[k],links.get(key(i,j)),links.get(key(i,k)),links.get(key(j,k)),null,true));}
  for(let i=0;i<N;i++){const j=(i+1)%N,a=w.tread[0][i],b=w.tread[0][j],c=w.tread[1][j],d=w.tread[1][i];tri(a,b,c);tri(a,c,d);}
 }
 export function createTrafficSkin(car){
- const byId=[],groups=car.contacts.groups.map(src=>{
-  const g={name:src.name,pane:src.pane,points:src.points.map(({n})=>byId[n.id]=makePoint(n)),faces:[]};
-  for(const f of src.faces)g.faces.push({a:byId[f.a.id],b:byId[f.b.id],c:byId[f.c.id],e1:f.e1,e2:f.e2,e3:f.e3,pane:f.pane});
+ let next=0;const byId=[],groups=car.contacts.groups.map(src=>{
+  const g={name:src.name,pane:src.pane,open:false,box:next,pointsAt:next+STRIDE,facesAt:0,boundsStamp:0,envelope:0,fatFaceStamp:0,plans:new WeakMap(),points:src.points.map(({n})=>byId[n.id]=makePoint(n)),faces:[]};
+  for(const f of src.faces)g.faces.push(makeFace(byId[f.a.id],byId[f.b.id],byId[f.c.id],f.e1,f.e2,f.e3,f.pane));
   if(src.wheel){tireSkin(g,src.wheel,car.sim,byId);g.points.push(makePoint(src.wheel.center));}
+  next+=STRIDE;
+  for(const p of g.points){p.box=next;next+=STRIDE;}
+  g.facesAt=next;next+=g.faces.length*STRIDE;
   return g;
- });return {car,groups,stamp:0};
+ });return {car,groups,stamp:0,boxes:new Float64Array(next),fat:new Float64Array(next)};
 }
 // Sweep extents are only broad phase. In particular a torn bumper travelling
 // metres beyond the centre of mass still reaches another car and wakes it.
@@ -39,13 +52,64 @@ export function trafficBounds(car,h,b={}){
  return b;
 }
 export function prepareTrafficSkin(s,h){
- s.stamp++;
- for(const g of s.groups){empty(g);g.open=g.pane&&s.car.glass.panes[g.pane].open;if(g.open)continue;
+ const B=s.boxes,F=s.fat;s.stamp++;
+ for(const g of s.groups){g.open=!!(g.pane&&s.car.glass.panes[g.pane].open);if(g.open)continue;
+  let dirty=g.envelope===0,x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity,i=g.pointsAt;
   for(const p of g.points){const n=p.n,x=n.x+h*n.vx,y=n.y+h*n.vy,z=n.z+h*n.vz,r=p.r+SKIN;
-   p.x0=Math.min(x,n.x)-r;p.x1=Math.max(x,n.x)+r;p.y0=Math.min(y,n.y)-r;p.y1=Math.max(y,n.y)+r;p.z0=Math.min(z,n.z)-r;p.z1=Math.max(z,n.z)+r;
-   grow(g,p.x0,p.y0,p.z0,p.x1,p.y1,p.z1,0);
+   const xl=Math.min(x,n.x)-r,xh=Math.max(x,n.x)+r,yl=Math.min(y,n.y)-r,yh=Math.max(y,n.y)+r,zl=Math.min(z,n.z)-r,zh=Math.max(z,n.z)+r;
+   if(!dirty&&(xl<F[i]||xh>F[i+1]||yl<F[i+2]||yh>F[i+3]||zl<F[i+4]||zh>F[i+5]))dirty=true;
+   B[i]=xl;B[i+1]=xh;B[i+2]=yl;B[i+3]=yh;B[i+4]=zl;B[i+5]=zh;i+=STRIDE;
+   x0=Math.min(x0,xl);x1=Math.max(x1,xh);y0=Math.min(y0,yl);y1=Math.max(y1,yh);z0=Math.min(z0,zl);z1=Math.max(z1,zh);
+  }
+  i=g.box;B[i]=x0;B[i+1]=x1;B[i+2]=y0;B[i+3]=y1;B[i+4]=z0;B[i+5]=z1;
+  if(dirty){
+   // A conservative temporal cache, NOT a wider collision radius. Only the
+   // candidate list is reused; every possible hit still uses this pass's exact
+   // swept bounds, torn faces, current positions and post-impulse velocities.
+   g.envelope++;const pad=.085;
+   for(let j=g.box;j<g.facesAt;j+=2){F[j]=B[j]-pad;F[j+1]=B[j+1]+pad;}
   }
  }
+}
+// Refit a target group once, and only if a source point actually reaches it.
+// Bounds are exact unions of the same three swept point envelopes. Plane
+// geometry and torn-island checks wait for the first overlapping point/face.
+function faceBounds(g,s){
+ if(g.boundsStamp===s.stamp)return;
+ g.boundsStamp=s.stamp;refitFaces(g,s.boxes);
+}
+function refitFaces(g,B){
+ let i=g.facesAt;
+ for(const f of g.faces){const a=f.a.box,b=f.b.box,c=f.c.box;
+  B[i]=Math.min(B[a],B[b],B[c]);B[i+1]=Math.max(B[a+1],B[b+1],B[c+1]);B[i+2]=Math.min(B[a+2],B[b+2],B[c+2]);B[i+3]=Math.max(B[a+3],B[b+3],B[c+3]);
+  B[i+4]=Math.min(B[a+4],B[b+4],B[c+4]);B[i+5]=Math.max(B[a+5],B[b+5],B[c+5]);i+=STRIDE;
+ }
+}
+// A weakly held pair of physical groups has three bitsets: source point against
+// target faces, vice versa, and the original unordered point/point sweep. No
+// broad-phase ordering leaks into the impulse solver: set bits are consumed
+// from the lowest original target index, in the same point and group order.
+function listFor(points,count){const words=(count+31)>>>5;return {words,mask:new Uint32Array(points*words)};}
+function fillList(L,P,g,Q,v,start,count){
+ const {mask,words}=L;mask.fill(0);
+ for(let p=0,i=g.pointsAt;p<g.points.length;p++,i+=STRIDE){
+  const x0=P[i],x1=P[i+1],y0=P[i+2],y1=P[i+3],z0=P[i+4],z1=P[i+5];
+  if(!intersects(x0,x1,y0,y1,z0,z1,Q,v.box))continue;
+  const row=p*words;
+  for(let f=0,j=start;f<count;f++,j+=STRIDE)if(intersects(x0,x1,y0,y1,z0,z1,Q,j))mask[row+(f>>>5)]|=1<<(f&31);
+ }
+}
+function pairPlan(g,v,s,t){
+ let plan=g.plans.get(v);
+ if(!plan){plan={a:0,b:0,gv:listFor(g.points.length,v.faces.length),vg:listFor(v.points.length,g.faces.length),edges:listFor(g.points.length,v.points.length)};g.plans.set(v,plan);}
+ if(plan.a===g.envelope&&plan.b===v.envelope)return plan;
+ plan.a=g.envelope;plan.b=v.envelope;
+ if(g.fatFaceStamp!==g.envelope){refitFaces(g,s.fat);g.fatFaceStamp=g.envelope;}
+ if(v.fatFaceStamp!==v.envelope){refitFaces(v,t.fat);v.fatFaceStamp=v.envelope;}
+ fillList(plan.gv,s.fat,g,t.fat,v,v.facesAt,v.faces.length);
+ fillList(plan.vg,t.fat,v,s.fat,g,g.facesAt,g.faces.length);
+ fillList(plan.edges,s.fat,g,t.fat,v,v.pointsAt,v.points.length);
+ return plan;
 }
 function faceReady(f,s){
  if(f.stamp===s.stamp)return f.live;
@@ -53,7 +117,6 @@ function faceReady(f,s){
  if(f.e1?.broken||f.e2?.broken||f.e3?.broken||f.pane&&s.car.glass.panes[f.pane].open)return false;
  const islands=sim.materialIslandByNode;
  if(!f.tire&&islands&&(islands[a.n.id]!==islands[b.n.id]||islands[a.n.id]!==islands[c.n.id]))return false;
- f.x0=Math.min(a.x0,b.x0,c.x0);f.x1=Math.max(a.x1,b.x1,c.x1);f.y0=Math.min(a.y0,b.y0,c.y0);f.y1=Math.max(a.y1,b.y1,c.y1);f.z0=Math.min(a.z0,b.z0,c.z0);f.z1=Math.max(a.z1,b.z1,c.z1);
  f.ux=b.n.x-a.n.x;f.uy=b.n.y-a.n.y;f.uz=b.n.z-a.n.z;f.vx=c.n.x-a.n.x;f.vy=c.n.y-a.n.y;f.vz=c.n.z-a.n.z;
  const nx=f.uy*f.vz-f.uz*f.vy,ny=f.uz*f.vx-f.ux*f.vz,nz=f.ux*f.vy-f.uy*f.vx,det=nx*nx+ny*ny+nz*nz;
  if(det<EPS)return false;
@@ -86,10 +149,16 @@ function report(car,n,nx,ny,nz,closing,j){
  car.sim.observeImpact?.(n,nx,ny,nz,closing,j);
 }
 function tally(s,j,loss){s.impulses++;s.normalImpulseNs+=j;s.contactLossJ+=loss;if(j>s.peakImpulseNs)s.peakImpulseNs=j;}
-function against(g,v,s,t,h,stats,tmp,hit){
- for(const p of g.points){if(!overlaps(p,v))continue;
-  let best=null,score=0;
-  for(const f of v.faces){if(!faceReady(f,t)||!overlaps(p,f))continue;
+function against(g,v,s,t,h,stats,tmp,hit,L){
+ const P=s.boxes,Q=t.boxes,{mask,words}=L;
+ for(let pi=0,i=g.pointsAt;pi<g.points.length;pi++,i+=STRIDE){
+  const x0=P[i],x1=P[i+1],y0=P[i+2],y1=P[i+3],z0=P[i+4],z1=P[i+5];
+  if(!intersects(x0,x1,y0,y1,z0,z1,Q,v.box))continue;
+  const p=g.points[pi];let best=null,score=0;const row=pi*words;faceBounds(v,t);
+  for(let w=0;w<words;w++)for(let m=mask[row+w];m;m&=m-1){
+   const fi=(w<<5)+31-Math.clz32(m&-m);
+   if(!intersects(x0,x1,y0,y1,z0,z1,Q,v.facesAt+fi*STRIDE))continue;
+   const f=v.faces[fi];if(!faceReady(f,t))continue;
    const val=candidate(p,f,h,tmp);if(val<=score)continue;
    score=val;best=f;hit.nx=tmp.nx;hit.ny=tmp.ny;hit.nz=tmp.nz;hit.wa=tmp.wa;hit.wb=tmp.wb;hit.wc=tmp.wc;
    hit.depth=tmp.depth;hit.approach=tmp.approach;hit.crossDepth=0;
@@ -109,9 +178,16 @@ function against(g,v,s,t,h,stats,tmp,hit){
 // At open edges and isolated material points there may be no supporting
 // triangle. Sphere/sphere impulses between real nodes close those gaps.
 // Run once per *unordered* group pair; an already separating pair exchanges nothing.
-function edges(g,v,s,t,h,stats){
- for(const p of g.points){if(!overlaps(p,v))continue;const a=p.n;
-  for(const q of v.points){if(!overlaps(p,q))continue;const b=q.n;
+function edges(g,v,s,t,h,stats,L){
+ const P=s.boxes,Q=t.boxes,{mask,words}=L;
+ for(let pi=0,i=g.pointsAt;pi<g.points.length;pi++,i+=STRIDE){
+  const x0=P[i],x1=P[i+1],y0=P[i+2],y1=P[i+3],z0=P[i+4],z1=P[i+5];
+  if(!intersects(x0,x1,y0,y1,z0,z1,Q,v.box))continue;
+  const p=g.points[pi],a=p.n,row=pi*words;
+  for(let w=0;w<words;w++)for(let m=mask[row+w];m;m&=m-1){
+   const qi=(w<<5)+31-Math.clz32(m&-m);
+   if(!intersects(x0,x1,y0,y1,z0,z1,Q,v.pointsAt+qi*STRIDE))continue;
+   const q=v.points[qi],b=q.n;
    const x=a.x-b.x,y=a.y-b.y,z=a.z-b.z,R=p.r+q.r,d2=x*x+y*y+z*z;
    const vx=a.vx-b.vx,vy=a.vy-b.vy,vz=a.vz-b.vz;
    const d=Math.sqrt(d2);if(d<EPS)continue;const nx=x/d,ny=y/d,nz=z/d,vn=vx*nx+vy*ny+vz*nz,depth=R-d;
@@ -134,9 +210,14 @@ function edges(g,v,s,t,h,stats){
 }
 export const trafficCounters=()=>({impulses:0,normalImpulseNs:0,peakImpulseNs:0,contactLossJ:0});
 export function solveTrafficPair(s,t,h,stats,tmp={},hit={}){
- for(const g of s.groups)for(const v of t.groups){if(g.open||v.open||!overlaps(g,v))continue;
-  if(v.faces.length)against(g,v,s,t,h,stats,tmp,hit);
-  if(g.faces.length)against(v,g,t,s,h,stats,tmp,hit);
-  edges(g,v,s,t,h,stats);
+ const P=s.boxes,Q=t.boxes;
+ for(const g of s.groups){if(g.open)continue;
+  const i=g.box,x0=P[i],x1=P[i+1],y0=P[i+2],y1=P[i+3],z0=P[i+4],z1=P[i+5];
+  for(const v of t.groups){if(v.open||!intersects(x0,x1,y0,y1,z0,z1,Q,v.box))continue;
+   const plan=pairPlan(g,v,s,t);
+   if(v.faces.length)against(g,v,s,t,h,stats,tmp,hit,plan.gv);
+   if(g.faces.length)against(v,g,t,s,h,stats,tmp,hit,plan.vg);
+   edges(g,v,s,t,h,stats,plan.edges);
+  }
  }
 }

@@ -1,0 +1,39 @@
+{
+  "reference": {
+    "n": 458,
+    "tickP50": 8.63044200000013,
+    "tickP95": 20.747435999999652,
+    "intercarP50": 4.823051999999279,
+    "intercarP95": 10.95466800000031
+  },
+  "candidate": {
+    "n": 458,
+    "tickP50": 5.040014000000156,
+    "tickP95": 13.006226999999853,
+    "intercarP50": 1.695531999997911,
+    "intercarP95": 2.4961109999994733
+  },
+  "checked": 19,
+  "stats": {
+    "impulses": 165235,
+    "normalImpulseNs": 98194.22616951684,
+    "peakImpulseNs": 28.73369503482774,
+    "contactLossJ": 55465.78490288089,
+    "steps": 6520,
+    "seconds": 6.791666666666667,
+    "cars": 2,
+    "sleeping": 0
+  },
+  "damage": [
+    {
+      "yielded": 154,
+      "broken": 1,
+      "guards": 0
+    },
+    {
+      "yielded": 128,
+      "broken": 1,
+      "guards": 0
+    }
+  ]
+}

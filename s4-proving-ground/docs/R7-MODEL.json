@@ -1,0 +1,145 @@
+{
+  "method": "Node, JavaScript model updates only, not monitor/device FPS. Identical continuously deforming physical cars. Both full skins on screen-equivalent updates, alternating model order. Fixed 120 Hz physics and 60 Hz render sample; timing after impact, untimed full data checks.",
+  "node": "v24.24.0",
+  "measuredFrames": 165,
+  "actualContactImpulses": 113596,
+  "additionalIsolatedBeamCuts": 19,
+  "measures": {
+    "R6": {
+      "medianMs": 12.037123000000065,
+      "p95Ms": 20.572451
+    },
+    "R7": {
+      "medianMs": 4.699005999999827,
+      "p95Ms": 8.031627999999728
+    }
+  },
+  "checks": [
+    {
+      "label": "collision tick 0",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "collision tick 52",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "collision tick 104",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "collision tick 156",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "collision tick 208",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "collision tick 260",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "collision tick 312",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "collision tick 364",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    },
+    {
+      "label": "isolated bumper island 0",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 98
+    },
+    {
+      "label": "isolated bumper island 1",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 98
+    },
+    {
+      "label": "isolated bumper island 2",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 98
+    },
+    {
+      "label": "cockpit-only interpolation",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 98
+    },
+    {
+      "label": "back to shaded",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 98
+    },
+    {
+      "label": "repair both cars",
+      "carCount": 2,
+      "geometriesChecked": 176,
+      "worldTransformsChecked": 262,
+      "coordinateOrNormalValues": 1297098,
+      "indices": 343680,
+      "collapsedSkinFaces": 0
+    }
+  ]
+}

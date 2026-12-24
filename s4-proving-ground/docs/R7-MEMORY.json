@@ -1,0 +1,142 @@
+{
+  "R6": {
+    "method": "One scene/fleet; four fresh pairs struck hard enough to exercise point-face, edge and deformation. First cycle warms engine. Both meshes fully disposed and entries removed. Explicit GC outside all performance timing. RSS is not a leak assertion. Physics skin envelope count excludes masks; global arrayBuffers includes them.",
+    "node": "v24.24.0",
+    "pairs": [
+      {
+        "heapUsed": 73810152,
+        "arrayBuffers": 15140063,
+        "rss": 329449472,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 0
+      },
+      {
+        "heapUsed": 73778768,
+        "arrayBuffers": 15140063,
+        "rss": 329547776,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 0
+      },
+      {
+        "heapUsed": 73744760,
+        "arrayBuffers": 15140063,
+        "rss": 328282112,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 0
+      },
+      {
+        "heapUsed": 72583264,
+        "arrayBuffers": 15140063,
+        "rss": 327290880,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 0
+      }
+    ],
+    "empty": [
+      {
+        "heapUsed": 14271464,
+        "arrayBuffers": 225207,
+        "rss": 321347584,
+        "objectsInScene": 0
+      },
+      {
+        "heapUsed": 14602784,
+        "arrayBuffers": 225207,
+        "rss": 321875968,
+        "objectsInScene": 0
+      },
+      {
+        "heapUsed": 14692752,
+        "arrayBuffers": 225207,
+        "rss": 320446464,
+        "objectsInScene": 0
+      },
+      {
+        "heapUsed": 13331448,
+        "arrayBuffers": 225207,
+        "rss": 319713280,
+        "objectsInScene": 0
+      }
+    ],
+    "steadyArrayBufferRangeBytes": 0,
+    "steadyJSHeapRangeBytes": 1361304
+  },
+  "R7": {
+    "method": "One scene/fleet; four fresh pairs struck hard enough to exercise point-face, edge and deformation. First cycle warms engine. Both meshes fully disposed and entries removed. Explicit GC outside all performance timing. RSS is not a leak assertion. Physics skin envelope count excludes masks; global arrayBuffers includes them.",
+    "node": "v24.24.0",
+    "pairs": [
+      {
+        "heapUsed": 75656488,
+        "arrayBuffers": 17653883,
+        "rss": 325566464,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 170496
+      },
+      {
+        "heapUsed": 75573536,
+        "arrayBuffers": 17653883,
+        "rss": 323878912,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 170496
+      },
+      {
+        "heapUsed": 75507280,
+        "arrayBuffers": 17653883,
+        "rss": 326782976,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 170496
+      },
+      {
+        "heapUsed": 75850760,
+        "arrayBuffers": 17653883,
+        "rss": 321511424,
+        "objectsInScene": 2,
+        "impulses": 26195,
+        "physicsSkins": 2,
+        "pairEnvelopesBytes": 170496
+      }
+    ],
+    "empty": [
+      {
+        "heapUsed": 14381184,
+        "arrayBuffers": 225207,
+        "rss": 317509632,
+        "objectsInScene": 0
+      },
+      {
+        "heapUsed": 14720992,
+        "arrayBuffers": 225207,
+        "rss": 315179008,
+        "objectsInScene": 0
+      },
+      {
+        "heapUsed": 14810664,
+        "arrayBuffers": 225207,
+        "rss": 314707968,
+        "objectsInScene": 0
+      },
+      {
+        "heapUsed": 14858792,
+        "arrayBuffers": 225207,
+        "rss": 313933824,
+        "objectsInScene": 0
+      }
+    ],
+    "steadyArrayBufferRangeBytes": 0,
+    "steadyJSHeapRangeBytes": 137800
+  }
+}
