@@ -1,0 +1,1227 @@
+{
+  "baseline": "64af4b16674ff440ce76bca04dcd7245e863715e",
+  "P4SourceSha256": {
+    "fleet-contacts.js": "6c4bf2ab3ecf48ef2cc006fe569b474dc4cd6f1c9849c54ef1da902bfc3dc70e",
+    "r8-edge-contact.js": "4378f7b115cab2f858c04ed74c3ba5948e36ddc0ccb8144002b76a62404b6e3a"
+  },
+  "cases": {
+    "rear": {
+      "R7": {
+        "case": "rear",
+        "firstKmh": 9.492466061598963,
+        "firstTick": 112,
+        "lastTick": 368,
+        "maxShell": 0.32030730121897655,
+        "patchShell": 0.28383426008580237,
+        "litresShell": 210.1733183103838,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 12.918729808355776,
+        "peakCrushCm": [
+          0.829114865091185,
+          0.08216833014411673
+        ],
+        "maxDeepRays": 135,
+        "atPeak": 312,
+        "shell_volumeL": 216.58195,
+        "shell_diskDiameterM": 0.28500000000000003,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 48210,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0.27003926340658924,
+            0.7844672714733698
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": 0.07102442224210942,
+              "y": 0.03714236151455473,
+              "z": 1.5130647109249904
+            },
+            {
+              "x": -0.0016157409420514755,
+              "y": -0.01239101166791577,
+              "z": -2.3168484096184367
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "rear",
+        "firstKmh": 9.492466061598963,
+        "firstTick": 112,
+        "lastTick": 325,
+        "maxShell": 0.21366426296109964,
+        "patchShell": 0.17551637610456972,
+        "litresShell": 46.63520664486124,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 13.170662733510339,
+        "peakCrushCm": [
+          1.0284475093406353,
+          0.3676222018249353
+        ],
+        "maxDeepRays": 35,
+        "atPeak": 144,
+        "shell_volumeL": 28.834875,
+        "shell_diskDiameterM": 0.17370057225227356,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 6622,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            1.5180650772879376,
+            1.6942458166888172
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": 0.011376834174998176,
+              "y": 0.042049150393112314,
+              "z": 0.9690925948734489
+            },
+            {
+              "x": -0.005857240821755133,
+              "y": 0.00034511005527853217,
+              "z": -3.1289289881336115
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": false,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": true,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      }
+    },
+    "front": {
+      "R7": {
+        "case": "front",
+        "firstKmh": 10.048290750893647,
+        "firstTick": 119,
+        "lastTick": 499,
+        "maxShell": 0.6256543248146098,
+        "patchShell": 0.5995948001707969,
+        "litresShell": 362.65460000275607,
+        "minReturnImpulse": null,
+        "maxFrame": 0.22138291495798512,
+        "patchFrame": 0.21789578227399709,
+        "litresFrame": 48.878461311530714,
+        "maxCageKmh": 10.238943383984019,
+        "peakCrushCm": [
+          1.0045401568113954,
+          0.5495016391257268
+        ],
+        "maxDeepRays": 114,
+        "atPeak": 324,
+        "shell_volumeL": 334.48455,
+        "shell_diskDiameterM": 0.665,
+        "frame_volumeL": 64.71827499999999,
+        "frame_diskDiameterM": 0.28500000000000003,
+        "wheel_volumeL": 0.6407749999999999,
+        "wheel_diskDiameterM": 0.095,
+        "end": {
+          "impulses": 53826,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0.2819722438644358,
+            0.4082535822410692
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0.14425759706521646,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": 0.030920552368748196,
+              "y": 0.02055693859309041,
+              "z": 1.7582647264384517
+            },
+            {
+              "x": 0.028794882356708143,
+              "y": -0.0018150840060399379,
+              "z": 1.4872880561956658
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "front",
+        "firstKmh": 9.964056669649388,
+        "firstTick": 118,
+        "lastTick": 330,
+        "maxShell": 0.2497334700810825,
+        "patchShell": 0.19817002706195552,
+        "litresShell": 28.94077418177124,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 10.226284153322354,
+        "peakCrushCm": [
+          1.9867908939450896,
+          1.6987235696803493
+        ],
+        "maxDeepRays": 21,
+        "atPeak": 144,
+        "shell_volumeL": 19.864024999999998,
+        "shell_diskDiameterM": 0.095,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 7661,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            1.5474343257526553,
+            1.3315598945811922
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": -0.01134216981047752,
+              "y": -0.008192149952525606,
+              "z": 2.5712844722152295
+            },
+            {
+              "x": 0.02657884373056637,
+              "y": 0.0004136164398563585,
+              "z": -0.9326647250502929
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": false,
+        "residual": false,
+        "reverse": true,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": true,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      }
+    },
+    "offset": {
+      "R7": {
+        "case": "offset",
+        "firstKmh": 9.718542240221938,
+        "firstTick": 115,
+        "lastTick": 499,
+        "maxShell": 1.1243813929617126,
+        "patchShell": 1.0567594534599305,
+        "litresShell": 284.5641550475733,
+        "minReturnImpulse": null,
+        "maxFrame": 0.6804454591106559,
+        "patchFrame": 0.496778704933865,
+        "litresFrame": 42.054887862107066,
+        "maxCageKmh": 10.423622382914411,
+        "peakCrushCm": [
+          0.5339078330044433,
+          0.4316369455880986
+        ],
+        "maxDeepRays": 60,
+        "atPeak": 324,
+        "shell_volumeL": 234.52365,
+        "shell_diskDiameterM": 0.7111016941070557,
+        "frame_volumeL": 41.65037499999999,
+        "frame_diskDiameterM": 0.28500000000000003,
+        "wheel_volumeL": 21.78635,
+        "wheel_diskDiameterM": 0.17370057225227356,
+        "end": {
+          "impulses": 53632,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0.09257860568918774,
+            0.17943080462775923
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0.865944282435688,
+          "lastFrame": 0.23162133921405115,
+          "finalVel": [
+            {
+              "x": 0.29412106238420976,
+              "y": -0.056155333985440425,
+              "z": 1.3056066228768626
+            },
+            {
+              "x": 0.39284789370435563,
+              "y": -0.0036417958588094487,
+              "z": 1.3320054134438735
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "offset",
+        "firstKmh": 9.718542240221938,
+        "firstTick": 115,
+        "lastTick": 328,
+        "maxShell": 0.25970508308850704,
+        "patchShell": 0.21032595433559997,
+        "litresShell": 16.923369761361368,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 10.271606281933643,
+        "peakCrushCm": [
+          1.5215306277641227,
+          2.025168124412602
+        ],
+        "maxDeepRays": 10,
+        "atPeak": 144,
+        "shell_volumeL": 8.97085,
+        "shell_diskDiameterM": 0.095,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 5133,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            1.1475337844431275,
+            0.8178869445054833
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": -0.06505824720814299,
+              "y": -0.024654648270531057,
+              "z": 2.5448938316526513
+            },
+            {
+              "x": -0.09971194627597478,
+              "y": -0.0018720016138667923,
+              "z": -0.8946500439429481
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": false,
+        "residual": false,
+        "reverse": true,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": true,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      }
+    },
+    "angle": {
+      "R7": {
+        "case": "angle",
+        "firstKmh": 13.729482141972914,
+        "firstTick": 162,
+        "lastTick": 499,
+        "maxShell": 1.4235751185008372,
+        "patchShell": 1.2900332064265765,
+        "litresShell": 624.5755626623492,
+        "minReturnImpulse": null,
+        "maxFrame": 0.8264904541133724,
+        "patchFrame": 0.6367841330966932,
+        "litresFrame": 156.48864057740505,
+        "maxCageKmh": 14.496274672737664,
+        "peakCrushCm": [
+          0.5189620826006713,
+          0.3950701353930608
+        ],
+        "maxDeepRays": 142,
+        "atPeak": 499,
+        "shell_volumeL": 551.707275,
+        "shell_diskDiameterM": 0.9337005949020386,
+        "frame_volumeL": 157.63065,
+        "frame_diskDiameterM": 0.5537005949020386,
+        "wheel_volumeL": 26.271774999999998,
+        "wheel_diskDiameterM": 0.17370057225227356,
+        "end": {
+          "impulses": 69286,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0.3757619587522304,
+            0.09884695833989932
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 1.2900332064265765,
+          "lastFrame": 0.6283360761919514,
+          "finalVel": [
+            {
+              "x": -0.5927051996613504,
+              "y": 0.04427924220417308,
+              "z": 0.9383982801591287
+            },
+            {
+              "x": -0.977397729451461,
+              "y": 0.01598117699785064,
+              "z": 0.9285283498800542
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "angle",
+        "firstKmh": 13.729482141972914,
+        "firstTick": 162,
+        "lastTick": 487,
+        "maxShell": 0.31851969174128314,
+        "patchShell": 0.1721004199969265,
+        "litresShell": 26.92493971920203,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 14.334483851164984,
+        "peakCrushCm": [
+          1.9470033114764584,
+          0.45833559692409764
+        ],
+        "maxDeepRays": 22,
+        "atPeak": 204,
+        "shell_volumeL": 25.630999999999997,
+        "shell_diskDiameterM": 0.17370057225227356,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 8.330074999999999,
+        "wheel_diskDiameterM": 0.17370057225227356,
+        "end": {
+          "impulses": 15480,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            2.190379261673578,
+            0.41313601647215437
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": -0.09109793094726877,
+              "y": -0.033446466546680355,
+              "z": 1.6215263571952065
+            },
+            {
+              "x": -0.15665231997147794,
+              "y": -0.015520647287689841,
+              "z": -0.028106841273028007
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": false,
+        "residual": false,
+        "reverse": true,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": true,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      }
+    },
+    "side": {
+      "R7": {
+        "case": "side",
+        "firstKmh": 13.285323733250458,
+        "firstTick": 157,
+        "lastTick": 499,
+        "maxShell": 0.9044066964156983,
+        "patchShell": 0.8764109972106393,
+        "litresShell": 621.5270779831561,
+        "minReturnImpulse": null,
+        "maxFrame": 0.5750800195206072,
+        "patchFrame": 0.5170203469402352,
+        "litresFrame": 181.5469227808219,
+        "maxCageKmh": 13.285323733250458,
+        "peakCrushCm": [
+          1.9724429346747119,
+          0.11044194117750816
+        ],
+        "maxDeepRays": 145,
+        "atPeak": 348,
+        "shell_volumeL": 565.804325,
+        "shell_diskDiameterM": 0.855,
+        "frame_volumeL": 181.339325,
+        "frame_diskDiameterM": 0.475,
+        "wheel_volumeL": 12.174724999999997,
+        "wheel_diskDiameterM": 0.17370057225227356,
+        "end": {
+          "impulses": 65703,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0.6021911779462373,
+            0.01865963209130206
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0.6816844204356993,
+          "lastFrame": 0.3343529729559389,
+          "finalVel": [
+            {
+              "x": 0.16840683894509234,
+              "y": -0.0725313274977898,
+              "z": 0.23413463260436262
+            },
+            {
+              "x": 0.2524605202091798,
+              "y": 0.053421828641699955,
+              "z": -0.005805954489822055
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "side",
+        "firstKmh": 13.194551695476926,
+        "firstTick": 156,
+        "lastTick": 499,
+        "maxShell": 0.44680399346595046,
+        "patchShell": 0.1853012892035597,
+        "litresShell": 38.61076526504652,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 13.285333613505118,
+        "peakCrushCm": [
+          3.8618203200678547,
+          0.22560318970459292
+        ],
+        "maxDeepRays": 23,
+        "atPeak": 312,
+        "shell_volumeL": 31.397975000000002,
+        "shell_diskDiameterM": 0.28500000000000003,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 9614,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            1.9456943420801707,
+            0.07380860418748664
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0.00673676050604044,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": 0.06070076476615166,
+              "y": 0.058030652730829496,
+              "z": 2.4900096215858976
+            },
+            {
+              "x": 0.04591844463011176,
+              "y": -0.5742430035256073,
+              "z": 0.4099036385866927
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": false,
+        "residual": false,
+        "reverse": true,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": true,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      }
+    },
+    "wallPush": {
+      "R7": {
+        "case": "wallPush",
+        "firstKmh": 7.712124614169808,
+        "firstTick": 99,
+        "lastTick": 599,
+        "maxShell": 0.7291913108733082,
+        "patchShell": 0.705445950624225,
+        "litresShell": 516.6624657672685,
+        "minReturnImpulse": null,
+        "maxFrame": 0.31145184705536133,
+        "patchFrame": 0.26177953495364426,
+        "litresFrame": 58.90160783216526,
+        "maxCageKmh": 8.046174563291281,
+        "peakCrushCm": [
+          1.2194984007811938,
+          3.6525009773083594
+        ],
+        "maxDeepRays": 140,
+        "atPeak": 360,
+        "shell_volumeL": 474.81427499999995,
+        "shell_diskDiameterM": 0.665,
+        "frame_volumeL": 66.64059999999999,
+        "frame_diskDiameterM": 0.28500000000000003,
+        "wheel_volumeL": 8.330074999999999,
+        "wheel_diskDiameterM": 0.095,
+        "end": {
+          "impulses": 103810,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0.14334541316994548,
+            1.5333044848370467
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0.46173667787299877,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": -0.005794606362735001,
+              "y": -0.0058104038846125,
+              "z": 1.7411135253902401
+            },
+            {
+              "x": -0.0007569361890464811,
+              "y": 0.003635462008194222,
+              "z": 1.7368492939387894
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "wallPush",
+        "firstKmh": 7.712124614169808,
+        "firstTick": 99,
+        "lastTick": 405,
+        "maxShell": 0.21911825669958507,
+        "patchShell": 0.16757618202576752,
+        "litresShell": 47.705007541229016,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 22.09577363392202,
+        "peakCrushCm": [
+          1.5989133553799384,
+          1.3681987580892674
+        ],
+        "maxDeepRays": 36,
+        "atPeak": 180,
+        "shell_volumeL": 49.980450000000005,
+        "shell_diskDiameterM": 0.095,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 15671,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            1.9359404946985765,
+            2.8361231395760984
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": 0.03438591022599346,
+              "y": -0.0051040952637915775,
+              "z": 6.137618575810571
+            },
+            {
+              "x": -0.00694980178671151,
+              "y": 0.0010528644401864445,
+              "z": 0.361649949925148
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": false,
+        "residual": false,
+        "reverse": true,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": true,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      }
+    },
+    "wallAngle": {
+      "R7": {
+        "case": "wallAngle",
+        "firstKmh": 6.366328085230153,
+        "firstTick": 82,
+        "lastTick": 599,
+        "maxShell": 1.3415030846456812,
+        "patchShell": 1.2871572736585892,
+        "litresShell": 816.5977413229048,
+        "minReturnImpulse": null,
+        "maxFrame": 0.9512543252000495,
+        "patchFrame": 0.8549170395771547,
+        "litresFrame": 175.946152613288,
+        "maxCageKmh": 7.644492703831506,
+        "peakCrushCm": [
+          0.34320398177842826,
+          3.4066964830460122
+        ],
+        "maxDeepRays": 133,
+        "atPeak": 348,
+        "shell_volumeL": 706.13405,
+        "shell_diskDiameterM": 1.235,
+        "frame_volumeL": 178.77622499999998,
+        "frame_diskDiameterM": 0.855,
+        "wheel_volumeL": 33.320299999999996,
+        "wheel_diskDiameterM": 0.17370057225227356,
+        "end": {
+          "impulses": 108551,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0.14919900148125131,
+            1.1802522039788454
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0.9460402035497051,
+          "lastFrame": 0.49735856231648334,
+          "finalVel": [
+            {
+              "x": -0.10004306930842467,
+              "y": 0.0030063708219822925,
+              "z": 1.765803250858214
+            },
+            {
+              "x": 0.25070025171867205,
+              "y": 0.030364563644316764,
+              "z": 1.305097812886987
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "wallAngle",
+        "firstKmh": 6.090465787999392,
+        "firstTick": 79,
+        "lastTick": 403,
+        "maxShell": 0.2902707198163812,
+        "patchShell": 0.23348173308001074,
+        "litresShell": 29.863352388602223,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 21.457533270891705,
+        "peakCrushCm": [
+          1.223506337296687,
+          3.612050880933859
+        ],
+        "maxDeepRays": 21,
+        "atPeak": 168,
+        "shell_volumeL": 33.320299999999996,
+        "shell_diskDiameterM": 0.17370057225227356,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 12798,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            1.9487683151763442,
+            3.3511407594815386
+          ],
+          "gear": -1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": 0.013142328368724365,
+              "y": -0.007392994087044349,
+              "z": 5.96041141959924
+            },
+            {
+              "x": 0.030680153991991477,
+              "y": -0.001405802707165887,
+              "z": 0.20087473319702062
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": false,
+        "residual": false,
+        "reverse": true,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "impact_speed": true,
+        "peak_patch": true,
+        "residual": true,
+        "reverse": true,
+        "speed": true
+      }
+    },
+    "fast": {
+      "R7": {
+        "case": "fast",
+        "firstKmh": 38.068154397503605,
+        "firstTick": 25,
+        "lastTick": 199,
+        "maxShell": 1.4564972876004898,
+        "patchShell": 1.2381494783565081,
+        "litresShell": 766.3800039915745,
+        "minReturnImpulse": null,
+        "maxFrame": 1.2247954653185804,
+        "patchFrame": 1.15371251444396,
+        "litresFrame": 364.9327058473813,
+        "maxCageKmh": 43.16286605579311,
+        "peakCrushCm": [
+          8.23104735071134,
+          8.543569196930246
+        ],
+        "maxDeepRays": 141,
+        "atPeak": 84,
+        "shell_volumeL": 627.9594999999999,
+        "shell_diskDiameterM": 0.855,
+        "frame_volumeL": 371.00872499999997,
+        "frame_diskDiameterM": 1.045,
+        "wheel_volumeL": 23.708675,
+        "wheel_diskDiameterM": 0.17370057225227356,
+        "end": {
+          "impulses": 70608,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            5.934902896424512,
+            5.4967845841371865
+          ],
+          "gear": 1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 1.165285319597153,
+          "lastFrame": 1.0971246100365661,
+          "finalVel": [
+            {
+              "x": -0.0858314798900505,
+              "y": 0.05169120091937464,
+              "z": -0.6168737445190139
+            },
+            {
+              "x": 0.1000587420152241,
+              "y": 0.0025620122793597816,
+              "z": -0.605108153071257
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "fast",
+        "firstKmh": 38.068154397503605,
+        "firstTick": 25,
+        "lastTick": 70,
+        "maxShell": 0.38274170983437017,
+        "patchShell": 0.131989686271897,
+        "litresShell": 33.637991110698856,
+        "minReturnImpulse": null,
+        "maxFrame": 0.13101987485876698,
+        "patchFrame": 0.07797028417414964,
+        "litresFrame": 7.240195958178016,
+        "maxCageKmh": 43.16286605579311,
+        "peakCrushCm": [
+          42.35220448937353,
+          33.96394103484478
+        ],
+        "maxDeepRays": 21,
+        "atPeak": 36,
+        "shell_volumeL": 24.990225000000002,
+        "shell_diskDiameterM": 0.17370057225227356,
+        "frame_volumeL": 7.048524999999998,
+        "frame_diskDiameterM": 0.095,
+        "wheel_volumeL": 4.485425,
+        "wheel_diskDiameterM": 0.095,
+        "end": {
+          "impulses": 4410,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            8.707013047763605,
+            6.244696114794142
+          ],
+          "gear": 1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": 0.0410278057307663,
+              "y": -0.10109733445534717,
+              "z": -0.20212395390590207
+            },
+            {
+              "x": -0.12090931332556186,
+              "y": 0.24447137742982125,
+              "z": -1.1746802460465093
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "crush": true,
+        "plastic": true,
+        "peak_patch": false,
+        "residual": false,
+        "speed": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "actual_contact": true,
+        "crush": true,
+        "plastic": true,
+        "peak_patch": true,
+        "residual": true,
+        "speed": true
+      }
+    },
+    "control": {
+      "R7": {
+        "case": "control",
+        "firstKmh": null,
+        "firstTick": null,
+        "lastTick": null,
+        "maxShell": 0,
+        "patchShell": 0,
+        "litresShell": 0,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 24.91932409375607,
+        "peakCrushCm": [
+          0.007055519187781911,
+          0
+        ],
+        "maxDeepRays": 0,
+        "atPeak": 279,
+        "shell_volumeL": 0,
+        "shell_diskDiameterM": 0,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 0,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": -0.008474074847192915,
+              "y": 0.0015821516622253175,
+              "z": -6.922029283431035
+            },
+            {
+              "x": 0.004330487235901954,
+              "y": 0.0006160042517099354,
+              "z": -0.0020724528298552334
+            }
+          ]
+        }
+      },
+      "P4": {
+        "case": "control",
+        "firstKmh": null,
+        "firstTick": null,
+        "lastTick": null,
+        "maxShell": 0,
+        "patchShell": 0,
+        "litresShell": 0,
+        "minReturnImpulse": null,
+        "maxFrame": 0,
+        "patchFrame": 0,
+        "litresFrame": 0,
+        "maxCageKmh": 24.91932409375607,
+        "peakCrushCm": [
+          0.007055519187781911,
+          0
+        ],
+        "maxDeepRays": 0,
+        "atPeak": 279,
+        "shell_volumeL": 0,
+        "shell_diskDiameterM": 0,
+        "frame_volumeL": 0,
+        "frame_diskDiameterM": 0,
+        "wheel_volumeL": 0,
+        "wheel_diskDiameterM": 0,
+        "end": {
+          "impulses": 0,
+          "guard": [
+            0,
+            0
+          ],
+          "plastic": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "initialMass": [
+            1350.0000000000032,
+            1350.0000000000032
+          ],
+          "lastShell": 0,
+          "lastFrame": 0,
+          "finalVel": [
+            {
+              "x": -0.008474074847192915,
+              "y": 0.0015821516622253175,
+              "z": -6.922029283431035
+            },
+            {
+              "x": 0.004330487235901954,
+              "y": 0.0006160042517099354,
+              "z": -0.0020724528298552334
+            }
+          ]
+        }
+      },
+      "R7Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "no_contacts": true,
+        "no_overlap": true,
+        "no_plastic": true
+      },
+      "P4Gates": {
+        "mass": true,
+        "guards": true,
+        "finite": true,
+        "no_contacts": true,
+        "no_overlap": true,
+        "no_plastic": true
+      }
+    }
+  }
+}

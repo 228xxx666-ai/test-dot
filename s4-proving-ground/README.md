@@ -6,6 +6,10 @@ A free-drive soft-body sandbox. Put up to four independently configured S4 sedan
 
 ![The S4 in Vermilion, in the actual game](docs/s4-r4-paint.jpg)
 
+### R8: two cars in contact
+
+A slow shunt should move the other car, not let its wheel or cabin disappear inside the first one. Opposing panel edges and the exposed bumper reinforcements now load the sedan's actual deforming masses. The stronger fast test still permanently crumples both front ends. Small areas of trim can still overlap; this is not a continuous, zero-penetration solver. [What changed and what we measured](docs/R8.md).
+
 ### R7: car-to-car impact performance
 
 A second sedan still wakes, exchanges impulses through its actual panels and tyres, takes permanent damage, and can be pushed or driven away. R7 cuts the cost of checking repeated contact and updating both damaged body meshes. It does not lower resolution or swap in a rigid collision box. On a device that cannot keep up, long physics catch-up bursts yield to drawing and input; the optional [FPS meter](https://s4-proving-ground.leonid-farm.workers.dev/?fps=1) now reports simulation speed separately. [Measured before/after, physics equivalence and limits](docs/R7.md).

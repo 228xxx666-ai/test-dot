@@ -1,0 +1,1259 @@
+{
+  "protocol": "s4-r8-fleet-120hz-v1",
+  "date": "2026-12-25T18:02:34.315Z",
+  "mode": "unmodified-main-thread",
+  "node": "v24.24.0",
+  "v8": "13.6.233.17-node.66",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "benchSha256": "ab0c40286da435eea07042e54f7e632358f89ab181c191a1ccf66c5c3334a301",
+  "roots": {
+    "baseline": {
+      "name": "1.7.0",
+      "physicsSha256": "a8a6497ffd8cd34173c163020276862ab5249fbd7a6b9de6e679dfc025259857",
+      "srcFingerprint": "e9b71970c5c9021d528469d04bb20f99a6a29f29c3b31c495219acb5603cc988",
+      "r8Modules": {}
+    },
+    "candidate": {
+      "name": "1.7.0",
+      "physicsSha256": "6c4bf2ab3ecf48ef2cc006fe569b474dc4cd6f1c9849c54ef1da902bfc3dc70e",
+      "srcFingerprint": "00af1bab5028141c9c12e753d597d0b1910045933b83afa27ac7809a9e5d0958",
+      "r8Modules": {
+        "r8-edge-contact.js": "4378f7b115cab2f858c04ed74c3ba5948e36ddc0ccb8144002b76a62404b6e3a",
+        "r8-reinforcement.js": "84c4865aad9bd8743dcabd99d944b5f5751e234f91c0b1d8998c7b0161ffb7fe"
+      }
+    }
+  },
+  "hostAffinity": "7",
+  "rounds": 2,
+  "warmup": 1,
+  "settle": 285,
+  "dt": 0.008333333333333333,
+  "order": "Measured paired in alternating order by round and case; independent long-lived Node processes, same OS CPU affinity, one call outstanding at a time.",
+  "cases": {
+    "rear": {
+      "scenario": {
+        "cars": [
+          [
+            -32,
+            20,
+            0,
+            12
+          ],
+          [
+            -32,
+            12
+          ]
+        ],
+        "end": 180,
+        "win": [
+          40,
+          140
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 4.145,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8,
+            "wallP95Ms": 10.111,
+            "hitTicks": 200,
+            "impulses": 58736,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 74,
+            "cpuMeanMs": 1.375,
+            "cpuP50Ms": 0.55,
+            "cpuP95Ms": 4.009,
+            "wallP95Ms": 6.659,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.027
+          },
+          "contactSpan": {
+            "ticks": 286,
+            "cpuMeanMs": 4.244,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8,
+            "wallP95Ms": 9.987,
+            "hitTicks": 286,
+            "impulses": 82596,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 286,
+            "cpuMeanMs": 4.244,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8,
+            "wallP95Ms": 9.987,
+            "hitTicks": 286,
+            "impulses": 82596,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          3.454,
+          4.836
+        ],
+        "deterministic": true,
+        "firstHitTick": 37,
+        "lastHitTick": 179,
+        "stateHash": "9909d974b1828b270c046df4db1bd5dc4d40f58aebd7759c313d6bd55f746cda",
+        "finalCars": [
+          {
+            "x": -32.018,
+            "z": 10.949,
+            "broken": 0,
+            "yielded": 150,
+            "plasticM": 2.284,
+            "guards": 0
+          },
+          {
+            "x": -32.011,
+            "z": 7.656,
+            "broken": 0,
+            "yielded": 126,
+            "plasticM": 2.175,
+            "guards": 0
+          }
+        ],
+        "impulses": 41298
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 4.492,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8.001,
+            "wallP95Ms": 11.029,
+            "hitTicks": 150,
+            "impulses": 8924,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 74,
+            "cpuMeanMs": 1.601,
+            "cpuP50Ms": 0.341,
+            "cpuP95Ms": 4.041,
+            "wallP95Ms": 8.923,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.027
+          },
+          "contactSpan": {
+            "ticks": 174,
+            "cpuMeanMs": 4.595,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8.003,
+            "wallP95Ms": 11.494,
+            "hitTicks": 156,
+            "impulses": 9086,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 156,
+            "cpuMeanMs": 4.643,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8.003,
+            "wallP95Ms": 11.577,
+            "hitTicks": 156,
+            "impulses": 9086,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          3.876,
+          5.108
+        ],
+        "deterministic": true,
+        "firstHitTick": 37,
+        "lastHitTick": 123,
+        "stateHash": "a9811dde9a0ab18a7fa079bb1ce5883f43972087624268d5f304b9d7103f4c8c",
+        "finalCars": [
+          {
+            "x": -32.081,
+            "z": 10.916,
+            "broken": 0,
+            "yielded": 216,
+            "plasticM": 5.176,
+            "guards": 0
+          },
+          {
+            "x": -32.077,
+            "z": 6.683,
+            "broken": 4,
+            "yielded": 182,
+            "plasticM": 4.703,
+            "guards": 0
+          }
+        ],
+        "impulses": 4543
+      }
+    },
+    "headon": {
+      "scenario": {
+        "cars": [
+          [
+            -32,
+            20,
+            0,
+            10
+          ],
+          [
+            -32,
+            11.8,
+            3.141592653589793,
+            10
+          ]
+        ],
+        "end": 160,
+        "win": [
+          28,
+          128
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 4.813,
+            "cpuP50Ms": 4.001,
+            "cpuP95Ms": 8.011,
+            "wallP95Ms": 13.759,
+            "hitTicks": 200,
+            "impulses": 75690,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 46,
+            "cpuMeanMs": 3.648,
+            "cpuP50Ms": 3.999,
+            "cpuP95Ms": 7.999,
+            "wallP95Ms": 11.027,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 2
+          },
+          "contactSpan": {
+            "ticks": 274,
+            "cpuMeanMs": 4.711,
+            "cpuP50Ms": 4.001,
+            "cpuP95Ms": 8.01,
+            "wallP95Ms": 13.289,
+            "hitTicks": 274,
+            "impulses": 98408,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 274,
+            "cpuMeanMs": 4.711,
+            "cpuP50Ms": 4.001,
+            "cpuP95Ms": 8.01,
+            "wallP95Ms": 13.289,
+            "hitTicks": 274,
+            "impulses": 98408,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          3.847,
+          5.779
+        ],
+        "deterministic": true,
+        "firstHitTick": 23,
+        "lastHitTick": 159,
+        "stateHash": "54e6f5171f088f645a84ca07b716130559e124d2b740f8600fa1f436c83f3307",
+        "finalCars": [
+          {
+            "x": -32.016,
+            "z": 17.652,
+            "broken": 0,
+            "yielded": 255,
+            "plasticM": 6.144,
+            "guards": 0
+          },
+          {
+            "x": -32.002,
+            "z": 14.44,
+            "broken": 2,
+            "yielded": 225,
+            "plasticM": 5.616,
+            "guards": 0
+          }
+        ],
+        "impulses": 49204
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 3.902,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8.001,
+            "wallP95Ms": 9.255,
+            "hitTicks": 62,
+            "impulses": 5338,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 46,
+            "cpuMeanMs": 3.201,
+            "cpuP50Ms": 3.983,
+            "cpuP95Ms": 6.297,
+            "wallP95Ms": 5.224,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 2
+          },
+          "contactSpan": {
+            "ticks": 74,
+            "cpuMeanMs": 5.938,
+            "cpuP50Ms": 4.026,
+            "cpuP95Ms": 12.003,
+            "wallP95Ms": 23.572,
+            "hitTicks": 72,
+            "impulses": 6326,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 72,
+            "cpuMeanMs": 5.992,
+            "cpuP50Ms": 4.056,
+            "cpuP95Ms": 12.003,
+            "wallP95Ms": 23.572,
+            "hitTicks": 72,
+            "impulses": 6326,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          4.159,
+          3.646
+        ],
+        "deterministic": true,
+        "firstHitTick": 23,
+        "lastHitTick": 59,
+        "stateHash": "73cea4d1585eafbdb8476659ce2a1e80bd8a839e2e5203d49d15f747f00ac14c",
+        "finalCars": [
+          {
+            "x": -31.842,
+            "z": 18.835,
+            "broken": 0,
+            "yielded": 300,
+            "plasticM": 8.623,
+            "guards": 0
+          },
+          {
+            "x": -31.841,
+            "z": 13.132,
+            "broken": 3,
+            "yielded": 243,
+            "plasticM": 6.705,
+            "guards": 0
+          }
+        ],
+        "impulses": 3163
+      }
+    },
+    "oblique": {
+      "scenario": {
+        "cars": [
+          [
+            -35,
+            20,
+            -0.41,
+            12
+          ],
+          [
+            -32,
+            12,
+            1.08
+          ]
+        ],
+        "end": 195,
+        "win": [
+          48,
+          148
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 4.119,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 7.898,
+            "wallP95Ms": 9.049,
+            "hitTicks": 174,
+            "impulses": 31238,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 122,
+            "cpuMeanMs": 2.107,
+            "cpuP50Ms": 1.682,
+            "cpuP95Ms": 4.364,
+            "wallP95Ms": 4.425,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.262
+          },
+          "contactSpan": {
+            "ticks": 268,
+            "cpuMeanMs": 3.935,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 7.801,
+            "wallP95Ms": 8.636,
+            "hitTicks": 268,
+            "impulses": 52026,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 268,
+            "cpuMeanMs": 3.935,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 7.801,
+            "wallP95Ms": 8.636,
+            "hitTicks": 268,
+            "impulses": 52026,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          3.514,
+          4.724
+        ],
+        "deterministic": true,
+        "firstHitTick": 61,
+        "lastHitTick": 194,
+        "stateHash": "e6eb59ecc827c4446865956d4076b76583126a586903d4e058d58ba5b8410609",
+        "finalCars": [
+          {
+            "x": -31.526,
+            "z": 12.121,
+            "broken": 0,
+            "yielded": 167,
+            "plasticM": 2.859,
+            "guards": 0
+          },
+          {
+            "x": -31.389,
+            "z": 10.355,
+            "broken": 0,
+            "yielded": 25,
+            "plasticM": 0.273,
+            "guards": 0
+          }
+        ],
+        "impulses": 26013
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 4.104,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8,
+            "wallP95Ms": 8.824,
+            "hitTicks": 114,
+            "impulses": 6520,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 120,
+            "cpuMeanMs": 1.723,
+            "cpuP50Ms": 0,
+            "cpuP95Ms": 4.009,
+            "wallP95Ms": 4.363,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.25
+          },
+          "contactSpan": {
+            "ticks": 270,
+            "cpuMeanMs": 4.577,
+            "cpuP50Ms": 4,
+            "cpuP95Ms": 8.225,
+            "wallP95Ms": 9.964,
+            "hitTicks": 208,
+            "impulses": 8214,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 208,
+            "cpuMeanMs": 4.891,
+            "cpuP50Ms": 4.001,
+            "cpuP95Ms": 8.594,
+            "wallP95Ms": 14.672,
+            "hitTicks": 208,
+            "impulses": 8214,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          3.599,
+          4.609
+        ],
+        "deterministic": true,
+        "firstHitTick": 60,
+        "lastHitTick": 194,
+        "stateHash": "96c522a6646dc32483dedb9ea4dc629461140e060840967a5ac5f8c4d264d6f6",
+        "finalCars": [
+          {
+            "x": -31.067,
+            "z": 11.823,
+            "broken": 0,
+            "yielded": 230,
+            "plasticM": 6.676,
+            "guards": 0
+          },
+          {
+            "x": -30.485,
+            "z": 8.983,
+            "broken": 0,
+            "yielded": 25,
+            "plasticM": 0.26,
+            "guards": 0
+          }
+        ],
+        "impulses": 4107
+      }
+    },
+    "push": {
+      "scenario": {
+        "cars": [
+          [
+            0,
+            4.83,
+            0,
+            0.9
+          ],
+          [
+            0,
+            -0.05
+          ]
+        ],
+        "gas": 0.6,
+        "reverseAt": 310,
+        "end": 440,
+        "win": [
+          70,
+          305
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 470,
+            "cpuMeanMs": 4.541,
+            "cpuP50Ms": 3.998,
+            "cpuP95Ms": 8.772,
+            "wallP95Ms": 20.435,
+            "hitTicks": 470,
+            "impulses": 85554,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 70,
+            "cpuMeanMs": 2.292,
+            "cpuP50Ms": 2.47,
+            "cpuP95Ms": 4.839,
+            "wallP95Ms": 6.768,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.286
+          },
+          "contactSpan": {
+            "ticks": 810,
+            "cpuMeanMs": 4.554,
+            "cpuP50Ms": 3.994,
+            "cpuP95Ms": 8.772,
+            "wallP95Ms": 22.826,
+            "hitTicks": 810,
+            "impulses": 127044,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 810,
+            "cpuMeanMs": 4.554,
+            "cpuP50Ms": 3.994,
+            "cpuP95Ms": 8.772,
+            "wallP95Ms": 22.826,
+            "hitTicks": 810,
+            "impulses": 127044,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          4.461,
+          4.622
+        ],
+        "deterministic": true,
+        "firstHitTick": 35,
+        "lastHitTick": 439,
+        "stateHash": "7802fb57af718432fab46bb164efa95b6b1a3b17c06f6ee34a6e289743278bb0",
+        "finalCars": [
+          {
+            "x": 0.001,
+            "z": 4.409,
+            "broken": 0,
+            "yielded": 8,
+            "plasticM": 0.043,
+            "guards": 0
+          },
+          {
+            "x": 0.003,
+            "z": -0.039,
+            "broken": 0,
+            "yielded": 121,
+            "plasticM": 1.094,
+            "guards": 0
+          }
+        ],
+        "impulses": 63522
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 470,
+            "cpuMeanMs": 3.916,
+            "cpuP50Ms": 3.845,
+            "cpuP95Ms": 7.599,
+            "wallP95Ms": 17.867,
+            "hitTicks": 426,
+            "impulses": 13328,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 70,
+            "cpuMeanMs": 1.817,
+            "cpuP50Ms": 1.833,
+            "cpuP95Ms": 4.418,
+            "wallP95Ms": 10.274,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.286
+          },
+          "contactSpan": {
+            "ticks": 680,
+            "cpuMeanMs": 4.241,
+            "cpuP50Ms": 3.869,
+            "cpuP95Ms": 7.753,
+            "wallP95Ms": 18.353,
+            "hitTicks": 636,
+            "impulses": 19512,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 636,
+            "cpuMeanMs": 4.288,
+            "cpuP50Ms": 3.869,
+            "cpuP95Ms": 7.762,
+            "wallP95Ms": 18.236,
+            "hitTicks": 636,
+            "impulses": 19512,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          3.483,
+          4.348
+        ],
+        "deterministic": true,
+        "firstHitTick": 35,
+        "lastHitTick": 374,
+        "stateHash": "6a4fdfb591feab9f6023424ec6fcabb34ffb9a72ca463a1f54b74c756ec4de22",
+        "finalCars": [
+          {
+            "x": 0.002,
+            "z": 4.996,
+            "broken": 0,
+            "yielded": 65,
+            "plasticM": 0.883,
+            "guards": 0
+          },
+          {
+            "x": 0.001,
+            "z": -0.352,
+            "broken": 0,
+            "yielded": 148,
+            "plasticM": 2.234,
+            "guards": 0
+          }
+        ],
+        "impulses": 9756
+      }
+    },
+    "single": {
+      "scenario": {
+        "cars": [
+          [
+            -32,
+            20,
+            0,
+            12
+          ]
+        ],
+        "end": 150,
+        "win": [
+          40,
+          140
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 1.852,
+            "cpuP50Ms": 0.596,
+            "cpuP95Ms": 4.037,
+            "wallP95Ms": 14.785,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1
+          },
+          "approach": null,
+          "contactSpan": null,
+          "liveImpulse": null
+        },
+        "fixedCpuMeansByRepeatMs": [
+          1.726,
+          1.978
+        ],
+        "deterministic": true,
+        "firstHitTick": null,
+        "lastHitTick": null,
+        "stateHash": "674f5778b291119868a785142cac25c8cf602d7c0fe8ce11a509be1b86b4763e",
+        "finalCars": [
+          {
+            "x": -32.02,
+            "z": 7.686,
+            "broken": 0,
+            "yielded": 0,
+            "plasticM": 0,
+            "guards": 0
+          }
+        ],
+        "impulses": 0
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 1.878,
+            "cpuP50Ms": 1.661,
+            "cpuP95Ms": 4.059,
+            "wallP95Ms": 15.289,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1
+          },
+          "approach": null,
+          "contactSpan": null,
+          "liveImpulse": null
+        },
+        "fixedCpuMeansByRepeatMs": [
+          1.664,
+          2.092
+        ],
+        "deterministic": true,
+        "firstHitTick": null,
+        "lastHitTick": null,
+        "stateHash": "674f5778b291119868a785142cac25c8cf602d7c0fe8ce11a509be1b86b4763e",
+        "finalCars": [
+          {
+            "x": -32.02,
+            "z": 7.686,
+            "broken": 0,
+            "yielded": 0,
+            "plasticM": 0,
+            "guards": 0
+          }
+        ],
+        "impulses": 0
+      }
+    },
+    "lanes": {
+      "scenario": {
+        "cars": [
+          [
+            -32,
+            20,
+            0,
+            12
+          ],
+          [
+            -40,
+            20,
+            0,
+            12
+          ]
+        ],
+        "end": 150,
+        "win": [
+          40,
+          140
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 3.479,
+            "cpuP50Ms": 3.999,
+            "cpuP95Ms": 6.017,
+            "wallP95Ms": 19.641,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 2
+          },
+          "approach": null,
+          "contactSpan": null,
+          "liveImpulse": null
+        },
+        "fixedCpuMeansByRepeatMs": [
+          3.592,
+          3.366
+        ],
+        "deterministic": true,
+        "firstHitTick": null,
+        "lastHitTick": null,
+        "stateHash": "da40c24d5379d62f31a6c6e30576a3e48c3742e71da427dcb6ea4983fd671bc5",
+        "finalCars": [
+          {
+            "x": -32.02,
+            "z": 7.686,
+            "broken": 0,
+            "yielded": 0,
+            "plasticM": 0,
+            "guards": 0
+          },
+          {
+            "x": -39.924,
+            "z": 7.232,
+            "broken": 0,
+            "yielded": 0,
+            "plasticM": 0,
+            "guards": 0
+          }
+        ],
+        "impulses": 0
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 200,
+            "cpuMeanMs": 2.96,
+            "cpuP50Ms": 3.958,
+            "cpuP95Ms": 5.344,
+            "wallP95Ms": 17.713,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 2
+          },
+          "approach": null,
+          "contactSpan": null,
+          "liveImpulse": null
+        },
+        "fixedCpuMeansByRepeatMs": [
+          2.773,
+          3.147
+        ],
+        "deterministic": true,
+        "firstHitTick": null,
+        "lastHitTick": null,
+        "stateHash": "da40c24d5379d62f31a6c6e30576a3e48c3742e71da427dcb6ea4983fd671bc5",
+        "finalCars": [
+          {
+            "x": -32.02,
+            "z": 7.686,
+            "broken": 0,
+            "yielded": 0,
+            "plasticM": 0,
+            "guards": 0
+          },
+          {
+            "x": -39.924,
+            "z": 7.232,
+            "broken": 0,
+            "yielded": 0,
+            "plasticM": 0,
+            "guards": 0
+          }
+        ],
+        "impulses": 0
+      }
+    },
+    "hardPush": {
+      "scenario": {
+        "cars": [
+          [
+            0,
+            5.25,
+            0,
+            5.5
+          ],
+          [
+            0,
+            -0.1
+          ]
+        ],
+        "gas": 0.85,
+        "reverseAt": 260,
+        "end": 420,
+        "win": [
+          60,
+          240
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 360,
+            "cpuMeanMs": 6.918,
+            "cpuP50Ms": 6.241,
+            "cpuP95Ms": 11.523,
+            "wallP95Ms": 28.239,
+            "hitTicks": 360,
+            "impulses": 122878,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 38,
+            "cpuMeanMs": 2.805,
+            "cpuP50Ms": 3.896,
+            "cpuP95Ms": 8.668,
+            "wallP95Ms": 14.036,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.158
+          },
+          "contactSpan": {
+            "ticks": 802,
+            "cpuMeanMs": 6.839,
+            "cpuP50Ms": 6.368,
+            "cpuP95Ms": 11.729,
+            "wallP95Ms": 31.666,
+            "hitTicks": 802,
+            "impulses": 263446,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 802,
+            "cpuMeanMs": 6.839,
+            "cpuP50Ms": 6.368,
+            "cpuP95Ms": 11.729,
+            "wallP95Ms": 31.666,
+            "hitTicks": 802,
+            "impulses": 263446,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          6.904,
+          6.932
+        ],
+        "deterministic": true,
+        "firstHitTick": 19,
+        "lastHitTick": 419,
+        "stateHash": "56233f2b2d9088c407828a2a91a13cb73a14e369f4ba59e3e63c37d200831e2f",
+        "finalCars": [
+          {
+            "x": 0,
+            "z": 3.508,
+            "broken": 0,
+            "yielded": 104,
+            "plasticM": 1.172,
+            "guards": 0
+          },
+          {
+            "x": -0.005,
+            "z": 0.274,
+            "broken": 0,
+            "yielded": 198,
+            "plasticM": 2.81,
+            "guards": 0
+          }
+        ],
+        "impulses": 131723
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 360,
+            "cpuMeanMs": 7.38,
+            "cpuP50Ms": 6.97,
+            "cpuP95Ms": 11.999,
+            "wallP95Ms": 27.277,
+            "hitTicks": 360,
+            "impulses": 13926,
+            "awakeMean": 2
+          },
+          "approach": {
+            "ticks": 38,
+            "cpuMeanMs": 2.022,
+            "cpuP50Ms": 1.837,
+            "cpuP95Ms": 4.366,
+            "wallP95Ms": 8.248,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.158
+          },
+          "contactSpan": {
+            "ticks": 612,
+            "cpuMeanMs": 6.594,
+            "cpuP50Ms": 6.111,
+            "cpuP95Ms": 10.978,
+            "wallP95Ms": 23.403,
+            "hitTicks": 598,
+            "impulses": 22836,
+            "awakeMean": 2
+          },
+          "liveImpulse": {
+            "ticks": 598,
+            "cpuMeanMs": 6.662,
+            "cpuP50Ms": 6.286,
+            "cpuP95Ms": 11.049,
+            "wallP95Ms": 24.413,
+            "hitTicks": 598,
+            "impulses": 22836,
+            "awakeMean": 2
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          6.195,
+          8.564
+        ],
+        "deterministic": true,
+        "firstHitTick": 19,
+        "lastHitTick": 324,
+        "stateHash": "1a08cae6dcac7a22d059a94e7b2ad8ebf92ef88f8b5ec2c755c0eb5613be3cba",
+        "finalCars": [
+          {
+            "x": 0.004,
+            "z": 5.572,
+            "broken": 0,
+            "yielded": 107,
+            "plasticM": 2.191,
+            "guards": 0
+          },
+          {
+            "x": -0.006,
+            "z": -0.262,
+            "broken": 0,
+            "yielded": 240,
+            "plasticM": 4.807,
+            "guards": 0
+          }
+        ],
+        "impulses": 11418
+      }
+    },
+    "chain4": {
+      "scenario": {
+        "cars": [
+          [
+            -32,
+            24.8,
+            0,
+            16
+          ],
+          [
+            -32,
+            18
+          ],
+          [
+            -32,
+            13.05
+          ],
+          [
+            -32,
+            8.1
+          ]
+        ],
+        "end": 175,
+        "win": [
+          80,
+          160
+        ]
+      },
+      "baseline": {
+        "phases": {
+          "fixed": {
+            "ticks": 160,
+            "cpuMeanMs": 16.686,
+            "cpuP50Ms": 15.888,
+            "cpuP95Ms": 24.657,
+            "wallP95Ms": 63.214,
+            "hitTicks": 160,
+            "impulses": 139860,
+            "awakeMean": 4
+          },
+          "approach": {
+            "ticks": 34,
+            "cpuMeanMs": 3.037,
+            "cpuP50Ms": 3.577,
+            "cpuP95Ms": 8.01,
+            "wallP95Ms": 20.159,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.059
+          },
+          "contactSpan": {
+            "ticks": 316,
+            "cpuMeanMs": 15.262,
+            "cpuP50Ms": 14.946,
+            "cpuP95Ms": 23.361,
+            "wallP95Ms": 61.733,
+            "hitTicks": 316,
+            "impulses": 230816,
+            "awakeMean": 3.614
+          },
+          "liveImpulse": {
+            "ticks": 316,
+            "cpuMeanMs": 15.262,
+            "cpuP50Ms": 14.946,
+            "cpuP95Ms": 23.361,
+            "wallP95Ms": 61.733,
+            "hitTicks": 316,
+            "impulses": 230816,
+            "awakeMean": 3.614
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          18.007,
+          15.365
+        ],
+        "deterministic": true,
+        "firstHitTick": 17,
+        "lastHitTick": 174,
+        "stateHash": "daff17d5ddbafb912bcc074926a34ac02ba57e1a452df6b30192be6f2dde9ecc",
+        "finalCars": [
+          {
+            "x": -32.041,
+            "z": 16.529,
+            "broken": 0,
+            "yielded": 216,
+            "plasticM": 4.862,
+            "guards": 0
+          },
+          {
+            "x": -32.061,
+            "z": 13.746,
+            "broken": 2,
+            "yielded": 273,
+            "plasticM": 5.344,
+            "guards": 0
+          },
+          {
+            "x": -32.03,
+            "z": 10.212,
+            "broken": 0,
+            "yielded": 151,
+            "plasticM": 1.786,
+            "guards": 0
+          },
+          {
+            "x": -32.008,
+            "z": 6.217,
+            "broken": 0,
+            "yielded": 58,
+            "plasticM": 0.433,
+            "guards": 0
+          }
+        ],
+        "impulses": 115408
+      },
+      "candidate": {
+        "phases": {
+          "fixed": {
+            "ticks": 160,
+            "cpuMeanMs": 16.416,
+            "cpuP50Ms": 15.998,
+            "cpuP95Ms": 26.815,
+            "wallP95Ms": 66.139,
+            "hitTicks": 160,
+            "impulses": 18040,
+            "awakeMean": 4
+          },
+          "approach": {
+            "ticks": 34,
+            "cpuMeanMs": 3.651,
+            "cpuP50Ms": 3.965,
+            "cpuP95Ms": 12.409,
+            "wallP95Ms": 23.709,
+            "hitTicks": 0,
+            "impulses": 0,
+            "awakeMean": 1.059
+          },
+          "contactSpan": {
+            "ticks": 316,
+            "cpuMeanMs": 16.043,
+            "cpuP50Ms": 15.459,
+            "cpuP95Ms": 27.996,
+            "wallP95Ms": 85.639,
+            "hitTicks": 316,
+            "impulses": 43204,
+            "awakeMean": 3.677
+          },
+          "liveImpulse": {
+            "ticks": 316,
+            "cpuMeanMs": 16.043,
+            "cpuP50Ms": 15.459,
+            "cpuP95Ms": 27.996,
+            "wallP95Ms": 85.639,
+            "hitTicks": 316,
+            "impulses": 43204,
+            "awakeMean": 3.677
+          }
+        },
+        "fixedCpuMeansByRepeatMs": [
+          19.41,
+          13.422
+        ],
+        "deterministic": true,
+        "firstHitTick": 17,
+        "lastHitTick": 174,
+        "stateHash": "471dd6fd3a04df257e01ea0c927f1e27b694cdab4fcbef7538b89ffd3342a126",
+        "finalCars": [
+          {
+            "x": -32.032,
+            "z": 17.03,
+            "broken": 0,
+            "yielded": 270,
+            "plasticM": 9.21,
+            "guards": 0
+          },
+          {
+            "x": -32.19,
+            "z": 13.74,
+            "broken": 7,
+            "yielded": 389,
+            "plasticM": 11.005,
+            "guards": 0
+          },
+          {
+            "x": -31.927,
+            "z": 9.508,
+            "broken": 0,
+            "yielded": 251,
+            "plasticM": 5.54,
+            "guards": 0
+          },
+          {
+            "x": -32.015,
+            "z": 5.051,
+            "broken": 0,
+            "yielded": 119,
+            "plasticM": 2.583,
+            "guards": 0
+          }
+        ],
+        "impulses": 21602
+      }
+    }
+  }
+}
