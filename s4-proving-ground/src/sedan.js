@@ -325,7 +325,17 @@ function makeCabin(B){
  B.box('chassis','trim',C.seam,[0,.937,1.248],[.267,.038,.058]);
  B.box('chassis','brake',0x9b2327,[0,.939,1.281],[.233,.024,.009]);
  // The padded dash, instrument module, column and steering wheel are made by createCockpit.
- for(const x of [-.35,.35]){
+ // The two front seat assemblies are rigid props on their local rail bolts, not skins bound
+ // to roof/doors by proximity. Their meshes are attached after createCockpit below.
+ B.box('chassis','trim',C.seat,[0,.488,.828],[1.291,.145,.451],rad(.035));
+ B.box('chassis','trim',C.seat,[0,.696,1.019],[1.289,.411,.159],rad(.115));
+ for(const x of [-.37,.37])B.box('chassis','trim',C.vinyl,[x,.902,1.049],[.252,.132,.153],rad(.07));
+ B.box('chassis','trim',C.plastic,[0,.471,-.186],[.20,.142,.522],rad(-.10));
+ B.rod('chassis','trim',C.rubber,[0,.527,-.181],[0,.665,-.184],.025,.014);
+ B.ell('chassis','trim',C.black,[0,.671,-.183],[.03,.024,.031]);
+
+}
+function makeFrontSeat(B,x){
   B.ell('chassis','trim',C.vinyl,[x,.456,-.075],[.277,.106,.291],rad(.04),12,7);
   B.box('chassis','trim',C.cloth,[x,.536,-.068],[.359,.049,.424],rad(.055));
   B.grid('chassis','trim',C.seat,[[.510,.187,.178],[.560,.239,.159],[.715,.236,.172],[.892,.203,.196],[.963,.148,.217]].map(([h,w,z])=>[
@@ -336,14 +346,6 @@ function makeCabin(B){
   B.ell('chassis','trim',C.seat,[x,1.047,.214],[.149,.085,.079],rad(.08),14,7);
   for(const px of [-.118,-.06,0,.06,.118])B.line('chassis','trim',C.seat,[[x+px,.545,-.245],[x+px,.568,.072]],.003);
  }
- B.box('chassis','trim',C.seat,[0,.488,.828],[1.291,.145,.451],rad(.035));
- B.box('chassis','trim',C.seat,[0,.696,1.019],[1.289,.411,.159],rad(.115));
- for(const x of [-.37,.37])B.box('chassis','trim',C.vinyl,[x,.902,1.049],[.252,.132,.153],rad(.07));
- B.box('chassis','trim',C.plastic,[0,.471,-.186],[.20,.142,.522],rad(-.10));
- B.rod('chassis','trim',C.rubber,[0,.527,-.181],[0,.665,-.184],.025,.014);
- B.ell('chassis','trim',C.black,[0,.671,-.183],[.03,.024,.031]);
-
-}
 const GLYPH={
  'S':['1111','1000','1000','1111','0001','0001','1111'],'4':['1001','1001','1001','1111','0001','0001','0001'],
  '0':['0110','1001','1001','1001','1001','1001','0110'],'2':['1110','0001','0001','0110','1000','1000','1111'],
@@ -647,9 +649,16 @@ function bindSkin(B,sim,group,mats){
  }
  const find=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i};
  const tmp=V(),tmp1=V(),tmp2=V(),tmp3=V(),tmp4=V(),qm=new T.Matrix4(),qq=new T.Quaternion(),tmpQ=new T.Quaternion();
+ // Residual off-surface distances in the main shell cannot use the longest triangle
+ // spanning the nose and boot: a bent crash rail would then tilt intact trim in the
+ // middle of the car. A shell island that contains the passenger cell takes its rigid
+ // residual rotation from its own surviving middle floor/rocker/roof group. Deformation
+ // at every individual vertex is still carried by that vertex's local material nodes.
+ const cellIDs=new Set([...sim.sections.rings.slice(4,8).flat(),...sim.sections.roof.flat(),...sim.sections.tunnel.slice(1,5).flat()]);
  function newCluster(ids,previous){
   const c={ids,ri:new T.Matrix3(),R:previous?.R.clone()||new T.Matrix3(),worldQ:previous?.worldQ.clone()||new T.Quaternion(),a:ids[0],b:-1,d:-1};
   if(ids.length>=3&&/^(lamp|mirror)/.test(N[ids[0]].part))c.materialFrame=createMountFrame(N,ids);
+  else if(N[ids[0]].part==='chassis'){const local=ids.filter(i=>cellIDs.has(i));if(local.length>=4)c.materialFrame=createMountFrame(N,local);}
   // Pick a well-conditioned rest triangle, not the closest nearly parallel bolts.
   let aa=ids[0],bb=aa,longest=0;
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
@@ -1087,6 +1096,7 @@ export function createSedan(scene,vehicle){
  makeShell(B);makeCabin(B);makeEnds(B);makeEngine(B);coachwork(B);
  const skin=bindSkin(B,sim,solid,mats),wheels=Array.from(physical,w=>createWheel(solid,w,sim.nodes,mats));
  const cockpit=createCockpit(solid,vehicle,skin.anchor),glassView=createGlassView(solid,vehicle,skin.samplePane),lightsView=createLampView(solid,vehicle,skin.anchor,mats);
+ for(let i=0;i<2;i++){const seat=new Builder();makeFrontSeat(seat,i?.35:-.35);staticMesh(seat,mats,cockpit.seatMounts[i],i?'passenger seat on floor rails':'driver seat on floor rails');}
  skin.seal();
  // The normal sandbox uses the physical inspector, not this legacy overlay. Allocate
  // the optional line/point buffers only when a consumer explicitly shows them.

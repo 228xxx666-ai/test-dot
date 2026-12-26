@@ -6,6 +6,12 @@ A free-drive soft-body sandbox. Put up to four independently configured S4 sedan
 
 ![The S4 in Vermilion, in the actual game](docs/s4-r4-paint.jpg)
 
+### R9: the car from the driver's seat
+
+The instrument panel follows the two ends of the cowl; the driver's viewpoint follows the front seat and can move a limited distance under acceleration. In a hard stop, watch the gauges move **relative to your eyes**, not just the scenery moving around a fixed dashboard. Press **C** on desktop or tap **Camera** until you are in the cabin.
+
+The floor now carries twist through short boxed sections. Changing direction on dry pavement no longer creates a spurious roll couple inside the suspension links. The sedan still banks, slides, crushes and can tip when physically tripped. It is an original simulation, not BeamNG's engine. [R8 vs. R9 results and limits (по-русски)](docs/R9.md) · [Vehicle-system audit](docs/R9-REFERENCE.md) · [Player-entry checks](docs/R9-ENTRY.md).
+
 ### R8: two cars in contact
 
 A slow shunt should move the other car, not let its wheel or cabin disappear inside the first one. Opposing panel edges and the exposed bumper reinforcements now load the sedan's actual deforming masses. The stronger fast test still permanently crumples both front ends. Small areas of trim can still overlap; this is not a continuous, zero-penetration solver. [What changed and what we measured](docs/R8.md).

@@ -1,9 +1,10 @@
 /* PALISADE / Drivers' compartment. Original artwork, metric dimensions.
-   Fixed trim is combined into material batches. Only the steering ring/hub,
-   mechanical gauge needles and their real passenger-cell mounting frame move. */
+   The dash, its fittings, the seats and the driver each have their own physical attachments.
+   All visual poses sample the same interpolated node instant. */
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-export const COCKPIT_VIEW=Object.freeze({eye:Object.freeze([-.351,1.165,.145]),target:Object.freeze([-.351,.844,-1.30]),up:Object.freeze([0,1,0]),fov:65,near:.025});
+import {DRIVER_EYE,createSeatMount,createCowlMount,cowlBlend} from './driver-cell.js';
+export const COCKPIT_VIEW=Object.freeze({eye:DRIVER_EYE,target:Object.freeze([-.351,.844,-1.30]),up:Object.freeze([0,1,0]),fov:65,near:.025});
 export const STEERING_RATIO=15.2;
 const P=Math.PI,tau=2*P,v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),qq=(x=0,y=0,z=0)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z)),ident=qq(),one=v(1,1,1),rad=d=>d*P/180;
 const trim={dash:0x354149,dark:0x20292e,edge:0x47535a,leather:0x283237,accent:0xb6b8aa,satin:0x7f8d90,cloth:0x75796e,black:0x10181b,vent:0x303b3e,felt:0x495252,light:0xd9d8bd,amber:0xdb9352};
@@ -67,13 +68,18 @@ class Batch{
   const dst=this.buf[key]??=( {p:[],n:[],c:[],uv:[]} ),pp=g.getAttribute('position'),nn=g.getAttribute('normal'),uu=g.getAttribute('uv'),t=new T.Color(color);
   for(let i=0;i<pp.count;i++){dst.p.push(pp.getX(i),pp.getY(i),pp.getZ(i));dst.n.push(nn.getX(i),nn.getY(i),nn.getZ(i));dst.c.push(t.r,t.g,t.b);dst.uv.push(uu?uu.getX(i):0,uu?uu.getY(i):0);}g.dispose();return this;
  }
- box(at,size,col,key='vinyl',round=0,rot=ident){return this.push(key,round?new RoundedBoxGeometry(size[0],size[1],size[2],2,Math.min(round,...size.map(x=>x*.48))):new T.BoxGeometry(...size),col,at,rot);}
+ // Keep tiny manufactured vent blades but don't send 300 soft-skinned triangles
+ // for a 1.8 mm bevel. Large wheel/panel profiles and all fittings remain modeled.
+ box(at,size,col,key='vinyl',round=0,rot=ident){return this.push(key,round>.002?new RoundedBoxGeometry(size[0],size[1],size[2],round<.011?1:2,Math.min(round,...size.map(x=>x*.48))):new T.BoxGeometry(...size),col,at,rot);}
  mesh(rows,col,key='vinyl'){const vert=[],ix=[];rows.forEach(r=>r.forEach(p=>vert.push(...p)));const n=rows[0].length;for(let i=0;i<rows.length-1;i++)for(let j=0;j<n-1;j++){const a=i*n+j,b=a+1,c=a+n,e=c+1;ix.push(a,c,b,b,c,e);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vert,3));g.setIndex(ix);g.computeVertexNormals();return this.push(key,g,col);}
  rod(a,b,r,tip,col,key='vinyl',count=10){const start=v(...a),end=v(...b),dir=end.clone().sub(start),len=dir.length();const q=new T.Quaternion().setFromUnitVectors(v(0,1,0),dir.normalize());return this.push(key,new T.CylinderGeometry(tip,r,len,count),col,start.lerp(end,.5).toArray(),q);}
  disk(at,r,t,col,key='vinyl',n=20){return this.push(key,new T.CylinderGeometry(r,r,t,n),col,at,qq(P/2));}
  panel(at,w,h,key){return this.push(key,new T.PlaneGeometry(w,h),0xffffff,at);}
  prism(profile,z,back,key,col){const coords=[],sh=new T.Shape();profile.forEach(([x,y],i)=>{if(!i)sh.moveTo(x,y);else sh.lineTo(x,y)});sh.closePath();const depth=z-back,geometry=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelSize:.0034,bevelThickness:.0034,bevelSegments:2,steps:1});return this.push(key,geometry,col,[0,0,back]);}
- done(parent,label){for(const [k,b] of Object.entries(this.buf)){const g=new T.BufferGeometry();for(const [n,list,unit] of [['position',b.p,3],['normal',b.n,3],['color',b.c,3],['uv',b.uv,2]])g.setAttribute(n,new T.Float32BufferAttribute(list,unit));g.computeBoundingSphere();const m=new T.Mesh(g,this.mats[k]);m.name=label+' / '+k;m.castShadow=false;m.receiveShadow=false;parent.add(m);}return parent;}
+ done(parent,label,skeleton=null){for(const [k,b] of Object.entries(this.buf)){const g=new T.BufferGeometry();for(const [n,list,unit] of [['position',b.p,3],['normal',b.n,3],['color',b.c,3],['uv',b.uv,2]])g.setAttribute(n,new T.Float32BufferAttribute(list,unit));g.computeBoundingSphere();let m;
+   if(skeleton){const n=g.attributes.position.count,i=new Uint16Array(n*4),w=new Float32Array(n*4);for(let j=0;j<n;j++){const f=cowlBlend(b.p[3*j]);i[4*j+1]=1;w[4*j]=1-f;w[4*j+1]=f;}
+    g.setAttribute('skinIndex',new T.Uint16BufferAttribute(i,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(w,4));m=new T.SkinnedMesh(g,this.mats[k]);m.bindMode=T.DetachedBindMode;m.bind(skeleton,new T.Matrix4());m.frustumCulled=false;
+   }else m=new T.Mesh(g,this.mats[k]);m.name=label+' / '+k;m.castShadow=false;m.receiveShadow=false;parent.add(m);}return parent;}
 }
 const AX=-.346,AY=.841,AZ=-.341; // wheel centre; left seat, not vehicle centreline
 const CLUSTER={x:-.347,y:.885,z:-.534,w:.424,h:.145,tilt:-.17};
@@ -83,7 +89,13 @@ export function createCockpit(parent,vehicle,anchor){
  const mts={vinyl:std(),metal:std({roughness:.39,metalness:.32}),silk:std({roughness:.69,metalness:.04}),
   dial:new T.MeshBasicMaterial({map:maps.dials,side:T.DoubleSide,toneMapped:false}),radio:new T.MeshBasicMaterial({map:maps.face,side:T.DoubleSide,toneMapped:false}),badge:std({map:maps.horn,roughness:.71}),
   needle:new T.MeshBasicMaterial({color:0xf17945,side:T.DoubleSide,toneMapped:false}),mirror:rearMirror()};
- const mount=new T.Group();mount.name='passenger-cell local cabin';parent.add(mount);const H=new Batch(mts);
+ const mount=new T.Group();mount.name='passenger-cell local cabin';parent.add(mount);const H=new Batch(mts),C=new Batch(mts);
+ const sim=vehicle.sim??vehicle,seatFrames=[0,1].map(s=>createSeatMount(sim,s)),cowls=[0,1].map(s=>createCowlMount(sim,s));
+ const group=(name,host=mount)=>{const g=new T.Group();g.name=name;host.add(g);return g};
+ const seats=[group('driver seat rails'),group('passenger seat rails')],crossBones=[new T.Bone(),new T.Bone()];
+ for(let i=0;i<2;i++){crossBones[i].name=i?'right cowl land':'left cowl land';mount.add(crossBones[i]);}
+ const crossSkin=new T.Skeleton(crossBones); // both bind transforms are identity in the car's rest coordinates
+ const stackMount=group('centre carrier brackets'),podMount=group('gauge pod bracket'),columnMount=group('steering-column bracket');
  // Formed lower shell and separate padded upper dashboard: tapered ends, swept
  // upper lip at the scuttle, shallow tiers instead of large square blocks.
  const station=[[-.745,.022],[-.677,.009],[-.58,0],[-.39,-.012],[-.18,-.011],[0,-.013],[.23,-.003],[.46,-.005],[.66,.006],[.745,.021]],section=[[.620,-.640],[.688,-.533],[.758,-.474],[.819,-.500],[.852,-.545],[.876,-.634],[.890,-.765],[.869,-.795],[.701,-.790]];
@@ -108,23 +120,23 @@ export function createCockpit(parent,vehicle,anchor){
  H.mesh([[[.170,.760,-.479],[.690,.753,-.510]],[[.174,.668,-.526],[.668,.657,-.550]]],trim.edge);
  H.box([.422,.749,-.489],[.136,.016,.018],trim.dark,'vinyl',.004);H.box([.422,.753,-.477],[.106,.004,.009],trim.satin,'metal',.0018);
  // Center stack printed radio fascia, heater controls, hazard button, lower console.
- const stack=new T.Group();stack.name='centre heater and radio stack';mount.add(stack);stack.position.set(.007,.687,-.477);stack.rotation.x=-.24;
+ const stack=new T.Group();stack.name='centre heater and radio stack';stackMount.add(stack);stack.position.set(.007,.687,-.477);stack.rotation.x=-.24;
  const S=new Batch(mts);S.box([0,0,0],[.255,.204,.048],trim.dark,'vinyl',.012);S.panel([0,-.004,.025],.234,.174,'radio');
  for(const [x,rr] of [[-.084,.016],[0,.016],[.084,.016]]){S.disk([x,-.034,.029],rr,.011,trim.black);S.disk([x,-.034,.036],rr*.86,.003,trim.vent);S.box([x-.001,-.034+rr*.45,.042],[.0027,.010,.001],trim.light,'silk');}
  for(const x of [-.089,.090])S.disk([x,.057,.032],.011,.010,trim.dark);
  S.box([.0,.102,.018],[.044,.023,.013],0x792e2f,'vinyl',.004);S.prism([[0,.111],[-.010,.096],[.010,.096]],.027,.026,'silk',0xd39b84);S.done(stack,'radio and heater controls');
  H.mesh([[[-.132,.681,-.480],[.133,.681,-.480]],[[-.137,.540,-.389],[.134,.540,-.389]],[[-.118,.501,-.26],[.120,.501,-.26]]],trim.dark);
  // Instrument hood. The brow projects a little toward the driver to shade both dials; lacks any opaque overlay in their sightline.
- const gong=new T.Group();gong.name='instrument pod';gong.position.set(CLUSTER.x,CLUSTER.y,CLUSTER.z);gong.rotation.x=CLUSTER.tilt;mount.add(gong);const G=new Batch(mts);
+ const gong=new T.Group();gong.name='instrument pod';gong.position.set(CLUSTER.x,CLUSTER.y,CLUSTER.z);gong.rotation.x=CLUSTER.tilt;podMount.add(gong);const G=new Batch(mts);
  G.box([0,0,-.017],[.450,.163,.030],trim.black,'vinyl',.013);G.panel([0,0,.001],CLUSTER.w,CLUSTER.h,'dial');
  G.mesh([[-1,-.925,-.70,-.34,0,.34,.70,.925,1].map(t=>[t*.235,.071+.018*(1-t*t),-.047]),[-1,-.925,-.70,-.34,0,.34,.70,.925,1].map(t=>[t*.232,.073+.022*(1-t*t),.003]),[-1,-.925,-.70,-.34,0,.34,.70,.925,1].map(t=>[t*.223,.069+.019*(1-t*t),.031])],trim.dark);
  for(const a of [-1,1])G.mesh([[[a*.226,-.063,-.012],[a*.227,.075,-.014]],[[a*.223,-.069,.023],[a*.223,.069,.032]]],trim.dark);
  G.done(gong,'recessed analogue binnacle');
  // Steering column belongs to the passenger cell; stalks are not on the spinning part.
- const center=v(AX,AY,AZ),tilt=-.335;H.rod([AX,.738,-.574],[AX,.812,-.376],.038,.040,trim.black,'vinyl',16);
- H.box([AX,.813,-.408],[.105,.082,.135],trim.dark,'vinyl',.016,qq(tilt));
- for(const a of [-1,1]){H.rod([AX+a*.046,.827,-.408],[AX+a*.134,.852,-.416],.009,.008,trim.black);H.rod([AX+a*.134,.852,-.416],[AX+a*.193,.861,-.426],.014,.012,trim.vent,'vinyl',11);for(let j=0;j<3;j++)H.rod([AX+a*(.165+j*.008),.858,-.424],[AX+a*(.168+j*.008),.859,-.424],.013,.013,trim.satin,'metal',10);}
- const hub=new T.Group();hub.position.copy(center);hub.rotation.x=tilt;mount.add(hub);hub.name='tilted column shaft';const ring=new T.Group();hub.add(ring);ring.name='steering rim / physical rack';
+ const center=v(AX,AY,AZ),tilt=-.335;C.rod([AX,.738,-.574],[AX,.812,-.376],.038,.040,trim.black,'vinyl',16);
+ C.box([AX,.813,-.408],[.105,.082,.135],trim.dark,'vinyl',.016,qq(tilt));
+ for(const a of [-1,1]){C.rod([AX+a*.046,.827,-.408],[AX+a*.134,.852,-.416],.009,.008,trim.black);C.rod([AX+a*.134,.852,-.416],[AX+a*.193,.861,-.426],.014,.012,trim.vent,'vinyl',11);for(let j=0;j<3;j++)C.rod([AX+a*(.165+j*.008),.858,-.424],[AX+a*(.168+j*.008),.859,-.424],.013,.013,trim.satin,'metal',10);}
+ const hub=new T.Group();hub.position.copy(center);hub.rotation.x=tilt;columnMount.add(hub);hub.name='tilted column shaft';const ring=new T.Group();hub.add(ring);ring.name='steering rim / physical rack';
  const R=new Batch(mts); // elliptical leather rim with thicker handgrips around 9 and 3
  const rimRows=[];for(let j=0;j<=96;j++){const a=tau*j/96,ca=Math.cos(a),sa=Math.sin(a),hand=Math.abs(ca)**5,front=.003+.004*hand,r=.168+.002*sa,section=[];
   for(let k=0;k<=11;k++){const b=tau*k/11,dr=(.0129+.0040*hand)*Math.cos(b),z=(.017+.0032*hand)*Math.sin(b);section.push([(r+dr)*ca,(r+dr)*sa,front+z]);}rimRows.push(section);}
@@ -146,7 +158,7 @@ export function createCockpit(parent,vehicle,anchor){
  const Bmirror=new Batch(mts);
  Bmirror.box([-.027,1.298,-.478],[.044,.031,.034],trim.plastic||trim.vent,'vinyl',.005,qq(-.42));Bmirror.rod([-.027,1.294,-.466],[-.008,1.251,-.410],.008,.012,trim.dark);
  Bmirror.box([-.010,1.246,-.400],[.206,.059,.030],trim.black,'vinyl',.008,qq(.105,-.276));Bmirror.box([-.010,1.246,-.384],[.191,.046,.006],0x83989a,'mirror',.006,qq(.105,-.276));Bmirror.box([.017,1.212,-.395],[.035,.007,.011],trim.dark,'vinyl',.003);
- Bmirror.done(mirror,'header mirror');H.done(mount,'padded dashboard and vents');
+ Bmirror.done(mirror,'header mirror');H.done(mount,'padded dashboard and vents',crossSkin);C.done(columnMount,'column housing and stalks');
  // The mirror and dash use the same ambient strength as the track. Turning on
  // parking/head lights powers period-correct instrument illumination at night.
  const baseNeedle=new T.Color(0xf17945);for(const root of [mount,mirror])root.traverse(o=>{if(!o.isMesh)return;const m=o.material;
@@ -154,19 +166,31 @@ export function createCockpit(parent,vehicle,anchor){
   if(m===mts.dial||m===mts.radio||m===mts.needle)o.onBeforeRender=(_r,scene)=>{const a=T.MathUtils.clamp((scene.environmentIntensity??.72)/.72,0,1),powered=(vehicle.lighting?.state??vehicle.lights?.state)?.tail,
    L=T.MathUtils.lerp(powered?.91:.225,1,Math.sqrt(a));if(m===mts.needle)m.color.copy(baseNeedle).multiplyScalar(L);else m.color.setRGB(L,L*(powered?.94:1),L*(powered?.80:1));};
  });
- const ref=[0,.79,-.08],refs=[ref,[.42,.79,-.08],[0,.79,.42]].map(p=>anchor('chassis',...p)),M=new T.Matrix4(),right=v(),back=v(),up=v(),origin=v(),off=v(...ref),eye=v(),fr=v(),worldUp=v(),rect={eye,forward:fr,up:worldUp};
+ const M=new T.Matrix4(),right=v(),back=v(),up=v(),origin=v(),eye=v(),fr=v(),worldUp=v(),rect={eye,forward:fr,up:worldUp};
+ const neutralEye=v(...DRIVER_EYE),left=v(),other=v(),seatEye=v(),observerOffset=v(),baseOrient=new T.Quaternion(),tiltEye=new T.Euler(0,0,0,'ZXY');
+ const podPoint=v(CLUSTER.x,CLUSTER.y,CLUSTER.z),columnPoint=v(AX,AY,AZ),stackPoint=v(.007,.687,-.477),podWorld=v();
+ function fitting(node,p){const a=cowls[0],b=cowls[1],t=cowlBlend(p.x);node.quaternion.slerpQuaternions(a.q,b.q,t);
+  node.position.copy(a.at(p,left)).lerp(b.at(p,other),t).sub(other.copy(p).applyQuaternion(node.quaternion));}
  const header=[-.027,1.298,-.478],headerOff=v(...header),headerRefs=[header,[header[0]+.18,header[1],header[2]],[header[0],header[1],header[2]+.16]].map(p=>anchor('chassis',...p));
  function place(root,[a,b,c],offset){right.set(b.x-a.x,b.y-a.y,b.z-a.z);back.set(c.x-a.x,c.y-a.y,c.z-a.z);
   if(right.lengthSq()>1e-7&&back.lengthSq()>1e-7){right.normalize();up.crossVectors(back,right);if(up.lengthSq()>1e-7){up.normalize();back.crossVectors(right,up).normalize();root.quaternion.setFromRotationMatrix(M.makeBasis(right,up,back));}}
   root.position.set(a.x,a.y,a.z).sub(origin.copy(offset).applyQuaternion(root.quaternion));
  }
  let wheelAngle=0,speed=0,rpm=0;
- function update(){place(mount,refs,off);place(mirror,headerRefs,headerOff);
-  eye.set(...COCKPIT_VIEW.eye).applyQuaternion(mount.quaternion).add(mount.position);fr.copy(roadFwd).applyQuaternion(mount.quaternion);worldUp.set(0,1,0).applyQuaternion(mount.quaternion);
+ function update(){
+  for(let i=0;i<2;i++){const seat=seatFrames[i],land=cowls[i];seat.update();land.update();seats[i].position.copy(seat.p);seats[i].quaternion.copy(seat.q);crossBones[i].position.copy(land.p);crossBones[i].quaternion.copy(land.q);}
+  fitting(stackMount,stackPoint);fitting(podMount,podPoint);fitting(columnMount,columnPoint);place(mirror,headerRefs,headerOff);
+  podWorld.copy(podPoint).applyQuaternion(podMount.quaternion).add(podMount.position);
+  const seat=seatFrames[0],off=vehicle.driverOffset;observerOffset.set(off?.x||0,off?.y||0,off?.z||0);
+  seat.at(neutralEye,seatEye);eye.copy(observerOffset).applyQuaternion(seat.q).add(seatEye);
+  // Belted head pitch/roll as displacement over the shoulder/neck lever. No second
+  // render-clock spring; head/look input stays superimposed by the camera controls.
+  tiltEye.set(Math.atan2(observerOffset.z,.80),0,-Math.atan2(observerOffset.x,.85),'ZXY');baseOrient.setFromEuler(tiltEye).premultiply(seat.q);
+  fr.copy(roadFwd).applyQuaternion(baseOrient);worldUp.set(0,1,0).applyQuaternion(baseOrient);
   const gear=vehicle.gear??vehicle.sim?.runningGear??{};wheelAngle=-T.MathUtils.clamp(Number.isFinite(gear.steerRack)?gear.steerRack:0,-.65,.65)*STEERING_RATIO;ring.rotation.z=wheelAngle;
   speed=Math.abs(Number.isFinite(gear.speedKmh)?gear.speedKmh:(gear.forwardSpeed||0)*3.6);rpm=Math.max(0,gear.rpm||0);
   needles[0].rotation.z=-rad(-132+264*T.MathUtils.clamp(rpm/8000,0,1));needles[1].rotation.z=-rad(-132+264*T.MathUtils.clamp(speed/220,0,1));
  }
- function dispose(){const geoms=new Set();for(const root of [mount,mirror]){root.traverse(o=>{if(o.geometry)geoms.add(o.geometry)});root.removeFromParent();}for(const g of geoms)g.dispose();for(const m of Object.values(mts))m.dispose();for(const t of Object.values(maps))t.dispose();}
- return {update,frame:()=>rect,dispose,get steeringWheelRadians(){return ring.rotation.z},state:()=>({steeringWheelRads:ring.rotation.z,rackRads:vehicle.gear?.steerRack??0,ratio:STEERING_RATIO,speedKmh:speed,rpm,speedNeedleRads:needles[1].rotation.z,tachNeedleRads:needles[0].rotation.z})};
+ function dispose(){crossSkin.dispose();const geoms=new Set();for(const root of [mount,mirror]){root.traverse(o=>{if(o.geometry)geoms.add(o.geometry)});root.removeFromParent();}for(const g of geoms)g.dispose();for(const m of Object.values(mts))m.dispose();for(const t of Object.values(maps))t.dispose();}
+ return {update,frame:()=>rect,seatMounts:seats,dispose,get steeringWheelRadians(){return ring.rotation.z},state:()=>({driverOffsetM:observerOffset.toArray(),neutralEyeWorldM:seatEye.toArray(),podWorldM:podWorld.toArray(),steeringWheelRads:ring.rotation.z,rackRads:vehicle.gear?.steerRack??0,ratio:STEERING_RATIO,speedKmh:speed,rpm,speedNeedleRads:needles[1].rotation.z,tachNeedleRads:needles[0].rotation.z})};
 }

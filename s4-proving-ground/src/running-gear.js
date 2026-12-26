@@ -199,14 +199,14 @@ export function createRunningGear(sim,config={}) {
   function roadPatch(w,world,dt){
     const h=w.center,r=w.right,u=w.up,f=w.forward,omega=w.omega;
     const floor=world.height?world.height(h.x,h.z):0;
-    w.patchN=0;w.usage=0;w.skid=0;w.slipAngle=0;w.slipRatio=0;w.fxLong=w.fyLat=w.roadLoad=w.capLong=w.capLat=0;
+    w.patchN=0;w.shoulder0=w.shoulder1=0;w.usage=0;w.skid=0;w.slipAngle=0;w.slipRatio=0;w.fxLong=w.fyLat=w.roadLoad=w.capLong=w.capLat=0;
     if(h.y-floor>.68){w.shearLong=w.shearLat=0;return;}
     const hn=world.normal?.(h.x,h.z);
     const hx=hn?.x??hn?.nx??0,hy=hn?.y??hn?.ny??1,hz=hn?.z??hn?.nz??0;
     const du=u.x*hx+u.y*hy+u.z*hz,df=f.x*hx+f.y*hy+f.z*hz;
     const bottom=Math.atan2(-df,-du),cb=Math.cos(bottom),sb=Math.sin(bottom);
     const flatAxle=Math.abs(r.x*hx+r.y*hy+r.z*hz)>.85, count=flatAxle?24:UC.length, weightArc=flatAxle?N/24:.25;
-    let load=0,vx=0,vy=0,vz=0,nxx=0,nyy=0,nzz=0,peakMu=0,slideMu=0,transition=0,exp=0,roll=0,shear=0,most=0;
+    let shoulder0=0,shoulder1=0,load=0,vx=0,vy=0,vz=0,nxx=0,nyy=0,nzz=0,peakMu=0,slideMu=0,transition=0,exp=0,roll=0,shear=0,most=0;
     for(let row=0;row<2;row++)for(let q=0;q<count;q++){
       const a=bottom+(flatAxle?(q-12)*TAU/24:(q-QL)*QS);
       const ca=flatAxle?Math.cos(a):cb*UC[q]-sb*US[q],sa=flatAxle?Math.sin(a):sb*UC[q]+cb*US[q];
@@ -240,6 +240,7 @@ export function createRunningGear(sim,config={}) {
       ob.x=x;ob.y=y;ob.z=z;ob.nx=nx;ob.ny=ny;ob.nz=nz;
       const sf=surfaceOf(world,x,z),scale=world.surface?1:clamp(world.grip?.(x,z)??1,.12,1.6);
       if(fn>most){most=fn;w.surface=sf.id;}
+      if(row)shoulder1+=fn;else shoulder0+=fn;
       peakMu+=sf.muStatic*scale*fn;slideMu+=sf.muSlide*scale*fn;transition+=sf.stribeck*fn;exp+=sf.stribeckExp*fn;
       roll+=sf.rolling*fn;shear+=sf.shear*fn;vx+=pvx*fn;vy+=pvy*fn;vz+=pvz*fn;nxx+=nx*fn;nyy+=ny*fn;nzz+=nz*fn;load+=fn;
     }
@@ -265,14 +266,27 @@ export function createRunningGear(sim,config={}) {
     w.slipRatio=-sl/Math.max(.7,vroll,Math.abs(h.vx*lx+h.vy*ly+h.vz*lz-sl));
     w.shearLong=(w.shearLong+sl*dt)/(1+relL*dt);
     w.shearLat=(w.shearLat+st*dt)/(1+relT*dt);
-    const damLong=245*soft,damLat=310*soft;
+    // The tread has extra viscoelastic damping while a loaded footprint
+    // dwells almost still. Its effect decays as fresh rubber rolls in.
+    // It acts on the measured slip, never on a commanded vehicle speed.
+    const dwellDamping=740/(1+(adv/1.35)**2);
+    const damLong=(245+dwellDamping)*soft,damLat=(310+dwellDamping)*soft;
     let fl=-klong*w.shearLong-damLong*sl,fs=-klat*w.shearLat-damLat*st;
     const mus=peakMu*il*w.compound.peak,mud=slideMu*il*w.compound.slide,vs=Math.max(.08,transition*il);
     const stribeck=1/(1+Math.pow(patchSlip/vs,exp*il));
-    const grip=(mud+(mus-mud)*stribeck)*(w.punctured?.62:1)*clamp(1.0-.050*(load/3300-1),.82,1.055);
+    const grip=(mud+(mus-mud)*stribeck)*(w.punctured?.62:1);
     // Tread supports a slightly different lateral limit; loose ground yields laterally
     // earlier than a stiff paved footprint. One ellipse, not two independent caps.
-    const cap=Math.max(.01,load*grip),cy=cap*(.90+.15*clamp(shear*il,0,1)),ratio=Math.hypot(fl/cap,fs/cy);
+    // Two shoulders have separate normal reactions. A contact footprint
+    // carried mostly by one shoulder cannot make the same lateral force
+    // as a level, evenly loaded tread. f(N)=N*(1+k)/(1+k*N/Nref) is
+    // concave and normalized at half nominal wheel load; the lateral
+    // limit thus responds to camber, load transfer *and* actual road
+    // contact without reading roll angle or erecting a no-roll barrier.
+    const cap=Math.max(.01,load*grip*clamp(1-.05*(load/3300-1),.82,1.055));
+    const lateralN=1.17*(shoulder0/(1+.17*shoulder0/1650)+shoulder1/(1+.17*shoulder1/1650));
+    const cy=Math.max(.01,grip*lateralN*(.90+.10*clamp(shear*il,0,1))),ratio=Math.hypot(fl/cap,fs/cy);
+    w.shoulder0=shoulder0;w.shoulder1=shoulder1;
     w.capLong=cap;w.capLat=cy;w.roadLoad=load;
     w.usage=clamp(ratio,0,1);
     if(ratio>1){fl/=ratio;fs/=ratio;
@@ -433,7 +447,7 @@ export function createRunningGear(sim,config={}) {
     Object.assign(gear,{rpm:startRpm,gear:1,engineOmega:startRpm*TAU/60,engineTorque:0,driveTorque:0,speedKmh:0,forwardSpeed:0,steerRack:0,shiftTime:0,odometer:0,elapsed:0,engineConnected:true});
     gear.massEpoch=(gear.massEpoch||0)+1;mechanical.reset();for(const w of wheels){
       w.hardware.reset();w.upright.reset();Object.assign(w,{omega:0,angle:0,steer:0,load:0,springLoad:0,compression:0,travel:0,deflection:0,detached:false,punctured:false,
-        pressureKPa:w.compound.pressure/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false,shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',patchN:0,brokenCordCount:0,roadShearWorkJ:0,brakeWorkJ:0,rollingWorkJ:0,antirollN:0,roadLoad:0,fxLong:0,fyLat:0,capLong:0,capLat:0,relaxLong:.46,relaxLat:.44,slipRatio:0,brakeTorqueNm:0,rollingTorqueNm:0,brakeCapacityNm:0,obstacleImpulseNs:0,obstacleContacts:0});
+        pressureKPa:w.compound.pressure/1000,volumeRatio:1,air:1,grounded:false,contactCount:0,slip:0,axleDamage:0,sidewallDamage:0,axleTorque:0,prevBasis:false,shearLong:0,shearLat:0,usage:0,skid:0,slipAngle:0,rolling:.009,surface:'dry',patchN:0,brokenCordCount:0,roadShearWorkJ:0,brakeWorkJ:0,rollingWorkJ:0,antirollN:0,shoulder0:0,shoulder1:0,roadLoad:0,fxLong:0,fyLat:0,capLong:0,capLat:0,relaxLong:.46,relaxLat:.44,slipRatio:0,brakeTorqueNm:0,rollingTorqueNm:0,brakeCapacityNm:0,obstacleImpulseNs:0,obstacleContacts:0});
       set(w.freeW,0,0,0);const local=w.mountPose;Object.assign(w.right,local.right);Object.assign(w.up,local.up);Object.assign(w.forward,local.forward);
       w.center.tyreObstacleImpulseNs=w.center.tyreObstacleSpeedMps=0;
       for(const t of w.links){t.forceN=0;t.rest=t.l;t.damage=0;t.broken=false;t.breakReason=null;t.peakTension=t.peakCompression=t.strain=0;}for(const s of w.states){s.bx=s.by=s.bz=s.cordSet=s.radialN=s.tangentN=s.lateralN=0;s.beadTorn=false;s.n.tyreObstacleImpulseNs=s.n.tyreObstacleSpeedMps=0;}
@@ -445,7 +459,7 @@ export function createRunningGear(sim,config={}) {
   gear.telemetry=()=>({rpm:gear.rpm,gear:gear.gear,speedKmh:gear.speedKmh,forwardSpeed:gear.forwardSpeed,
     engineTorque:gear.engineTorque,driveTorque:gear.driveTorque,engineConnected:gear.engineConnected,mechanical:{...gear.mechanical},config:gear.config,steerRack:gear.steerRack,
     wheels:wheels.map(w=>({key:w.key,axleTorque:w.axleTorque,omega:w.omega,load:w.load,springLoad:w.springLoad,pressureKPa:w.pressureKPa,
-      compression:w.compression,deflection:w.deflection,brokenCordCount:w.brokenCordCount,peakCordTension:Math.max(...w.links.map(t=>t.peakTension)),peakCordCompression:Math.max(...w.links.map(t=>t.peakCompression)),slip:w.slip,grounded:w.grounded,detached:w.detached,punctured:w.punctured,surface:w.surface,usage:w.usage,skid:w.skid,slipAngle:w.slipAngle,slipRatio:w.slipRatio,roadLoad:w.roadLoad,fxLong:w.fxLong,fyLat:w.fyLat,capLong:w.capLong,capLat:w.capLat,
+      compression:w.compression,deflection:w.deflection,brokenCordCount:w.brokenCordCount,peakCordTension:Math.max(...w.links.map(t=>t.peakTension)),peakCordCompression:Math.max(...w.links.map(t=>t.peakCompression)),slip:w.slip,grounded:w.grounded,detached:w.detached,punctured:w.punctured,surface:w.surface,usage:w.usage,skid:w.skid,slipAngle:w.slipAngle,slipRatio:w.slipRatio,roadLoad:w.roadLoad,shoulderLoadsN:[w.shoulder0,w.shoulder1],fxLong:w.fxLong,fyLat:w.fyLat,capLong:w.capLong,capLat:w.capLat,
       relaxLong:w.relaxLong,relaxLat:w.relaxLat,roadShearWorkJ:w.roadShearWorkJ,brakeWorkJ:w.brakeWorkJ,rollingWorkJ:w.rollingWorkJ,antirollN:w.antirollN,brakeTorqueNm:w.brakeTorqueNm,obstacleImpulseNs:w.obstacleImpulseNs,mechanical:{...w.mechanical},
       members:w.members.map(m=>({name:m.name,anchor:m.anchor,force:m.force,plastic:m.plastic,broken:m.broken,damage:m.damage,reason:m.reason,failureAtS:m.failureAtS}))}))});
   gear.reset();return gear;

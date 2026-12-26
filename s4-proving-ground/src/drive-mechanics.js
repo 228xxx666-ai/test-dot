@@ -16,15 +16,27 @@ export function createWheelMechanics(sim,w,frontFraction,sprungMass){
  const idx=sim.parts['fender'+w.key]?.nodes||[],arch=idx.map(i=>ns[i]);
  w.archProbes=arch;w.archClearanceM=.050;w.archHits=[];
  const L0=bindLen(top,h),vert0=Math.abs(top.ry-h.ry)/L0,Kspring=(w.front?31500:27000)/(vert0*vert0);
+ const upperR=(top.rx-h.rx)/L0,upperU=(top.ry-h.ry)/L0,upperF=-(top.rz-h.rz)/L0;
  const preload=sprungMass*9.81*(w.front?frontFraction:1-frontFraction)*.5/vert0;w.strutAxis=V();
  const add=(name,anchor,k,c,y,py,bt,bc)=>{
-  const n=ns[anchor];let x=h.rx-n.rx,f=-(h.rz-n.rz),L=Math.hypot(x,f);if(name==='strut'){x=0;f=0;L=1;}
-  return {name,anchor,k,c,y,py,bt,bc,side:x/L,fore:f/L,rest:L,rest3D:bindLen(n,h),force:0,plastic:0,damage:0,broken:false,reason:null,failureAtS:null,deflection:0};};
- // Lateral pivot and two longitudinal control-arm legs have distinct receiver
- // nodes. Their pin joints permit vertical travel; the upright/strut locates Y.
+  return {name,anchor,k,c,y,py,bt,bc,side:0,fore:0,force:0,plastic:0,damage:0,broken:false,reason:null,failureAtS:null,deflection:0};};
+ // One long lateral link, two oblique fore/aft locating links and a
+ // telescopic strut per wheel. The lower links meet at a spherical joint of
+ // the reduced upright. Their inboard pins lie on distinct material
+ // cross-sections, not in an imaginary guide plane that rotates with a mount.
  const members=w.members=[add('lower',w.lower,173000,1460,.061,.17,.22,.205),
-  add('fore',w.fore,70000,660,.107,.18,.27,.25),add('aft',w.aft,70000,660,.107,.18,.27,.25),
-  add('strut',w.anchor,Kspring,1750,.115,.14,.275,.205)];
+  add('fore',w.fore,100000,1200,.107,.18,.27,.25),add('aft',w.aft,100000,1200,.107,.18,.27,.25),
+  add('strut',w.anchor,Kspring,1750,.105,.12,.145,.205)];
+ const pickups=sim.wheels.find(t=>t.x===-w.x&&t.z===w.z);
+ // Fixed fractions along each real transverse member place the lateral
+ // pivot farther inboard (~0.55 m transverse arm), and the tension/compression
+ // links closer to the rail. The latter need a useful longitudinal lever;
+ // making them almost transverse stores excessive spring energy on braking.
+ const centers=[[.34,'lower'],[.09,'fore'],[.09,'aft']];
+ for(let i=0;i<3;i++){const m=members[i],n=ns[m.anchor],[s,name]=centers[i],o=m.inner=ns[pickups[name]];m.mix=s;
+   const ex=h.rx-(n.rx*(1-s)+o.rx*s),ey=h.ry-(n.ry*(1-s)+o.ry*s),ez=h.rz-(n.rz*(1-s)+o.rz*s);
+   m.pinLength=Math.hypot(ex,ey,ez);m.side=ex/m.pinLength;m.fore=-ez/m.pinLength;
+ }
  function reset(){w.archHits.length=0;Object.assign(m,{toeRad:0,camberRad:w.side*.009,brake:1,steering:1,shaft:1,bearing:1,archNormalN:0,archTorqueNm:0,archHeatJ:0,
    peakArchN:0,castDamage:0,steerBias:0,brakeHoseStretchM:0,shaftPlungeM:0,peakShaftPlungeM:0,hoseBroken:false,shaftBroken:false,tieBroken:false,source:'local mount lengths / wheelhouse contact'});
   for(const z of members)Object.assign(z,{force:0,plastic:0,damage:0,broken:false,reason:null,failureAtS:null,deflection:0});
@@ -49,12 +61,18 @@ export function createWheelMechanics(sim,w,frontFraction,sprungMass){
  function suspension(dt){
   m.archNormalN=m.archTorqueNm=0;if(w.detached){w.compression=w.springLoad=0;return;}
   const r=mount.right,u=mount.up,f=mount.forward;let Fx=0,Ff=0,mx=0,mf=0;
-  for(let i=0;i<3;i++){const a=members[i],n=ns[a.anchor];const dx=h.x-n.x,dy=h.y-n.y,dz=h.z-n.z;
-   const ax=a.side*r.x+a.fore*f.x,ay=a.side*r.y+a.fore*f.y,az=a.side*r.z+a.fore*f.z;
-   const ex=dx*ax+dy*ay+dz*az-a.rest,ev=(h.vx-n.vx)*ax+(h.vy-n.vy)*ay+(h.vz-n.vz)*az;
-   if(!a.broken&&len(h,n)>a.rest3D+a.bt)fail(a,'joint pullout');
-   const q=state(a,ex,ev,dt);Fx+=q*a.side;Ff+=q*a.fore;
-   mx+=a.side*a.plastic;mf+=a.fore*a.plastic;force(h,q*ax,q*ay,q*az);force(n,-q*ax,-q*ay,-q*az);}
+  for(let i=0;i<3;i++){const a=members[i],n=ns[a.anchor];
+   // The Jacobian of pin-to-hub length is (+axis,-nw*axis,-s*axis).
+   // The three forces sum to zero and their moments sum to zero around
+   // every origin, including when a subframe twists in a crash. Applying
+   // horizontal forces to two points at different heights broke that law.
+   const s=a.mix,o=a.inner,nw=1-s;
+   if(sim.materialIslandByNode&&sim.materialIslandByNode[n.id]!==sim.materialIslandByNode[o.id])fail(a,'crossmember separated');
+   const dx=h.x-nw*n.x-s*o.x,dy=h.y-nw*n.y-s*o.y,dz=h.z-nw*n.z-s*o.z,L=Math.max(.001,Math.hypot(dx,dy,dz)),ax=dx/L,ay=dy/L,az=dz/L;
+   const ex=L-a.pinLength,ev=(h.vx-nw*n.vx-s*o.vx)*ax+(h.vy-nw*n.vy-s*o.vy)*ay+(h.vz-nw*n.vz-s*o.vz)*az;
+   const q=state(a,ex,ev,dt);Fx+=q*(ax*r.x+ay*r.y+az*r.z);Ff+=q*(ax*f.x+ay*f.y+az*f.z);
+   mx+=a.side*a.plastic;mf+=a.fore*a.plastic;
+   force(h,q*ax,q*ay,q*az);force(n,-nw*q*ax,-nw*q*ay,-nw*q*az);force(o,-s*q*ax,-s*q*ay,-s*q*az);}
   // The strut is a 3-D telescopic link between two pins. A projection on
   // a body-up axis would leave a wheel attached metres to one side after
   // the transverse control arm failed.
@@ -63,7 +81,15 @@ export function createWheelMechanics(sim,w,frontFraction,sprungMass){
   const rate=(top.vx-h.vx)*ax+(top.vy-h.vy)*ay+(top.vz-h.vz)*az;
   const travel=L0-L,bump=Math.max(0,travel-.148),droop=Math.max(0,-travel-.165),ex=droop-bump;
   state(s,ex,rate,dt);w.travel=travel;w.compression=preload/Kspring+travel+s.plastic;
-  const Fs=s.broken?0:-Kspring*w.compression+rate*(rate<0?1750:2370)-bump*(120000+170000*bump)+droop*105000;
+  let Fs=s.broken?0:-Kspring*w.compression+rate*(rate<0?1750:2370)-bump*(120000+170000*bump)+droop*105000;
+  // A real strut top is not an unlimited ball-and-socket. After the lower
+  // links tear, a tensioned damper can fold far beyond the rubber top-mount
+  // cone even without stretching much farther. Resolve that tensile force
+  // sideways past 30 degrees of free articulation in the *deformed* mount.
+  // Severe pure axial rebound is still covered by the separate travel stop.
+  if(Fs>12000){const cs=cap(ax*(upperR*r.x+upperU*u.x+upperF*f.x)+ay*(upperR*r.y+upperU*u.y+upperF*f.y)+az*(upperR*r.z+upperU*u.z+upperF*f.z),-1,1);
+   if(cs<.8660254037844386){const side=Fs*(.8660254037844386*Math.sqrt(Math.max(0,1-cs*cs))-.5*cs);
+    if(side>12000){fail(s,'upper mount pry-out');Fs=0;}}}
   s.force=Fs;w.springLoad=-Fs;force(h,Fs*ax,Fs*ay,Fs*az);force(top,-Fs*ax,-Fs*ay,-Fs*az);
   // Race brinelling and eventual bearing separation are local overload failures;
   // an isolated radius-arm fracture is not a wheel detachment.

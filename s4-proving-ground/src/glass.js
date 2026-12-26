@@ -155,7 +155,10 @@ export function createGlass(sim){
    const near=p.hits.some(h=>Math.hypot(h.u-q.u,h.v-q.v)<.28);
    if(p.stage===0){p.stage=1;event(p,'crack',q);}
    else if(!near&&p.hits.length<6&&ratio>1.17){event(p,'crack',q);}
-   if(p.material==='tempered'&&p.stage<2&&ratio>=1.37){startTempered(p,q);break;}
+   // A localized chip and a through-pane fracture are different thresholds.
+   // Demand is proportional to sqrt(contact energy); diffuse tempered failure
+   // needs ~2.10x the local first-chip energy, not an absolute speed test.
+   if(p.material==='tempered'&&p.stage<2&&ratio>=1.45){startTempered(p,q);break;}
    if(p.material==='laminated'&&p.stage<2&&(ratio>=1.75||p.hits.length>=3)){p.stage=2;event(p,'craze',q);}
   }
  }
