@@ -1,0 +1,2357 @@
+{
+  "schema": 1,
+  "physicalPhone": false,
+  "measurement": "Sampled real rendered frames; no synthetic vehicle state. Frame interval varies.",
+  "assets": {
+    "R8": {
+      "THREE-LICENSE.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "_headers": "2a8225b6cf414e9d7cafd7da93884060db4ea51701081bf55d2613a185417cfd",
+      "assets/s4-238a633a1f8691c831ee.css": "238a633a1f8691c831ee0b2be267036915dae704f70f59b9804300bd4e7d2467",
+      "assets/s4-956d16b20a291f5ec7c9.js": "956d16b20a291f5ec7c96f2d6752d5a39f3de7b38924aed26e5af218fd0fe647",
+      "favicon.svg": "d5d518e7f420cdf5a28f110307752654eb9ba9b4399eba8a4890a7cf608b66ff",
+      "index.html": "ad5b9a8c8f0a8ce0db696c2cd3d93a87a4608ecd5cd70abd6a215a51a37e1046"
+    },
+    "R9": {
+      "THREE-LICENSE.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "_headers": "2a8225b6cf414e9d7cafd7da93884060db4ea51701081bf55d2613a185417cfd",
+      "assets/s4-0600111544a34e16f984.js": "0600111544a34e16f98409ea3c78f7af2b15250a21fe6dbb8f950d7d7a4c3769",
+      "assets/s4-238a633a1f8691c831ee.css": "238a633a1f8691c831ee0b2be267036915dae704f70f59b9804300bd4e7d2467",
+      "favicon.svg": "d5d518e7f420cdf5a28f110307752654eb9ba9b4399eba8a4890a7cf608b66ff",
+      "index.html": "34fd6ab81a9a3ce90b624be81bd8b3434b4333012912c771de329fdbf9aa14fd"
+    }
+  },
+  "photos": {
+    "r8-park.jpg": {
+      "sha256": "fab4db71b000f1cad02c7e2aeedd7f949ccd3bc06efd418c388c04249815a526",
+      "frame": 21,
+      "t": 1.6166666666666667,
+      "dt": 0.41666666666666674,
+      "kmh": 0.008906799240358502,
+      "crush": 0,
+      "dial": [
+        0.00554,
+        -0.17457,
+        0.72256
+      ],
+      "pillar": [
+        -0.57996,
+        0.59956,
+        0.4239
+      ]
+    },
+    "r8-impact.jpg": {
+      "sha256": "60a45c79f53120cb929e443c506d6419345c137e38fab5bda971060e1105c038",
+      "frame": 97,
+      "t": 9.025,
+      "dt": 0.3416666666666668,
+      "kmh": 6.837515003481906,
+      "crush": 77.72201301594657,
+      "dial": [
+        0.00554,
+        -0.17457,
+        0.72256
+      ],
+      "pillar": [
+        -0.7478,
+        1.07082,
+        0.32013
+      ]
+    },
+    "r9-park.jpg": {
+      "sha256": "a389d85fda1cfb7d54bb40a16f645ea3860f40849365d1e499a116c5b2697a7e",
+      "frame": 20,
+      "t": 1.45,
+      "dt": 0.475,
+      "kmh": 0.03139103137772398,
+      "crush": 0,
+      "dial": [
+        0.00481,
+        -0.17415,
+        0.72146
+      ],
+      "pillar": [
+        -0.58151,
+        0.60272,
+        0.42262
+      ]
+    },
+    "r9-impact.jpg": {
+      "sha256": "4656260defa6a6866ce1dfbd39b0a1a556024bd53fb3c6bd5f613c72fec7f870",
+      "frame": 94,
+      "t": 9.025,
+      "dt": 0.3416666666666668,
+      "kmh": 6.059456761160042,
+      "crush": 77.1075209310637,
+      "dial": [
+        -0.02008,
+        -0.17763,
+        0.71332
+      ],
+      "pillar": [
+        -0.63643,
+        0.59744,
+        0.41861
+      ]
+    }
+  },
+  "runs": {
+    "R8-camera-PC": {
+      "mode": "desktop",
+      "case": "wall",
+      "viewport": [
+        920,
+        512
+      ],
+      "errors": [],
+      "browser": "131.0.6778.0",
+      "spec": {
+        "drive": "fwd",
+        "engine": "touring",
+        "tyres": "road",
+        "color": "lagoon"
+      },
+      "navigationCount": 1,
+      "framePhotos": {
+        "park": {
+          "frame": 21,
+          "t": 1.6166666666666667,
+          "dt": 0.41666666666666674,
+          "kmh": 0.008906799240358502,
+          "crush": 0,
+          "dial": [
+            0.00554,
+            -0.17457,
+            0.72256
+          ],
+          "pillar": [
+            -0.57996,
+            0.59956,
+            0.4239
+          ]
+        },
+        "impact": {
+          "frame": 97,
+          "t": 9.025,
+          "dt": 0.3416666666666668,
+          "kmh": 6.837515003481906,
+          "crush": 77.72201301594657,
+          "dial": [
+            0.00554,
+            -0.17457,
+            0.72256
+          ],
+          "pillar": [
+            -0.7478,
+            1.07082,
+            0.32013
+          ]
+        }
+      },
+      "completed": true,
+      "events": [
+        {
+          "tag": "park",
+          "t": 1.83333,
+          "kmh": 0.01808,
+          "x": -5e-05,
+          "z": 53.00246,
+          "steer": 0,
+          "gas": 0,
+          "yaw": 0.00528,
+          "roll": -0.01549,
+          "upY": 1,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "runup",
+          "t": 7.65,
+          "kmh": 52.75248,
+          "x": -0.0751,
+          "z": 15.82193,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.17137,
+          "roll": -0.05614,
+          "upY": 0.99996,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "preimpact",
+          "t": 8.91667,
+          "kmh": 8.77298,
+          "x": -0.09221,
+          "z": -0.99983,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -5.29031,
+          "roll": 2.71114,
+          "upY": 0.98146,
+          "crush": 72.93871,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "impact",
+          "t": 9.16667,
+          "kmh": 6.37561,
+          "x": -0.01884,
+          "z": -0.59935,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -13.24824,
+          "roll": 3.55937,
+          "upY": 0.99507,
+          "crush": 78.42304,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "settled",
+          "t": 10.8,
+          "kmh": 0.32142,
+          "x": -0.13076,
+          "z": -0.74548,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -16.58106,
+          "roll": 1.79054,
+          "upY": 0.99882,
+          "crush": 77.54199,
+          "guard": 0,
+          "impact": 7,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "drag-up",
+          "t": 11.86667,
+          "kmh": 0.42233,
+          "x": -0.15156,
+          "z": -0.83832,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -16.4739,
+          "roll": 2.11947,
+          "upY": 0.99866,
+          "crush": 77.27276,
+          "guard": 0,
+          "impact": 7,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        }
+      ],
+      "samples": 121,
+      "atRestDialWanderDeg": 0.0,
+      "confirmedViewSamples": 109,
+      "maxCameraOriginCheckM": 0,
+      "fixedScale": true,
+      "oneCar": true,
+      "maxGuardCount": 0,
+      "maxSpeedKmh": 60.77769,
+      "maxTwistInCleanApproachDeg": 0.0603,
+      "preimpactCleanMaxDiagDeltaMm": 0.6700000000001705,
+      "firstHitT": 8.68333,
+      "preImpactKmh": 59.90271,
+      "atImpactKmh": 60.77769,
+      "impactSamples500ms": 6,
+      "peakCrushCm": 87.0964,
+      "post500msKmh": 6.37561,
+      "peakDialFromPreDeg": 0.0,
+      "peakDialFromRestDeg": 0.0,
+      "peakPillarFromPreDeg": 14.293320725861149,
+      "peakEyeFromPreMm": 87.62466205355658,
+      "peakDashFromPreMm": 113.14763143786968,
+      "minDialOpticalDepthM": 0.72256,
+      "peakDashToCowlChangeMm": 79.62999999999987,
+      "maxUpDragRad": 0.1296,
+      "sameScaleAndNoErrors": true,
+      "eyeInsideCoarseCabinAtImpact": true,
+      "eyeHeightBelowRoofRangeM": [
+        0.1534,
+        0.21902
+      ],
+      "impactPhotoDeltaMs": 341.6666666666668,
+      "gate": {
+        "stableParkedView": true,
+        "insideRoofFootprint": true,
+        "actualCollision": true,
+        "realClusterNotScreenLocked": false,
+        "dialInFront": true,
+        "upwardDrag": true,
+        "singleNavigation": true,
+        "oneCar": true,
+        "zeroJS": true,
+        "noGuard": true,
+        "originalScale": true
+      }
+    },
+    "R8-camera-touch": {
+      "mode": "touch",
+      "case": "wall",
+      "viewport": [
+        880,
+        416
+      ],
+      "errors": [],
+      "browser": "131.0.6778.0",
+      "spec": {
+        "drive": "fwd",
+        "engine": "touring",
+        "tyres": "road",
+        "color": "lagoon"
+      },
+      "navigationCount": 1,
+      "framePhotos": {
+        "park": {
+          "frame": 25,
+          "t": 1.5833333333333333,
+          "dt": 0.45833333333333326,
+          "kmh": 0.0038787441333389553,
+          "crush": 0,
+          "dial": [
+            0.00554,
+            -0.17457,
+            0.72256
+          ],
+          "pillar": [
+            -0.58014,
+            0.5995,
+            0.42389
+          ]
+        },
+        "impact": {
+          "frame": 115,
+          "t": 8.466666666666667,
+          "dt": 0.34999999999999964,
+          "kmh": 6.369848981924387,
+          "crush": 71.4351401512866,
+          "dial": [
+            0.00554,
+            -0.17457,
+            0.72256
+          ],
+          "pillar": [
+            -0.56303,
+            0.79224,
+            0.38238
+          ]
+        }
+      },
+      "completed": true,
+      "events": [
+        {
+          "tag": "park",
+          "t": 1.83333,
+          "kmh": 0.01808,
+          "x": -5e-05,
+          "z": 53.00246,
+          "steer": 0,
+          "gas": 0,
+          "yaw": 0.00528,
+          "roll": -0.01498,
+          "upY": 1,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "runup",
+          "t": 7.01667,
+          "kmh": 52.61024,
+          "x": -0.07437,
+          "z": 16.07511,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.17226,
+          "roll": -0.05703,
+          "upY": 0.99996,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "preimpact",
+          "t": 7.775,
+          "kmh": 58.56753,
+          "x": -0.11555,
+          "z": 4.35836,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.22301,
+          "roll": -0.06085,
+          "upY": 0.99996,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "impact",
+          "t": 8.58333,
+          "kmh": 5.20265,
+          "x": 0.10579,
+          "z": -0.58467,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -8.48874,
+          "roll": 5.9121,
+          "upY": 0.99369,
+          "crush": 69.56054,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "settled",
+          "t": 10.06667,
+          "kmh": 0.89393,
+          "x": 0.11323,
+          "z": -0.70127,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -8.21252,
+          "roll": 0.07306,
+          "upY": 0.99903,
+          "crush": 68.73006,
+          "guard": 0,
+          "impact": 7,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "drag-up",
+          "t": 10.75,
+          "kmh": 0.70088,
+          "x": 0.12041,
+          "z": -0.75826,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -7.59288,
+          "roll": -0.35904,
+          "upY": 0.99918,
+          "crush": 68.69955,
+          "guard": 0,
+          "impact": 7,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        }
+      ],
+      "samples": 141,
+      "atRestDialWanderDeg": 0.0,
+      "confirmedViewSamples": 124,
+      "maxCameraOriginCheckM": 0,
+      "fixedScale": true,
+      "oneCar": true,
+      "maxGuardCount": 0,
+      "maxSpeedKmh": 60.33671,
+      "maxTwistInCleanApproachDeg": 0.04774,
+      "preimpactCleanMaxDiagDeltaMm": 0.5649999999999267,
+      "firstHitT": 8.11667,
+      "preImpactKmh": 60.33671,
+      "atImpactKmh": 38.30208,
+      "impactSamples500ms": 5,
+      "peakCrushCm": 78.06061,
+      "post500msKmh": 5.20265,
+      "peakDialFromPreDeg": 0.0,
+      "peakDialFromRestDeg": 0.0,
+      "peakPillarFromPreDeg": 9.058460673314606,
+      "peakEyeFromPreMm": 80.12491747265642,
+      "peakDashFromPreMm": 80.69495523265373,
+      "minDialOpticalDepthM": 0.72256,
+      "peakDashToCowlChangeMm": 36.450000000000095,
+      "maxUpDragRad": 0.1584,
+      "sameScaleAndNoErrors": true,
+      "eyeInsideCoarseCabinAtImpact": true,
+      "eyeHeightBelowRoofRangeM": [
+        0.15537,
+        0.18867
+      ],
+      "impactPhotoDeltaMs": 349.99999999999966,
+      "gate": {
+        "stableParkedView": true,
+        "insideRoofFootprint": true,
+        "actualCollision": true,
+        "realClusterNotScreenLocked": false,
+        "dialInFront": true,
+        "upwardDrag": true,
+        "singleNavigation": true,
+        "oneCar": true,
+        "zeroJS": true,
+        "noGuard": true,
+        "originalScale": true
+      }
+    },
+    "R8-wheel-PC": {
+      "mode": "desktop",
+      "case": "fishhook",
+      "viewport": [
+        920,
+        512
+      ],
+      "errors": [],
+      "browser": "131.0.6778.0",
+      "chosenSpawn": {
+        "x": -0.3234399064332656,
+        "y": 0,
+        "z": 88.42014966483497,
+        "yaw": 0.0007554118236661342
+      },
+      "spec": {
+        "drive": "fwd",
+        "engine": "touring",
+        "tyres": "road",
+        "color": "lagoon"
+      },
+      "navigationCount": 1,
+      "completed": true,
+      "events": [
+        {
+          "tag": "park",
+          "t": 1.16667,
+          "kmh": 0.02487,
+          "x": -0.32302,
+          "z": 88.4185,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -0.03579,
+          "roll": -0.02219,
+          "upY": 1,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "turn-in",
+          "t": 7.13333,
+          "kmh": 50.47892,
+          "x": -0.41271,
+          "z": 55.29617,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.20326,
+          "roll": -0.0297,
+          "upY": 0.99994,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "right-loaded",
+          "t": 7.93333,
+          "kmh": 50.10339,
+          "x": 1.13109,
+          "z": 44.10622,
+          "steer": 1,
+          "gas": 1,
+          "yaw": 20.03712,
+          "roll": 5.25503,
+          "upY": 0.9958,
+          "crush": 0.03592,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "reversed",
+          "t": 8.05,
+          "kmh": 50.09591,
+          "x": 1.74562,
+          "z": 42.60849,
+          "steer": -1,
+          "gas": 1,
+          "yaw": 23.80192,
+          "roll": 4.87445,
+          "upY": 0.99638,
+          "crush": 0.12708,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "countersteer",
+          "t": 8.625,
+          "kmh": 53.42487,
+          "x": 5.84663,
+          "z": 35.50534,
+          "steer": -1,
+          "gas": 1,
+          "yaw": 27.60834,
+          "roll": -3.63053,
+          "upY": 0.99799,
+          "crush": 0.15639,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "reaction",
+          "t": 10.00833,
+          "kmh": 38.60751,
+          "x": 9.24676,
+          "z": 17.54636,
+          "steer": -1,
+          "gas": 1,
+          "yaw": -50.82893,
+          "roll": -161.32596,
+          "upY": -0.94255,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "end-turn",
+          "t": 10.58333,
+          "kmh": 30.44258,
+          "x": 9.74085,
+          "z": 11.36967,
+          "steer": -1,
+          "gas": 1,
+          "yaw": -115.40248,
+          "roll": 81.22236,
+          "upY": 0.15018,
+          "crush": 0,
+          "guard": 0,
+          "impact": 2,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "release",
+          "t": 12.30833,
+          "kmh": 7.65946,
+          "x": 9.16226,
+          "z": 4.45932,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -147.44965,
+          "roll": 159.04467,
+          "upY": -0.90433,
+          "crush": 0.00895,
+          "guard": 0,
+          "impact": 7,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        }
+      ],
+      "samples": 121,
+      "atRestDialWanderDeg": 0.0,
+      "confirmedViewSamples": 121,
+      "maxCameraOriginCheckM": 0,
+      "fixedScale": true,
+      "oneCar": true,
+      "maxGuardCount": 0,
+      "maxSpeedKmh": 53.42487,
+      "maxTwistInCleanApproachDeg": 0.0673,
+      "preimpactCleanMaxDiagDeltaMm": 0.5450000000000177,
+      "turnSpeedKmh": 51.41812,
+      "actualSteerRange": [
+        -1,
+        1
+      ],
+      "gasRangeDuringCorner": [
+        1,
+        1
+      ],
+      "observedSteeringOnsetKmh": 51.41812,
+      "observedSteeringOnsetPositionXZ": [
+        -0.41125,
+        53.64564
+      ],
+      "observedHeldSampleSpanSec": 4.25,
+      "medianSteeringMagnitude": 1.0,
+      "medianGasWhileSteering": 1.0,
+      "rightToLeftDelaySec": 0.8000000000000007,
+      "preExternalHitWindows": {
+        "1": {
+          "maxAbsRoofRollDeg": 5.25503,
+          "maxAbsFrontRearRoofTwistDeg": 0.58276,
+          "maxRoofGaugeChangeMm": 2.3400000000000087,
+          "minLoadedWheels": 4,
+          "lastDtSec": 0.9166699999999999,
+          "nFrames": 9
+        },
+        "1.5": {
+          "maxAbsRoofRollDeg": 7.54487,
+          "maxAbsFrontRearRoofTwistDeg": 0.79819,
+          "maxRoofGaugeChangeMm": 6.035000000000013,
+          "minLoadedWheels": 2,
+          "lastDtSec": 1.4916699999999992,
+          "nFrames": 14
+        },
+        "2": {
+          "maxAbsRoofRollDeg": 25.20256,
+          "maxAbsFrontRearRoofTwistDeg": 0.79819,
+          "maxRoofGaugeChangeMm": 6.035000000000013,
+          "minLoadedWheels": 2,
+          "lastDtSec": 1.9499999999999993,
+          "nFrames": 18
+        }
+      },
+      "yawExcursionDeg": 179.55823,
+      "peakAbsRollDeg": 178.48407,
+      "minUpY": -0.97933,
+      "peakTwistDeg": 11.50172,
+      "peakCabinGaugeDeltaMm": 43.32000000000002,
+      "minWheelsOver30N": 0,
+      "surfaces": [
+        "dry"
+      ],
+      "externalHitCountChange": 7,
+      "preHitPeakRollDeg": 173.88052,
+      "preHitMinUpY": -0.97933,
+      "preHitMinLoadedWheels": 0,
+      "preHitPeakTwistDeg": 2.76045,
+      "preHitGaugeChangeMm": 14.834999999999932,
+      "peakBeforeFirstExternalHit": {
+        "dt": 2.875,
+        "x": 9.47104,
+        "z": 16.05305,
+        "kmh": 38.62158,
+        "upY": -0.97933,
+        "roll": 173.88052,
+        "impact": 0,
+        "broken": 4,
+        "rack": -0.27572,
+        "gas": 1,
+        "loads": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "firstInversionBeforeExternalHit": {
+        "dt": 2.408,
+        "x": 8.56438,
+        "z": 21.74282,
+        "kmh": 47.02788,
+        "upY": -0.00266,
+        "roll": -90.15249,
+        "impact": 0,
+        "broken": 0,
+        "rack": -0.27572,
+        "gas": 1,
+        "loads": [
+          0,
+          43.45075,
+          0,
+          0
+        ]
+      },
+      "firstRecordedImpact": {
+        "dt": 2.983,
+        "x": 9.61553,
+        "z": 14.70118,
+        "kmh": 36.43614,
+        "upY": -0.86912,
+        "roll": 152.58624,
+        "impact": 1,
+        "broken": 4,
+        "rack": -0.27572,
+        "gas": 1,
+        "loads": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "allSampledCentersInFlatObstacleFreeCorridorUntilInversionOrEnd": true,
+      "firstInversion": {
+        "dt": 2.408,
+        "x": 8.56438,
+        "z": 21.74282,
+        "kmh": 47.02788,
+        "upY": -0.00266,
+        "roll": -90.15249,
+        "impact": 0,
+        "broken": 0,
+        "rack": -0.27572,
+        "gas": 1,
+        "loads": [
+          0,
+          43.45075,
+          0,
+          0
+        ]
+      },
+      "predeclaredWindowFromTurnIn": {
+        "seconds": 2.8,
+        "startPhysicsTimeSec": 7.13333,
+        "coverageThroughEnd": true,
+        "sampledFrames": 24,
+        "lastSampleDtSec": 2.7583399999999996,
+        "allSampledFootprintsInKnownObstacleFreeFlatPatch": true,
+        "noRecordedImpact": true,
+        "maxAbsRoofRollDeg": 137.9437,
+        "maxAbsRollBeforeRecordedHitDeg": 137.9437,
+        "minRoofUpY": -0.74224,
+        "firstRecordedImpactDtSec": 3.1000000000000005,
+        "boundsXZ": [
+          [
+            -0.41125,
+            8.99198
+          ],
+          [
+            18.95987,
+            53.64564
+          ]
+        ]
+      },
+      "wholeRunClassification": "uninterrupted_or_untripped_rollover",
+      "nominalManeuver": {
+        "secondsAfterActualSteer": 2.8,
+        "coverageThroughEnd": true,
+        "noRecordedImpactBeforeEnd": true,
+        "framesBeforeFirstHit": 25,
+        "maxAbsRollBeforeHitDeg": 161.32596,
+        "yawExcursionBeforeHitDeg": 83.73709000000002,
+        "firstHitAfterActualSteerSec": 2.9833300000000005,
+        "laterRecordedImpact": true
+      },
+      "boundsXZ": [
+        [
+          -0.41125,
+          10.82258
+        ],
+        [
+          4.26723,
+          53.64564
+        ]
+      ],
+      "brokenChange": 34,
+      "peakSample": {
+        "t": 11.85,
+        "x": 9.92079,
+        "z": 5.34899,
+        "kmh": 10.28745,
+        "steer": 0,
+        "gas": 0,
+        "roll": 178.48407,
+        "twist": 0.62245,
+        "upY": -0.94602,
+        "loads": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ground": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "guard": 0,
+        "surf": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ],
+        "impact": 7,
+        "broken": 34
+      },
+      "gate": {
+        "actualSteer": true,
+        "turnEntered": true,
+        "noRoofInversion": false,
+        "unobstructedEvidence": true,
+        "dry": true,
+        "singleNavigation": true,
+        "oneCar": true,
+        "zeroJS": true,
+        "noGuard": true,
+        "originalScale": true
+      }
+    },
+    "R8-wheel-touch": {
+      "mode": "touch",
+      "case": "turn",
+      "viewport": [
+        880,
+        416
+      ],
+      "errors": [],
+      "browser": "131.0.6778.0",
+      "chosenSpawn": {
+        "x": -0.3275791224434708,
+        "y": 0,
+        "z": 90.19422859601835,
+        "yaw": 0.0006148271671553242
+      },
+      "spec": {
+        "drive": "fwd",
+        "engine": "touring",
+        "tyres": "road",
+        "color": "lagoon"
+      },
+      "navigationCount": 1,
+      "completed": true,
+      "events": [
+        {
+          "tag": "park",
+          "t": 1.30833,
+          "kmh": 0.03324,
+          "x": -0.32746,
+          "z": 90.19272,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -0.03512,
+          "roll": -0.06694,
+          "upY": 1,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "turn-in",
+          "t": 7.09167,
+          "kmh": 55.34889,
+          "x": -0.44505,
+          "z": 48.12563,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.23678,
+          "roll": -0.06938,
+          "upY": 0.99995,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "wheel-on",
+          "t": 7.775,
+          "kmh": 58.86452,
+          "x": -0.48789,
+          "z": 37.29005,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": -0.17323,
+          "roll": -0.07048,
+          "upY": 0.99997,
+          "crush": 0.09129,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "corner",
+          "t": 7.99167,
+          "kmh": 58.65928,
+          "x": -0.35746,
+          "z": 33.75274,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": 3.47547,
+          "roll": 2.48841,
+          "upY": 0.99896,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "loaded",
+          "t": 8.74167,
+          "kmh": 56.28318,
+          "x": 2.83032,
+          "z": 22.32021,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": 29.39624,
+          "roll": 11.52155,
+          "upY": 0.97956,
+          "crush": 0.08701,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "end-turn",
+          "t": 9.13333,
+          "kmh": 54.85036,
+          "x": 6.32826,
+          "z": 17.47122,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": 43.55887,
+          "roll": 27.33151,
+          "upY": 0.88828,
+          "crush": 0.18516,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "release",
+          "t": 10.36667,
+          "kmh": 35.42737,
+          "x": 17.83476,
+          "z": 5.14206,
+          "steer": 0,
+          "gas": 0,
+          "yaw": 119.0723,
+          "roll": -120.49455,
+          "upY": -0.5,
+          "crush": 0.66212,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        }
+      ],
+      "samples": 113,
+      "atRestDialWanderDeg": 0.0,
+      "confirmedViewSamples": 113,
+      "maxCameraOriginCheckM": 0,
+      "fixedScale": true,
+      "oneCar": true,
+      "maxGuardCount": 0,
+      "maxSpeedKmh": 58.89571,
+      "maxTwistInCleanApproachDeg": 0.0576,
+      "preimpactCleanMaxDiagDeltaMm": 0.6850000000000467,
+      "turnSpeedKmh": 56.19191,
+      "actualSteerRange": [
+        0,
+        0.65
+      ],
+      "gasRangeDuringCorner": [
+        0,
+        1
+      ],
+      "observedSteeringOnsetKmh": 58.86452,
+      "observedSteeringOnsetPositionXZ": [
+        -0.48789,
+        37.29005
+      ],
+      "observedHeldSampleSpanSec": 1.6666699999999999,
+      "medianSteeringMagnitude": 0.65,
+      "medianGasWhileSteering": 0.2602,
+      "preExternalHitWindows": {
+        "1": {
+          "maxAbsRoofRollDeg": 11.52155,
+          "maxAbsFrontRearRoofTwistDeg": 0.35183,
+          "maxRoofGaugeChangeMm": 1.954999999999929,
+          "minLoadedWheels": 2,
+          "lastDtSec": 0.9666699999999988,
+          "nFrames": 12
+        },
+        "1.5": {
+          "maxAbsRoofRollDeg": 37.16826,
+          "maxAbsFrontRearRoofTwistDeg": 0.64247,
+          "maxRoofGaugeChangeMm": 3.374999999999906,
+          "minLoadedWheels": 2,
+          "lastDtSec": 1.4749999999999996,
+          "nFrames": 18
+        },
+        "2": {
+          "maxAbsRoofRollDeg": 64.37119,
+          "maxAbsFrontRearRoofTwistDeg": 1.80932,
+          "maxRoofGaugeChangeMm": 7.094999999999851,
+          "minLoadedWheels": 2,
+          "lastDtSec": 1.6666699999999999,
+          "nFrames": 21
+        }
+      },
+      "yawExcursionDeg": 61.36052000000004,
+      "peakAbsRollDeg": 174.30125,
+      "minUpY": -0.9798,
+      "peakTwistDeg": 9.20209,
+      "peakCabinGaugeDeltaMm": 47.549999999999756,
+      "minWheelsOver30N": 0,
+      "surfaces": [
+        "dry"
+      ],
+      "externalHitCountChange": 4,
+      "preHitPeakRollDeg": 73.7779,
+      "preHitMinUpY": 0.27935,
+      "preHitMinLoadedWheels": 1,
+      "preHitPeakTwistDeg": 1.80932,
+      "preHitGaugeChangeMm": 7.094999999999851,
+      "peakBeforeFirstExternalHit": {
+        "dt": 2.292,
+        "x": 10.12992,
+        "z": 13.9124,
+        "kmh": 53.42025,
+        "upY": 0.27935,
+        "roll": 73.7779,
+        "impact": 0,
+        "broken": 0,
+        "rack": 0.0675,
+        "gas": 0,
+        "loads": [
+          688.89284,
+          0,
+          0,
+          0
+        ]
+      },
+      "firstInversionBeforeExternalHit": null,
+      "firstRecordedImpact": {
+        "dt": 2.342,
+        "x": 10.64774,
+        "z": 13.42736,
+        "kmh": 53.46814,
+        "upY": 0.11422,
+        "roll": 83.44066,
+        "impact": 1,
+        "broken": 0,
+        "rack": 0.01799,
+        "gas": 0,
+        "loads": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "allSampledCentersInFlatObstacleFreeCorridorUntilInversionOrEnd": true,
+      "firstInversion": {
+        "dt": 2.475,
+        "x": 11.95409,
+        "z": 12.09584,
+        "kmh": 49.19135,
+        "upY": -0.31673,
+        "roll": 108.47771,
+        "impact": 1,
+        "broken": 2,
+        "rack": 0,
+        "gas": 0,
+        "loads": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "predeclaredWindowFromTurnIn": {
+        "seconds": 2.0,
+        "startPhysicsTimeSec": 7.09167,
+        "coverageThroughEnd": true,
+        "sampledFrames": 21,
+        "lastSampleDtSec": 1.9916600000000004,
+        "allSampledFootprintsInKnownObstacleFreeFlatPatch": true,
+        "noRecordedImpact": true,
+        "maxAbsRoofRollDeg": 24.12426,
+        "maxAbsRollBeforeRecordedHitDeg": 24.12426,
+        "minRoofUpY": 0.91253,
+        "firstRecordedImpactDtSec": 2.45,
+        "boundsXZ": [
+          [
+            -0.48789,
+            5.82825
+          ],
+          [
+            18.03251,
+            46.44747
+          ]
+        ]
+      },
+      "wholeRunClassification": "uninterrupted_or_untripped_rollover",
+      "nominalManeuver": {
+        "secondsAfterActualSteer": 2.0,
+        "coverageThroughEnd": true,
+        "noRecordedImpactBeforeEnd": false,
+        "framesBeforeFirstHit": 22,
+        "maxAbsRollBeforeHitDeg": 73.7779,
+        "yawExcursionBeforeHitDeg": 61.26345000000004,
+        "firstHitAfterActualSteerSec": 1.7666699999999995,
+        "laterRecordedImpact": false
+      },
+      "boundsXZ": [
+        [
+          -0.48789,
+          19.49695
+        ],
+        [
+          3.45002,
+          46.44747
+        ]
+      ],
+      "brokenChange": 27,
+      "peakSample": {
+        "t": 10.025,
+        "x": 14.98566,
+        "z": 8.44107,
+        "kmh": 44.52252,
+        "steer": 0,
+        "gas": 0,
+        "roll": 174.30125,
+        "twist": 0.67703,
+        "upY": -0.9798,
+        "loads": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ground": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "guard": 0,
+        "surf": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ],
+        "impact": 1,
+        "broken": 4
+      },
+      "gate": {
+        "actualSteer": true,
+        "turnEntered": true,
+        "noRoofInversion": false,
+        "unobstructedEvidence": true,
+        "dry": true,
+        "singleNavigation": true,
+        "oneCar": true,
+        "zeroJS": true,
+        "noGuard": true,
+        "originalScale": true
+      }
+    },
+    "R9-camera-PC": {
+      "mode": "desktop",
+      "case": "wall",
+      "viewport": [
+        920,
+        512
+      ],
+      "errors": [],
+      "browser": "131.0.6778.0",
+      "spec": {
+        "drive": "fwd",
+        "engine": "touring",
+        "tyres": "road",
+        "color": "lagoon"
+      },
+      "navigationCount": 1,
+      "framePhotos": {
+        "park": {
+          "frame": 20,
+          "t": 1.45,
+          "dt": 0.475,
+          "kmh": 0.03139103137772398,
+          "crush": 0,
+          "dial": [
+            0.00481,
+            -0.17415,
+            0.72146
+          ],
+          "pillar": [
+            -0.58151,
+            0.60272,
+            0.42262
+          ]
+        },
+        "impact": {
+          "frame": 94,
+          "t": 9.025,
+          "dt": 0.3416666666666668,
+          "kmh": 6.059456761160042,
+          "crush": 77.1075209310637,
+          "dial": [
+            -0.02008,
+            -0.17763,
+            0.71332
+          ],
+          "pillar": [
+            -0.63643,
+            0.59744,
+            0.41861
+          ]
+        }
+      },
+      "completed": true,
+      "events": [
+        {
+          "tag": "park",
+          "t": 1.75,
+          "kmh": 0.02523,
+          "x": 0.00051,
+          "z": 53.00218,
+          "steer": 0,
+          "gas": 0,
+          "yaw": 0.02132,
+          "roll": -0.01427,
+          "upY": 1,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "runup",
+          "t": 7.65,
+          "kmh": 52.95866,
+          "x": -0.05732,
+          "z": 15.4507,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.15033,
+          "roll": -0.07066,
+          "upY": 0.99997,
+          "crush": 0.02212,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "preimpact",
+          "t": 9.40833,
+          "kmh": 0.5337,
+          "x": -0.15744,
+          "z": -0.5579,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.0363,
+          "roll": 1.77221,
+          "upY": 0.99951,
+          "crush": 78.6448,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "impact",
+          "t": 9.49167,
+          "kmh": 0.71269,
+          "x": -0.15784,
+          "z": -0.55041,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.35822,
+          "roll": 2.24857,
+          "upY": 0.99913,
+          "crush": 79.58683,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "settled",
+          "t": 11.64167,
+          "kmh": 0.08159,
+          "x": -0.1778,
+          "z": -0.68655,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -0.94091,
+          "roll": 1.30115,
+          "upY": 0.99695,
+          "crush": 77.98043,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "drag-up",
+          "t": 13.025,
+          "kmh": 0.05059,
+          "x": -0.16417,
+          "z": -0.68162,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -0.33742,
+          "roll": 1.29562,
+          "upY": 0.99695,
+          "crush": 77.90692,
+          "guard": 0,
+          "impact": 3,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        }
+      ],
+      "samples": 128,
+      "atRestDialWanderDeg": 0.010672063939635362,
+      "confirmedViewSamples": 116,
+      "maxCameraOriginCheckM": 0,
+      "fixedScale": true,
+      "oneCar": true,
+      "maxGuardCount": 0,
+      "maxSpeedKmh": 60.09657,
+      "maxTwistInCleanApproachDeg": 0.03133,
+      "preimpactCleanMaxDiagDeltaMm": 0.7299999999998974,
+      "firstHitT": 8.68333,
+      "preImpactKmh": 60.09657,
+      "atImpactKmh": 54.99759,
+      "impactSamples500ms": 5,
+      "peakCrushCm": 93.80635,
+      "post500msKmh": 5.85404,
+      "peakDialFromPreDeg": 3.67453286733619,
+      "peakDialFromRestDeg": 3.189363232372573,
+      "peakPillarFromPreDeg": 10.303323903700207,
+      "peakEyeFromPreMm": 135.71801980577231,
+      "peakDashFromPreMm": 26.53467354236716,
+      "minDialOpticalDepthM": 0.62736,
+      "peakDashToCowlChangeMm": 10.310000000000041,
+      "maxUpDragRad": 0.1296,
+      "sameScaleAndNoErrors": true,
+      "eyeInsideCoarseCabinAtImpact": true,
+      "eyeHeightBelowRoofRangeM": [
+        0.1047,
+        0.17043
+      ],
+      "impactPhotoDeltaMs": 341.6666666666668,
+      "gate": {
+        "stableParkedView": true,
+        "insideRoofFootprint": true,
+        "actualCollision": true,
+        "realClusterNotScreenLocked": true,
+        "dialInFront": true,
+        "upwardDrag": true,
+        "singleNavigation": true,
+        "oneCar": true,
+        "zeroJS": true,
+        "noGuard": true,
+        "originalScale": true
+      }
+    },
+    "R9-wheel-PC": {
+      "mode": "desktop",
+      "case": "fishhook",
+      "viewport": [
+        920,
+        512
+      ],
+      "errors": [],
+      "browser": "131.0.6778.0",
+      "chosenSpawn": {
+        "x": -0.37285735454848273,
+        "y": 0,
+        "z": 88.78418080534789,
+        "yaw": -0.0006123705712354709
+      },
+      "spec": {
+        "drive": "fwd",
+        "engine": "touring",
+        "tyres": "road",
+        "color": "lagoon"
+      },
+      "navigationCount": 1,
+      "completed": true,
+      "events": [
+        {
+          "tag": "park",
+          "t": 0.95,
+          "kmh": 0.03706,
+          "x": -0.37256,
+          "z": 88.78504,
+          "steer": 0,
+          "gas": 0,
+          "yaw": 0.06679,
+          "roll": 0.02389,
+          "upY": 1,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "turn-in",
+          "t": 7.01667,
+          "kmh": 50.071,
+          "x": -0.39796,
+          "z": 56.35683,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.09832,
+          "roll": -0.03301,
+          "upY": 0.99995,
+          "crush": 0.00042,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "right-loaded",
+          "t": 7.825,
+          "kmh": 52.01182,
+          "x": 1.0826,
+          "z": 44.96229,
+          "steer": 1,
+          "gas": 1,
+          "yaw": 17.23542,
+          "roll": 3.59341,
+          "upY": 0.998,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "reversed",
+          "t": 7.94167,
+          "kmh": 52.2482,
+          "x": 1.64023,
+          "z": 43.36917,
+          "steer": -1,
+          "gas": 1,
+          "yaw": 19.82027,
+          "roll": 2.61948,
+          "upY": 0.99893,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "countersteer",
+          "t": 8.51667,
+          "kmh": 54.43407,
+          "x": 5.03356,
+          "z": 35.58472,
+          "steer": -1,
+          "gas": 1,
+          "yaw": 20.29424,
+          "roll": -2.81212,
+          "upY": 0.99871,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "reaction",
+          "t": 9.89167,
+          "kmh": 57.83762,
+          "x": 6.62677,
+          "z": 14.56988,
+          "steer": -1,
+          "gas": 1,
+          "yaw": -10.53456,
+          "roll": -2.42013,
+          "upY": 0.99908,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "end-turn",
+          "t": 11.275,
+          "kmh": 10.60793,
+          "x": -0.98625,
+          "z": -0.85828,
+          "steer": -1,
+          "gas": 1,
+          "yaw": -30.4399,
+          "roll": -5.62687,
+          "upY": 0.98374,
+          "crush": 62.34892,
+          "guard": 0,
+          "impact": 2,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "release",
+          "t": 12.70833,
+          "kmh": 0.56904,
+          "x": -1.66065,
+          "z": -0.38395,
+          "steer": 0,
+          "gas": 0,
+          "yaw": -36.77377,
+          "roll": -4.38192,
+          "upY": 0.9951,
+          "crush": 60.47536,
+          "guard": 0,
+          "impact": 2,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        }
+      ],
+      "samples": 127,
+      "atRestDialWanderDeg": 0.015091752041056467,
+      "confirmedViewSamples": 127,
+      "maxCameraOriginCheckM": 0,
+      "fixedScale": true,
+      "oneCar": true,
+      "maxGuardCount": 0,
+      "maxSpeedKmh": 60.3819,
+      "maxTwistInCleanApproachDeg": 0.0322,
+      "preimpactCleanMaxDiagDeltaMm": 0.7050000000001777,
+      "turnSpeedKmh": 51.03057,
+      "actualSteerRange": [
+        -1,
+        1
+      ],
+      "gasRangeDuringCorner": [
+        1,
+        1
+      ],
+      "observedSteeringOnsetKmh": 51.03057,
+      "observedSteeringOnsetPositionXZ": [
+        -0.39412,
+        54.71861
+      ],
+      "observedHeldSampleSpanSec": 4.733339999999999,
+      "medianSteeringMagnitude": 1.0,
+      "medianGasWhileSteering": 1.0,
+      "rightToLeftDelaySec": 0.8083400000000003,
+      "preExternalHitWindows": {
+        "1": {
+          "maxAbsRoofRollDeg": 4.08294,
+          "maxAbsFrontRearRoofTwistDeg": 0.054,
+          "maxRoofGaugeChangeMm": 1.454999999999984,
+          "minLoadedWheels": 4,
+          "lastDtSec": 0.9249999999999998,
+          "nFrames": 9
+        },
+        "1.5": {
+          "maxAbsRoofRollDeg": 4.53603,
+          "maxAbsFrontRearRoofTwistDeg": 0.054,
+          "maxRoofGaugeChangeMm": 2.7649999999999064,
+          "minLoadedWheels": 4,
+          "lastDtSec": 1.5000000000000009,
+          "nFrames": 14
+        },
+        "2": {
+          "maxAbsRoofRollDeg": 4.93165,
+          "maxAbsFrontRearRoofTwistDeg": 0.054,
+          "maxRoofGaugeChangeMm": 2.7649999999999064,
+          "minLoadedWheels": 4,
+          "lastDtSec": 1.9583400000000006,
+          "nFrames": 18
+        }
+      },
+      "yawExcursionDeg": 61.08475999999996,
+      "peakAbsRollDeg": 7.38607,
+      "minUpY": 0.97727,
+      "peakTwistDeg": 5.14861,
+      "peakCabinGaugeDeltaMm": 36.0450000000001,
+      "minWheelsOver30N": 2,
+      "surfaces": [
+        "dry"
+      ],
+      "externalHitCountChange": 2,
+      "preHitPeakRollDeg": 4.93165,
+      "preHitMinUpY": 0.99623,
+      "preHitMinLoadedWheels": 4,
+      "preHitPeakTwistDeg": 0.054,
+      "preHitGaugeChangeMm": 2.7649999999999064,
+      "peakBeforeFirstExternalHit": {
+        "dt": 1.608,
+        "x": 6.07661,
+        "z": 32.34447,
+        "kmh": 54.56657,
+        "upY": 0.99623,
+        "roll": -4.93165,
+        "impact": 0,
+        "broken": 0,
+        "rack": -0.26691,
+        "gas": 1,
+        "loads": [
+          554.56069,
+          6401.41346,
+          745.4529,
+          5130.76598
+        ]
+      },
+      "firstInversionBeforeExternalHit": null,
+      "firstRecordedImpact": {
+        "dt": 3.8,
+        "x": 0.11481,
+        "z": -1.1274,
+        "kmh": 53.49351,
+        "upY": 0.99869,
+        "roll": -2.88255,
+        "impact": 1,
+        "broken": 0,
+        "rack": -0.26691,
+        "gas": 1,
+        "loads": [
+          3276.21415,
+          11277.14039,
+          1560.3732,
+          4277.52492
+        ]
+      },
+      "allSampledCentersInFlatObstacleFreeCorridorUntilInversionOrEnd": false,
+      "firstInversion": null,
+      "predeclaredWindowFromTurnIn": {
+        "seconds": 2.8,
+        "startPhysicsTimeSec": 7.01667,
+        "coverageThroughEnd": true,
+        "sampledFrames": 24,
+        "lastSampleDtSec": 2.766659999999999,
+        "allSampledFootprintsInKnownObstacleFreeFlatPatch": true,
+        "noRecordedImpact": true,
+        "maxAbsRoofRollDeg": 4.93165,
+        "maxAbsRollBeforeRecordedHitDeg": 4.93165,
+        "minRoofUpY": 0.99623,
+        "firstRecordedImpactDtSec": 3.9166599999999994,
+        "boundsXZ": [
+          [
+            -0.39412,
+            7.3744
+          ],
+          [
+            16.27819,
+            54.71861
+          ]
+        ]
+      },
+      "wholeRunClassification": "mixed_with_recorded_impact_outside_verified_flat_corridor",
+      "nominalManeuver": {
+        "secondsAfterActualSteer": 2.8,
+        "coverageThroughEnd": true,
+        "noRecordedImpactBeforeEnd": true,
+        "framesBeforeFirstHit": 25,
+        "maxAbsRollBeforeHitDeg": 4.93165,
+        "yawExcursionBeforeHitDeg": 36.75378999999998,
+        "firstHitAfterActualSteerSec": 3.8,
+        "laterRecordedImpact": true
+      },
+      "boundsXZ": [
+        [
+          -1.69117,
+          7.3744
+        ],
+        [
+          -1.40006,
+          54.71861
+        ]
+      ],
+      "brokenChange": 12,
+      "peakSample": {
+        "t": 12.21667,
+        "x": -1.66414,
+        "z": -0.31671,
+        "kmh": 0.50241,
+        "steer": 0,
+        "gas": 0,
+        "roll": -7.38607,
+        "twist": 4.70384,
+        "upY": 0.98882,
+        "loads": [
+          5174.44695,
+          2291.92826,
+          1004.79439,
+          4628.23821
+        ],
+        "ground": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "guard": 0,
+        "surf": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ],
+        "impact": 2,
+        "broken": 12
+      },
+      "gate": {
+        "actualSteer": true,
+        "turnEntered": true,
+        "noRoofInversion": true,
+        "unobstructedEvidence": false,
+        "dry": true,
+        "singleNavigation": true,
+        "oneCar": true,
+        "zeroJS": true,
+        "noGuard": true,
+        "originalScale": true
+      }
+    },
+    "R9-wheel-touch": {
+      "mode": "touch",
+      "case": "turn",
+      "viewport": [
+        880,
+        416
+      ],
+      "errors": [],
+      "browser": "131.0.6778.0",
+      "chosenSpawn": {
+        "x": -0.36525259838985946,
+        "y": 0,
+        "z": 89.71636826092386,
+        "yaw": -0.00040159207017194295
+      },
+      "spec": {
+        "drive": "fwd",
+        "engine": "touring",
+        "tyres": "road",
+        "color": "lagoon"
+      },
+      "navigationCount": 1,
+      "completed": true,
+      "events": [
+        {
+          "tag": "park",
+          "t": 1.18333,
+          "kmh": 0.00943,
+          "x": -0.36426,
+          "z": 89.71593,
+          "steer": 0,
+          "gas": 0,
+          "yaw": 0.06551,
+          "roll": -0.04732,
+          "upY": 1,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "turn-in",
+          "t": 7.25833,
+          "kmh": 55.41093,
+          "x": -0.41872,
+          "z": 47.53115,
+          "steer": 0,
+          "gas": 1,
+          "yaw": -0.15279,
+          "roll": -0.05497,
+          "upY": 0.99996,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "wheel-on",
+          "t": 7.95,
+          "kmh": 58.97531,
+          "x": -0.44542,
+          "z": 36.54296,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": -0.04189,
+          "roll": -0.08355,
+          "upY": 0.99998,
+          "crush": 0.11965,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "corner",
+          "t": 8.06667,
+          "kmh": 58.87937,
+          "x": -0.39457,
+          "z": 34.6306,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": 1.40837,
+          "roll": 1.12212,
+          "upY": 0.99975,
+          "crush": 0.09295,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "loaded",
+          "t": 8.84167,
+          "kmh": 57.37785,
+          "x": 2.23678,
+          "z": 22.48387,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": 24.54545,
+          "roll": 4.10201,
+          "upY": 0.99742,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "end-turn",
+          "t": 9.26667,
+          "kmh": 56.86797,
+          "x": 5.57691,
+          "z": 16.65277,
+          "steer": 0.65,
+          "gas": 0.2602,
+          "yaw": 35.52667,
+          "roll": 3.05346,
+          "upY": 0.99858,
+          "crush": 0.0235,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        },
+        {
+          "tag": "release",
+          "t": 10.49167,
+          "kmh": 55.02199,
+          "x": 19.87195,
+          "z": 4.25053,
+          "steer": 0,
+          "gas": 0,
+          "yaw": 53.08395,
+          "roll": 0.16589,
+          "upY": 0.99999,
+          "crush": 0,
+          "guard": 0,
+          "impact": 0,
+          "surf": [
+            "dry",
+            "dry",
+            "dry",
+            "dry"
+          ]
+        }
+      ],
+      "samples": 141,
+      "atRestDialWanderDeg": 0.06062926123421048,
+      "confirmedViewSamples": 141,
+      "maxCameraOriginCheckM": 0,
+      "fixedScale": true,
+      "oneCar": true,
+      "maxGuardCount": 0,
+      "maxSpeedKmh": 58.97531,
+      "maxTwistInCleanApproachDeg": 0.02863,
+      "preimpactCleanMaxDiagDeltaMm": 0.6900000000000794,
+      "turnSpeedKmh": 56.32558,
+      "actualSteerRange": [
+        0,
+        0.65
+      ],
+      "gasRangeDuringCorner": [
+        0.2602,
+        1
+      ],
+      "observedSteeringOnsetKmh": 58.97531,
+      "observedSteeringOnsetPositionXZ": [
+        -0.44542,
+        36.54296
+      ],
+      "observedHeldSampleSpanSec": 1.63333,
+      "medianSteeringMagnitude": 0.65,
+      "medianGasWhileSteering": 0.2602,
+      "preExternalHitWindows": {
+        "1": {
+          "maxAbsRoofRollDeg": 4.80636,
+          "maxAbsFrontRearRoofTwistDeg": 0.04718,
+          "maxRoofGaugeChangeMm": 1.020000000000021,
+          "minLoadedWheels": 4,
+          "lastDtSec": 0.9249999999999998,
+          "nFrames": 12
+        },
+        "1.5": {
+          "maxAbsRoofRollDeg": 4.80636,
+          "maxAbsFrontRearRoofTwistDeg": 0.04718,
+          "maxRoofGaugeChangeMm": 1.020000000000021,
+          "minLoadedWheels": 4,
+          "lastDtSec": 1.416669999999999,
+          "nFrames": 23
+        },
+        "2": {
+          "maxAbsRoofRollDeg": 4.80636,
+          "maxAbsFrontRearRoofTwistDeg": 0.04718,
+          "maxRoofGaugeChangeMm": 1.020000000000021,
+          "minLoadedWheels": 4,
+          "lastDtSec": 1.63333,
+          "nFrames": 29
+        }
+      },
+      "yawExcursionDeg": 46.52657999999997,
+      "peakAbsRollDeg": 4.80636,
+      "minUpY": 0.99648,
+      "peakTwistDeg": 0.04718,
+      "peakCabinGaugeDeltaMm": 1.1699999999998933,
+      "minWheelsOver30N": 4,
+      "surfaces": [
+        "dry"
+      ],
+      "externalHitCountChange": 0,
+      "preHitPeakRollDeg": 4.80636,
+      "preHitMinUpY": 0.99648,
+      "preHitMinLoadedWheels": 4,
+      "preHitPeakTwistDeg": 0.04718,
+      "preHitGaugeChangeMm": 1.1699999999998933,
+      "peakBeforeFirstExternalHit": {
+        "dt": 1.15,
+        "x": 0.60092,
+        "z": 27.27703,
+        "kmh": 58.0381,
+        "upY": 0.99648,
+        "roll": 4.80636,
+        "impact": 0,
+        "broken": 0,
+        "rack": 0.11655,
+        "gas": 0.2602,
+        "loads": [
+          6790.40858,
+          776.522,
+          4898.19494,
+          687.19732
+        ]
+      },
+      "firstInversionBeforeExternalHit": null,
+      "firstRecordedImpact": null,
+      "allSampledCentersInFlatObstacleFreeCorridorUntilInversionOrEnd": false,
+      "firstInversion": null,
+      "predeclaredWindowFromTurnIn": {
+        "seconds": 2.0,
+        "startPhysicsTimeSec": 7.25833,
+        "coverageThroughEnd": true,
+        "sampledFrames": 26,
+        "lastSampleDtSec": 1.8999999999999995,
+        "allSampledFootprintsInKnownObstacleFreeFlatPatch": true,
+        "noRecordedImpact": true,
+        "maxAbsRoofRollDeg": 4.80636,
+        "maxAbsRollBeforeRecordedHitDeg": 4.80636,
+        "minRoofUpY": 0.99648,
+        "firstRecordedImpactDtSec": null,
+        "boundsXZ": [
+          [
+            -0.44559,
+            4.61542
+          ],
+          [
+            18.06743,
+            45.72076
+          ]
+        ]
+      },
+      "wholeRunClassification": "uninterrupted_or_untripped_rollover",
+      "nominalManeuver": {
+        "secondsAfterActualSteer": 2.0,
+        "coverageThroughEnd": true,
+        "noRecordedImpactBeforeEnd": true,
+        "framesBeforeFirstHit": 34,
+        "maxAbsRollBeforeHitDeg": 4.80636,
+        "yawExcursionBeforeHitDeg": 53.218529999999966,
+        "firstHitAfterActualSteerSec": null,
+        "laterRecordedImpact": false
+      },
+      "boundsXZ": [
+        [
+          -0.44559,
+          24.31377
+        ],
+        [
+          0.88195,
+          45.72076
+        ]
+      ],
+      "brokenChange": 0,
+      "peakSample": {
+        "t": 8.525,
+        "x": 0.60092,
+        "z": 27.27703,
+        "kmh": 58.0381,
+        "steer": 0.65,
+        "gas": 0.2602,
+        "roll": 4.80636,
+        "twist": 0.01404,
+        "upY": 0.99648,
+        "loads": [
+          6790.40858,
+          776.522,
+          4898.19494,
+          687.19732
+        ],
+        "ground": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "guard": 0,
+        "surf": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ],
+        "impact": 0,
+        "broken": 0
+      },
+      "gate": {
+        "actualSteer": true,
+        "turnEntered": true,
+        "noRoofInversion": true,
+        "unobstructedEvidence": true,
+        "dry": true,
+        "singleNavigation": true,
+        "oneCar": true,
+        "zeroJS": true,
+        "noGuard": true,
+        "originalScale": true
+      }
+    }
+  },
+  "supplementalCockpitTouch": {
+    "source": "r9-driver-entry.py; separate cockpit QA; not a measurement of the independent rendered dial angle.",
+    "protocol": "Read-only camera analysis of the real packaged game: start, switch to driver mode,\nlook up, release, accelerate to the normal concrete barrier and watch from the seat.\nNo runtime code, renderer setting, car state or clock is replaced. Local HTTP only.",
+    "touchEmulation": true,
+    "sha256": {
+      "s4-238a633a1f8691c831ee.css": "238a633a1f8691c831ee0b2be267036915dae704f70f59b9804300bd4e7d2467",
+      "s4-0600111544a34e16f984.js": "0600111544a34e16f98409ea3c78f7af2b15250a21fe6dbb8f950d7d7a4c3769"
+    },
+    "errors": [],
+    "swipeUpPitchRad": 0.132,
+    "screenshotAtSimS": 12.6,
+    "samples": 89,
+    "peakKmh": 60.410338036351256,
+    "peakCrushCm": 87.50928655789109,
+    "peakTravelCm": 13.9191,
+    "lastTravelCm": 0.05598798677935602,
+    "numericalGuards": 0,
+    "browser": "131.0.6778.0",
+    "lastCamera": "cockpit"
+  },
+  "releaseLabelCheck": {
+    "releaseHtmlSHA256": "5df235aad97018752c7619ef9e7b1591c38f02b4b81b8948ed7c5050b8271aff",
+    "theDrivenHtmlSHA256": "34fd6ab81a9a3ce90b624be81bd8b3434b4333012912c771de329fdbf9aa14fd",
+    "unchangedNonHtmlFiles": 5,
+    "exactDiff": "Only two visible revision numerals R6 -> R9 in welcome and pause; no JS/CSS or other changes."
+  }
+}

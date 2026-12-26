@@ -581,7 +581,7 @@ function normalsFast(g) {
 // Co-rotational, compact-support embedded skin. All influences are real mass
 // nodes of THIS assembly, normalized and nonnegative. Far-out triangles no
 // longer extrapolate a millimetre of latch motion into centimetres at a corner.
-function bindSkin(B,sim,group,mats){
+function bindSkin(B,sim,group,mats,contactFaces){
  const N=sim.nodes,parts=new Map(),restP=new Map(),points=[],draws=[],folds=[];
  const rootOf=new Int32Array(N.length),parent=new Int32Array(N.length);
  const nodeIx=new Map(N.map((n,i)=>[n,i]));
@@ -605,6 +605,21 @@ function bindSkin(B,sim,group,mats){
     return{ids:local,fit:createMountFrame(N,local),q:new T.Quaternion(),R:new T.Matrix3(),
      lo:Math.abs(neighbour.rx),w:Math.abs(wing.rx-neighbour.rx),outer:depthSign*face.rz,
      h:Math.abs(wing.rz-face.rz),sign:depthSign};});
+  }
+  if(key==='hood'&&contactFaces){
+   // Paint, rolled edge and underside of this stamped sheet live on its actual
+   // upper collision skin. A recessed stiffener may be physically close at
+   // rest but is not a suitable carrier when the flange folds through 90°.
+   part.sheetFrames=contactFaces.filter(f=>f.g.name===key).map(f=>{
+    const ids=[f.a.id,f.b.id,f.c.id];const tr=new T.Triangle(...ids.map(i=>V(N[i].rx,0,N[i].rz)));
+    const A=N[ids[0]],B=N[ids[1]],C=N[ids[2]],edge=V(B.rx-A.rx,B.ry-A.ry,B.rz-A.rz).normalize(),other=V(C.rx-A.rx,C.ry-A.ry,C.rz-A.rz),normal=V().crossVectors(edge,other).normalize(),along=V().crossVectors(normal,edge),basis=new T.Matrix4();
+    const restInv=new T.Matrix3().setFromMatrix4(basis.makeBasis(edge,along,normal)).transpose(),R=new T.Matrix3();
+    return {ids,tr,R,restInv,edge,other,normal,along,basis,cluster:null,refresh(){
+      edge.set(B.x-A.x,B.y-A.y,B.z-A.z);other.set(C.x-A.x,C.y-A.y,C.z-A.z);normal.crossVectors(edge,other);
+      if(edge.lengthSq()<1e-10||normal.lengthSq()<1e-10)return;edge.normalize();normal.normalize();along.crossVectors(normal,edge);
+      R.setFromMatrix4(basis.makeBasis(edge,along,normal)).multiply(restInv);
+    }};
+   });
   }
   parts.set(key,part);return part
  };
@@ -751,14 +766,26 @@ function bindSkin(B,sim,group,mats){
   const ky=bindKey(pn,x,y,z);
   if(restP.has(ky))return restP.get(ky);
   const support=B.supports.get(ky),sx=support?support[0]:x,sy=support?support[1]:y,sz=support?support[2]:z;
-  const part=parts.get(pn),neighbors=part.ids.map(i=>{const n=N[i];return [i,(sx-n.rx)**2+(sy-n.ry)**2+(sz-n.rz)**2]})
+  const part=parts.get(pn),idx=[],w=[];let sheet=null;
+  if(part.sheetFrames?.length){
+   // Barycentric material coordinates; unlike nearest-mass interpolation these
+   // cannot invert with the underside channel. Slight rolled overhangs keep
+   // their metric rest offsets in the LOCAL triangle frame.
+   const xz=V(sx,0,sz),pt=V(),winner=V();let best=Infinity;
+   for(const f of part.sheetFrames){f.tr.closestPointToPoint(xz,pt);const d=xz.distanceToSquared(pt);if(d+1e-15<best){best=d;sheet=f;winner.copy(pt);}}
+   sheet.tr.getBarycoord(winner,pt);const q=[pt.x,pt.y,pt.z].map((v,i)=>[Math.max(0,v),sheet.ids[i]]).filter(a=>a[0]>1e-8).sort((a,b)=>b[0]-a[0]);
+   const sum=q.reduce((n,a)=>n+a[0],0);for(const [v,i] of q){idx.push(i);w.push(v/sum);}
+  }else{
+   const neighbors=part.ids.map(i=>{const n=N[i];return [i,(sx-n.rx)**2+(sy-n.ry)**2+(sz-n.rz)**2]})
     .sort((a,b)=>a[1]-b[1]).slice(0,6);
-  const soft=.00008,band=neighbors.at(-1)[1]*1.07+.0001,idx=[],w=[];let total=0;
-  for(const [i,d] of neighbors){const k=Math.max(.004,1-d/band)**2/((d+soft)**1.30);idx.push(i);w.push(k);total+=k}
-  let drx=0,dry=0,drz=0;for(let i=0;i<w.length;i++){w[i]/=total;const n=N[idx[i]];drx+=n.rx*w[i];dry+=n.ry*w[i];drz+=n.rz*w[i]}
+   const soft=.00008,band=neighbors.at(-1)[1]*1.07+.0001;let total=0;
+   for(const [i,d] of neighbors){const k=Math.max(.004,1-d/band)**2/((d+soft)**1.30);idx.push(i);w.push(k);total+=k}
+   for(let i=0;i<w.length;i++)w[i]/=total;
+  }
+  let drx=0,dry=0,drz=0;for(let i=0;i<w.length;i++){const n=N[idx[i]];drx+=n.rx*w[i];dry+=n.ry*w[i];drz+=n.rz*w[i]}
   const normal=outward(pn,x,y,z),links=linksFor(part,x,y,z,normal,idx,w),id=points.length;
-  const sideFrame=part.returnFrames?.[x<0?0:1];
-  const sideWeight=sideFrame?smoothWing((Math.abs(x)-sideFrame.lo)/sideFrame.w)*smoothWing((sideFrame.outer-sideFrame.sign*z)/sideFrame.h):0;
+  const sideFrame=sheet||part.returnFrames?.[x<0?0:1];
+  const sideWeight=sheet?1:sideFrame?smoothWing((Math.abs(x)-sideFrame.lo)/sideFrame.w)*smoothWing((sideFrame.outer-sideFrame.sign*z)/sideFrame.h):0;
   points.push({part,primary:idx[0],idx,w,ox:x,oy:y,oz:z,dx:x-drx,dy:y-dry,dz:z-drz,normal,links,x,y,z,sideFrame,sideWeight,foldVersion:-1,foldH:0,begin:0,end:0});
   restP.set(ky,id);return id
  }
@@ -830,6 +857,7 @@ function bindSkin(B,sim,group,mats){
    const c=clustersAt[r.ids[0]];r.cluster=r.ids.every(id=>clustersAt[id]===c)?c:null;
    if(r.cluster){r.fit.update(r.q);r.R.setFromMatrix4(qm.makeRotationFromQuaternion(r.q));}
   }
+  const hood=parts.get('hood');if(hood?.sheetFrames)for(const f of hood.sheetFrames){const a=f.ids,c=clustersAt[a[0]];f.cluster=clustersAt[a[1]]===c&&clustersAt[a[2]]===c?c:null;if(f.cluster)f.refresh();}
   let yielded=false;for(const f of folds){
    const old=f.H;
    if(f.q)f.H=Math.max(-f.cap,Math.min(f.cap,f.q.plastic))*.85;
@@ -1094,7 +1122,7 @@ export function createSedan(scene,vehicle){
   mats=addLampMaterials(mkMat()),solid=new T.Group(),B=new Builder();
  solid.name='PALISADE S4 / independent node-skinned assembly';scene.add(solid);
  makeShell(B);makeCabin(B);makeEnds(B);makeEngine(B);coachwork(B);
- const skin=bindSkin(B,sim,solid,mats),wheels=Array.from(physical,w=>createWheel(solid,w,sim.nodes,mats));
+ const skin=bindSkin(B,sim,solid,mats,vehicle.contacts?.faces),wheels=Array.from(physical,w=>createWheel(solid,w,sim.nodes,mats));
  const cockpit=createCockpit(solid,vehicle,skin.anchor),glassView=createGlassView(solid,vehicle,skin.samplePane),lightsView=createLampView(solid,vehicle,skin.anchor,mats);
  for(let i=0;i<2;i++){const seat=new Builder();makeFrontSeat(seat,i?.35:-.35);staticMesh(seat,mats,cockpit.seatMounts[i],i?'passenger seat on floor rails':'driver seat on floor rails');}
  skin.seal();

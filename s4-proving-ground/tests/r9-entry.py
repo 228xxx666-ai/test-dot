@@ -52,7 +52,10 @@ try:
     (out/(k+'.jpg')).write_bytes(base64.b64decode(img))
    elif shot:snapshot(p,out/(k+'.jpg'),quality=86)
    return a
-  def click(sel):getattr(p.locator(sel),'tap' if touch else 'click')()
+  def click(sel):
+   print('UI',sel,flush=True)
+   getattr(p.locator(sel),'tap' if touch else 'click')()
+   print('ok',sel,flush=True)
   def coords(sel):
    box=p.locator(sel).bounding_box();assert box,sel;return box['x']+box['width']/2,box['y']+box['height']/2,box['width'],box['height']
   def tip(*pts,kind='touchStart'):cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'id':i,'x':x,'y':y} for i,x,y in pts]})

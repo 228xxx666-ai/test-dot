@@ -456,7 +456,10 @@ export function createStructure(options={}){
       link:(i,j)=>{
         const a=Math.floor(i/5),b=Math.floor(j/5);
         if(b-a>1||Math.abs(p[i][0]-p[j][0])>1.08)return 0;
-        return a===b?.96:i%5===j%5?1.22:.64;
+        // Turned-over and bonded longitudinal edge flange: doubled sheet
+        // load path, separate from the thin single-skin middle of the lid.
+        const hem=j-i===5&&(i%5===0||i%5===2);
+        return a===b?.96:hem?1.22*1.55:i%5===j%5?1.22:.64;
       },nodeRadius:.034});
     for(let i=1;i<4;i++)for(let j=0;j<3;j++){
       const n=hood.nodes;fold('hood',n[(i-1)*5+j],n[i*5+j],n[(i+1)*5+j],n[i*5+(j===2?1:j+1)],
