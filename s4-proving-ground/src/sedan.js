@@ -325,7 +325,17 @@ function makeCabin(B){
  B.box('chassis','trim',C.seam,[0,.937,1.248],[.267,.038,.058]);
  B.box('chassis','brake',0x9b2327,[0,.939,1.281],[.233,.024,.009]);
  // The padded dash, instrument module, column and steering wheel are made by createCockpit.
- for(const x of [-.35,.35]){
+ // The two front seat assemblies are rigid props on their local rail bolts, not skins bound
+ // to roof/doors by proximity. Their meshes are attached after createCockpit below.
+ B.box('chassis','trim',C.seat,[0,.488,.828],[1.291,.145,.451],rad(.035));
+ B.box('chassis','trim',C.seat,[0,.696,1.019],[1.289,.411,.159],rad(.115));
+ for(const x of [-.37,.37])B.box('chassis','trim',C.vinyl,[x,.902,1.049],[.252,.132,.153],rad(.07));
+ B.box('chassis','trim',C.plastic,[0,.471,-.186],[.20,.142,.522],rad(-.10));
+ B.rod('chassis','trim',C.rubber,[0,.527,-.181],[0,.665,-.184],.025,.014);
+ B.ell('chassis','trim',C.black,[0,.671,-.183],[.03,.024,.031]);
+
+}
+function makeFrontSeat(B,x){
   B.ell('chassis','trim',C.vinyl,[x,.456,-.075],[.277,.106,.291],rad(.04),12,7);
   B.box('chassis','trim',C.cloth,[x,.536,-.068],[.359,.049,.424],rad(.055));
   B.grid('chassis','trim',C.seat,[[.510,.187,.178],[.560,.239,.159],[.715,.236,.172],[.892,.203,.196],[.963,.148,.217]].map(([h,w,z])=>[
@@ -336,14 +346,6 @@ function makeCabin(B){
   B.ell('chassis','trim',C.seat,[x,1.047,.214],[.149,.085,.079],rad(.08),14,7);
   for(const px of [-.118,-.06,0,.06,.118])B.line('chassis','trim',C.seat,[[x+px,.545,-.245],[x+px,.568,.072]],.003);
  }
- B.box('chassis','trim',C.seat,[0,.488,.828],[1.291,.145,.451],rad(.035));
- B.box('chassis','trim',C.seat,[0,.696,1.019],[1.289,.411,.159],rad(.115));
- for(const x of [-.37,.37])B.box('chassis','trim',C.vinyl,[x,.902,1.049],[.252,.132,.153],rad(.07));
- B.box('chassis','trim',C.plastic,[0,.471,-.186],[.20,.142,.522],rad(-.10));
- B.rod('chassis','trim',C.rubber,[0,.527,-.181],[0,.665,-.184],.025,.014);
- B.ell('chassis','trim',C.black,[0,.671,-.183],[.03,.024,.031]);
-
-}
 const GLYPH={
  'S':['1111','1000','1000','1111','0001','0001','1111'],'4':['1001','1001','1001','1111','0001','0001','0001'],
  '0':['0110','1001','1001','1001','1001','1001','0110'],'2':['1110','0001','0001','0110','1000','1000','1111'],
@@ -579,7 +581,7 @@ function normalsFast(g) {
 // Co-rotational, compact-support embedded skin. All influences are real mass
 // nodes of THIS assembly, normalized and nonnegative. Far-out triangles no
 // longer extrapolate a millimetre of latch motion into centimetres at a corner.
-function bindSkin(B,sim,group,mats){
+function bindSkin(B,sim,group,mats,contactFaces){
  const N=sim.nodes,parts=new Map(),restP=new Map(),points=[],draws=[],folds=[];
  const rootOf=new Int32Array(N.length),parent=new Int32Array(N.length);
  const nodeIx=new Map(N.map((n,i)=>[n,i]));
@@ -603,6 +605,21 @@ function bindSkin(B,sim,group,mats){
     return{ids:local,fit:createMountFrame(N,local),q:new T.Quaternion(),R:new T.Matrix3(),
      lo:Math.abs(neighbour.rx),w:Math.abs(wing.rx-neighbour.rx),outer:depthSign*face.rz,
      h:Math.abs(wing.rz-face.rz),sign:depthSign};});
+  }
+  if(key==='hood'&&contactFaces){
+   // Paint, rolled edge and underside of this stamped sheet live on its actual
+   // upper collision skin. A recessed stiffener may be physically close at
+   // rest but is not a suitable carrier when the flange folds through 90°.
+   part.sheetFrames=contactFaces.filter(f=>f.g.name===key).map(f=>{
+    const ids=[f.a.id,f.b.id,f.c.id];const tr=new T.Triangle(...ids.map(i=>V(N[i].rx,0,N[i].rz)));
+    const A=N[ids[0]],B=N[ids[1]],C=N[ids[2]],edge=V(B.rx-A.rx,B.ry-A.ry,B.rz-A.rz).normalize(),other=V(C.rx-A.rx,C.ry-A.ry,C.rz-A.rz),normal=V().crossVectors(edge,other).normalize(),along=V().crossVectors(normal,edge),basis=new T.Matrix4();
+    const restInv=new T.Matrix3().setFromMatrix4(basis.makeBasis(edge,along,normal)).transpose(),R=new T.Matrix3();
+    return {ids,tr,R,restInv,edge,other,normal,along,basis,cluster:null,refresh(){
+      edge.set(B.x-A.x,B.y-A.y,B.z-A.z);other.set(C.x-A.x,C.y-A.y,C.z-A.z);normal.crossVectors(edge,other);
+      if(edge.lengthSq()<1e-10||normal.lengthSq()<1e-10)return;edge.normalize();normal.normalize();along.crossVectors(normal,edge);
+      R.setFromMatrix4(basis.makeBasis(edge,along,normal)).multiply(restInv);
+    }};
+   });
   }
   parts.set(key,part);return part
  };
@@ -647,9 +664,16 @@ function bindSkin(B,sim,group,mats){
  }
  const find=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i};
  const tmp=V(),tmp1=V(),tmp2=V(),tmp3=V(),tmp4=V(),qm=new T.Matrix4(),qq=new T.Quaternion(),tmpQ=new T.Quaternion();
+ // Residual off-surface distances in the main shell cannot use the longest triangle
+ // spanning the nose and boot: a bent crash rail would then tilt intact trim in the
+ // middle of the car. A shell island that contains the passenger cell takes its rigid
+ // residual rotation from its own surviving middle floor/rocker/roof group. Deformation
+ // at every individual vertex is still carried by that vertex's local material nodes.
+ const cellIDs=new Set([...sim.sections.rings.slice(4,8).flat(),...sim.sections.roof.flat(),...sim.sections.tunnel.slice(1,5).flat()]);
  function newCluster(ids,previous){
   const c={ids,ri:new T.Matrix3(),R:previous?.R.clone()||new T.Matrix3(),worldQ:previous?.worldQ.clone()||new T.Quaternion(),a:ids[0],b:-1,d:-1};
   if(ids.length>=3&&/^(lamp|mirror)/.test(N[ids[0]].part))c.materialFrame=createMountFrame(N,ids);
+  else if(N[ids[0]].part==='chassis'){const local=ids.filter(i=>cellIDs.has(i));if(local.length>=4)c.materialFrame=createMountFrame(N,local);}
   // Pick a well-conditioned rest triangle, not the closest nearly parallel bolts.
   let aa=ids[0],bb=aa,longest=0;
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
@@ -742,14 +766,26 @@ function bindSkin(B,sim,group,mats){
   const ky=bindKey(pn,x,y,z);
   if(restP.has(ky))return restP.get(ky);
   const support=B.supports.get(ky),sx=support?support[0]:x,sy=support?support[1]:y,sz=support?support[2]:z;
-  const part=parts.get(pn),neighbors=part.ids.map(i=>{const n=N[i];return [i,(sx-n.rx)**2+(sy-n.ry)**2+(sz-n.rz)**2]})
+  const part=parts.get(pn),idx=[],w=[];let sheet=null;
+  if(part.sheetFrames?.length){
+   // Barycentric material coordinates; unlike nearest-mass interpolation these
+   // cannot invert with the underside channel. Slight rolled overhangs keep
+   // their metric rest offsets in the LOCAL triangle frame.
+   const xz=V(sx,0,sz),pt=V(),winner=V();let best=Infinity;
+   for(const f of part.sheetFrames){f.tr.closestPointToPoint(xz,pt);const d=xz.distanceToSquared(pt);if(d+1e-15<best){best=d;sheet=f;winner.copy(pt);}}
+   sheet.tr.getBarycoord(winner,pt);const q=[pt.x,pt.y,pt.z].map((v,i)=>[Math.max(0,v),sheet.ids[i]]).filter(a=>a[0]>1e-8).sort((a,b)=>b[0]-a[0]);
+   const sum=q.reduce((n,a)=>n+a[0],0);for(const [v,i] of q){idx.push(i);w.push(v/sum);}
+  }else{
+   const neighbors=part.ids.map(i=>{const n=N[i];return [i,(sx-n.rx)**2+(sy-n.ry)**2+(sz-n.rz)**2]})
     .sort((a,b)=>a[1]-b[1]).slice(0,6);
-  const soft=.00008,band=neighbors.at(-1)[1]*1.07+.0001,idx=[],w=[];let total=0;
-  for(const [i,d] of neighbors){const k=Math.max(.004,1-d/band)**2/((d+soft)**1.30);idx.push(i);w.push(k);total+=k}
-  let drx=0,dry=0,drz=0;for(let i=0;i<w.length;i++){w[i]/=total;const n=N[idx[i]];drx+=n.rx*w[i];dry+=n.ry*w[i];drz+=n.rz*w[i]}
+   const soft=.00008,band=neighbors.at(-1)[1]*1.07+.0001;let total=0;
+   for(const [i,d] of neighbors){const k=Math.max(.004,1-d/band)**2/((d+soft)**1.30);idx.push(i);w.push(k);total+=k}
+   for(let i=0;i<w.length;i++)w[i]/=total;
+  }
+  let drx=0,dry=0,drz=0;for(let i=0;i<w.length;i++){const n=N[idx[i]];drx+=n.rx*w[i];dry+=n.ry*w[i];drz+=n.rz*w[i]}
   const normal=outward(pn,x,y,z),links=linksFor(part,x,y,z,normal,idx,w),id=points.length;
-  const sideFrame=part.returnFrames?.[x<0?0:1];
-  const sideWeight=sideFrame?smoothWing((Math.abs(x)-sideFrame.lo)/sideFrame.w)*smoothWing((sideFrame.outer-sideFrame.sign*z)/sideFrame.h):0;
+  const sideFrame=sheet||part.returnFrames?.[x<0?0:1];
+  const sideWeight=sheet?1:sideFrame?smoothWing((Math.abs(x)-sideFrame.lo)/sideFrame.w)*smoothWing((sideFrame.outer-sideFrame.sign*z)/sideFrame.h):0;
   points.push({part,primary:idx[0],idx,w,ox:x,oy:y,oz:z,dx:x-drx,dy:y-dry,dz:z-drz,normal,links,x,y,z,sideFrame,sideWeight,foldVersion:-1,foldH:0,begin:0,end:0});
   restP.set(ky,id);return id
  }
@@ -821,6 +857,7 @@ function bindSkin(B,sim,group,mats){
    const c=clustersAt[r.ids[0]];r.cluster=r.ids.every(id=>clustersAt[id]===c)?c:null;
    if(r.cluster){r.fit.update(r.q);r.R.setFromMatrix4(qm.makeRotationFromQuaternion(r.q));}
   }
+  const hood=parts.get('hood');if(hood?.sheetFrames)for(const f of hood.sheetFrames){const a=f.ids,c=clustersAt[a[0]];f.cluster=clustersAt[a[1]]===c&&clustersAt[a[2]]===c?c:null;if(f.cluster)f.refresh();}
   let yielded=false;for(const f of folds){
    const old=f.H;
    if(f.q)f.H=Math.max(-f.cap,Math.min(f.cap,f.q.plastic))*.85;
@@ -1085,8 +1122,9 @@ export function createSedan(scene,vehicle){
   mats=addLampMaterials(mkMat()),solid=new T.Group(),B=new Builder();
  solid.name='PALISADE S4 / independent node-skinned assembly';scene.add(solid);
  makeShell(B);makeCabin(B);makeEnds(B);makeEngine(B);coachwork(B);
- const skin=bindSkin(B,sim,solid,mats),wheels=Array.from(physical,w=>createWheel(solid,w,sim.nodes,mats));
+ const skin=bindSkin(B,sim,solid,mats,vehicle.contacts?.faces),wheels=Array.from(physical,w=>createWheel(solid,w,sim.nodes,mats));
  const cockpit=createCockpit(solid,vehicle,skin.anchor),glassView=createGlassView(solid,vehicle,skin.samplePane),lightsView=createLampView(solid,vehicle,skin.anchor,mats);
+ for(let i=0;i<2;i++){const seat=new Builder();makeFrontSeat(seat,i?.35:-.35);staticMesh(seat,mats,cockpit.seatMounts[i],i?'passenger seat on floor rails':'driver seat on floor rails');}
  skin.seal();
  // The normal sandbox uses the physical inspector, not this legacy overlay. Allocate
  // the optional line/point buffers only when a consumer explicitly shows them.

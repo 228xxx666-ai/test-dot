@@ -1,3 +1,5 @@
+import {makeTorsionSections} from './body-sections-r9.js';
+import {distributeBodyMass} from './mass-layout-r9.js';
 import {createMaterialPaths} from './r5-material-paths.js';
 import {buildBodyPaths,FRAME_MATERIALS} from './structure-r5.js';
 /*
@@ -454,7 +456,10 @@ export function createStructure(options={}){
       link:(i,j)=>{
         const a=Math.floor(i/5),b=Math.floor(j/5);
         if(b-a>1||Math.abs(p[i][0]-p[j][0])>1.08)return 0;
-        return a===b?.96:i%5===j%5?1.22:.64;
+        // Turned-over and bonded longitudinal edge flange: doubled sheet
+        // load path, separate from the thin single-skin middle of the lid.
+        const hem=j-i===5&&(i%5===0||i%5===2);
+        return a===b?.96:hem?1.22*1.55:i%5===j%5?1.22:.64;
       },nodeRadius:.034});
     for(let i=1;i<4;i++)for(let j=0;j<3;j++){
       const n=hood.nodes;fold('hood',n[(i-1)*5+j],n[i*5+j],n[(i+1)*5+j],n[i*5+(j===2?1:j+1)],
@@ -587,8 +592,8 @@ export function createStructure(options={}){
   // Mass bookkeeping: distributed seats/floor/fluids/frame go into the
   // skeletal points; visible panels and engine retain their own mass budget.
   const total0=nodes.reduce((s,n)=>s+n.mass,0),ch=getPart('chassis');
-  const adjust=(1234-(total0-ch.mass))/ch.mass;
-  ch.mass=0;for(const id of ch.nodes){const n=nodes[id];n.mass*=adjust;n.invMass=1/n.mass;ch.mass+=n.mass;}
+  distributeBodyMass(sim,1234-(total0-ch.mass));
+  const torsion=sim.bodyTorsion=makeTorsionSections(sim);
   extCount=nodes.length;condition();
   const linkedParts=Object.values(parts).filter(p=>p.parent&&p.parent!=='chassis');
   const refIds=[...rings[4],...rings[6]];
@@ -613,7 +618,7 @@ export function createStructure(options={}){
     for(const n of nodes){n.vx=vx;n.vy=vy;n.vz=vz;}cacheStamp=-1;
   }
   function reset(o={}){
-    materialPaths.reset();
+    materialPaths.reset();torsion.reset();
     const cs=Math.cos(o.yaw||0),sn=Math.sin(o.yaw||0),
       x=o.x||0,y=o.y||0,z=o.z||0,vx=o.vx||0,vy=o.vy||0,vz=o.vz||0;
     for(const n of nodes){
@@ -683,7 +688,7 @@ export function createStructure(options={}){
     if(external)external(sim,H,world);
     if(sim.onGlassForce)sim.onGlassForce(); // transverse rigidity of intact glazing only
     const audit=en.audit;if(audit)en.forceStart();
-    computeSockets();computeFolds();
+    computeSockets();computeFolds();torsion.update(H);
     for(let j=0;j<beams.length;j++){
       const b=beams[j];if(b.broken)continue;
       const a=nodes[b.a],c=nodes[b.b],dx=c.x-a.x,dy=c.y-a.y,dz=c.z-a.z,l2=dx*dx+dy*dy+dz*dz;

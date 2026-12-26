@@ -32,24 +32,25 @@ function reader(owned) {
 }
 const nodeView=reader(['x','y','z']),wheelView=reader([...axes,'angle','center','links']),
  linkView=reader(['a','b']),simView=reader(['nodes','runningGear','pose']),
- gearView=reader(['wheels',...values]),carView=reader(['sim','gear','clock','pose']);
+ gearView=reader(['wheels',...values]),carView=reader(['sim','gear','clock','pose','driverOffset']);
 export function createPresentation(car){
  const N=car.sim.nodes,cache=new Float64Array(3*N.length),V=N.map(n=>Object.assign(nodeView(n),v(n.x,n.y,n.z)));
  const byNode=new Map(N.map((n,i)=>[n,V[i]])),srcW=car.gear.wheels||[],oldW=srcW.map(()=>({...basisShell(),angle:0}));
  const viewW=srcW.map(w=>Object.assign(wheelView(w),basisShell(),{center:V[w.hub],angle:w.angle,links:(w.links||[]).map(l=>Object.assign(linkView(l),{a:byNode.get(l.a),b:byNode.get(l.b)}))}));
  const sim=simView(car.sim),gear=gearView(car.gear),oldGear={},oldPose=poseShell(),render=poseShell();
  Object.defineProperties(sim,{nodes:{value:V},pose:{value:()=>render},runningGear:{value:gear}});Object.defineProperty(gear,'wheels',{value:viewW});
- const view=carView(car);Object.defineProperties(view,{sim:{value:sim},gear:{value:gear},pose:{value:()=>render},clock:{get:()=>displayClock}});
+ const oldDriver=v(),sampledDriver=v(),view=carView(car);Object.defineProperties(view,{driverOffset:{value:sampledDriver},sim:{value:sim},gear:{value:gear},pose:{value:()=>render},clock:{get:()=>displayClock}});
  let lastClock=0,displayClock=0,alpha=1;
  function beforeStep(){
   for(let i=0,j=0;i<N.length;i++){const n=N[i];cache[j++]=n.x;cache[j++]=n.y;cache[j++]=n.z;}
-  snapshot(oldPose,car.pose());lastClock=car.clock;
+  snapshot(oldPose,car.pose());if(car.driverOffset)copy(oldDriver,car.driverOffset);lastClock=car.clock;
   for(let i=0;i<srcW.length;i++){const w=srcW[i],o=oldW[i];o.angle=w.angle;for(const a of axes)copy(o[a],w[a]);}
   for(const a of values)oldGear[a]=Number(car.gear[a])||0;
  }
  function sample(f){
   const k=alpha=Math.min(1,Math.max(0,Number.isFinite(f)?f:1));displayClock=blend(lastClock,car.clock,k);
   for(let i=0,j=0;i<N.length;i++){const n=N[i],q=V[i];q.x=blend(cache[j++],n.x,k);q.y=blend(cache[j++],n.y,k);q.z=blend(cache[j++],n.z,k);}
+  if(car.driverOffset)mix(sampledDriver,oldDriver,car.driverOffset,k);
   const p=car.pose();mix(render,oldPose,p,k);mix(render.velocity,oldPose.velocity,p.velocity,k);basis(render,oldPose,p,k);
   for(let i=0;i<srcW.length;i++){const w=srcW[i],o=oldW[i],q=viewW[i],da=w.angle-o.angle;
    q.angle=o.angle+k*(Math.abs(da)>Math.PI?Math.atan2(Math.sin(da),Math.cos(da)):da);basis(q,o,w,k);}

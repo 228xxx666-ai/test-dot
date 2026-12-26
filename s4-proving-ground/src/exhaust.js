@@ -23,6 +23,13 @@ export function addExhaust({component,addBeam,nodes,beams,parts,fold}) {
  }
  for(let j=1;j<rings.length-1;j++){
    const n=p.nodes;fold('exhaust',n[(j-1)*3],n[j*3],n[(j+1)*3],n[j*3+1],18500,.015,.19);
+   // A closed pipe/silencer has distributed bending resistance around the
+   // tube, not just along one upper seam. On our three-rail perimeter the
+   // two flanks supply the remaining non-collinear signed curvature probes.
+   // These are deforming material folds (finite flow/tear + damping), not
+   // a pose controller or attachment to the world: detached pipe is free.
+   fold('exhaust',n[(j-1)*3+2],n[j*3+2],n[(j+1)*3+2],n[j*3+1],9500,.019,.19);
+   fold('exhaust',n[(j-1)*3+1],n[j*3+1],n[(j+1)*3+1],n[j*3+2],9500,.019,.19);
  }
  // Short multi-axis downpipe flex between the engine cradle and pipe. Unlike
  // a fixed pipe pivot it conveys actual velocities and can pull off the flange.

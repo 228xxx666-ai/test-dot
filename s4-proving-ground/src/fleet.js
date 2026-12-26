@@ -78,6 +78,11 @@ function sleepCandidate(e){
  for(const b of sim.beams){if(b.broken||abs(b.plastic)>.24*b.original)return 0;if(b.yielded)yielded++;fatigue+=b.damage;}
  if(yielded>sim.beams.length*.09)return 0;
  for(const q of sim.folds){if(q.broken||abs(q.plastic)>.032)return 0;if(q.yielded)yielded++;}
+ // A torn bay and a slowly yielding angular material spring are not a settled
+ // shell, even if every axial beam happens to show the same rest length.
+ const torsion=sim.bodyTorsion?.bars||[];
+ for(const q of torsion){if(q.broken)return 0;if(abs(q.plastic)>1.5e-5)yielded++;}
+
  for(const q of sim.sockets){if(q.off)return 0;fretting+=q.fretting;}
  const kind=yielded?2:1,begin=e.quiet===0||kind!==e.quietKind;
  if(begin){e.quiet=0;e.quietKind=kind;e.fatigue=fatigue;e.fretting=fretting;}
@@ -101,9 +106,12 @@ function sleepCandidate(e){
  }
  if(kind===2){ // Store each irreversible rest length; a balanced pair of
   // creeping hinges must not cancel in a whole-car damage total.
-  const rests=e.parkRests??=new Float64Array(sim.beams.length+sim.folds.length);let i=0;
+  const rests=e.parkRests??=new Float64Array(sim.beams.length+sim.folds.length+torsion.length);let i=0;
   for(const b of sim.beams){if(begin)rests[i]=b.rest;else if(abs(b.rest-rests[i])>.000015)return 0;i++;}
   for(const q of sim.folds){if(begin)rests[i]=q.rest;else if(abs(q.rest-rests[i])>.000015)return 0;i++;}
+  // Angular rest values are in radians, not metres. 15 microradians imply
+  // ~12 µm across a 0.8 m lever, comparable to the independent length gate.
+  for(const q of torsion){if(begin)rests[i]=q.rest;else if(abs(q.rest-rests[i])>.000015)return 0;i++;}
  }
  return kind;
 }

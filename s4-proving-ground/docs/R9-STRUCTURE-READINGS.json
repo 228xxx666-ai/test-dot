@@ -1,0 +1,560 @@
+{
+  "scope": "simulation gauges, not physical measurements of a factory car",
+  "r8Commit": "57d414f40a32a49b2fbc7089362a8bd03e0fdc4a",
+  "r8": {
+    "elastic": {
+      "rollCouples": [
+        {
+          "torqueNm": -1200,
+          "towerTwistDeg": -1.6392714265365127,
+          "towerTwistVariationDeg": 0.023439737387032533,
+          "stiffnessNmDeg": 732.0325240679546,
+          "cellTwistDeg": -0.8842565698076473,
+          "cellDistanceErrorMm": 3.121975049210678,
+          "releasedTwistDeg": -0.0025087496644826067,
+          "releasedCellDeg": -0.0013324846408421563,
+          "guard": 0,
+          "broken": 0,
+          "yielded": 0
+        },
+        {
+          "torqueNm": 1200,
+          "towerTwistDeg": 1.6398862259967848,
+          "towerTwistVariationDeg": 0.02815402028690106,
+          "stiffnessNmDeg": 731.7580823453741,
+          "cellTwistDeg": 0.8851911564832889,
+          "cellDistanceErrorMm": 3.0715237074595336,
+          "releasedTwistDeg": 0.0031126170731987112,
+          "releasedCellDeg": 0.0016632576403803514,
+          "guard": 0,
+          "broken": 0,
+          "yielded": 0
+        }
+      ],
+      "rippleLane": {
+        "inventoryKg": 1350.0000000000032,
+        "centerHeightM": 0.5713146189364416,
+        "restTrackM": 1.5050657764983184,
+        "frontAxleFraction": 0.5535541388549707,
+        "staticStabilityFactor": 1.317195225373496,
+        "initialInertiaKgM2": {
+          "xx": 2403.21576283446,
+          "yy": 2845.205426300729,
+          "zz": 674.1104876710993,
+          "xy": 1.734031584981973,
+          "xz": -4.710540693172705,
+          "yz": -17.521308589544944
+        },
+        "samples": 208,
+        "distanceM": 32.79794363858415,
+        "courseHeightM": 0.15989956825976742,
+        "speedKmh": [
+          25.097207473078004,
+          41.698412140437114
+        ],
+        "towerTwistDeg": {
+          "mean": -0.006744931741855414,
+          "rms": 2.355454502543419,
+          "p95Abs": 4.6930784190261114,
+          "maximumAbs": 5.768042593862002
+        },
+        "cellTwistDeg": {
+          "mean": -0.005403091804538426,
+          "rms": 1.3888027029076162,
+          "p95Abs": 2.7325934241519367,
+          "maximumAbs": 3.521173172093386
+        },
+        "roofTwistDeg": {
+          "mean": -0.007156169666082868,
+          "rms": 1.3808273663542472,
+          "p95Abs": 2.6912071108392377,
+          "maximumAbs": 3.421321259355014
+        },
+        "cellDiagonalMm": {
+          "mean": 5.606570589091484,
+          "rms": 7.224663009688846,
+          "p95Abs": 15.973289731261442,
+          "maximumAbs": 19.59799596016376
+        },
+        "broken": 0,
+        "guards": 0
+      }
+    },
+    "impacts": [
+      {
+        "kmh": 30,
+        "mode": "front",
+        "noseShrinkMm": 257,
+        "cellLengthShrinkMm": 0,
+        "roofLengthShrinkMm": 0,
+        "finalBWidthShrinkMm": 1.4,
+        "peakBWidthShrinkMm": 17.2,
+        "plasticallyChangedFrameBeams": 31,
+        "brokenFrameBeams": 2,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 55,
+        "mode": "front",
+        "noseShrinkMm": 668,
+        "cellLengthShrinkMm": -1,
+        "roofLengthShrinkMm": 2,
+        "finalBWidthShrinkMm": -5.7,
+        "peakBWidthShrinkMm": 26.8,
+        "plasticallyChangedFrameBeams": 58,
+        "brokenFrameBeams": 2,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 75,
+        "mode": "front",
+        "noseShrinkMm": 884,
+        "cellLengthShrinkMm": 15,
+        "roofLengthShrinkMm": 3,
+        "finalBWidthShrinkMm": -3.8,
+        "peakBWidthShrinkMm": 43.3,
+        "plasticallyChangedFrameBeams": 80,
+        "brokenFrameBeams": 3,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 105,
+        "mode": "front",
+        "noseShrinkMm": 1112,
+        "cellLengthShrinkMm": 177,
+        "roofLengthShrinkMm": 9,
+        "finalBWidthShrinkMm": -38.1,
+        "peakBWidthShrinkMm": 85.5,
+        "plasticallyChangedFrameBeams": 131,
+        "brokenFrameBeams": 3,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 130,
+        "mode": "front",
+        "noseShrinkMm": 1155,
+        "cellLengthShrinkMm": 548,
+        "roofLengthShrinkMm": 44,
+        "finalBWidthShrinkMm": 50.7,
+        "peakBWidthShrinkMm": 109.9,
+        "plasticallyChangedFrameBeams": 169,
+        "brokenFrameBeams": 2,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 60,
+        "mode": "offset",
+        "noseShrinkMm": 497,
+        "cellLengthShrinkMm": 76,
+        "roofLengthShrinkMm": 37,
+        "finalBWidthShrinkMm": -11.7,
+        "peakBWidthShrinkMm": 15.5,
+        "plasticallyChangedFrameBeams": 57,
+        "brokenFrameBeams": 0,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 42,
+        "mode": "left",
+        "noseShrinkMm": 4,
+        "cellLengthShrinkMm": 3,
+        "roofLengthShrinkMm": 2,
+        "finalBWidthShrinkMm": 143.1,
+        "peakBWidthShrinkMm": 360,
+        "plasticallyChangedFrameBeams": 64,
+        "brokenFrameBeams": 0,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      }
+    ]
+  },
+  "r9": {
+    "elastic": {
+      "rollCouples": [
+        {
+          "torqueNm": -1200,
+          "towerTwistDeg": -0.22923183112910944,
+          "towerTwistVariationDeg": 0.00023246535041399063,
+          "stiffnessNmDeg": 5234.8750786016635,
+          "cellTwistDeg": -0.06697517130885543,
+          "cellDistanceErrorMm": 0.006776779150663437,
+          "releasedTwistDeg": -1.1797569047128067e-05,
+          "releasedCellDeg": -1.2450425401874646e-06,
+          "guard": 0,
+          "broken": 0,
+          "yielded": 0
+        },
+        {
+          "torqueNm": 1200,
+          "towerTwistDeg": 0.229022126032698,
+          "towerTwistVariationDeg": 0.00013434164037282037,
+          "stiffnessNmDeg": 5239.6684145211075,
+          "cellTwistDeg": 0.06698220218497686,
+          "cellDistanceErrorMm": 0.005009413229798791,
+          "releasedTwistDeg": 1.1311349085463629e-05,
+          "releasedCellDeg": 1.195022047328915e-06,
+          "guard": 0,
+          "broken": 0,
+          "yielded": 0
+        }
+      ],
+      "rippleLane": {
+        "inventoryKg": 1350.0000000000023,
+        "centerHeightM": 0.5417941681483964,
+        "restTrackM": 1.5039132294134525,
+        "frontAxleFraction": 0.5577710274362141,
+        "staticStabilityFactor": 1.3879009020650195,
+        "initialInertiaKgM2": {
+          "xx": 2414.4251065056355,
+          "yy": 2848.3125824258173,
+          "zz": 644.6419943521418,
+          "xy": 1.5766278537613536,
+          "xz": -4.879789477653282,
+          "yz": -11.536944268608366
+        },
+        "samples": 208,
+        "distanceM": 32.71248759894476,
+        "courseHeightM": 0.15981730975247635,
+        "speedKmh": [
+          25.08211512671832,
+          41.17842674215583
+        ],
+        "towerTwistDeg": {
+          "mean": -0.008913752804157458,
+          "rms": 0.23846672502141503,
+          "p95Abs": 0.47822585526812683,
+          "maximumAbs": 0.5763198575129131
+        },
+        "cellTwistDeg": {
+          "mean": -0.0026432225798661132,
+          "rms": 0.08816027298432565,
+          "p95Abs": 0.16357635866880654,
+          "maximumAbs": 0.22156161255036436
+        },
+        "roofTwistDeg": {
+          "mean": -0.005643980599454096,
+          "rms": 0.09317492560433724,
+          "p95Abs": 0.18230665565997728,
+          "maximumAbs": 0.23432472666936507
+        },
+        "cellDiagonalMm": {
+          "mean": 2.948698192233212,
+          "rms": 3.5577017766856094,
+          "p95Abs": 7.683050296670935,
+          "maximumAbs": 9.660629643741814
+        },
+        "broken": 0,
+        "guards": 0
+      }
+    },
+    "impacts": [
+      {
+        "kmh": 30,
+        "mode": "front",
+        "noseShrinkMm": 269,
+        "cellLengthShrinkMm": 0,
+        "roofLengthShrinkMm": 0,
+        "finalBWidthShrinkMm": 0.9,
+        "peakBWidthShrinkMm": 15.1,
+        "plasticallyChangedFrameBeams": 29,
+        "brokenFrameBeams": 2,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 55,
+        "mode": "front",
+        "noseShrinkMm": 594,
+        "cellLengthShrinkMm": 4,
+        "roofLengthShrinkMm": -3,
+        "finalBWidthShrinkMm": -0.5,
+        "peakBWidthShrinkMm": 16.1,
+        "plasticallyChangedFrameBeams": 57,
+        "brokenFrameBeams": 2,
+        "yieldedFloorCouples": 8,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 75,
+        "mode": "front",
+        "noseShrinkMm": 1021,
+        "cellLengthShrinkMm": 23,
+        "roofLengthShrinkMm": -3,
+        "finalBWidthShrinkMm": -2.7,
+        "peakBWidthShrinkMm": 41.2,
+        "plasticallyChangedFrameBeams": 88,
+        "brokenFrameBeams": 2,
+        "yieldedFloorCouples": 10,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      },
+      {
+        "kmh": 105,
+        "mode": "front",
+        "noseShrinkMm": 1222,
+        "cellLengthShrinkMm": 130,
+        "roofLengthShrinkMm": 29,
+        "finalBWidthShrinkMm": 13.7,
+        "peakBWidthShrinkMm": 50.5,
+        "plasticallyChangedFrameBeams": 135,
+        "brokenFrameBeams": 2,
+        "yieldedFloorCouples": 8,
+        "brokenFloorCouples": 2,
+        "coupleBreaks": {
+          "section-twist-tear": 2
+        },
+        "guards": 0
+      },
+      {
+        "kmh": 130,
+        "mode": "front",
+        "noseShrinkMm": 1178,
+        "cellLengthShrinkMm": 425,
+        "roofLengthShrinkMm": 52,
+        "finalBWidthShrinkMm": 52.8,
+        "peakBWidthShrinkMm": 76.8,
+        "plasticallyChangedFrameBeams": 160,
+        "brokenFrameBeams": 0,
+        "yieldedFloorCouples": 12,
+        "brokenFloorCouples": 1,
+        "coupleBreaks": {
+          "section-twist-tear": 1
+        },
+        "guards": 0
+      },
+      {
+        "kmh": 60,
+        "mode": "offset",
+        "noseShrinkMm": 595,
+        "cellLengthShrinkMm": 4,
+        "roofLengthShrinkMm": 7,
+        "finalBWidthShrinkMm": -15.8,
+        "peakBWidthShrinkMm": 17.6,
+        "plasticallyChangedFrameBeams": 47,
+        "brokenFrameBeams": 0,
+        "yieldedFloorCouples": 8,
+        "brokenFloorCouples": 1,
+        "coupleBreaks": {
+          "section-twist-tear": 1
+        },
+        "guards": 0
+      },
+      {
+        "kmh": 42,
+        "mode": "left",
+        "noseShrinkMm": 1,
+        "cellLengthShrinkMm": 3,
+        "roofLengthShrinkMm": 2,
+        "finalBWidthShrinkMm": 160,
+        "peakBWidthShrinkMm": 369.4,
+        "plasticallyChangedFrameBeams": 60,
+        "brokenFrameBeams": 0,
+        "yieldedFloorCouples": 0,
+        "brokenFloorCouples": 0,
+        "coupleBreaks": {},
+        "guards": 0
+      }
+    ],
+    "gentleParking": [
+      {
+        "launchMps": 1.9,
+        "launchKmh": 6.84,
+        "plasticBeams": 68,
+        "brokenBeams": 0,
+        "leakLps": 0,
+        "glassEvents": 0,
+        "brokenCords": 0,
+        "brokenFloor": 0,
+        "detached": [],
+        "sleptAtS": 5.3,
+        "bracketShiftLastWindowM": 0.003225542968364341,
+        "guard": 0
+      },
+      {
+        "launchMps": 2.1,
+        "launchKmh": 7.5600000000000005,
+        "plasticBeams": 67,
+        "brokenBeams": 0,
+        "leakLps": 0,
+        "glassEvents": 0,
+        "brokenCords": 0,
+        "brokenFloor": 0,
+        "detached": [],
+        "sleptAtS": 3.8,
+        "bracketShiftLastWindowM": 0.004478851069699988,
+        "guard": 0
+      },
+      {
+        "launchMps": 2.25,
+        "launchKmh": 8.1,
+        "plasticBeams": 72,
+        "brokenBeams": 0,
+        "leakLps": 0,
+        "glassEvents": 0,
+        "brokenCords": 0,
+        "brokenFloor": 0,
+        "detached": [],
+        "sleptAtS": 2.8,
+        "bracketShiftLastWindowM": 0.004219354574782786,
+        "guard": 0
+      },
+      {
+        "launchMps": 2.4,
+        "launchKmh": 8.64,
+        "plasticBeams": 74,
+        "brokenBeams": 0,
+        "leakLps": 0,
+        "glassEvents": 0,
+        "brokenCords": 0,
+        "brokenFloor": 0,
+        "detached": [],
+        "sleptAtS": 2.8,
+        "bracketShiftLastWindowM": 0.0029594709687037215,
+        "guard": 0
+      },
+      {
+        "launchMps": 2.5,
+        "launchKmh": 9,
+        "plasticBeams": 77,
+        "brokenBeams": 0,
+        "leakLps": 0,
+        "glassEvents": 0,
+        "brokenCords": 0,
+        "brokenFloor": 0,
+        "detached": [],
+        "sleptAtS": 2.8,
+        "bracketShiftLastWindowM": 0.0027103793484425805,
+        "guard": 0
+      },
+      {
+        "launchMps": 2.65,
+        "launchKmh": 9.54,
+        "plasticBeams": 79,
+        "brokenBeams": 0,
+        "leakLps": 0,
+        "glassEvents": 0,
+        "brokenCords": 0,
+        "brokenFloor": 0,
+        "detached": [],
+        "sleptAtS": 2.8,
+        "bracketShiftLastWindowM": 0.003181953746099467,
+        "guard": 0
+      }
+    ]
+  },
+  "skinComparison": {
+    "mode": "same final physical modules, change only sedan.js bonnet presentation",
+    "oldSedanSha256": "3beacd3d91aac5c8a6976abda852cf7f10ea42e0e9fe0d9a40e182873e245fab",
+    "old": [
+      {
+        "frames": 40,
+        "impactKmh": 60.845521768400886,
+        "holdAfterHitTicks": 0,
+        "sampledVertices": 547,
+        "physicalTopTriangles": 16,
+        "preCrashPositiveExcessM": 0.004277921893316224,
+        "noncollapsedVertexFramesOver12cm": 857,
+        "rawMaxSkinToPhysicalM": 0.23850292027455383,
+        "perVertexMaxPositiveExcessM": {
+          "p50": 0.02020192401794081,
+          "p95": 0.12264946639094984,
+          "p99": 0.20025802780511115,
+          "peak": 0.22366751604753501
+        }
+      },
+      {
+        "frames": 40,
+        "impactKmh": 60.845521768400886,
+        "holdAfterHitTicks": 80,
+        "sampledVertices": 547,
+        "physicalTopTriangles": 16,
+        "preCrashPositiveExcessM": 0.004277921893316224,
+        "noncollapsedVertexFramesOver12cm": 790,
+        "rawMaxSkinToPhysicalM": 0.23313474621411184,
+        "perVertexMaxPositiveExcessM": {
+          "p50": 0.01930959529919546,
+          "p95": 0.110508309633633,
+          "p99": 0.20082184120142033,
+          "peak": 0.21829934198709303
+        }
+      }
+    ],
+    "new": [
+      {
+        "frames": 40,
+        "impactKmh": 60.845521768400886,
+        "holdAfterHitTicks": 0,
+        "sampledVertices": 547,
+        "physicalTopTriangles": 16,
+        "preCrashPositiveExcessM": 1.4158405231605442e-05,
+        "noncollapsedVertexFramesOver12cm": 0,
+        "rawMaxSkinToPhysicalM": 0.14488685894220013,
+        "perVertexMaxPositiveExcessM": {
+          "p50": 0,
+          "p95": 0.0288451223201761,
+          "p99": 0.04552695009625147,
+          "peak": 0.05667523260473467
+        }
+      },
+      {
+        "frames": 40,
+        "impactKmh": 60.845521768400886,
+        "holdAfterHitTicks": 80,
+        "sampledVertices": 547,
+        "physicalTopTriangles": 16,
+        "preCrashPositiveExcessM": 1.4158405231605442e-05,
+        "noncollapsedVertexFramesOver12cm": 0,
+        "rawMaxSkinToPhysicalM": 0.1448869438112338,
+        "perVertexMaxPositiveExcessM": {
+          "p50": 0,
+          "p95": 0.029253841238147664,
+          "p99": 0.04813169764831748,
+          "peak": 0.056612310803818
+        }
+      }
+    ]
+  },
+  "probeInputSha256": {
+    "src/body-sections-r9.js": "26334dda6f674f7fafdbef9a11c93d73c7cf7be4486d73320699aa9c24ca6371",
+    "src/mass-layout-r9.js": "308e8cb0544bfc85da6ac8a142b3a5d4b3e97d1dce6640910e01ede52736bfaf",
+    "src/structure.js": "05bab67146fd4a4674d08faa633ef4736b770d739a982d67f358a180f5d0d58a",
+    "src/r5-energy.js": "cfdfe744e86e8fbde5a098fb2a289928d1f98090953c9cf8e27bd81d3fc8a80a",
+    "src/drive-mechanics.js": "4aa0ca436c70ed6f3a3ffcf2f9778bf7801015ee1b0c4c0c9dcf712e824c145b",
+    "src/running-gear.js": "9408f4a731e21954bec25147a05358b5e2b0e6e8130e6b1fa9572d4c0a5d358e",
+    "src/glass.js": "a79be7bd855a03600267b59cd97053031fc38476446f59645a6994d9b83400e2",
+    "src/exhaust.js": "4ddc43b6b1f6354f60ee21db4a1a8fd43d4f7c9226cd60c196a2865af3204e6f",
+    "src/fleet.js": "42ee943268b3db370b64e22262913eb30601cb75d5b527e6a34a8d28c24adbe7",
+    "tests/r9-structure-bench.mjs": "c60c85fa88bcbc9e3ee1e2242f609e835cf94fb40bd399b96853891a0fda3cec",
+    "tests/r9-structure-impact.mjs": "08e8b3ce2893f2feb97677997d9fab334b43487afb6d2b47339a391cc31aae47",
+    "tests/r9-structure.test.mjs": "633794e4e00906fc27923de0509e0493136c56671600b2f183ed0184edd695e4",
+    "tests/r9-structure-parking.mjs": "8483f3a25d9f85fc0356ad801214d34fa52497d0fc08dec5043deec535ae7bad",
+    "tests/r9-structure-skin.mjs": "88d4654ae4398afc70ef1b427d9c438aa83bdd8be0ddf13fb4809e245e049b7f",
+    "src/sedan.js": "acb9fca7ee665fb25a1d06274b80a4c98f5be1153530712ab76e258a183e1f18",
+    "src/presentation.js": "9c91bbbfbd40015b2656a5503d3ed0bb911bda725013b9a565bda617ceb6bd82"
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "protocol": "s4-r8-fleet-120hz-v1",
+  "node": "v24.24.0",
+  "v8": "13.6.233.17-node.66",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "rounds": 2,
+  "warmup": 1,
+  "order": "Measured paired in alternating order by round and case; independent long-lived Node processes, same OS CPU affinity, one call outstanding at a time.",
+  "benchSha256": "ab0c40286da435eea07042e54f7e632358f89ab181c191a1ccf66c5c3334a301",
+  "roots": {
+    "baseline": {
+      "name": "1.8.0",
+      "physicsSha256": "6c4bf2ab3ecf48ef2cc006fe569b474dc4cd6f1c9849c54ef1da902bfc3dc70e",
+      "srcFingerprint": "00af1bab5028141c9c12e753d597d0b1910045933b83afa27ac7809a9e5d0958",
+      "r8Modules": {
+        "r8-edge-contact.js": "4378f7b115cab2f858c04ed74c3ba5948e36ddc0ccb8144002b76a62404b6e3a",
+        "r8-reinforcement.js": "84c4865aad9bd8743dcabd99d944b5f5751e234f91c0b1d8998c7b0161ffb7fe"
+      }
+    },
+    "candidate": {
+      "name": "1.9.0",
+      "physicsSha256": "6c4bf2ab3ecf48ef2cc006fe569b474dc4cd6f1c9849c54ef1da902bfc3dc70e",
+      "srcFingerprint": "1d40d1d22b6f8fdc9f3f242f4ce1a29191efa6fab5dfc1ee68ee9efbed53b38d",
+      "r8Modules": {
+        "r8-edge-contact.js": "4378f7b115cab2f858c04ed74c3ba5948e36ddc0ccb8144002b76a62404b6e3a",
+        "r8-reinforcement.js": "84c4865aad9bd8743dcabd99d944b5f5751e234f91c0b1d8998c7b0161ffb7fe"
+      }
+    }
+  },
+  "cases": {
+    "single": {
+      "baseline": {
+        "fixed": {
+          "ticks": 200,
+          "cpuMeanMs": 1.504,
+          "cpuP50Ms": 0.796,
+          "cpuP95Ms": 4.047,
+          "wallP95Ms": 6.559,
+          "hitTicks": 0,
+          "impulses": 0,
+          "awakeMean": 1
+        },
+        "activeContact": null,
+        "fixedCpuMeansByRepeatMs": [
+          1.647,
+          1.361
+        ],
+        "firstContactTick": null,
+        "lastContactTick": null,
+        "physicsStateHash": "674f5778b291119868a785142cac25c8cf602d7c0fe8ce11a509be1b86b4763e"
+      },
+      "candidate": {
+        "fixed": {
+          "ticks": 200,
+          "cpuMeanMs": 1.266,
+          "cpuP50Ms": 0,
+          "cpuP95Ms": 4.003,
+          "wallP95Ms": 3.631,
+          "hitTicks": 0,
+          "impulses": 0,
+          "awakeMean": 1
+        },
+        "activeContact": null,
+        "fixedCpuMeansByRepeatMs": [
+          1.411,
+          1.122
+        ],
+        "firstContactTick": null,
+        "lastContactTick": null,
+        "physicsStateHash": "d03d2a038530c4d8d3ffca86e0696670f70b861f22def6564fe41856f323bff7"
+      }
+    },
+    "rear": {
+      "baseline": {
+        "fixed": {
+          "ticks": 200,
+          "cpuMeanMs": 6.46,
+          "cpuP50Ms": 6.406,
+          "cpuP95Ms": 10.517,
+          "wallP95Ms": 21.735,
+          "hitTicks": 150,
+          "impulses": 8924,
+          "awakeMean": 2
+        },
+        "activeContact": {
+          "ticks": 156,
+          "cpuMeanMs": 7.187,
+          "cpuP50Ms": 6.725,
+          "cpuP95Ms": 10.843,
+          "wallP95Ms": 24.219,
+          "hitTicks": 156,
+          "impulses": 9086,
+          "awakeMean": 2
+        },
+        "fixedCpuMeansByRepeatMs": [
+          5.588,
+          7.331
+        ],
+        "firstContactTick": 37,
+        "lastContactTick": 123,
+        "physicsStateHash": "a9811dde9a0ab18a7fa079bb1ce5883f43972087624268d5f304b9d7103f4c8c"
+      },
+      "candidate": {
+        "fixed": {
+          "ticks": 200,
+          "cpuMeanMs": 6.178,
+          "cpuP50Ms": 4.691,
+          "cpuP95Ms": 12.2,
+          "wallP95Ms": 51.885,
+          "hitTicks": 150,
+          "impulses": 8754,
+          "awakeMean": 2
+        },
+        "activeContact": {
+          "ticks": 156,
+          "cpuMeanMs": 6.426,
+          "cpuP50Ms": 4.907,
+          "cpuP95Ms": 13.447,
+          "wallP95Ms": 58.723,
+          "hitTicks": 156,
+          "impulses": 8918,
+          "awakeMean": 2
+        },
+        "fixedCpuMeansByRepeatMs": [
+          8.187,
+          4.17
+        ],
+        "firstContactTick": 37,
+        "lastContactTick": 116,
+        "physicsStateHash": "ce6bb80dd8cb31a35a460552336391c2d5e9e63410ccffee3469d017214b926d"
+      }
+    },
+    "headon": {
+      "baseline": {
+        "fixed": {
+          "ticks": 200,
+          "cpuMeanMs": 6.056,
+          "cpuP50Ms": 4.83,
+          "cpuP95Ms": 13.226,
+          "wallP95Ms": 52.946,
+          "hitTicks": 62,
+          "impulses": 5338,
+          "awakeMean": 2
+        },
+        "activeContact": {
+          "ticks": 72,
+          "cpuMeanMs": 9.832,
+          "cpuP50Ms": 8.296,
+          "cpuP95Ms": 22.161,
+          "wallP95Ms": 90.667,
+          "hitTicks": 72,
+          "impulses": 6326,
+          "awakeMean": 2
+        },
+        "fixedCpuMeansByRepeatMs": [
+          5.551,
+          6.562
+        ],
+        "firstContactTick": 23,
+        "lastContactTick": 59,
+        "physicsStateHash": "73cea4d1585eafbdb8476659ce2a1e80bd8a839e2e5203d49d15f747f00ac14c"
+      },
+      "candidate": {
+        "fixed": {
+          "ticks": 200,
+          "cpuMeanMs": 5.365,
+          "cpuP50Ms": 4.545,
+          "cpuP95Ms": 11.524,
+          "wallP95Ms": 58.044,
+          "hitTicks": 56,
+          "impulses": 5172,
+          "awakeMean": 2
+        },
+        "activeContact": {
+          "ticks": 66,
+          "cpuMeanMs": 8.057,
+          "cpuP50Ms": 6.987,
+          "cpuP95Ms": 17.053,
+          "wallP95Ms": 91.613,
+          "hitTicks": 66,
+          "impulses": 6160,
+          "awakeMean": 2
+        },
+        "fixedCpuMeansByRepeatMs": [
+          4.305,
+          6.425
+        ],
+        "firstContactTick": 23,
+        "lastContactTick": 55,
+        "physicsStateHash": "b7e3077ee33f769e0d636f200986f3d9d40422103c42ec9d63f90820e3e880f9"
+      }
+    },
+    "chain4": {
+      "baseline": {
+        "fixed": {
+          "ticks": 160,
+          "cpuMeanMs": 13.673,
+          "cpuP50Ms": 12.28,
+          "cpuP95Ms": 21.828,
+          "wallP95Ms": 48.391,
+          "hitTicks": 160,
+          "impulses": 18040,
+          "awakeMean": 4
+        },
+        "activeContact": {
+          "ticks": 316,
+          "cpuMeanMs": 12.109,
+          "cpuP50Ms": 11.037,
+          "cpuP95Ms": 20.425,
+          "wallP95Ms": 53.317,
+          "hitTicks": 316,
+          "impulses": 43204,
+          "awakeMean": 3.677
+        },
+        "fixedCpuMeansByRepeatMs": [
+          12.304,
+          15.043
+        ],
+        "firstContactTick": 17,
+        "lastContactTick": 174,
+        "physicsStateHash": "471dd6fd3a04df257e01ea0c927f1e27b694cdab4fcbef7538b89ffd3342a126"
+      },
+      "candidate": {
+        "fixed": {
+          "ticks": 160,
+          "cpuMeanMs": 14.385,
+          "cpuP50Ms": 12.589,
+          "cpuP95Ms": 23.479,
+          "wallP95Ms": 57.692,
+          "hitTicks": 160,
+          "impulses": 13422,
+          "awakeMean": 4
+        },
+        "activeContact": {
+          "ticks": 310,
+          "cpuMeanMs": 13.024,
+          "cpuP50Ms": 11.802,
+          "cpuP95Ms": 22.277,
+          "wallP95Ms": 57.433,
+          "hitTicks": 310,
+          "impulses": 36918,
+          "awakeMean": 3.677
+        },
+        "fixedCpuMeansByRepeatMs": [
+          11.8,
+          16.971
+        ],
+        "firstContactTick": 17,
+        "lastContactTick": 171,
+        "physicsStateHash": "c26c8d468789617e4d8158136066b26022149a3e06ef46a9c024744e4c13a1f3"
+      }
+    }
+  }
+}

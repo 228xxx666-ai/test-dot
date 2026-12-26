@@ -1,0 +1,1320 @@
+{
+  "entry": "Fleet.spawn, actual touring/sport and road/drift settings, real automatic two-pedal controls. Bench world uses genuine tyre contact on specified level surfaces or unilateral ramps. See tests/r9-handling.mjs.",
+  "reference": "57d414f40a32a49b2fbc7089362a8bd03e0fdc4a",
+  "ordering": "FL, FR, RL, RR for loads; front then rear for torque. Individual extrema are not necessarily simultaneous.",
+  "cases": [
+    {
+      "id": "ordinary",
+      "R8": {
+        "id": "ordinary",
+        "entryKmh": 55.02782,
+        "endKmh": 50.39266,
+        "maxRollDeg": 61.56169,
+        "rolled": false,
+        "minSupport": 2,
+        "longestSideLightS": 1.39167,
+        "peakLateralTyreG": 0.97696,
+        "rearSlipPeakDeg": 3.82848,
+        "rearSlipMeanDeg": 1.84341,
+        "peakRackDeg": 7.09677,
+        "yawDeg": 66.66253,
+        "loadsMinN": [
+          3175.84519,
+          0,
+          2130.88549,
+          0
+        ],
+        "loadsMaxN": [
+          8181.41096,
+          3235.98383,
+          6700.14316,
+          3396.44501
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "ordinary",
+        "entryKmh": 55.04038,
+        "endKmh": 54.43472,
+        "maxRollDeg": 5.20866,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.90714,
+        "rearSlipPeakDeg": 4.29558,
+        "rearSlipMeanDeg": 2.35338,
+        "peakRackDeg": 7.0949,
+        "yawDeg": 52.99284,
+        "loadsMinN": [
+          3218.35619,
+          469.57116,
+          2965.63227,
+          580.35342
+        ],
+        "loadsMaxN": [
+          6853.44359,
+          3256.41348,
+          5503.83632,
+          3379.89646
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "mirror",
+      "R8": {
+        "id": "mirror",
+        "entryKmh": 55.02782,
+        "endKmh": 46.17412,
+        "maxRollDeg": 108.54125,
+        "rolled": true,
+        "minSupport": 0,
+        "longestSideLightS": 1.38333,
+        "peakLateralTyreG": 0.97339,
+        "rearSlipPeakDeg": 4.06275,
+        "rearSlipMeanDeg": 1.73553,
+        "peakRackDeg": 7.09677,
+        "yawDeg": -76.75525,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          3178.51865,
+          8596.06471,
+          3362.61917,
+          6619.82691
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 2,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "mirror",
+        "entryKmh": 55.04038,
+        "endKmh": 54.5889,
+        "maxRollDeg": 5.22039,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.88605,
+        "rearSlipPeakDeg": 4.19711,
+        "rearSlipMeanDeg": 2.25603,
+        "peakRackDeg": 7.0949,
+        "yawDeg": -51.57993,
+        "loadsMinN": [
+          461.92517,
+          3258.04123,
+          582.11249,
+          3004.88387
+        ],
+        "loadsMaxN": [
+          3215.69556,
+          7005.94055,
+          3348.17126,
+          5526.86331
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "city",
+      "R8": {
+        "id": "city",
+        "entryKmh": 35.07074,
+        "endKmh": 30.2569,
+        "maxRollDeg": 10.62315,
+        "rolled": false,
+        "minSupport": 2,
+        "longestSideLightS": 0.16667,
+        "peakLateralTyreG": 1.04944,
+        "rearSlipPeakDeg": 4.00595,
+        "rearSlipMeanDeg": 2.25249,
+        "peakRackDeg": 23.22836,
+        "yawDeg": 210.48939,
+        "loadsMinN": [
+          3146.30707,
+          0,
+          3425.17194,
+          0
+        ],
+        "loadsMaxN": [
+          9900.14506,
+          6259.22294,
+          6883.08193,
+          3489.29007
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1400.15056,
+          0
+        ],
+        "guard": 5,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "city",
+        "entryKmh": 35.07812,
+        "endKmh": 45.35468,
+        "maxRollDeg": 4.69131,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.77469,
+        "rearSlipPeakDeg": 3.09623,
+        "rearSlipMeanDeg": 1.65106,
+        "peakRackDeg": 23.22178,
+        "yawDeg": 144.03142,
+        "loadsMinN": [
+          3174.18556,
+          630.07963,
+          3323.67006,
+          759.9244
+        ],
+        "loadsMaxN": [
+          6980.67397,
+          3201.19188,
+          5448.62672,
+          3462.81561
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1468.7594,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "reverse50",
+      "R8": {
+        "id": "reverse50",
+        "entryKmh": 50.02991,
+        "endKmh": 10.60789,
+        "maxRollDeg": 179.96014,
+        "rolled": true,
+        "minSupport": 0,
+        "longestSideLightS": 1.86667,
+        "peakLateralTyreG": 1.09818,
+        "rearSlipPeakDeg": 38.14456,
+        "rearSlipMeanDeg": 2.44829,
+        "peakRackDeg": 15.91633,
+        "yawDeg": -148.94714,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          8436.22174,
+          11092.40646,
+          15068.60046,
+          18536.05264
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1016.39804,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 35,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "reverse50",
+        "entryKmh": 50.02421,
+        "endKmh": 68.68713,
+        "maxRollDeg": 5.06032,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.77259,
+        "rearSlipPeakDeg": 3.52203,
+        "rearSlipMeanDeg": 1.29674,
+        "peakRackDeg": 15.82353,
+        "yawDeg": -18.32929,
+        "loadsMinN": [
+          333.08428,
+          856.60897,
+          818.94147,
+          1056.02046
+        ],
+        "loadsMaxN": [
+          6343.11398,
+          6347.58096,
+          4958.99383,
+          5451.73807
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1021.5025,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "reverse65",
+      "R8": {
+        "id": "reverse65",
+        "entryKmh": 65.03169,
+        "endKmh": 21.11889,
+        "maxRollDeg": 179.50471,
+        "rolled": true,
+        "minSupport": 0,
+        "longestSideLightS": 1.99167,
+        "peakLateralTyreG": 1.42932,
+        "rearSlipPeakDeg": 65.3108,
+        "rearSlipMeanDeg": 4.75821,
+        "peakRackDeg": 12.93137,
+        "yawDeg": -91.72796,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          8186.21312,
+          19686.11772,
+          11620.51671,
+          22562.97518
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          949.982,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 35,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "reverse65",
+        "entryKmh": 65.03998,
+        "endKmh": 81.63669,
+        "maxRollDeg": 4.6327,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.82246,
+        "rearSlipPeakDeg": 3.7965,
+        "rearSlipMeanDeg": 1.35405,
+        "peakRackDeg": 12.8065,
+        "yawDeg": -15.77005,
+        "loadsMinN": [
+          818.31715,
+          720.53584,
+          795.35971,
+          608.07874
+        ],
+        "loadsMaxN": [
+          6973.86568,
+          6339.09772,
+          5349.06581,
+          5033.20364
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "reverse85",
+      "R8": {
+        "id": "reverse85",
+        "entryKmh": 85.02168,
+        "endKmh": 38.29329,
+        "maxRollDeg": 179.8777,
+        "rolled": true,
+        "minSupport": 0,
+        "longestSideLightS": 1.68333,
+        "peakLateralTyreG": 1.30584,
+        "rearSlipPeakDeg": 41.35214,
+        "rearSlipMeanDeg": 4.08757,
+        "peakRackDeg": 10.60759,
+        "yawDeg": -54.78094,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          26698.28201,
+          16192.36254,
+          15213.12889,
+          23511.92489
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          694.62325,
+          0
+        ],
+        "guard": 5,
+        "brokenBeams": 8,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "reverse85",
+        "entryKmh": 85.02834,
+        "endKmh": 94.73454,
+        "maxRollDeg": 4.94825,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.82219,
+        "rearSlipPeakDeg": 4.85482,
+        "rearSlipMeanDeg": 1.60834,
+        "peakRackDeg": 10.41825,
+        "yawDeg": -14.7613,
+        "loadsMinN": [
+          458.87067,
+          737.92365,
+          648.32522,
+          781.17759
+        ],
+        "loadsMaxN": [
+          6618.41821,
+          6990.05747,
+          5177.91739,
+          5569.49096
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "sine65",
+      "R8": {
+        "id": "sine65",
+        "entryKmh": 65.03169,
+        "endKmh": 61.09136,
+        "maxRollDeg": 40.42426,
+        "rolled": false,
+        "minSupport": 0,
+        "longestSideLightS": 1.05833,
+        "peakLateralTyreG": 1.57498,
+        "rearSlipPeakDeg": 20.77233,
+        "rearSlipMeanDeg": 4.28851,
+        "peakRackDeg": 13.4653,
+        "yawDeg": 29.64556,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          17132.53987,
+          10043.03828,
+          19865.81294,
+          10958.38582
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          956.64082,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "sine65",
+        "entryKmh": 65.03998,
+        "endKmh": 75.3355,
+        "maxRollDeg": 8.4675,
+        "rolled": false,
+        "minSupport": 2,
+        "longestSideLightS": 0.30833,
+        "peakLateralTyreG": 0.89055,
+        "rearSlipPeakDeg": 16.66532,
+        "rearSlipMeanDeg": 4.68959,
+        "peakRackDeg": 12.67898,
+        "yawDeg": 31.99029,
+        "loadsMinN": [
+          71.71286,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          8283.2983,
+          7543.42865,
+          6551.65078,
+          6151.17307
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "sine85",
+      "R8": {
+        "id": "sine85",
+        "entryKmh": 85.02168,
+        "endKmh": 76.07155,
+        "maxRollDeg": 9.98533,
+        "rolled": false,
+        "minSupport": 2,
+        "longestSideLightS": 0.63333,
+        "peakLateralTyreG": 1.06768,
+        "rearSlipPeakDeg": 18.9192,
+        "rearSlipMeanDeg": 5.35509,
+        "peakRackDeg": 11.31167,
+        "yawDeg": -26.67384,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          12185.38406,
+          8730.68938,
+          7686.35401,
+          8134.4744
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          697.20381,
+          0
+        ],
+        "guard": 2,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "sine85",
+        "entryKmh": 85.02834,
+        "endKmh": 81.09349,
+        "maxRollDeg": 9.62409,
+        "rolled": false,
+        "minSupport": 2,
+        "longestSideLightS": 0.275,
+        "peakLateralTyreG": 0.92514,
+        "rearSlipPeakDeg": 24.13583,
+        "rearSlipMeanDeg": 8.84746,
+        "peakRackDeg": 11.13311,
+        "yawDeg": 20.66854,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          8403.65984,
+          11197.89496,
+          6837.47314,
+          7082.37198
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "wet",
+      "R8": {
+        "id": "wet",
+        "entryKmh": 55.02782,
+        "endKmh": 55.04535,
+        "maxRollDeg": 3.86846,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.72379,
+        "rearSlipPeakDeg": 3.8762,
+        "rearSlipMeanDeg": 2.19817,
+        "peakRackDeg": 7.09677,
+        "yawDeg": 41.32367,
+        "loadsMinN": [
+          3177.59155,
+          983.09539,
+          2969.47902,
+          1072.75831
+        ],
+        "loadsMaxN": [
+          6388.66869,
+          3245.70157,
+          4946.90537,
+          3396.38592
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "wet",
+        "entryKmh": 55.04038,
+        "endKmh": 55.5141,
+        "maxRollDeg": 3.21307,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.64285,
+        "rearSlipPeakDeg": 2.8695,
+        "rearSlipMeanDeg": 1.73185,
+        "peakRackDeg": 7.0949,
+        "yawDeg": 37.85792,
+        "loadsMinN": [
+          3223.20286,
+          1386.29128,
+          2962.62083,
+          1456.40867
+        ],
+        "loadsMaxN": [
+          5921.71496,
+          3267.52133,
+          4699.69524,
+          3380.22014
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "gravel",
+      "R8": {
+        "id": "gravel",
+        "entryKmh": 55.02782,
+        "endKmh": 54.16046,
+        "maxRollDeg": 2.83341,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.55208,
+        "rearSlipPeakDeg": 3.06735,
+        "rearSlipMeanDeg": 2.03985,
+        "peakRackDeg": 7.09677,
+        "yawDeg": 34.14436,
+        "loadsMinN": [
+          3182.08111,
+          1577.82486,
+          2941.39093,
+          1587.65304
+        ],
+        "loadsMaxN": [
+          5711.10442,
+          3253.66995,
+          4542.6669,
+          3398.15749
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "gravel",
+        "entryKmh": 55.04038,
+        "endKmh": 54.38337,
+        "maxRollDeg": 2.35132,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.51049,
+        "rearSlipPeakDeg": 2.63411,
+        "rearSlipMeanDeg": 1.83776,
+        "peakRackDeg": 7.0949,
+        "yawDeg": 31.88267,
+        "loadsMinN": [
+          3227.41454,
+          1717.4206,
+          2950.80562,
+          1842.35804
+        ],
+        "loadsMaxN": [
+          5444.71292,
+          3276.99562,
+          4352.90225,
+          3381.49875
+        ],
+        "peakShoulderFraction": 0.96591,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "grass",
+      "R8": {
+        "id": "grass",
+        "entryKmh": 45.09715,
+        "endKmh": 45.33118,
+        "maxRollDeg": 1.78721,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.3476,
+        "rearSlipPeakDeg": 2.33381,
+        "rearSlipMeanDeg": 1.4179,
+        "peakRackDeg": 9.07209,
+        "yawDeg": 23.16963,
+        "loadsMinN": [
+          2678.05114,
+          2280.32138,
+          2873.18103,
+          1927.83127
+        ],
+        "loadsMaxN": [
+          5112.31583,
+          3476.32426,
+          4047.93934,
+          3870.08551
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1468.7594,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "grass",
+        "entryKmh": 45.00904,
+        "endKmh": 45.33758,
+        "maxRollDeg": 1.45313,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.32968,
+        "rearSlipPeakDeg": 2.10737,
+        "rearSlipMeanDeg": 1.33905,
+        "peakRackDeg": 9.09476,
+        "yawDeg": 22.26295,
+        "loadsMinN": [
+          2714.05391,
+          2297.1128,
+          2807.00123,
+          2023.87686
+        ],
+        "loadsMaxN": [
+          5079.14635,
+          3517.22173,
+          3900.28654,
+          3892.27907
+        ],
+        "peakShoulderFraction": 0.79017,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1468.7594,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "split",
+      "R8": {
+        "id": "split",
+        "entryKmh": 47.01977,
+        "endKmh": 47.86656,
+        "maxRollDeg": 7.60243,
+        "rolled": false,
+        "minSupport": 2,
+        "longestSideLightS": 0.5,
+        "peakLateralTyreG": 1.04396,
+        "rearSlipPeakDeg": 5.4708,
+        "rearSlipMeanDeg": 2.27701,
+        "peakRackDeg": 7.7012,
+        "yawDeg": 62.28634,
+        "loadsMinN": [
+          3061.00536,
+          0,
+          3318.212,
+          0
+        ],
+        "loadsMaxN": [
+          8061.79106,
+          3059.29047,
+          5990.2577,
+          3522.57784
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 89,
+        "axleTorquePeakNm": [
+          1468.7594,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "split",
+        "entryKmh": 47.03343,
+        "endKmh": 47.9291,
+        "maxRollDeg": 4.49153,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.86555,
+        "rearSlipPeakDeg": 3.5844,
+        "rearSlipMeanDeg": 2.27326,
+        "peakRackDeg": 7.69824,
+        "yawDeg": 59.30133,
+        "loadsMinN": [
+          3087.97042,
+          748.39555,
+          3320.90458,
+          962.02718
+        ],
+        "loadsMaxN": [
+          6484.36331,
+          3076.33292,
+          4977.38672,
+          3507.68832
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 90,
+        "axleTorquePeakNm": [
+          1468.7594,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "awd",
+      "R8": {
+        "id": "awd",
+        "entryKmh": 55.04811,
+        "endKmh": 50.8323,
+        "maxRollDeg": 63.78758,
+        "rolled": false,
+        "minSupport": 2,
+        "longestSideLightS": 1.38333,
+        "peakLateralTyreG": 0.99774,
+        "rearSlipPeakDeg": 3.9476,
+        "rearSlipMeanDeg": 1.88829,
+        "peakRackDeg": 7.09371,
+        "yawDeg": 66.93675,
+        "loadsMinN": [
+          2869.40247,
+          0,
+          1721.89424,
+          0
+        ],
+        "loadsMaxN": [
+          8383.1571,
+          3251.84226,
+          6582.95071,
+          3391.05406
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          432.34018,
+          528.41577
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "awd",
+        "entryKmh": 55.05004,
+        "endKmh": 54.1878,
+        "maxRollDeg": 5.10066,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.89785,
+        "rearSlipPeakDeg": 3.95779,
+        "rearSlipMeanDeg": 2.39023,
+        "peakRackDeg": 7.09331,
+        "yawDeg": 54.44988,
+        "loadsMinN": [
+          3261.94695,
+          343.49069,
+          2938.3705,
+          674.10909
+        ],
+        "loadsMaxN": [
+          6690.61363,
+          3295.97899,
+          5669.07005,
+          3370.54308
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          432.34018,
+          528.41577
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "rearRoad",
+      "R8": {
+        "id": "rearRoad",
+        "entryKmh": 55.1209,
+        "endKmh": 46.29268,
+        "maxRollDeg": 145.7,
+        "rolled": true,
+        "minSupport": 0,
+        "longestSideLightS": 1.40833,
+        "peakLateralTyreG": 1.08827,
+        "rearSlipPeakDeg": 5.29518,
+        "rearSlipMeanDeg": 1.66537,
+        "peakRackDeg": 7.08784,
+        "yawDeg": 78.13029,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          8668.28227,
+          2622.25717,
+          7228.6916,
+          4036.90711
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          0,
+          1956.49901
+        ],
+        "guard": 0,
+        "brokenBeams": 4,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "rearRoad",
+        "entryKmh": 55.09019,
+        "endKmh": 61.22494,
+        "maxRollDeg": 4.97509,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.85923,
+        "rearSlipPeakDeg": 7.32192,
+        "rearSlipMeanDeg": 5.12883,
+        "peakRackDeg": 7.09095,
+        "yawDeg": 52.5545,
+        "loadsMinN": [
+          2693.49173,
+          582.48437,
+          3412.33948,
+          805.63272
+        ],
+        "loadsMaxN": [
+          6639.36326,
+          2830.3118,
+          5247.73906,
+          3880.88818
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          0,
+          1956.49901
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "rearDrift",
+      "R8": {
+        "id": "rearDrift",
+        "entryKmh": 55.02263,
+        "endKmh": 41.55697,
+        "maxRollDeg": 5.19674,
+        "rolled": false,
+        "minSupport": 3,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.81219,
+        "rearSlipPeakDeg": 84.11485,
+        "rearSlipMeanDeg": 30.19588,
+        "peakRackDeg": 7.0979,
+        "yawDeg": 131.72078,
+        "loadsMinN": [
+          3364.37659,
+          0,
+          3004.39625,
+          674.73589
+        ],
+        "loadsMaxN": [
+          7390.66931,
+          3395.74885,
+          5889.65317,
+          3493.61009
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          0,
+          1339.15709
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "rearDrift",
+        "entryKmh": 55.08935,
+        "endKmh": 43.70446,
+        "maxRollDeg": 4.55765,
+        "rolled": false,
+        "minSupport": 4,
+        "longestSideLightS": 0,
+        "peakLateralTyreG": 0.75414,
+        "rearSlipPeakDeg": 84.54746,
+        "rearSlipMeanDeg": 32.48971,
+        "peakRackDeg": 7.0883,
+        "yawDeg": 131.08073,
+        "loadsMinN": [
+          3061.0551,
+          454.62863,
+          3084.71189,
+          1296.18755
+        ],
+        "loadsMaxN": [
+          6491.18494,
+          3064.90836,
+          5502.83013,
+          3486.15012
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          0,
+          1339.15709
+        ],
+        "guard": 0,
+        "brokenBeams": 0,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "trip",
+      "R8": {
+        "id": "trip",
+        "entryKmh": 55.02782,
+        "endKmh": 45.72706,
+        "maxRollDeg": 36.66144,
+        "rolled": false,
+        "minSupport": 1,
+        "longestSideLightS": 1.10833,
+        "peakLateralTyreG": 0.69448,
+        "rearSlipPeakDeg": 9.20822,
+        "rearSlipMeanDeg": 1.39187,
+        "peakRackDeg": 0,
+        "yawDeg": 3.7993,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          15704.35324,
+          24579.75249,
+          11270.4451,
+          12927.13598
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 4,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "trip",
+        "entryKmh": 55.04038,
+        "endKmh": 43.84587,
+        "maxRollDeg": 50.0601,
+        "rolled": false,
+        "minSupport": 1,
+        "longestSideLightS": 1.15,
+        "peakLateralTyreG": 0.72422,
+        "rearSlipPeakDeg": 6.93278,
+        "rearSlipMeanDeg": 1.43099,
+        "peakRackDeg": 0,
+        "yawDeg": -0.41389,
+        "loadsMinN": [
+          0,
+          0,
+          759.70005,
+          0
+        ],
+        "loadsMaxN": [
+          13472.87993,
+          24682.35866,
+          10734.88376,
+          13521.98535
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          1005.3159,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 2,
+        "tyresLost": 0
+      }
+    },
+    {
+      "id": "tripHigh",
+      "R8": {
+        "id": "tripHigh",
+        "entryKmh": 55.02782,
+        "endKmh": 2.49949,
+        "maxRollDeg": 179.99833,
+        "rolled": true,
+        "minSupport": 0,
+        "longestSideLightS": 3.03333,
+        "peakLateralTyreG": 0.84976,
+        "rearSlipPeakDeg": 15.22308,
+        "rearSlipMeanDeg": 0.91286,
+        "peakRackDeg": 0,
+        "yawDeg": 173.07197,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          6399.6487,
+          26769.35961,
+          14294.10539,
+          3399.43482
+        ],
+        "peakShoulderFraction": null,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          0,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 38,
+        "tyresLost": 0
+      },
+      "R9": {
+        "id": "tripHigh",
+        "entryKmh": 55.04038,
+        "endKmh": 2.32235,
+        "maxRollDeg": 179.38426,
+        "rolled": true,
+        "minSupport": 0,
+        "longestSideLightS": 1.8,
+        "peakLateralTyreG": 1.0888,
+        "rearSlipPeakDeg": 65.25352,
+        "rearSlipMeanDeg": 13.32595,
+        "peakRackDeg": 0,
+        "yawDeg": 84.48602,
+        "loadsMinN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "loadsMaxN": [
+          17949.56946,
+          26935.38561,
+          13298.59575,
+          9076.63727
+        ],
+        "peakShoulderFraction": 1,
+        "capUsage": 1,
+        "splitContacts": 0,
+        "axleTorquePeakNm": [
+          0,
+          0
+        ],
+        "guard": 0,
+        "brokenBeams": 25,
+        "tyresLost": 0
+      }
+    }
+  ],
+  "R9Assembly": "Final release source tree corresponding to the built JS and HTML hashes below; C2+B8, final exhaust supports and hood hems (EA × 1.55), final visual binding.",
+  "R9BuildSha256": {
+    "js": "0600111544a34e16f98409ea3c78f7af2b15250a21fe6dbb8f950d7d7a4c3769",
+    "html": "34fd6ab81a9a3ce90b624be81bd8b3434b4333012912c771de329fdbf9aa14fd"
+  },
+  "reverseCase": {
+    "scenario": "rear, tests/r8-scenarios.mjs. First 125 ticks settle. AWD Touring at x=-32,z=20 behind RWD Touring x=-32,z=14.25. Active car full throttle ticks 0–309, second pedal held 310–499 inclusive. Same createPedals/Fleet.step path, dt=1/120. Observe gear after each step; backward motion is gear=-1 AND measured signed gear.forwardSpeed < -0.15 m/s.",
+    "R8": {
+      "pedalBrakeStartsAtTick": 310,
+      "selectorReverseFirstTick0": 457,
+      "gearMinusOneFirstTick0": 457,
+      "reverseGearAndBackwardMpsOverPoint15FirstTick0": 480,
+      "zBrakeStartsM": 14.504161975556052,
+      "final": {
+        "gear": -1,
+        "signedForwardMps": -0.965048579459837,
+        "zM": 13.937845101594377,
+        "speedKmh": 3.488973741909707,
+        "guards": 0
+      },
+      "secondsDelay": 1.2333333333333334
+    },
+    "R9": {
+      "pedalBrakeStartsAtTick": 310,
+      "selectorReverseFirstTick0": 451,
+      "gearMinusOneFirstTick0": 451,
+      "reverseGearAndBackwardMpsOverPoint15FirstTick0": 473,
+      "zBrakeStartsM": 14.49588182821095,
+      "final": {
+        "gear": -1,
+        "signedForwardMps": -1.1643959295892987,
+        "zM": 13.988919200979415,
+        "speedKmh": 4.2055625892289745,
+        "guards": 0
+      },
+      "secondsDelay": 1.1833333333333333
+    }
+  }
+}

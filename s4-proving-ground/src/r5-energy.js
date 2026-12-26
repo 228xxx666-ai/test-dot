@@ -1,3 +1,4 @@
+import {twistEnergy} from './body-sections-r9.js';
 /*
  * R5 discrete energy audit, SI. The control volume is ALL integrated point
  * masses plus the actual body truss/bushing/fold springs. Wheel & powertrain
@@ -51,10 +52,11 @@ export function createEnergyLedger(sim){
  let ref=null,audit=false,proj=false,lastG=sim.gravity,adj=[],element=[],cacheKey='',serial=0,stamps=new Uint32Array(0);
  let subset=[],points=[],pre=0;
  function indices(){
-  const key=[sim.nodes.length,sim.beams.length,sim.sockets.length,sim.folds.length].join(':');if(key===cacheKey)return;cacheKey=key;
+  const key=[sim.nodes.length,sim.beams.length,sim.sockets.length,sim.folds.length,sim.bodyTorsion?.bars.length??0].join(':');if(key===cacheKey)return;cacheKey=key;
   adj=sim.nodes.map(()=>[]);element=[];
   const install=(q,fn,ids)=>{const j=element.length;element.push([q,fn]);for(const i of new Set(ids))adj[i].push(j);};
   for(const b of sim.beams)install(b,beamEnergy,[b.a,b.b]);
+  for(const q of sim.bodyTorsion?.bars||[])install(q,twistEnergy,q.ids);
   for(const q of sim.folds)install(q,foldEnergy,[q.a,q.b,q.c,q.w]);
   for(const q of sim.sockets)install(q,socketEnergy,[q.node.id,...q.base.map(n=>n.id)]);
   stamps=new Uint32Array(element.length);serial=0;
@@ -78,9 +80,10 @@ export function createEnergyLedger(sim){
    ws+=.5*I*(w.omega-d)**2;
    const It=w.transverseInertiaKgM2??g.transverseInertiaKgM2;if(!Number.isFinite(It)){wt=null;continue;}
    if(wt!==null)wt+=.5*It*Math.max(0,v.x*v.x+v.y*v.y+v.z*v.z-d*d);}
-  const elasticJ=be+so+fo,gravityPotentialJ=m.massKg*sim.gravity*m.com.y;
-  return {...m,wheelSpinJ:ws,wheelTumbleJ:wt,gravityPotentialJ,elasticJ,elasticBeamsJ:be,elasticFoldsJ:fo,elasticSocketsJ:so,
-   accountedMechanicalJ:m.kineticJ+elasticJ+gravityPotentialJ,controlVolume:'all mass nodes + body beams/folds/bushings; other DOFs exchange work across boundary'};
+  const tor=(sim.bodyTorsion?.bars||[]).reduce((a,q)=>a+twistEnergy(sim,q),0);
+  const elasticJ=be+so+fo+tor,gravityPotentialJ=m.massKg*sim.gravity*m.com.y;
+  return {...m,wheelSpinJ:ws,wheelTumbleJ:wt,gravityPotentialJ,elasticJ,elasticBeamsJ:be,elasticTorsionJ:tor,elasticFoldsJ:fo,elasticSocketsJ:so,
+   accountedMechanicalJ:m.kineticJ+elasticJ+gravityPotentialJ,controlVolume:'all mass nodes + body beams/folds/torsion/bushings; other DOFs exchange work across boundary'};
  }
  function baseline(options){zero();proj=options?.projections??proj;if(proj)indices();lastG=sim.gravity;ref={...snapshot(),step:sim.stepIndex};audit=true;return read();}
  function stop(){audit=proj=false;ref=null;zero();}
