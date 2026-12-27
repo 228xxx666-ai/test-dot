@@ -3,10 +3,10 @@
 // springs with a change of chassis shape. No artificial leveling force.
 import {pathToFileURL,fileURLToPath} from 'node:url';import {resolve} from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
-export async function level(dir=root){
+export async function level(dir=root,start={x:-32,z:86}){
  const load=k=>import(pathToFileURL(resolve(dir,'src/'+k+'.js')));
  const [{createVehicle},{createWorld}]=await Promise.all(['vehicle','world'].map(load));
- const world=createWorld(),c=createVehicle({world,x:-32,z:86}),s=c.sim,R=s.sections.rings;
+ const world=createWorld(),c=createVehicle({world,...start}),s=c.sim,R=s.sections.rings;
  const ring=(row,rest=false)=>{const a=row.map(i=>s.nodes[i]);const k=rest?['rx','ry','rz']:['x','y','z'];return k.map(n=>a.reduce((t,p)=>t+p[n],0)/a.length);};
  const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d],unit=v=>v.map(x=>x/Math.hypot(...v));
  const original=R.map(r=>ring(r,true)),front=original[2],rear=original[8],ref=unit(sub(rear,front)),refUp=unit(cross(ref,[1,0,0]));

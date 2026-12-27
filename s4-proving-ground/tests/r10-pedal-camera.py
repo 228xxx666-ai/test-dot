@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser()
 ap.add_argument('dist');ap.add_argument('output');ap.add_argument('--view',choices=['chase','cockpit','hood'],default='chase')
-ap.add_argument('--touch',action='store_true');ap.add_argument('--public')
+ap.add_argument('--touch',action='store_true');ap.add_argument('--public');ap.add_argument('--accept',action='store_true',help='apply R10 quality gates in addition to recording (baseline may fail)')
 a=ap.parse_args()
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -45,6 +45,24 @@ with sync_playwright() as pw:
  for phase in sorted(set(r['phase'] for r in rows)):
   rr=[r for r in rows if r['phase']==phase];ds=[r['dist'] for r in rr];d0=park['dist'];members=[r['head'] for r in rr]
   by[phase]={'n':len(rr),'kmh':[rr[0]['k'],rr[-1]['k']],'distanceM':[min(ds),max(ds)],'maxDriftM':max(abs(x-d0) for x in ds),'headZmm':[1000*min(x[2] for x in members),1000*max(x[2] for x in members)]}
+ if a.accept and a.view=='chase':
+  assert max(q['maxDriftM'] for k,q in by.items() if k!='park')<.055, 'pedal pumping came back on a clear straight'
+ if a.accept and a.view=='cockpit':
+  assert max(abs(v) for x in by.values() for v in x['headZmm'])<45
+  assert max(v for x in by.values() for v in x['headZmm'])>4,'driver has been welded to the dashboard'
+  # Test a player's actual orbit, pause and resume; no inspector setter.
+  if a.touch:
+   cx,cy=page.viewport_size['width']*.45,page.viewport_size['height']*.43
+   c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'id':7,'x':cx,'y':cy}]})
+   c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'id':7,'x':cx+50,'y':cy-15}]})
+   c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+  else:
+   page.mouse.move(350,183);page.mouse.down();page.mouse.move(418,160,steps=4);page.mouse.up()
+  page.wait_for_function('Math.abs(__s4.state().headYaw)>.12')
+  click('#pause-btn');page.wait_for_function('__s4.state().paused')
+  frozen=page.evaluate('()=>{let s=__s4.state();return [s.headYaw,s.headPitch,s.cameraEye]}')
+  assert abs(frozen[0])>.12,'opening pause reset the free look'
+  click('#resume-btn');page.wait_for_function('!__s4.state().paused');assert abs(page.evaluate('__s4.state().headYaw'))>.10
  out={'view':a.view,'touch':a.touch,'url':url if a.public else 'local release','rendererMode':'software Chromium, not an Android handset','errors':err,'summary':by,'rows':rows};Path(a.output).write_text(json.dumps(out))
  print(a.view,'touch',a.touch,'max framing drift m',max(x['maxDriftM'] for p,x in by.items() if p!='park'),'max speed',round(max(r['k'] for r in rows),2),'n',len(rows),flush=True)
  ctx.close();b.close()

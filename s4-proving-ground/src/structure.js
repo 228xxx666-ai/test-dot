@@ -240,7 +240,7 @@ export function createStructure(options={}){
     // tears the foot as a unit before the snagged housing can unravel. This
     // is local material strain, independent of body speed or crash flags.
     for(const j of pedestals){if(j.part.free)continue;
-      if(j.neck.some(b=>b.peakStrain>.22))for(const i of j.part.mounts)breakBeam(i,'local-cast-pedestal-neck');
+      if(j.neck.some(b=>b.peakStrain>.12))for(const i of j.part.mounts)breakBeam(i,'local-cast-pedestal-neck');
     }
     for(let i=0;i<sockets.length;i++){
       // A mirror bolted to a torn-off door follows that door, not the car.
@@ -539,12 +539,15 @@ export function createStructure(options={}){
     }
     const mx=.932;
     // Keep the 1.5 kg moving housing, but carry it on the sail panel of
-    // its actual door. Three noncollinear feet determine all orientations;
+    // its actual door. The broad cast collar bears against the sail at both upper and lower edges;
     // the two extremities of the housing are NOT pinned to an invisible body.
     const mirror=component('mirror'+side,[[s*(mx-.041),.943,-.705],[s*(mx+.065),.982,-.647],[s*(mx+.070),1.050,-.693],[s*(mx-.027),1.025,-.774],
       [s*.852,.947,-.765],[s*.841,1.005,-.730]],1.5,'mirrorCase',
       {parent:'doorF'+side,indices:[0,4,5],k:.72,yield:.080,br:.88,plim:.040,
         socket:()=>[9.5e4,.016,'sail plate',.48],nodeRadius:.024});
+    // The inboard upper lip seats on a local elastomer wedge. It takes
+    // ordinary shake, can open on a sideswipe, and is not another retaining bolt.
+    guide('mirror'+side,mirror.nodes[3],8.0e4,.014);
     mirror.castPedestal=true;
     {const n=mirror.nodes,head=new Set([n[1],n[2]]),foot=new Set([n[4],n[5]]);
      pedestals.push({part:mirror,neck:beams.filter(b=>head.has(b.a)&&foot.has(b.b))});}

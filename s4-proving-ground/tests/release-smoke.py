@@ -25,7 +25,8 @@ with sync_playwright() as pw:
  def st():return p.evaluate('window.__s4.state()')
  wait('s.ready && s.frames>1 && s.lights && s.sky')
  assert p.locator('html').get_attribute('lang')=='en'
- hit('#welcome [data-sc="2"]');hit('#welcome [data-pad="1"]');hit('#start');wait("s.started && s.surfaceId==='wet' && s.audio.state==='running'")
+ assert p.locator('#welcome [data-sc],#welcome [data-pad]').count()==0,'obsolete spawn chooser has returned'
+ hit('#start');wait("s.started && s.surfaceId==='dry' && s.audio.state==='running'")
  hit('#camera-btn');wait("s.camera==='cockpit' && Math.abs(s.cameraEye.y-s.y-1.16)<.18")
  hit('#lights-btn');hit('#lamp-mode');hit('#lamp-mode');hit('#signal-hazard');wait("s.lights.mode==='low' && s.lights.hazard && s.lampView.beams.FL>0")
  hit('[data-light-close]');hit('#pause-btn');hit('#environment-btn');hit('[data-env-preset="night"]');wait("s.paused && s.environment.hour===0 && s.sky.night>.97")

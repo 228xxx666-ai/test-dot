@@ -6,6 +6,10 @@ A free-drive soft-body sandbox. Put up to four independently configured S4 sedan
 
 ![The S4 in Vermilion, in the actual game](docs/s4-r4-paint.jpg)
 
+### R10: a firmer S4 without throttle-camera lurch
+
+The road springs are 50% stiffer and the assembled shell is about 49% stiffer in torsion. The chase camera travels with the interpolated car instead of falling behind it and chasing it on lift-off. Cabin occupants still move relative to the gauges in a crash. Pausing or removing another vehicle no longer throws away your view. [Measurements, reproduction and limits (по-русски)](docs/R10.md) · [Test checklist](docs/R10-TODO.md).
+
 ### R9: the car from the driver's seat
 
 The instrument panel follows the two ends of the cowl; the driver's viewpoint follows the front seat and can move a limited distance under acceleration. In a hard stop, watch the gauges move **relative to your eyes**, not just the scenery moving around a fixed dashboard. Press **C** on desktop or tap **Camera** until you are in the cabin.

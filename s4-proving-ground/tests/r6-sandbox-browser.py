@@ -78,7 +78,10 @@ def run(pw,url,mode):
   wait('s.activeId==='+json.dumps(one)+' && !s.spectator')
   s=stamp('switched, original preserved');assert s['garage']==firstCfg
   if not touch:assert s['plastified']>0 or s['broken']>0
+  # Removing a different, parked vehicle must not reset the current driver's view.
+  hit('#camera-btn');wait("s.camera==='cockpit'")
   hit('#fleet-btn');drop(two);wait('s.fleet.length===1')
+  assert state()['camera']=='cockpit', 'removing another car silently reset the driver camera'
   if p.locator('#sandbox-fleet[open]').count():hit('#fleet-close')
   s=stamp('second removed');assert s['activeId']==one
   assert s['resources']['geometries']<report['milestones'][3 if not touch else 2]['resources']['geometries']

@@ -35,8 +35,8 @@ test('road speed, steering and the actual suspension lane flex the textile belt 
   assert.equal(c.sim.stats().guardHits,0);t.diagnostic(kind+': wheel, broken links, max extension/compression, bead tears, puncture '+JSON.stringify(details(c)));
  }
 });
-test('110 km/h reproducible local crash: finite textile links prevent bracer divergence, broken strands are not automatically pneumatic punctures, and repair restores the material',t=>{
- const c=observedCrash(110);
+test('100–120 km/h reproducible local impacts: finite textile links prevent bracer divergence, broken strands are not automatically pneumatic punctures, and repair restores the material',t=>{
+ const crashes=[100,110,120].map(kmh=>observedCrash(kmh)),c=crashes[1];
  const s=c.sim.stats(),w=c.gear.wheels,record=details(c);assert.equal(s.guardHits,0,JSON.stringify(s.guardByPart));
  assert.ok(w[0].brokenCordCount+w[1].brokenCordCount>0);assert.ok(w[0].brokenCordCount+w[1].brokenCordCount>w[2].brokenCordCount+w[3].brokenCordCount);
  for(const a of w){assert.equal(a.brokenCordCount,a.links.filter(q=>q.broken).length);assert.ok(a.links.every(q=>q.rest>=q.l&&(!q.broken||q.forceN===0&&q.breakReason&&q.peakTension>.54-1e-10)));}
@@ -45,7 +45,17 @@ test('110 km/h reproducible local crash: finite textile links prevent bracer div
  // force path. Require physically explained venting, on whichever axle,
  // and a real surviving rear casing and actual venting in the full crash.
  assert.ok(w.slice(2).some(a=>!airCause(a)&&a.pressureKPa>160));
- assert.ok(w.some(a=>airCause(a)&&a.punctured&&a.air<1));
+ // The exact axle and impact speed that open a seal depend on the altered
+ // wheel trajectory. Test a fixed severity matrix; do not make a tire vent
+ // solely because it hit a particular speed. observedCrash checks every tick.
+ assert.ok(w.some(a=>airCause(a)&&a.punctured&&a.air<1),'110 km/h fixture still has an observed pneumatic failure');
+ const severe=crashes.map(auto=>auto.gear.wheels);
+ for(const wheels of severe){
+  assert.ok(wheels.slice(0,2).some(a=>a.brokenCordCount>=2));
+  assert.ok(wheels.slice(2).some(a=>!airCause(a)&&a.pressureKPa>160));
+ }
+ assert.ok(severe.filter(wheels=>wheels.some(a=>airCause(a)&&a.punctured&&a.air<1)).length>=1,
+   'real high-severity impacts must show actual venting, not just predict an air leak');
  const t0=c.gear.telemetry();assert.deepEqual(t0.wheels.map(a=>a.brokenCordCount),w.map(a=>a.brokenCordCount));
  c.reset({x:0,z:0});for(const a of w){assert.equal(a.brokenCordCount,0);assert.equal(a.punctured,false);assert.equal(a.air,1);assert.equal(a.sidewallDamage,0);assert.equal(a.pressureKPa,a.compound.pressure/1000);assert.ok(a.states.every(q=>!q.beadTorn&&q.cordSet===0));assert.ok(a.links.every(q=>!q.broken&&!q.damage&&q.rest===q.l&&q.peakTension===0&&q.peakCompression===0));}
  t.diagnostic('crashed wheels: '+JSON.stringify(record));

@@ -1,0 +1,532 @@
+{
+  "source": "R9 a8b24299a04f092a6ea0355179f9480dc656f70d versus R10 local packaged game. Cloud Chromium with software renderer. No physical phone. No BeamNG parity claim.",
+  "ratesNm": {
+    "before": [
+      31500,
+      27000
+    ],
+    "after": [
+      47250,
+      40500
+    ]
+  },
+  "structureBefore": [
+    {
+      "torqueNm": -1200,
+      "towerTwistDeg": -0.22923183112910944,
+      "towerTwistVariationDeg": 0.00023246535041399063,
+      "stiffnessNmDeg": 5234.8750786016635,
+      "cellTwistDeg": -0.06697517130885543,
+      "cellDistanceErrorMm": 0.006776779150663437,
+      "releasedTwistDeg": -1.1797569047128067e-05,
+      "releasedCellDeg": -1.2450425401874646e-06,
+      "guard": 0,
+      "broken": 0,
+      "yielded": 0
+    },
+    {
+      "torqueNm": 1200,
+      "towerTwistDeg": 0.229022126032698,
+      "towerTwistVariationDeg": 0.00013434164037282037,
+      "stiffnessNmDeg": 5239.6684145211075,
+      "cellTwistDeg": 0.06698220218497686,
+      "cellDistanceErrorMm": 0.005009413229798791,
+      "releasedTwistDeg": 1.1311349085463629e-05,
+      "releasedCellDeg": 1.195022047328915e-06,
+      "guard": 0,
+      "broken": 0,
+      "yielded": 0
+    }
+  ],
+  "structureAfter": [
+    {
+      "torqueNm": -1200,
+      "towerTwistDeg": -0.15435943379311143,
+      "towerTwistVariationDeg": 0.00012483414082026245,
+      "stiffnessNmDeg": 7774.063240011394,
+      "cellTwistDeg": -0.03654064913657447,
+      "cellDistanceErrorMm": 0.047224324010157005,
+      "releasedTwistDeg": -1.0276216409503109e-07,
+      "releasedCellDeg": -2.154655254643959e-07,
+      "guard": 0,
+      "broken": 0,
+      "yielded": 0
+    },
+    {
+      "torqueNm": 1200,
+      "towerTwistDeg": 0.1541593816321276,
+      "towerTwistVariationDeg": 0.00010084276485625154,
+      "stiffnessNmDeg": 7784.151618249056,
+      "cellTwistDeg": 0.036543822246235216,
+      "cellDistanceErrorMm": 0.04812313888206502,
+      "releasedTwistDeg": 5.056889490175117e-07,
+      "releasedCellDeg": 4.113472238756443e-07,
+      "guard": 0,
+      "broken": 0,
+      "yielded": 0
+    }
+  ],
+  "massKg": 1350.0000000000023,
+  "levelBefore": {
+    "1s": {
+      "kmh": 0.0447380832053865,
+      "floorBowMm": -4.893606641594203,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "5s": {
+      "kmh": 0.0005855214904416117,
+      "floorBowMm": -4.772779750475589,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "12s": {
+      "kmh": 9.437015127958385e-06,
+      "floorBowMm": -4.776799513139363,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "fullGas": {
+      "kmh": 39.21745287135642,
+      "floorBowMm": -7.661477624628668,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "coast": {
+      "kmh": 40.915340759156564,
+      "floorBowMm": -4.725809626032834,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "brake": {
+      "kmh": 22.068132864845367,
+      "floorBowMm": -1.845776923381226,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    }
+  },
+  "levelAfter": {
+    "1s": {
+      "kmh": 0.029093473413462516,
+      "floorBowMm": -4.062911257954827,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "5s": {
+      "kmh": 0.00017715516553341805,
+      "floorBowMm": -4.045611341892796,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "12s": {
+      "kmh": 1.0294971104614764e-05,
+      "floorBowMm": -4.047277577798034,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "fullGas": {
+      "kmh": 39.213903448530985,
+      "floorBowMm": -6.170282788618614,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "coast": {
+      "kmh": 40.931671552231656,
+      "floorBowMm": -3.6476976240094467,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    },
+    "brake": {
+      "kmh": 22.161443939561195,
+      "floorBowMm": -1.7791907317859235,
+      "permanentBeamMm": 0,
+      "broken": 0,
+      "guards": 0
+    }
+  },
+  "laneBefore": [
+    {
+      "gas": 0.35,
+      "speedsKmh": [
+        17.872209917142165,
+        26.045235997441175
+      ],
+      "travelMm": {
+        "mean": 46.00118823146913,
+        "p95": 93.33213085646209,
+        "max": 126.88997190535278
+      },
+      "springSpeedMps": {
+        "mean": 0.49429431586330336,
+        "p95": 1.1456620555221606,
+        "max": 2.049277582740475
+      },
+      "lightWheelMaxSeconds": 0.24166666666666667,
+      "lightFraction": 0.12392055267702937,
+      "peakCamberDeg": 6.254275656070383,
+      "guards": 0,
+      "broken": 0,
+      "lostTyres": 0
+    },
+    {
+      "gas": 0.6,
+      "speedsKmh": [
+        26.791580287973982,
+        41.000819397656464
+      ],
+      "travelMm": {
+        "mean": 36.48699788956217,
+        "p95": 75.49574101153262,
+        "max": 105.36385478738686
+      },
+      "springSpeedMps": {
+        "mean": 0.6042321842173753,
+        "p95": 1.3399481291955768,
+        "max": 2.260958473583728
+      },
+      "lightWheelMaxSeconds": 0.13333333333333333,
+      "lightFraction": 0.07820855614973261,
+      "peakCamberDeg": 5.3119314607844075,
+      "guards": 0,
+      "broken": 0,
+      "lostTyres": 0
+    },
+    {
+      "gas": 1,
+      "speedsKmh": [
+        36.47388366871621,
+        53.70888145804951
+      ],
+      "travelMm": {
+        "mean": 34.54110419564449,
+        "p95": 71.95559287913828,
+        "max": 96.75092846418454
+      },
+      "springSpeedMps": {
+        "mean": 0.7165395157600053,
+        "p95": 1.5351591600668502,
+        "max": 2.4257688205805037
+      },
+      "lightWheelMaxSeconds": 0.09166666666666666,
+      "lightFraction": 0.09090909090909091,
+      "peakCamberDeg": 4.548354319558242,
+      "guards": 0,
+      "broken": 0,
+      "lostTyres": 0
+    }
+  ],
+  "laneAfter": [
+    {
+      "gas": 0.35,
+      "speedsKmh": [
+        17.822065806983495,
+        25.488958973965243
+      ],
+      "travelMm": {
+        "mean": 39.43459113047311,
+        "p95": 83.06159323335754,
+        "max": 121.4823804814899
+      },
+      "springSpeedMps": {
+        "mean": 0.408452924545349,
+        "p95": 1.1113678330569263,
+        "max": 2.122884790942718
+      },
+      "lightWheelMaxSeconds": 0.2916666666666667,
+      "lightFraction": 0.2367294520547945,
+      "peakCamberDeg": 6.651585213871326,
+      "guards": 0,
+      "broken": 0,
+      "lostTyres": 0
+    },
+    {
+      "gas": 0.6,
+      "speedsKmh": [
+        26.806089998376745,
+        37.215266675861116
+      ],
+      "travelMm": {
+        "mean": 33.995478491009024,
+        "p95": 67.42335394539411,
+        "max": 90.14573630922429
+      },
+      "springSpeedMps": {
+        "mean": 0.5348398627578206,
+        "p95": 1.211917516256424,
+        "max": 2.0492490922841857
+      },
+      "lightWheelMaxSeconds": 0.18333333333333332,
+      "lightFraction": 0.21301020408163265,
+      "peakCamberDeg": 5.004524531148798,
+      "guards": 0,
+      "broken": 0,
+      "lostTyres": 0
+    },
+    {
+      "gas": 1,
+      "speedsKmh": [
+        36.406083112089405,
+        52.397348577958056
+      ],
+      "travelMm": {
+        "mean": 30.439738685525672,
+        "p95": 60.1170648609356,
+        "max": 78.58286944246112
+      },
+      "springSpeedMps": {
+        "mean": 0.6270853317286469,
+        "p95": 1.3648366469801847,
+        "max": 2.2843737259473214
+      },
+      "lightWheelMaxSeconds": 0.125,
+      "lightFraction": 0.21575342465753425,
+      "peakCamberDeg": 4.911017386442637,
+      "guards": 0,
+      "broken": 0,
+      "lostTyres": 0
+    }
+  ],
+  "crashBench": [
+    {
+      "kmh": 55,
+      "mode": "front",
+      "noseShrinkMm": 718,
+      "cellLengthShrinkMm": 1,
+      "roofLengthShrinkMm": -1,
+      "finalBWidthShrinkMm": -4,
+      "peakBWidthShrinkMm": 19.8,
+      "plasticallyChangedFrameBeams": 58,
+      "brokenFrameBeams": 3,
+      "yieldedFloorCouples": 8,
+      "brokenFloorCouples": 0,
+      "coupleBreaks": {},
+      "guards": 0
+    },
+    {
+      "kmh": 105,
+      "mode": "front",
+      "noseShrinkMm": 1239,
+      "cellLengthShrinkMm": 103,
+      "roofLengthShrinkMm": 7,
+      "finalBWidthShrinkMm": -1.7,
+      "peakBWidthShrinkMm": 48.1,
+      "plasticallyChangedFrameBeams": 147,
+      "brokenFrameBeams": 2,
+      "yieldedFloorCouples": 10,
+      "brokenFloorCouples": 0,
+      "coupleBreaks": {},
+      "guards": 0
+    },
+    {
+      "kmh": 42,
+      "mode": "left",
+      "noseShrinkMm": 2,
+      "cellLengthShrinkMm": 3,
+      "roofLengthShrinkMm": 1,
+      "finalBWidthShrinkMm": 158.1,
+      "peakBWidthShrinkMm": 351.4,
+      "plasticallyChangedFrameBeams": 69,
+      "brokenFrameBeams": 0,
+      "yieldedFloorCouples": 2,
+      "brokenFloorCouples": 0,
+      "coupleBreaks": {},
+      "guards": 0
+    }
+  ],
+  "mirrorBench": {
+    "frames": 233,
+    "peakTerrainM": 0.16,
+    "mirror": {
+      "p95Mm": 6.21,
+      "peakMm": 13.8
+    },
+    "quarter": {
+      "p95Mm": 2.96,
+      "peakMm": 7.03
+    },
+    "trunk": {
+      "p95Mm": 4.56,
+      "peakMm": 13.11
+    },
+    "torn": 0,
+    "detached": [],
+    "guard": 0
+  },
+  "cameraBefore": [
+    {
+      "view": "chase",
+      "touch": true,
+      "entry": "real controls; read-only observer",
+      "frames": 81,
+      "maxKmh": 39.787448403115526,
+      "framingDriftM": 1.0993414294887947,
+      "gazePitchFromRestDeg": 1.0510199153814206,
+      "restrainedHeadMaxZmm": 18.65240178149168,
+      "maxGuards": 0,
+      "errors": []
+    },
+    {
+      "view": "cockpit",
+      "touch": false,
+      "entry": "real controls; read-only observer",
+      "frames": 64,
+      "maxKmh": 37.1542371542256,
+      "framingDriftM": 0.017443615896699294,
+      "gazePitchFromRestDeg": 2.485293248508164,
+      "restrainedHeadMaxZmm": 18.74283509927651,
+      "maxGuards": 0,
+      "errors": []
+    }
+  ],
+  "cameraAfter": [
+    {
+      "view": "chase",
+      "touch": true,
+      "entry": "real controls; read-only observer",
+      "frames": 80,
+      "maxKmh": 38.585862309045744,
+      "framingDriftM": 0.007657281881526146,
+      "gazePitchFromRestDeg": 0.26840960325449004,
+      "restrainedHeadMaxZmm": 18.476764677868466,
+      "maxGuards": 0,
+      "errors": []
+    },
+    {
+      "view": "chase",
+      "touch": false,
+      "entry": "real controls; read-only observer",
+      "frames": 65,
+      "maxKmh": 35.240260177874404,
+      "framingDriftM": 0.007096756876123322,
+      "gazePitchFromRestDeg": 0.2489283123934296,
+      "restrainedHeadMaxZmm": 18.661103790930873,
+      "maxGuards": 0,
+      "errors": []
+    },
+    {
+      "view": "cockpit",
+      "touch": false,
+      "entry": "real controls; read-only observer",
+      "frames": 68,
+      "maxKmh": 37.02127613942032,
+      "framingDriftM": 0.01327257768197787,
+      "gazePitchFromRestDeg": 1.0786154389837748,
+      "restrainedHeadMaxZmm": 18.469642839385372,
+      "maxGuards": 0,
+      "errors": []
+    },
+    {
+      "view": "cockpit",
+      "touch": true,
+      "entry": "real controls; read-only observer",
+      "frames": 72,
+      "maxKmh": 40.64476311424561,
+      "framingDriftM": 0.01160201758686874,
+      "gazePitchFromRestDeg": 1.108492293680147,
+      "restrainedHeadMaxZmm": 18.456554759540715,
+      "maxGuards": 0,
+      "errors": []
+    }
+  ],
+  "crashFromDriversSeat": {
+    "preImpactKmh": 60.6573,
+    "apparentDialMotionDeg500ms": 5.495891952721857,
+    "peakFrontCrushCm500ms": 92.08939,
+    "frames500ms": 5,
+    "guards": 0,
+    "errors": [],
+    "cameraMode": "cockpit"
+  },
+  "browserSmokes": [
+    {
+      "mode": "desktop",
+      "audio": "running",
+      "nightHour": 0,
+      "surface": "Dry asphalt",
+      "headlights": {
+        "FL": 4200,
+        "FR": 4200
+      },
+      "errors": []
+    },
+    {
+      "mode": "touch",
+      "audio": "running",
+      "nightHour": 0,
+      "surface": "Dry asphalt",
+      "headlights": {
+        "FL": 4200,
+        "FR": 4200
+      },
+      "errors": []
+    }
+  ],
+  "fleetSmokes": [
+    {
+      "viewport": [
+        1040,
+        686
+      ],
+      "touch": false,
+      "errors": [],
+      "milestones": [
+        "initial car",
+        "real impact in original",
+        "moved spectator",
+        "second physical car",
+        "switched, original preserved",
+        "second removed",
+        "empty world",
+        "spawned after removing last",
+        "three additional release/recreate cycles in same WebGL renderer"
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "errors": [],
+      "milestones": [
+        "initial car",
+        "moved spectator",
+        "second physical car",
+        "switched, original preserved",
+        "second removed",
+        "empty world",
+        "spawned after removing last"
+      ]
+    }
+  ],
+  "cpuNote": "Two repetitions per version, 1 warmup, alternating. Physics thread CPU per 1/120 s tick; not frame rate. Host is shared. Results are descriptive, not guaranteed improvements.",
+  "cpuFixedMs": {
+    "single": {
+      "baseline": 1.564,
+      "candidate": 1.691
+    },
+    "headon": {
+      "baseline": 5.318,
+      "candidate": 5.507
+    },
+    "rear": {
+      "baseline": 5.134,
+      "candidate": 4.132
+    },
+    "chain4": {
+      "baseline": 11.908,
+      "candidate": 10.564
+    }
+  }
+}
