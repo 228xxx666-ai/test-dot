@@ -27,6 +27,7 @@ const canvas=document.getElementById('game'),touch=matchMedia('(pointer:coarse)'
 const environment=createEnvironment(),pedals=createPedals(),snd=createSound(),world=createWorld(),zero={steer:0,brake:0,throttle:0,handbrake:0,reverse:false};
 let renderer,scene,camera,car,display,model,site,witness,reference,ui,tele,physicsDebug,fleet,flight,gpuTimer,ready=false,started=false,paused=false,failed=false,wire=false,slow=false,view='chase',skystamp=0,headYaw=0,headPitch=0,headHold=0;
 let width=1,height=1,dpr=1,scale=1,frames=0,prev=0,yaw=-2.51,pitch=.21,zoom=1,manual=0,realTime=0,uiTime=0;
+const chasePrevious=new T.Vector3(),chaseTranslation=new T.Vector3();
 let snap=true,calls=0,tris=0,camDist=7,lastInput={...zero},rawInput={steer:0,throttle:0,brake:0,handbrake:0};
 let carConfig=normalizeGarage(readGaragePreference());
 const focus=new T.Vector3(),desired=new T.Vector3(),aim=new T.Vector3(),camup=new T.Vector3(0,1,0),look=new T.Vector3(),camRight=new T.Vector3(),intent=new T.Vector3(),WUP=new T.Vector3(0,1,0);
@@ -66,7 +67,7 @@ function showPhysicalFrame(value){
  if(wire&&!physicsDebug)physicsDebug=createPhysicsDebug(scene,car,model);
  physicsDebug?.set(wire);
 }
-function inputReset(){lastInput={...pedals.reset()};Object.assign(rawInput,zero);ui?.clearInputs?.();headYaw=headPitch=headHold=manual=0;snap=true;}
+function inputReset(resetView=true){lastInput={...pedals.reset()};Object.assign(rawInput,zero);ui?.clearInputs?.();if(resetView){headYaw=headPitch=headHold=manual=0;snap=true;}}
 function onActive(e,old){
  if(old&&old!==e){physicsDebug?.set(false);physicsDebug?.dispose?.();physicsDebug=null;old.model?.setWire(false,false);old.witness?.setVisible(true);}
  wire=false;car=e?.car??null;display=e?.display??null;model=e?.model??null;witness=e?.witness??null;reference=e?.reference??null;
@@ -107,7 +108,7 @@ const actions={
  start(config){if(!ready||failed||started||!fleet.active)return;const e=fleet.active;
    const cfg=normalizeGarage(config??carConfig);e.config=carConfig=cfg;e.car.gear.setConfig(cfg);e.model.setPaint(garagePaintHex(cfg.color));
    started=true;paused=false;snd.ready();snd.setActive(true);yaw=-.22;pitch=.246;snap=true;manual=.55;prev=performance.now();frameClock.reset();updateUI();},
- pause(){if(!started||failed)return;paused=!paused;prev=performance.now();frameClock.reset();inputReset();if(!paused)snd.ready();snd.setActive(driving());updateUI();},
+ pause(){if(!started||failed)return;paused=!paused;prev=performance.now();frameClock.reset();inputReset(false);if(!paused)snd.ready();snd.setActive(driving());updateUI();},
  reset,spawnCar,driveCar,
  spectate(){if(!started||failed)return false;
    if(flight.active&&fleet.active)return driveCar(fleet.active.id);
@@ -116,7 +117,8 @@ const actions={
  removeCar(id){if(!started||failed)return false;const e=fleet.entries.find(v=>v.id===id);if(!e)return false;
    // Snapshot the actual pre-removal camera; last-car removal must never
    // dereference a deleted pose or leave the driver at a fixed spawn menu.
-   if(fleet.entries.length===1){enterFlight();paused=false;}fleet.remove(id);if(!fleet.active)enterFlight();else if(!flight.active){view='chase';snap=true;}
+   const removedDriver=fleet.active===e;
+   if(fleet.entries.length===1){enterFlight();paused=false;}fleet.remove(id);if(!fleet.active)enterFlight();else if(removedDriver&&!flight.active){view='chase';snap=true;}
    updateUI();return true;},
  inspect(){if(!driving())return;if(view==='inspect'){view='chase';manual=0;zoom=1;}else{
    const p=car.pose(),side=(Math.sin(yaw)*p.right.x+Math.cos(yaw)*p.right.z)>=0?1:-1;
@@ -160,16 +162,21 @@ function placeCamera(dt,input,p){
    const f=p.forward,u=p.up;const px=p.x+f.x*.82+u.x*1.055,py=p.y+f.y*.82+u.y*1.055,pz=p.z+f.z*.82+u.z*1.055;
    camera.position.set(px,Math.max(py,world.height(px,pz)+.145),pz);
    aim.set(px+f.x*13+u.x*.15,py+f.y*13+u.y*.15,pz+f.z*13+u.z*.15);camup.set(u.x,u.y,u.z);
-   if(camup.lengthSq()<.5)camup.copy(WUP);camera.up.copy(camup);camera.fov=65;camera.updateProjectionMatrix();camera.lookAt(aim);snap=false;return;
+   if(camup.lengthSq()<.5)camup.copy(WUP);camera.up.copy(camup);if(camera.fov!==65){camera.fov=65;camera.updateProjectionMatrix();}camera.lookAt(aim);snap=false;return;
  }
  camera.up.copy(WUP);
  const examining=started&&view==='inspect';
- const fv=examining?(portrait?59:43):!started?(portrait?52:41):portrait?61:53.8+Math.min(4.0,speed*.16);
+ const fv=examining?(portrait?59:43):!started?(portrait?52:41):portrait?61:53.8;
  if(Math.abs(camera.fov-fv)>.015){camera.fov=damp(camera.fov,fv,6,dt);camera.updateProjectionMatrix();}
- const targetD=examining?((portrait?6.65:4.85)*zoom):!started?(portrait?Math.max(7.5,4.35/(2*Math.tan(fv*Math.PI/360)*camera.aspect*.92)):6.55):(portrait?6.6:6.65)*zoom+Math.min(.95,speed*.038);
+ const targetD=examining?((portrait?6.65:4.85)*zoom):!started?(portrait?Math.max(7.5,4.35/(2*Math.tan(fv*Math.PI/360)*camera.aspect*.92)):6.55):(portrait?6.6:6.65)*zoom;
  if(snap)camDist=targetD;else camDist=damp(camDist,targetD,4,dt);
  const eye=started?.80:portrait?.30:.73;
- const off=examining?.72:0,lead=started&&!examining?.052:0;const intended=intent.set(p.x+p.forward.x*off+p.velocity.x*lead,p.y+(examining?.66:eye)+p.forward.y*off,p.z+p.forward.z*off+p.velocity.z*lead);
+ // Translate the orbit in the same interpolated vehicle frame as the mesh.
+ // Only orbit/zoom and look intent are filtered: filtering world translation twice
+ // made the car pull away from the viewer on gas and spring back on lift-off.
+ if(started&&!snap){chaseTranslation.set(p.x,p.y,p.z).sub(chasePrevious);camera.position.add(chaseTranslation);focus.add(chaseTranslation);}
+ chasePrevious.set(p.x,p.y,p.z);
+ const off=examining?.72:0;const intended=intent.set(p.x+p.forward.x*off,p.y+(examining?.66:eye)+p.forward.y*off,p.z+p.forward.z*off);
  if(snap||!started)focus.copy(intended);else focus.lerp(intended,1-Math.exp(-14*dt));
  camRight.set(Math.cos(yaw),0,-Math.sin(yaw));aim.copy(focus);
  if(!started&&!portrait)aim.addScaledVector(camRight,-Math.min(1.93,Math.max(.85,camera.aspect*.97)));
@@ -210,7 +217,7 @@ function frame(ms){
     if(!e.sleeping)e.witness.update(dt*(slow?.25:1),c);}
  }
  if(wire)physicsDebug?.refresh(ms);
- if(flight.active)flight.update(dt,input);else if(display)placeCamera(dt,input,display.pose());
+ if(flight.active)flight.update(dt,input);else if(display&&(!paused||snap))placeCamera(dt,input,display.pose());
  if(!paused)site.update(!started?0:dt,flight.active?camera.position:display?.pose(),poses);
  if((uiTime+=dt)>.077||!frames){updateUI(false);uiTime=0;
   if(car&&!flight.active)snd.update(tele,lastInput,car,driving(),slow,view);}

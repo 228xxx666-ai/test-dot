@@ -96,6 +96,12 @@ export function createStructure(options={}){
       broken:false,plastic:0,peakStrain:0,strain:0,yielded:false,damage:0,
       _fa:0,_bolt:null,_isMount:o.kind==='mount',_pad:o.kind==='seat',
     };
+    // Raising the elastic slope must not silently raise every crash-yield
+    // force by 50%. Keep the initial buckling/flow force of a stamped cell:
+    // daily loads see a stiffer section; overload still goes into plastic work.
+    if(b0.kind==='skeleton'&&Math.max(Math.abs(n.rz),Math.abs(m.rz))<=1.40){
+      b0.yieldStrain/=1.50;b0._cy/=1.50;b0._hard/=1.50;
+    }
     const i=beams.length;beams.push(b0);
     if(b0._isMount)getPart(b0.part).mounts.push(i);
     dirty=true;return i;
@@ -134,7 +140,11 @@ export function createStructure(options={}){
     const kb=.76/(H*H),cb=.27/H;
     for(const b of beams){
       const a=nodes[b.a],c=nodes[b.b],mu=a.mass*c.mass/(a.mass+c.mass);
-      b.stiffness=b._rawK*Math.min(1,kb*a.mass/a._sumK,kb*c.mass/c._sumK);
+      // Gain acts on the final, mass-conditioned elastic section. Scaling raw EA
+      // before conditioning would simply soften the other beams at the same nodes.
+      // End rails, bumpers, glass and welded tear lengths keep their own rates.
+      const cabinSection=b.kind==='skeleton' && Math.max(Math.abs(a.rz),Math.abs(c.rz))<=1.40;
+      b.stiffness=b._rawK*Math.min(1,kb*a.mass/a._sumK,kb*c.mass/c._sumK)*(cabinSection?1.50:1);
       b.damping=b._rawC??(2*b._dr*Math.sqrt(b.stiffness*mu));
       a._sumC+=b.damping;c._sumC+=b.damping;
       b._fa=1-Math.exp(-H*b._creep);

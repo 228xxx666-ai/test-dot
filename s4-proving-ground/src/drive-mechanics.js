@@ -15,7 +15,11 @@ export function createWheelMechanics(sim,w,frontFraction,sprungMass){
  const axle=sim.wheels.filter(s=>s.z===w.z).sort((a,b)=>a.x-b.x),left=ns[axle[0].lower],right=ns[axle[1].lower];
  const idx=sim.parts['fender'+w.key]?.nodes||[],arch=idx.map(i=>ns[i]);
  w.archProbes=arch;w.archClearanceM=.050;w.archHits=[];
- const L0=bindLen(top,h),vert0=Math.abs(top.ry-h.ry)/L0,Kspring=(w.front?31500:27000)/(vert0*vert0);
+ // Road wheel rate, not arbitrary arcade force. R10 = +50% elastic rate,
+ // matched dampers on compression and rebound. Static pickup geometry,
+ // preload (in N), stop travel, unsprung mass and fracture travel do not scale.
+ const wheelRate=w.front?47250:40500,cbump=2650,crebound=3250;
+ const L0=bindLen(top,h),vert0=Math.abs(top.ry-h.ry)/L0,Kspring=wheelRate/(vert0*vert0);
  const upperR=(top.rx-h.rx)/L0,upperU=(top.ry-h.ry)/L0,upperF=-(top.rz-h.rz)/L0;
  const preload=sprungMass*9.81*(w.front?frontFraction:1-frontFraction)*.5/vert0;w.strutAxis=V();
  const add=(name,anchor,k,c,y,py,bt,bc)=>{
@@ -26,7 +30,7 @@ export function createWheelMechanics(sim,w,frontFraction,sprungMass){
  // cross-sections, not in an imaginary guide plane that rotates with a mount.
  const members=w.members=[add('lower',w.lower,173000,1460,.061,.17,.22,.205),
   add('fore',w.fore,100000,1200,.107,.18,.27,.25),add('aft',w.aft,100000,1200,.107,.18,.27,.25),
-  add('strut',w.anchor,Kspring,1750,.105,.12,.145,.205)];
+  add('strut',w.anchor,Kspring,cbump,.105,.12,.145,.205)];
  const pickups=sim.wheels.find(t=>t.x===-w.x&&t.z===w.z);
  // Fixed fractions along each real transverse member place the lateral
  // pivot farther inboard (~0.55 m transverse arm), and the tension/compression
@@ -81,7 +85,7 @@ export function createWheelMechanics(sim,w,frontFraction,sprungMass){
   const rate=(top.vx-h.vx)*ax+(top.vy-h.vy)*ay+(top.vz-h.vz)*az;
   const travel=L0-L,bump=Math.max(0,travel-.148),droop=Math.max(0,-travel-.165),ex=droop-bump;
   state(s,ex,rate,dt);w.travel=travel;w.compression=preload/Kspring+travel+s.plastic;
-  let Fs=s.broken?0:-Kspring*w.compression+rate*(rate<0?1750:2370)-bump*(120000+170000*bump)+droop*105000;
+  let Fs=s.broken?0:-Kspring*w.compression+rate*(rate<0?cbump:crebound)-bump*(120000+170000*bump)+droop*105000;
   // A real strut top is not an unlimited ball-and-socket. After the lower
   // links tear, a tensioned damper can fold far beyond the rubber top-mount
   // cone even without stretching much farther. Resolve that tensile force

@@ -185,7 +185,10 @@ export function createCockpit(parent,vehicle,anchor){
   seat.at(neutralEye,seatEye);eye.copy(observerOffset).applyQuaternion(seat.q).add(seatEye);
   // Belted head pitch/roll as displacement over the shoulder/neck lever. No second
   // render-clock spring; head/look input stays superimposed by the camera controls.
-  tiltEye.set(Math.atan2(observerOffset.z,.80),0,-Math.atan2(observerOffset.x,.85),'ZXY');baseOrient.setFromEuler(tiltEye).premultiply(seat.q);
+  // Small acceleration shifts a belted driver's head without also pointing
+  // the gaze up/down in direct proportion. Larger crash excursions still rotate it.
+  const neckBlend=.22+.78*T.MathUtils.smoothstep(Math.abs(observerOffset.z),.018,.085);
+  tiltEye.set(neckBlend*Math.atan2(observerOffset.z,.80),0,-Math.atan2(observerOffset.x,.85),'ZXY');baseOrient.setFromEuler(tiltEye).premultiply(seat.q);
   fr.copy(roadFwd).applyQuaternion(baseOrient);worldUp.set(0,1,0).applyQuaternion(baseOrient);
   const gear=vehicle.gear??vehicle.sim?.runningGear??{};wheelAngle=-T.MathUtils.clamp(Number.isFinite(gear.steerRack)?gear.steerRack:0,-.65,.65)*STEERING_RATIO;ring.rotation.z=wheelAngle;
   speed=Math.abs(Number.isFinite(gear.speedKmh)?gear.speedKmh:(gear.forwardSpeed||0)*3.6);rpm=Math.max(0,gear.rpm||0);

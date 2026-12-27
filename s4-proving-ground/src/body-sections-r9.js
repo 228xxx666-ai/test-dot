@@ -31,7 +31,7 @@ const D=Math.PI/180;
 export function makeTorsionSections(s){
  // Effective GJ (N m²) of the folded underbody and closed sills, not a coupon
  // modulus; measured on the assembled truss at the actual suspension towers.
- const kFloor=1.35e6,cabFactor=1.25;
+ const kFloor=2.52e6,cabFactor=1.25;
  const by=new Map();for(const b of s.beams)if(b.kind==='skeleton'){const p=Math.min(b.a,b.b)*65536+Math.max(b.a,b.b);by.set(p,b);}
  const at=(a,b)=>by.get(Math.min(a,b)*65536+Math.max(a,b)),bars=[];
  const add=(a,b,c,d,GJ)=>{
